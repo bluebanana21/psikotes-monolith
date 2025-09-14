@@ -7,6 +7,7 @@ import insertUsers from "../database/db.user.create.ts";
 import authRouter from "../routes/authRoutes.ts";
 import surveyRouter from "../routes/surveyRoutes.ts";
 import answerRouter from "../routes/answerRoutes.ts";
+import jwt from "jsonwebtoken";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -25,6 +26,19 @@ app.get("/api/health", (req: Request, res: Response) => {
   res.json({
     message: "Welcome to Node.js + TypeScript API",
     status: "healthy",
+  });
+});
+
+app.get('/verify/:token', (req, res)=> {
+  const {token} = req.params;
+
+  jwt.verify(token, 'ourSecretKey', function(err, decoded) {
+    if (err) {
+      console.log(err);
+      res.send("email validation failed, link is possibly invalid or expired");
+    } else {
+      res.send("Email verified succesfully");
+    }
   });
 });
 

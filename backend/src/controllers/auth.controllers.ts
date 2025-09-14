@@ -8,8 +8,8 @@ export class authController {
 
     try {
       const hashedPassword = await bcrypt.hash(password, 10);
-      const quesy = `insert into users (name, email, password) values (?, ?, ?)`;
-      db.query(quesy, [name, email, hashedPassword], (err, result) => {
+      const quesy = `insert into users (name, email, password, status) values (?, ?, ?)`;
+      db.query(quesy, [name, email, hashedPassword, 'pending'], (err, result) => {
         if (err) throw err;
         res.status(201).send("User registered successfully");
       });
@@ -17,6 +17,8 @@ export class authController {
       res.status(500).send("error registering user");
     }
   }
+
+  
 
   static async login(req: any, res: any) {
     const { email, password } = req.body;
