@@ -5,14 +5,14 @@ import tokenSender from "../config/tokenSender.ts";
 
 export class authController {
   static async register(req: any, res: any) {
-    const { name, email, password } = req.body;
+    const { name, email } = req.body;
 
     try {
       const query = `insert into users (name, email, status) values (?, ?, ?)`;
       db.query(query, [name, email, 'pending'], (err, result) => {
         if (err) throw err;
         console.info("user entered into database");
-        tokenSender.sendEmail("m.affanfahrozi@gmail.com");
+        tokenSender.sendEmail(email);
         res.status(201).send(JSON.stringify("user registered successfully"));
       });
 
