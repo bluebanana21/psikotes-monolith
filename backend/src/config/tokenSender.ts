@@ -1,47 +1,52 @@
-import nodemailer from "nodemailer";
 import jwt from "jsonwebtoken";
+import nodemailer from "nodemailer";
 import dotenv from "dotenv";
 
 dotenv.config();
 
-const transporter = nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 587,
-    secure: false,
-    connectionTimeout: 600000,
-    socketTimeout: 6000000,
-    auth: {
-        type: "login",
-        user: "m.affanfahrozi@gmail.com",
-        pass: "lquf hequ itai rniy",
-        //user: process.env.SMTP_USERR,
-        //pass: process.env.SMTP_PASS
-    },
-    tls: {
-        ciphers: 'SSLv3'
-    }
-});
+export class tokenSender {
+  static async sendEmail(email: string): Promise<void> {
+    console.info("sending email to:", email);
 
-const token = jwt.sign({
-    data: 'Token data'
-}, 'ourScretKey', {expiresIn: '10m'});
+    const transporter = nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+        user: process.env.SMTP_USER || "m.affanfahrozi@gmail.com",
+        pass: process.env.SMTP_PASS || "lquf hequ itai rniy",
+      },
+    });
 
-const mailConfiguration = {
-    from: "m.affanfahrozi@gmail.com",
-    to: "m.affanfahrozi@gmail.com",
+    const token = jwt.sign(
+      { email: email },
+      process.env.JWT_SECRET || 'ourSecretKey',
+      { expiresIn: '10m' }
+    );
 
-    subject: 'Email verification',
+    console.info("created JWT...");
 
-    text: `Hello! Please click the link below to verify your email address
-            http://localhost:3005/verify/${token}`
-};
-
-transporter.sendMail(mailConfiguration, function(error, info){
-    if (error) {
-        throw error;
+    const mailConfiguration = {
+      from: process.env.SMTP_USER || "m.affanfahrozi@gmail.com",
+      to: email,
+      subject: 'Email verification',
+      html: `
+        <h2>Email Verification</h2>
+        <p>Hello! Please click the link below to verify your email address:</p>
+        <a href="http://localhost:3000/verify/${token}/${email}">Verify Email</a>
+        <p>This link will expire in 10 minutes.</p>
+      `,
+      text: `Hello! Please click the link below to verify your email address: http://localhost:3000/verify/${token}`
     };
-    console.info('Email sent succesfully');
-    console.info(info);
-});
 
-export default transporter;
+    try {
+      const info = await transporter.sendMail(mailConfiguration);
+      console.info('Email sent successfully');
+      console.info(info);
+      console.info('Message ID:', info.messageId);
+    } catch (error) {
+      console.error('Failed to send email:', error);
+      throw error;
+    }
+  }
+}
+
+export default tokenSender;

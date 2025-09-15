@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Psikotes application with separate frontend and backend",
   "scripts": {
-    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev": "concurrently \"node backend/src/server/index.ts\" \"npm run dev:frontend\"",
     "dev:backend": "cd backend && npm run dev",
     "dev:frontend": "cd frontend && npm run dev",
     "build": "npm run build:backend && npm run build:frontend",
@@ -17,19 +17,19 @@
     "test:frontend": "cd frontend && npm test"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2",
-    "rimraf": "^5.0.5"
+    "concurrently": "^9.2.1",
+    "rimraf": "^5.0.10"
   },
   "workspaces": [
     "frontend",
     "backend"
   ],
   "dependencies": {
-    "@types/bun": "^1.2.21",
+    "@types/bun": "^1.2.22",
     "@types/multer": "^2.0.0",
     "@types/nodemailer": "^7.0.1",
     "bun-plugin-tailwind": "^0.0.15",
-    "daisyui": "^5.1.9",
+    "daisyui": "^5.1.12",
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.0.2",
     "nodemailer": "^7.0.6",

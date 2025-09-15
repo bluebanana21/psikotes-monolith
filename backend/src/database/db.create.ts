@@ -7,10 +7,10 @@ create table if not exists users (
     email varchar(255) UNIQUE,
     password varchar(255),
     DoB date,
-    PoB varchar(255)
-    JWT TEXT,
+    PoB varchar(255),
+    JWT LONGTEXT,
     gender ENUM('Laki-laki','Perempuan'),
-    status ENUM('unverified', 'pending', 'verified')
+    status ENUM('unverified','pending','verified')
 );
 
 create table if not exists surveys (
