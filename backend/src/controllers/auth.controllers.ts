@@ -1,25 +1,104 @@
 import bcrypt from "bcrypt";
 import db from "../config/database.conf.ts";
-import type { RowDataPacket } from "mysql2";
+import type { ResultSetHeader, RowDataPacket } from "mysql2";
+import jwt from "jsonwebtoken";
 import tokenSender from "../config/tokenSender.ts";
+
+// email validation
+const validateEmail = (email: string) => {
+  return email.match(
+    /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,
+  );
+};
 
 export class authController {
   static async register(req: any, res: any) {
-    const { name, email } = req.body;
-
     try {
+      const { name, email } = req.body;
+
+      // input validation
+      if (!name || !email) {
+        return res.status(400).json({
+          success: false,
+          message: "Name and Email are required.",
+        });
+      }
+
+      const trimmedName = name.trim();
+      const trimmedEmail = email.toLowerCase().trim();
+
+      if (!trimmedEmail || !trimmedEmail) {
+        return res.status(400).json({
+          success: false,
+          message: "Name and Email cant be empty",
+        });
+      }
+
+      if (!validateEmail(trimmedEmail)) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid email format",
+        });
+      }
+
       const insertQuery = `insert into users (name, email, status) values (?, ?, ?)`;
-      db.query(insertQuery, [name, email, "pending"], (err, result) => {
-        if (err) {
-          console.error(err);
-          res.status(406).send(JSON.stringify("user already registered"));
-        }
-        console.info("user entered into database");
-        tokenSender.sendEmail(email);
-        res.status(201).send(JSON.stringify("user registered successfully"));
+
+      // promise database insert
+      const insertResults = await new Promise<ResultSetHeader>(
+        (resolve, reject) => {
+          db.query<ResultSetHeader>(
+            insertQuery,
+            [trimmedName, trimmedEmail, "unverified"],
+            (err, results) => {
+              if (err) reject(err);
+              else resolve(results);
+            },
+          );
+        },
+      );
+
+      if (insertResults.affectedRows === 0) {
+        return res.status(500).json({
+          success: false,
+          message: "Failed to register user",
+        });
+      }
+      // send email
+      try {
+        await tokenSender.sendEmail(email);
+
+        return res.status(200).json({
+          success: true,
+          message: `User successfully registered. Please check email inbox`,
+        });
+      } catch (emailError) {
+        console.error(`error sending email: ${emailError}`);
+        res.status(500).json({
+          success: false,
+          message: `error sending verification email: ${emailError}`,
+        });
+      }
+    } catch (error: any) {
+      console.error(`registration error: ${error}`);
+
+      if (error.code == "ER_DUP_ENTRY") {
+        res.status(409).json({
+          success: false,
+          message: "An account with this email aready exists",
+        });
+      }
+
+      if (error.code && error.code.startsWith("ER_")) {
+        return res.status(500).json({
+          success: false,
+          message: "Databse error occured",
+        });
+      }
+
+      return res.status(500).json({
+        success: false,
+        message: "Internal server error",
       });
-    } catch (error) {
-      res.status(500).send(JSON.stringify(`error registering user: ${error}`));
     }
   }
 
@@ -86,6 +165,8 @@ export class authController {
           message: "Invalid crdentials",
         });
       }
+
+      const token = jwt.sign();
 
       console.log(`successful login for user: ${user.email}`);
       return res.status(500).json({

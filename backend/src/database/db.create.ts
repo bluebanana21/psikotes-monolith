@@ -10,7 +10,7 @@ create table if not exists users (
     PoB varchar(255),
     JWT LONGTEXT,
     gender ENUM('Laki-laki','Perempuan'),
-    status ENUM('unverified','pending','verified')
+    status ENUM('unverified','verified')
 );
 
 create table if not exists surveys (
@@ -81,7 +81,7 @@ create table if not exists reviews(
 
 `;
 
-db.query(initializeTables, function(err: any) {
+db.query(initializeTables, function (err: any) {
   if (err) throw err;
   console.info("Table created");
 });
