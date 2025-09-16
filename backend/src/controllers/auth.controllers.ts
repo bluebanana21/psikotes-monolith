@@ -3,6 +3,7 @@ import db from "../config/database.conf.ts";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import jwt from "jsonwebtoken";
 import tokenSender from "../config/tokenSender.ts";
+import { resolve } from "path";
 
 // email validation
 const validateEmail = (email: string) => {
@@ -166,12 +167,28 @@ export class authController {
         });
       }
 
-      const token = jwt.sign();
+      // JWT creation
+      const token = jwt.sign(
+        {
+          userId: user.id,
+          email: user.email,
+        },
+        process.env.JWT_SECRET || "ourScretKey",
+        {
+          expiresIn: "24h",
+        },
+      );
 
       console.log(`successful login for user: ${user.email}`);
-      return res.status(500).json({
+      return res.status(200).json({
         success: true,
+
         message: "login successful",
+        token: token,
+        user: {
+          email: user.email,
+          status: user.status,
+        },
       });
     } catch (error) {
       console.error("Login error:", error);
@@ -186,18 +203,89 @@ export class authController {
     const { password, email } = req.body;
     const saltRounds = 10;
 
+    if (!password || !email) {
+      return res.status(400).json({
+        success: false,
+        message: "password and email are required",
+      });
+    }
+
+    const trimmedEmail = email.trim().toLowerCase();
+
+    if (!trimmedEmail) {
+      return res.status(400).json({
+        success: false,
+        message: "Email should not be empty",
+      });
+    }
+
     const verifyQuery = `select (status) from users where email = ?`;
-    db.query(verifyQuery, email, (err, results) => {
-      if (err) throw err;
-    });
+
+    const queryResults = await new Promise<RowDataPacket[]>(
+      (resolve, reject) => {
+        db.query<RowDataPacket[]>(
+          verifyQuery,
+          [trimmedEmail],
+          (err, results) => {
+            if (err) reject(err);
+            else resolve(results);
+          },
+        );
+      },
+    );
+
+    if (queryResults.length === 0) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid query",
+      });
+    }
+
+    const user = queryResults[0] as RowDataPacket & {
+      status: string;
+    };
+
+    if (user.status == "unverified") {
+      return res.status(403).json({
+        success: false,
+        message: "Account not verified",
+      });
+    }
 
     const query = `update users set password = ? where email = ?`;
-    bcrypt.hash(password, saltRounds, (err, hashedPass) => {
-      if (err) throw err;
-      db.query(query, [hashedPass, email], async (err, results) => {
+
+    try {
+      bcrypt.hash(password, saltRounds, async (err, hashedPass) => {
         if (err) throw err;
-        res.status(200).send(JSON.stringify("password successfully changed"));
+        const changePassword = await new Promise<ResultSetHeader>(
+          (resolve, reject) => {
+            db.query<ResultSetHeader>(
+              query,
+              [hashedPass, trimmedEmail],
+              (err, results) => {
+                if (err) reject(err);
+                else resolve(results);
+              },
+            );
+            if (changePassword.affectedRows === 0) {
+              return res.status(500).json({
+                success: false,
+                message: "failed to change password",
+              });
+            }
+
+            return res.status(200).json({
+              success: true,
+              message: "successfully changed password",
+            });
+          },
+        );
       });
-    });
+    } catch (hashError) {
+      return res.status(500).json({
+        success: false,
+        message: "Error hashing password",
+      });
+    }
   }
 }
