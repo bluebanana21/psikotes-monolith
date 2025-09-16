@@ -81,9 +81,9 @@ create table if not exists reviews(
 
 `;
 
-db.query(initializeTables, function (err: any, result: any) {
+db.query(initializeTables, function(err: any) {
   if (err) throw err;
-  console.log("Table created");
+  console.info("Table created");
 });
 
 export default initializeTables;

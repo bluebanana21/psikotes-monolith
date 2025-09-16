@@ -9,7 +9,7 @@ export class tokenSender {
     console.info("sending email to:", email);
 
     const transporter = nodemailer.createTransport({
-      service: 'gmail',
+      service: "gmail",
       auth: {
         user: process.env.SMTP_USER || "m.affanfahrozi@gmail.com",
         pass: process.env.SMTP_PASS || "lquf hequ itai rniy",
@@ -18,32 +18,33 @@ export class tokenSender {
 
     const token = jwt.sign(
       { email: email },
-      process.env.JWT_SECRET || 'ourSecretKey',
-      { expiresIn: '10m' }
+      process.env.JWT_SECRET || "ourSecretKey",
+      { expiresIn: "10m" },
     );
 
     console.info("created JWT...");
 
     const mailConfiguration = {
-      from: process.env.SMTP_USER || "m.affanfahrozi@gmail.com",
+      from: process.env.SMTP_USER || '"Persada" <no-reply@persada.com>',
       to: email,
-      subject: 'Email verification',
+      subject: "Email verification",
       html: `
         <h2>Email Verification</h2>
         <p>Hello! Please click the link below to verify your email address:</p>
+        <button type="button">
         <a href="http://localhost:3000/verify/${token}/${email}">Verify Email</a>
+        </button>
         <p>This link will expire in 10 minutes.</p>
       `,
-      text: `Hello! Please click the link below to verify your email address: http://localhost:3000/verify/${token}`
     };
 
     try {
       const info = await transporter.sendMail(mailConfiguration);
-      console.info('Email sent successfully');
+      console.info("Email sent successfully");
       console.info(info);
-      console.info('Message ID:', info.messageId);
+      console.info("Message ID:", info.messageId);
     } catch (error) {
-      console.error('Failed to send email:', error);
+      console.error("Failed to send email:", error);
       throw error;
     }
   }
