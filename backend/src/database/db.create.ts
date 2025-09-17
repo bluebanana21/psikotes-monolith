@@ -8,7 +8,9 @@ create table if not exists users (
     password varchar(255),
     DoB date,
     PoB varchar(255),
-    gender ENUM('Laki-laki','Perempuan')
+    JWT LONGTEXT,
+    gender ENUM('Laki-laki','Perempuan'),
+    status ENUM('unverified','verified')
 );
 
 create table if not exists surveys (
@@ -79,9 +81,9 @@ create table if not exists reviews(
 
 `;
 
-db.query(initializeTables, function (err: any, result: any) {
+db.query(initializeTables, function (err: any) {
   if (err) throw err;
-  console.log("Table created");
+  console.info("Table created");
 });
 
 export default initializeTables;

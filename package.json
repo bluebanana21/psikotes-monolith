@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Psikotes application with separate frontend and backend",
   "scripts": {
-    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev": "concurrently \"node backend/src/server/index.ts\" \"npm run dev:frontend\"",
     "abhi": "concurrently \"cd backend && npx tsx src/server/index.ts\" \"npm run dev:frontend\"",
     "dev:backend": "cd backend && npm run dev",
     "dev:frontend": "cd frontend && npm run dev",
@@ -15,20 +15,26 @@
     "clean": "rimraf backend/dist frontend/dist",
     "test": "npm run test:backend && npm run test:frontend",
     "test:backend": "cd backend && npm test",
-    "test:frontend": "cd frontend && npm test"
+    "test:frontend": "cd frontend && npm test",
+    "db:fresh": "concurrently \"node backend/src/server/index.ts\" \"cd backend/src/database && node db.delete.ts && node db.create.ts && node db.user.create.ts\" "
   },
   "devDependencies": {
-    "concurrently": "^8.2.2",
-    "rimraf": "^5.0.5"
+    "concurrently": "^9.2.1",
+    "rimraf": "^5.0.10"
   },
   "workspaces": [
     "frontend",
     "backend"
   ],
   "dependencies": {
-    "@types/bun": "^1.2.21",
+    "@types/bun": "^1.2.22",
+    "@types/multer": "^2.0.0",
+    "@types/nodemailer": "^7.0.1",
     "bun-plugin-tailwind": "^0.0.15",
-    "daisyui": "^5.1.9",
+    "daisyui": "^5.1.12",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "nodemailer": "^7.0.6",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "tailwindcss": "^4.1.13",

@@ -1,40 +1,315 @@
 import bcrypt from "bcrypt";
 import db from "../config/database.conf.ts";
-import type { RowDataPacket } from "mysql2";
+import type { ResultSetHeader, RowDataPacket } from "mysql2";
+import jwt from "jsonwebtoken";
+import tokenSender from "../config/tokenSender.ts";
+import { resolve } from "path";
+
+// email validation
+const validateEmail = (email: string) => {
+  return email.match(
+    /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,
+  );
+};
+
+// password requirements
+const validatePassword = (password: string) => {
+  return /^(.{0,7}|[^0-9]*|[^A-Z]*|[^a-z]*|[a-zA-Z0-9]*)$/.test(password);
+};
+// Password must contain a minimum eight characters, at least one uppercase and lowercase letter and, one number and one special character
 
 export class authController {
   static async register(req: any, res: any) {
-    const { name, email, password } = req.body;
-
     try {
-      const hashedPassword = await bcrypt.hash(password, 10);
-      const quesy = `insert into users (name, email, password) values (?, ?, ?)`;
-      db.query(quesy, [name, email, hashedPassword], (err, result) => {
-        if (err) throw err;
-        res.status(201).send("User registered successfully");
+      const { name, email } = req.body;
+
+      // input validation
+      if (!name || !email) {
+        return res.status(400).json({
+          success: false,
+          message: "Name and Email are required.",
+        });
+      }
+
+      const trimmedName = name.trim();
+      const trimmedEmail = email.toLowerCase().trim();
+
+      if (!trimmedEmail || !trimmedEmail) {
+        return res.status(400).json({
+          success: false,
+          message: "Name and Email cant be empty",
+        });
+      }
+
+      if (!validateEmail(trimmedEmail)) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid email format",
+        });
+      }
+
+      const insertQuery = `insert into users (name, email, status) values (?, ?, ?)`;
+
+      // promise database insert
+      const insertResults = await new Promise<ResultSetHeader>(
+        (resolve, reject) => {
+          db.query<ResultSetHeader>(
+            insertQuery,
+            [trimmedName, trimmedEmail, "unverified"],
+            (err, results) => {
+              if (err) reject(err);
+              else resolve(results);
+            },
+          );
+        },
+      );
+
+      if (insertResults.affectedRows === 0) {
+        return res.status(500).json({
+          success: false,
+          message: "Failed to register user",
+        });
+      }
+
+      // send email
+      try {
+        await tokenSender.sendEmail(email);
+
+        return res.status(200).json({
+          success: true,
+          message: `User successfully registered. Please check email inbox`,
+        });
+      } catch (emailError) {
+        console.error(`error sending email: ${emailError}`);
+        res.status(500).json({
+          success: false,
+          message: `error sending verification email: ${emailError}`,
+        });
+      }
+    } catch (error: any) {
+      console.error(`registration error: ${error}`);
+
+      if (error.code == "ER_DUP_ENTRY") {
+        res.status(409).json({
+          success: false,
+          message: "An account with this email aready exists",
+        });
+      }
+
+      if (error.code && error.code.startsWith("ER_")) {
+        return res.status(500).json({
+          success: false,
+          message: "Databse error occured",
+        });
+      }
+
+      return res.status(500).json({
+        success: false,
+        message: "Internal server error",
       });
-    } catch (error) {
-      res.status(500).send("error registering user");
     }
   }
 
   static async login(req: any, res: any) {
-    const { email, password } = req.body;
-    const query = `select * from users where email = ?`;
-    db.query<RowDataPacket[]>(query, [email], async (err, results) => {
-      if (err) throw err;
-      if (results.length > 0) {
-        const user = results[0] as RowDataPacket & { password: string };
-        const isMatch = await bcrypt.compare(password, user.password);
+    try {
+      const { email, password } = req.body;
 
-        if (isMatch) {
-          res.status(200).send("Login successful");
-        } else {
-          res.status(401).send("Invalid credentials");
-        }
-      } else {
-        res.status(404).send("User not found");
+      // input validation
+      if (!email || !password) {
+        return res.status(400).json({
+          success: false,
+          message: "Email and password are required",
+        });
       }
-    });
+
+      const query = `select * from users where email = ?`;
+
+      // promise database query to use async
+      const results = await new Promise<RowDataPacket[]>((resolve, reject) => {
+        db.query<RowDataPacket[]>(query, [email], (err, results) => {
+          if (err) reject(err);
+          else resolve(results);
+        });
+      });
+
+      // check if user exists in database
+      if (results.length === 0) {
+        return res.status(401).json({
+          success: false,
+          message: "invalid credentials", // dont reveal if user exists or not
+        });
+      }
+
+      const user = results[0] as RowDataPacket & {
+        password: string;
+        email: string;
+        status: string;
+      };
+
+      // check if password exists in database
+      if (!user.password) {
+        console.error(`User ${user.email} has null password`);
+        return res.status(500).json({
+          success: false,
+          message: "Internal server error",
+        });
+      }
+
+      // check user verification status
+      if (user.status === "unverified" || user.status === "pending") {
+        return res.status(403).json({
+          success: false,
+          message: "Account not verified. Please check your email.",
+        });
+      }
+
+      // verify password
+      const isMatch = await bcrypt.compare(password, user.password);
+
+      // successfull login
+      if (!isMatch) {
+        return res.status(401).json({
+          success: false,
+          message: "Invalid crdentials",
+        });
+      }
+
+      // JWT creation
+      const token = jwt.sign(
+        {
+          userId: user.id,
+          email: user.email,
+        },
+        process.env.JWT_SECRET || "ourSecretKey",
+        {
+          expiresIn: "24h",
+        },
+      );
+
+      console.log(`successful login for user: ${user.email}`);
+      return res.status(200).json({
+        success: true,
+
+        message: "login successful",
+        token: token,
+        user: {
+          email: user.email,
+          status: user.status,
+        },
+      });
+    } catch (error) {
+      console.error("Login error:", error);
+      return res.status(500).json({
+        success: false,
+        message: "internal server error",
+      });
+    }
+  }
+
+  static async changePassword(req: any, res: any) {
+    try {
+      const { password, email } = req.body;
+      const saltRounds = 10;
+
+      if (!password || !email) {
+        return res.status(400).json({
+          success: false,
+          message: "password and email are required",
+        });
+      }
+
+      const trimmedEmail = email.trim().toLowerCase();
+
+      if (!trimmedEmail) {
+        return res.status(400).json({
+          success: false,
+          message: "Email should not be empty",
+        });
+      }
+
+      if (validatePassword(password)) {
+        return res.status(400).json({
+          success: false,
+          message:
+            "Password must contain a minimum eight characters, at least one uppercase and lowercase letter and, one number and one special character",
+        });
+      }
+
+      const verifyQuery = `select (status) from users where email = ?`;
+
+      const queryResults = await new Promise<RowDataPacket[]>(
+        (resolve, reject) => {
+          db.query<RowDataPacket[]>(
+            verifyQuery,
+            [trimmedEmail],
+            (err, results) => {
+              if (err) reject(err);
+              else resolve(results);
+            },
+          );
+        },
+      );
+
+      if (queryResults.length === 0) {
+        return res.status(401).json({
+          success: false,
+          message: "Invalid query",
+        });
+      }
+
+      const user = queryResults[0] as RowDataPacket & {
+        status: string;
+      };
+
+      if (user.status == "unverified") {
+        return res.status(403).json({
+          success: false,
+          message: "Account not verified",
+        });
+      }
+
+      const query = `update users set password = ? where email = ?`;
+
+      const hashedPass = await bcrypt.hash(password, saltRounds);
+
+      const changePassword = await new Promise<ResultSetHeader>(
+        (resolve, reject) => {
+          db.query<ResultSetHeader>(
+            query,
+            [hashedPass, trimmedEmail],
+            (err, results) => {
+              if (err) reject(err);
+              else resolve(results);
+            },
+          );
+        },
+      );
+
+      if (changePassword.affectedRows === 0) {
+        return res.status(500).json({
+          success: false,
+          message: "failed to change password",
+        });
+      }
+
+      return res.status(200).json({
+        success: true,
+        message: "successfully changed password",
+      });
+    } catch (error: any) {
+      console.error(`Change password error: ${error}`);
+
+      if (error.code && error.code.startsWith("ER_")) {
+        return res.status(500).json({
+          success: false,
+          message: "Database error occured",
+        });
+      }
+
+      return res.status(500).json({
+        success: false,
+        message: "Internal server error",
+      });
+    }
   }
 }
