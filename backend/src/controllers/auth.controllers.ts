@@ -12,6 +12,11 @@ const validateEmail = (email: string) => {
   );
 };
 
+// password requirements
+const validatePassword = (password: string) => {
+  return /^(.{0,7}|[^0-9]*|[^A-Z]*|[^a-z]*|[a-zA-Z0-9]*)$/.test(password);
+};
+
 export class authController {
   static async register(req: any, res: any) {
     try {
@@ -64,6 +69,7 @@ export class authController {
           message: "Failed to register user",
         });
       }
+
       // send email
       try {
         await tokenSender.sendEmail(email);
@@ -173,7 +179,7 @@ export class authController {
           userId: user.id,
           email: user.email,
         },
-        process.env.JWT_SECRET || "ourScretKey",
+        process.env.JWT_SECRET || "ourSecretKey",
         {
           expiresIn: "24h",
         },
@@ -200,91 +206,119 @@ export class authController {
   }
 
   static async changePassword(req: any, res: any) {
-    const { password, email } = req.body;
-    const saltRounds = 10;
-
-    if (!password || !email) {
-      return res.status(400).json({
-        success: false,
-        message: "password and email are required",
-      });
-    }
-
-    const trimmedEmail = email.trim().toLowerCase();
-
-    if (!trimmedEmail) {
-      return res.status(400).json({
-        success: false,
-        message: "Email should not be empty",
-      });
-    }
-
-    const verifyQuery = `select (status) from users where email = ?`;
-
-    const queryResults = await new Promise<RowDataPacket[]>(
-      (resolve, reject) => {
-        db.query<RowDataPacket[]>(
-          verifyQuery,
-          [trimmedEmail],
-          (err, results) => {
-            if (err) reject(err);
-            else resolve(results);
-          },
-        );
-      },
-    );
-
-    if (queryResults.length === 0) {
-      return res.status(401).json({
-        success: false,
-        message: "Invalid query",
-      });
-    }
-
-    const user = queryResults[0] as RowDataPacket & {
-      status: string;
-    };
-
-    if (user.status == "unverified") {
-      return res.status(403).json({
-        success: false,
-        message: "Account not verified",
-      });
-    }
-
-    const query = `update users set password = ? where email = ?`;
-
     try {
-      bcrypt.hash(password, saltRounds, async (err, hashedPass) => {
-        if (err) throw err;
-        const changePassword = await new Promise<ResultSetHeader>(
-          (resolve, reject) => {
-            db.query<ResultSetHeader>(
-              query,
-              [hashedPass, trimmedEmail],
-              (err, results) => {
-                if (err) reject(err);
-                else resolve(results);
-              },
-            );
-            if (changePassword.affectedRows === 0) {
-              return res.status(500).json({
-                success: false,
-                message: "failed to change password",
-              });
-            }
+      const token = req.params;
+      const { password, email } = req.body;
+      const saltRounds = 10;
 
-            return res.status(200).json({
-              success: true,
-              message: "successfully changed password",
-            });
-          },
-        );
+      jwt.verify(token, "ourSecretKey", function (err: any, decoded: any) {
+        if (err) {
+          console.error(err);
+          return res.status(403).json({
+            success: false,
+            message: "Could'nt verify user",
+          });
+        }
       });
-    } catch (hashError) {
+
+      if (!password || !email) {
+        return res.status(400).json({
+          success: false,
+          message: "password and email are required",
+        });
+      }
+
+      const trimmedEmail = email.trim().toLowerCase();
+
+      if (!trimmedEmail) {
+        return res.status(400).json({
+          success: false,
+          message: "Email should not be empty",
+        });
+      }
+
+      if (validatePassword(password)) {
+        return res.status(400).json({
+          success: false,
+          message:
+            "Password must contain a minimum eight characters, at least one uppercase and lowercase letter and, one number and one special character",
+        });
+      }
+
+      const verifyQuery = `select (status) from users where email = ?`;
+
+      const queryResults = await new Promise<RowDataPacket[]>(
+        (resolve, reject) => {
+          db.query<RowDataPacket[]>(
+            verifyQuery,
+            [trimmedEmail],
+            (err, results) => {
+              if (err) reject(err);
+              else resolve(results);
+            },
+          );
+        },
+      );
+
+      if (queryResults.length === 0) {
+        return res.status(401).json({
+          success: false,
+          message: "Invalid query",
+        });
+      }
+
+      const user = queryResults[0] as RowDataPacket & {
+        status: string;
+      };
+
+      if (user.status == "unverified") {
+        return res.status(403).json({
+          success: false,
+          message: "Account not verified",
+        });
+      }
+
+      const query = `update users set password = ? where email = ?`;
+
+      const hashedPass = await bcrypt.hash(password, saltRounds);
+
+      const changePassword = await new Promise<ResultSetHeader>(
+        (resolve, reject) => {
+          db.query<ResultSetHeader>(
+            query,
+            [hashedPass, trimmedEmail],
+            (err, results) => {
+              if (err) reject(err);
+              else resolve(results);
+            },
+          );
+        },
+      );
+
+      if (changePassword.affectedRows === 0) {
+        return res.status(500).json({
+          success: false,
+          message: "failed to change password",
+        });
+      }
+
+      return res.status(200).json({
+        success: true,
+        message: "successfully changed password",
+      });
+    } catch (error: any) {
+      console.error(`Change password error: ${error}`);
+
+      if (error.code && error.code.startsWith("ER_")) {
+        return res.status(500).json({
+          success: false,
+          message: "Database error occured",
+        });
+      }
+
       return res.status(500).json({
         success: false,
-        message: "Error hashing password",
+        message: "Internal server error",
       });
     }
   }
