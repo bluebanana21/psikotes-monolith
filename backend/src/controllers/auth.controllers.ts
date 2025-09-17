@@ -16,6 +16,7 @@ const validateEmail = (email: string) => {
 const validatePassword = (password: string) => {
   return /^(.{0,7}|[^0-9]*|[^A-Z]*|[^a-z]*|[a-zA-Z0-9]*)$/.test(password);
 };
+// Password must contain a minimum eight characters, at least one uppercase and lowercase letter and, one number and one special character
 
 export class authController {
   static async register(req: any, res: any) {
@@ -207,19 +208,8 @@ export class authController {
 
   static async changePassword(req: any, res: any) {
     try {
-      const token = req.params;
       const { password, email } = req.body;
       const saltRounds = 10;
-
-      jwt.verify(token, "ourSecretKey", function (err: any, decoded: any) {
-        if (err) {
-          console.error(err);
-          return res.status(403).json({
-            success: false,
-            message: "Could'nt verify user",
-          });
-        }
-      });
 
       if (!password || !email) {
         return res.status(400).json({
