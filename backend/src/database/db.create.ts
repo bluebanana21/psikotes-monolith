@@ -34,7 +34,7 @@ create table if not exists questions(
     CONSTRAINT FK_questionSection FOREIGN KEY (sectionId) REFERENCES sections(id)    
 );
 
-create table if not exists questionChoices(
+create table if not exists questionchoices(
     id int PRIMARY KEY AUTO_INCREMENT,
     choiceText varchar(255),
     questionId int,
@@ -53,11 +53,11 @@ create table if not exists answers(
 
 );
 
-create table if not exists answerChoices(
+create table if not exists answerchoices(
     id int PRIMARY KEY AUTO_INCREMENT,
     takerId int,
     questionChoiceId int,
-    CONSTRAINT FK_ACQC FOREIGN KEY (questionChoiceId) REFERENCES questionChoices(id)
+    CONSTRAINT FK_ACQC FOREIGN KEY (questionChoiceId) REFERENCES questionchoices(id)
 );
 
 create table if not exists results(

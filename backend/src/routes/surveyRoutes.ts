@@ -4,7 +4,8 @@ import upload from "../config/upload.conf.ts";
 
 const surveyRouter = Router();
 
-surveyRouter.post("/create-survey", upload.any, surveyController.createSurvey);
-surveyRouter.get('/get-survey/:surveyId', surveyController.getSurvey);
+surveyRouter.post("/create-survey", surveyController.createSurvey);
+surveyRouter.get("/get-survey/:surveyId", surveyController.getSurvey);
 
 export default surveyRouter;
+

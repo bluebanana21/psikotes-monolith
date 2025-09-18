@@ -17,6 +17,7 @@ bcrypt.hash(plainPassword, saltRounds, (error, hashedPassword) => {
   db.query(insertUsers, function (err: any, result: any) {
     if (err) throw err;
     console.log("successfully inserted users");
+    console.log("Connection successfully established. Request away");
   });
 });
 

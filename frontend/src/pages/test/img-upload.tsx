@@ -5,46 +5,44 @@ function ImageUpload() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [startDate, setSD] = useState("");
-const [endDate, setED] = useState("");
-const [imageName, setImageName] = useState("")
+  const [endDate, setED] = useState("");
+  const [imageName, setImageName] = useState("")
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
     try {
-        console.log(`
-            title: ${title},
-            description: ${description},
-            startDate: ${startDate},
-            endDate: ${endDate},
-            image-name: ${imageName}
-            `);
-
-            return "amongs";
-
       const response = await fetch("http://localhost:3000/api/create-survey", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({  }),
+        body: JSON.stringify({
+          title: title,
+          description: description,
+          startDate: startDate,
+          endDate: endDate,
+          sections: [
+            {
+              q
+            }
+          ]
+        }),
       });
 
       if (response.ok) {
-        navigate("/admin/dashboard");
+        alert("Its okay");
       } else {
-        const message = await response.text();
-        alert(message || "Username or password invalid");
+        console.info(response.json)
+        alert(response.json);
       }
     } catch (error) {
-      console.error("Login error:", error);
+      console.error("survey error:", error);
       alert("Something went wrong. Please try again.");
     }
+    e.preventDefault();
   };
 
-  const imageNameChangeThingy = (event:any) => {
-    const imageNameThing = 0
+  const imageNameChangeThingy = (event: any) => {
     const imageNameInput = document.getElementById("image-name-input");
     setImageName(event.target.value)
   }
@@ -88,7 +86,7 @@ const [imageName, setImageName] = useState("")
           />
 
           <input type="file" id="" onChange={imageNameChangeThingy} />
-          <input type="hidden" name="image-name" id="image-name-input" value={imageName}/>
+          <input type="hidden" name="image-name" id="image-name-input" value={imageName} />
           {/* Input yang hidden fungsinya buat ngecantum nama file yang dimasukin biar masuk
           ke request API, dari API masuk ke database. ada cara yang lebih baik tapi nanti aja */}
 
@@ -98,8 +96,8 @@ const [imageName, setImageName] = useState("")
         </form>
       </div>
 
-     </div>
-    
+    </div>
+
   );
 }
 
