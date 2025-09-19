@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Psikotes application with separate frontend and backend",
   "scripts": {
-    "dev": "concurrently \"nodemon backend/src/server/index.ts\" \"npm run dev:frontend\"",
+    "dev": "concurrently \"node backend/src/server/index.ts\" \"npm run dev:frontend\"",
     "abhi": "concurrently \"cd backend && npx tsx src/server/index.ts\" \"npm run dev:frontend\"",
     "dev:backend": "cd backend && npm run dev",
     "dev:frontend": "cd frontend && npm run dev",
@@ -16,7 +16,7 @@
     "test": "npm run test:backend && npm run test:frontend",
     "test:backend": "cd backend && npm test",
     "test:frontend": "cd frontend && npm test",
-    "db:fresh": "concurrently \"node backend/src/server/index.ts\" \"cd backend/src/database && node db.delete.ts && node db.create.ts && node db.user.create.ts\" "
+    "db:fresh": "concurrently \" npx ts-node backend/src/server/index.ts\" \"cd backend/src/database && node db.delete.ts && node db.create.ts && node db.user.create.ts\" "
   },
   "devDependencies": {
     "concurrently": "^8.2.2",
@@ -31,6 +31,7 @@
     "@types/multer": "^2.0.0",
     "bun-plugin-tailwind": "^0.0.15",
     "daisyui": "^5.1.12",
+    "dotenv": "^17.2.2",
     "multer": "^2.0.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

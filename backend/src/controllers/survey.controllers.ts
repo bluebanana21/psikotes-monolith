@@ -11,13 +11,14 @@ import { isSet } from "util/types";
 export class surveyController {
   static async createSurvey(req: any, res: any) {
     try {
+      const files = req.files;
       const { title, description, startDate, endDate } = req.body;
 
       if (!title || !description || !startDate || !endDate) {
         return res.status(400).json({
           success: false,
           message:
-            "Title, description, start date and end ate are required fields!",
+            "Title, description, start date and end date are required fields!",
         });
       }
 
@@ -238,10 +239,10 @@ export class surveyController {
         });
       }
 
-      // Get survey basic info
+      // get survey basic info
       const surveyQuery = `SELECT * FROM surveys WHERE id = ?`;
 
-      // Promisify database queries for easier async handling
+      // promise database queries for easier async handling
       const queryAsync = (query: string, params: any[]) => {
         return new Promise((resolve, reject) => {
           db.query(query, params, (err, results) => {

@@ -1,13 +1,18 @@
 import * as dotenv from "dotenv";
 import { createConnection } from "mysql2";
 
-dotenv.config();
+dotenv.config({ path: "../../.env" });
+
+const host = process.env.DATABASE_HOST;
+const db = process.env.DATABASE_NAME;
+const db_user = process.env.DATABASE_USER;
+const db_pass = process.env.DATABASE_PASSWORD;
 
 export const connection = createConnection({
-  host: process.env.DATABASE_HOST,
-  database: process.env.DATABASE_NAME || "psikotes_mono",
-  user: process.env.DATABASE_USER || "root",
-  password: process.env.DATABASE_PASSWORD || "root",
+  host: host || "127.0.0.1",
+  database: db || "psikotes_mono",
+  user: db_user || "root",
+  password: db_pass || "root",
   multipleStatements: true,
 });
 
@@ -20,4 +25,3 @@ connection.connect(function (err: any) {
 });
 
 export default connection;
-

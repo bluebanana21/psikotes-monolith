@@ -9,8 +9,20 @@ function ImageUpload() {
   const [imageName, setImageName] = useState("")
   const navigate = useNavigate();
 
+  const changeImageName = async (imageName: string) => {
+    try {
+      let r = (Math.random() + 1).toString(36).substring(2);
+      const newName = imageName.concat(r);
+      return newName;
+    } catch (error) {
+      console.error(`error: ${error}`);
+      return alert(error);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     try {
+      const changedName = changeImageName(imageName);
       const response = await fetch("http://localhost:3000/api/create-survey", {
         method: "POST",
         headers: {
@@ -23,16 +35,31 @@ function ImageUpload() {
           endDate: endDate,
           sections: [
             {
-              q
+              questions: [
+                {
+                  question_text: "how are you?",
+                  question_type: "choice",
+                  image: changedName,
+                  choices: [
+                    {
+                      answer_choice: "very satisfied",
+                      status: 1,
+                      image: null
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }),
       });
 
+      console.log(response);
+
       if (response.ok) {
         alert("Its okay");
       } else {
-        console.info(response.json)
+        console.info(response.json);
         alert(response.json);
       }
     } catch (error) {
