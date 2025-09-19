@@ -1,13 +1,12 @@
 import { Router } from "express";
 import { surveyController } from "../controllers/survey.controllers.ts";
-import upload from "../config/upload.conf.ts";
-import multer from "multer";
+import { multipleImageUpload } from "../middleware/upload.middleware.ts";
 
 const surveyRouter = Router();
 
 surveyRouter.post(
   "/create-survey",
-  upload.fields,
+  multipleImageUpload,
   surveyController.createSurvey,
 );
 surveyRouter.get("/get-survey/:surveyId", surveyController.getSurvey);

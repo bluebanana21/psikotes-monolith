@@ -1,130 +1,130 @@
-import { useState } from "react";
-import { useNavigate } from "react-router";
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 function ImageUpload() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [startDate, setSD] = useState("");
   const [endDate, setED] = useState("");
-  const [imageName, setImageName] = useState("")
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
-  const changeImageName = async (imageName: string) => {
-    try {
-      let r = (Math.random() + 1).toString(36).substring(2);
-      const newName = imageName.concat(r);
-      return newName;
-    } catch (error) {
-      console.error(`error: ${error}`);
-      return alert(error);
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      setSelectedFile(e.target.files[0]);
     }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+
     try {
-      const changedName = changeImageName(imageName);
+      const formData = new FormData();
+      formData.append('title', title);
+      formData.append('description', description);
+      formData.append('startDate', startDate);
+      formData.append('endDate', endDate);
+
+      if (selectedFile) {
+        formData.append('image-file', selectedFile);
+      }
+
       const response = await fetch("http://localhost:3000/api/create-survey", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          title: title,
-          description: description,
-          startDate: startDate,
-          endDate: endDate,
-          sections: [
-            {
-              questions: [
-                {
-                  question_text: "how are you?",
-                  question_type: "choice",
-                  image: changedName,
-                  choices: [
-                    {
-                      answer_choice: "very satisfied",
-                      status: 1,
-                      image: null
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }),
+        body: formData,
       });
 
-      console.log(response);
+      const responseData = await response.json();
+      console.log(responseData);
 
       if (response.ok) {
-        alert("Its okay");
+        alert("Survey created successfully!");
+        setTitle("");
+        setDescription("");
+        setSD("");
+        setED("");
+        setSelectedFile(null);
+        const fileInput = document.getElementById('file-input') as HTMLInputElement;
+        if (fileInput) fileInput.value = '';
       } else {
-        console.info(response.json);
-        alert(response.json);
+        alert(`Error: ${responseData.message}`);
       }
     } catch (error) {
-      console.error("survey error:", error);
+      console.error("Survey creation error:", error);
       alert("Something went wrong. Please try again.");
+    } finally {
+      setIsLoading(false);
     }
-    e.preventDefault();
   };
-
-  const imageNameChangeThingy = (event: any) => {
-    const imageNameInput = document.getElementById("image-name-input");
-    setImageName(event.target.value)
-  }
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-base-200">
       <div className="card w-96 bg-base-100 shadow-xl p-6">
-        <h2 className="text-2xl font-bold text-center mb-4">test img upload</h2>
-        <form onSubmit={handleSubmit} className="space-y-4" encType="multipart/form-data">
+        <h2 className="text-2xl font-bold text-center mb-4">Create Survey with Image</h2>
+        <form onSubmit={handleSubmit} className="space-y-4">
           <input
             type="text"
-            placeholder="title"
+            placeholder="Title"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             className="input input-bordered w-full"
-            name="title"
+            required
           />
-          <input
-            type="text"
-            placeholder="description"
+          <textarea
+            placeholder="Description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="input input-bordered w-full"
-            name="description"
+            className="textarea textarea-bordered w-full"
+            rows={3}
+            required
           />
-          <input
-            type="date"
-            placeholder="startDate"
-            value={startDate}
-            onChange={(e) => setSD(e.target.value)}
-            className="input input-bordered w-full"
-            name="startDate"
-          />
-          <input
-            type="date"
-            placeholder="endDate"
-            value={endDate}
-            onChange={(e) => setED(e.target.value)}
-            className="input input-bordered w-full"
-            name="endDate"
-          />
-
-          <input type="file" id="" onChange={imageNameChangeThingy} />
-          <input type="hidden" name="image-name" id="image-name-input" value={imageName} />
-          {/* Input yang hidden fungsinya buat ngecantum nama file yang dimasukin biar masuk
-          ke request API, dari API masuk ke database. ada cara yang lebih baik tapi nanti aja */}
-
-          <button type="submit" className="btn btn-primary w-full">
-            submit survey
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Start Date</label>
+            <input
+              type="date"
+              value={startDate}
+              onChange={(e) => setSD(e.target.value)}
+              className="input input-bordered w-full"
+              required
+            />
+          </div>
+          <div className="space-y-2">
+            <label className="text-sm font-medium">End Date</label>
+            <input
+              type="date"
+              value={endDate}
+              onChange={(e) => setED(e.target.value)}
+              className="input input-bordered w-full"
+              required
+            />
+          </div>
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Upload Image (Optional)</label>
+            <input
+              type="file"
+              id="file-input"
+              onChange={handleFileChange}
+              className="file-input file-input-bordered w-full"
+              accept="image/png,image/jpg,image/jpeg"
+            />
+            {selectedFile && (
+              <p className="text-sm text-gray-600">
+                Selected: {selectedFile.name} ({(selectedFile.size / 1024 / 1024).toFixed(2)} MB)
+              </p>
+            )}
+          </div>
+          <button
+            type="submit"
+            className={`btn btn-primary w-full ${isLoading ? 'loading' : ''}`}
+            disabled={isLoading}
+          >
+            {isLoading ? 'Creating Survey...' : 'Create Survey'}
           </button>
         </form>
       </div>
-
     </div>
-
   );
 }
 

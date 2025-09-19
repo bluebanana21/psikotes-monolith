@@ -1,16 +1,16 @@
 export interface Choice {
   answer_choice: string;
-  question_id:number;
+  question_id: number;
   status: boolean;
-  image?: string;
+  image?: string | null;
 }
 
 export interface Question {
   section_id: number;
   question_text: string;
-  question_type: "essay" | "choice" | "scale"; 
+  question_type: "essay" | "choice" | "scale";
   choices?: Choice[];
-  image?: string;
+  image?: string | null;
 }
 
 export interface Section {
@@ -24,3 +24,4 @@ export interface Survey {
   endDate: string;
   sections: Section[];
 }
+

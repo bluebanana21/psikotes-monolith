@@ -1,7 +1,4 @@
 import db from "../config/database.conf.ts";
-import { type Survey } from "../interfaces/survey.interface.ts";
-import upload from "../config/upload.conf.ts";
-import { isSet } from "util/types";
 
 // Kolo mo upload image nanti namanya harus diganti dari sisi frontend
 // terus tambahin input hidden make nama image yang udah ke ganti.
@@ -11,7 +8,6 @@ import { isSet } from "util/types";
 export class surveyController {
   static async createSurvey(req: any, res: any) {
     try {
-      const files = req.files;
       const { title, description, startDate, endDate } = req.body;
 
       if (!title || !description || !startDate || !endDate) {
@@ -22,208 +18,134 @@ export class surveyController {
         });
       }
 
-      const surveyQuery = `insert into surveys (title, description, startDate, endDate) values (?, ?, ?, ?);`;
+      // Handle uploaded files
+      const uploadedFiles = req.files as {
+        [fieldname: string]: Express.Multer.File[];
+      };
+      let imagePath = null;
+
+      if (
+        uploadedFiles &&
+        uploadedFiles["image-file"] &&
+        uploadedFiles["image-file"].length > 0
+      ) {
+        // Get the first uploaded file
+        imagePath = uploadedFiles["image-file"][0]?.path;
+        // Or just the filename if you want relative path
+        // imagePath = uploadedFiles['image-file'][0].filename;
+      }
+
+      const surveyQuery = `INSERT INTO surveys (title, description, startDate, endDate) VALUES (?, ?, ?, ?);`;
 
       db.query(
         surveyQuery,
         [title, description, startDate, endDate],
-        (err: any, results: any) => {
+        async (err: any, results: any) => {
           if (err) {
             return res.status(500).json({
               success: false,
               message: `Database error: ${err}`,
             });
           }
-          console.log(results.insertId);
+
           const surveyInsertId = results.insertId;
 
           try {
-            const survey: Survey = req.body;
-            const sectionQuery = `insert into sections (surveyId) values (?);`;
+            // Create a section for this survey
+            const sectionQuery = `INSERT INTO sections (surveyId) VALUES (?);`;
 
-            if (!survey) {
-              return res.status(400).json({
-                success: false,
-                message: "Invalid survey request",
-              });
-            }
-
-            survey.sections.forEach(async (section) => {
-              db.query(
-                sectionQuery,
-                [surveyInsertId],
-                (err: any, results: any) => {
-                  if (err) {
-                    return res.status(500).json({
-                      success: false,
-                      message: `Database error: ${err}`,
-                    });
-                  }
-                  const resultsInsertId = results.insertId;
-
-                  section.questions.forEach(async (question) => {
-                    const questionQuery = `
-            insert into questions (questionText, questionType, imagePath, sectionId) 
-          values (?, ?, ?, ?);`;
-
-                    if (question.hasOwnProperty("image")) {
-                      db.query(
-                        questionQuery,
-                        [
-                          question.question_text,
-                          question.question_type,
-                          question.image,
-                          resultsInsertId,
-                        ],
-                        (err: any, results: any) => {
-                          if (err) {
-                            return res.status(500).json({
-                              success: false,
-                              message: `Database error: ${err}`,
-                            });
-                          }
-
-                          const questionInsertId = results.insertId;
-                          console.info("going to make choices");
-
-                          if (question.question_type === "choice") {
-                            console.info("question type is choiceeeeeeee");
-                            question?.choices?.forEach(async (choice) => {
-                              const choiceQuery = `insert into questionchoices (choiceText, status, questionId, imagePath) 
-                          values (?, ?, ?, ?);`;
-
-                              console.info("livin la vida loca");
-
-                              if (choice.hasOwnProperty("image")) {
-                                db.query(
-                                  choiceQuery,
-                                  [
-                                    choice.answer_choice,
-                                    choice.status,
-                                    questionInsertId,
-                                    choice.image,
-                                  ],
-                                  (err: any, results: any) => {
-                                    console.info(
-                                      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                                    );
-                                    if (err) {
-                                      return res.status(500).json({
-                                        success: false,
-                                        message: `Database error: ${err}`,
-                                      });
-                                    }
-                                  },
-                                );
-                              } else {
-                                db.query(
-                                  choiceQuery,
-                                  [
-                                    choice.answer_choice,
-                                    choice.status,
-                                    questionInsertId,
-                                    null,
-                                  ],
-                                  (err: any, results: any) => {
-                                    if (err) {
-                                      return res.status(500).json({
-                                        success: false,
-                                        message: `Database error: ${err}`,
-                                      });
-                                    }
-                                  },
-                                );
-                              }
-                            });
-                          }
-                        },
-                      );
-                    } else {
-                      db.query(
-                        questionQuery,
-                        [
-                          question.question_text,
-                          question.question_type,
-                          null,
-                          resultsInsertId,
-                        ],
-                        (err: any, results: any) => {
-                          if (err) {
-                            return res.status(500).json({
-                              success: false,
-                              message: `error somewhere: ${err}`,
-                            });
-                          }
-
-                          const questionInsertId = results.insertId;
-
-                          if (question.question_type === "choice") {
-                            question.choices?.forEach(async (choice) => {
-                              const choiceQuery = `insert into questionchoices (choiceText, status, questionId, imagePath) 
-                          values (?, ?, ?, ?);`;
-
-                              if (choice.hasOwnProperty("image")) {
-                                db.query(
-                                  choiceQuery,
-                                  [
-                                    choice.answer_choice,
-                                    choice.status,
-                                    questionInsertId,
-                                    choice.image,
-                                  ],
-                                  (err: any, results: any) => {
-                                    if (err) {
-                                      return res.status(500).json({
-                                        success: false,
-                                        message: `Database ${err}`,
-                                      });
-                                    }
-                                  },
-                                );
-                              } else {
-                                db.query(
-                                  choiceQuery,
-                                  [
-                                    choice.answer_choice,
-                                    choice.status,
-                                    questionInsertId,
-                                    null,
-                                  ],
-                                  (err: any, results: any) => {
-                                    if (err) {
-                                      return res.status(500).json({
-                                        success: false,
-                                        message: `Database ${err}`,
-                                      });
-                                    }
-                                  },
-                                );
-                              }
-                            });
-                          }
-                        },
-                      );
-                    }
+            db.query(
+              sectionQuery,
+              [surveyInsertId],
+              (sectionErr: any, sectionResults: any) => {
+                if (sectionErr) {
+                  return res.status(500).json({
+                    success: false,
+                    message: `Section creation error: ${sectionErr}`,
                   });
-                },
-              );
-            });
+                }
+
+                const sectionInsertId = sectionResults.insertId;
+
+                // Create a sample question with the uploaded image
+                const questionQuery = `
+              INSERT INTO questions (questionText, questionType, imagePath, sectionId) 
+              VALUES (?, ?, ?, ?);
+            `;
+
+                db.query(
+                  questionQuery,
+                  ["How are you?", "choice", imagePath, sectionInsertId],
+                  (questionErr: any, questionResults: any) => {
+                    if (questionErr) {
+                      return res.status(500).json({
+                        success: false,
+                        message: `Question creation error: ${questionErr}`,
+                      });
+                    }
+
+                    const questionInsertId = questionResults.insertId;
+
+                    // Create sample choices
+                    const choiceQuery = `
+                  INSERT INTO questionchoices (choiceText, status, questionId, imagePath) 
+                  VALUES (?, ?, ?, ?);
+                `;
+
+                    const choices = [
+                      { text: "Very satisfied", status: 1 },
+                      { text: "Satisfied", status: 1 },
+                      { text: "Neutral", status: 1 },
+                      { text: "Dissatisfied", status: 1 },
+                    ];
+
+                    // Insert all choices
+                    const choicePromises = choices.map((choice) => {
+                      return new Promise((resolve, reject) => {
+                        db.query(
+                          choiceQuery,
+                          [choice.text, choice.status, questionInsertId, null],
+                          (choiceErr: any, choiceResults: any) => {
+                            if (choiceErr) reject(choiceErr);
+                            else resolve(choiceResults);
+                          },
+                        );
+                      });
+                    });
+
+                    Promise.all(choicePromises)
+                      .then(() => {
+                        return res.status(201).json({
+                          success: true,
+                          message: "Survey created successfully!",
+                          data: {
+                            surveyId: surveyInsertId,
+                            imagePath: imagePath,
+                          },
+                        });
+                      })
+                      .catch((choiceError) => {
+                        return res.status(500).json({
+                          success: false,
+                          message: `Choice creation error: ${choiceError}`,
+                        });
+                      });
+                  },
+                );
+              },
+            );
           } catch (error) {
             return res.status(500).json({
               success: false,
-              message: `error sending questions ${error}`,
+              message: `Error creating survey structure: ${error}`,
             });
           }
         },
       );
-      return res.status(201).json({
-        success: true,
-        message: "Created survey shit",
-      });
     } catch (error) {
       return res.status(500).json({
         success: false,
-        message: "error creating survey",
+        message: "Error creating survey",
       });
     }
   }
