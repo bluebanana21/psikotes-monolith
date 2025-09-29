@@ -16,10 +16,12 @@
     "test": "npm run test:backend && npm run test:frontend",
     "test:backend": "cd backend && npm test",
     "test:frontend": "cd frontend && npm test",
-    "db:fresh": "concurrently \"node backend/src/server/index.ts\" \"cd backend/src/database && node db.delete.ts && node db.create.ts && node db.user.create.ts\" "
+
+    "db:fresh": "concurrently \" npx ts-node backend/src/server/index.ts\" \"cd backend/src/database && node db.delete.ts && node db.create.ts && node db.user.create.ts\" "
   },
   "devDependencies": {
-    "concurrently": "^9.2.1",
+    "concurrently": "^8.2.2",
+
     "rimraf": "^5.0.10"
   },
   "workspaces": [
@@ -32,6 +34,7 @@
     "@types/nodemailer": "^7.0.1",
     "bun-plugin-tailwind": "^0.0.15",
     "daisyui": "^5.1.12",
+    "dotenv": "^17.2.2",
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.0.2",
     "nodemailer": "^7.0.6",

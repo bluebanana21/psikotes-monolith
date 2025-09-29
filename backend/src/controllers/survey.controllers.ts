@@ -1,8 +1,7 @@
 import db from "../config/database.conf.ts";
-import { type Survey } from "../interfaces/survey.interface.ts";
-import multer from "multer";
-import upload from "../config/upload.conf.ts";
-import { isSet } from "util/types";
+import type { Survey } from "../interfaces/survey.interface.ts";
+import { FileService } from "../services/file.service.ts";
+import { surveyService } from "../services/survey.service.ts";
 
 // Kolo mo upload image nanti namanya harus diganti dari sisi frontend
 // terus tambahin input hidden make nama image yang udah ke ganti.
@@ -11,169 +10,54 @@ import { isSet } from "util/types";
 
 export class surveyController {
   static async createSurvey(req: any, res: any) {
-    const { title, description, startDate, endDate } = req.body;
-
     try {
-      const surveyQuery = `insert into surveys (title, description, startDate, endDate) values (?, ?, ?, ?)`;
-      db.query(
-        surveyQuery,
-        [title, description, startDate, endDate],
-        (err: any, results: any) => {
-          if (err) {
-            throw err;
-          }
-          console.log(results.insertId);
-          const surveyInsertId = results.insertId;
+      let surveyData: Survey;
+      try {
+        surveyData = req.body.surveyData;
+      } catch (error) {
+        return res.status(400).json({
+          success: false,
+          message: `invalid survey data format. send in 'surveyData' field. error: ${error}`,
+        });
+      }
 
-          try {
-            const survey: Survey = req.body;
-            const sectionQuery = `insert into sections (surveyId) values (?);`;
+      if (
+        !surveyData.title ||
+        !surveyData.description ||
+        !surveyData.startDate ||
+        !surveyData.endDate
+      ) {
+        return res.status(400).json({
+          success: false,
+          message:
+            "title, description, start date and end date are required fields.",
+        });
+      }
 
-            survey.sections.forEach(async (section) => {
-              db.query(
-                sectionQuery,
-                [surveyInsertId],
-                (err: any, results: any) => {
-                  if (err) {
-                    throw err;
-                  }
-                  const resultsInsertId = results.insertId;
+      const fileMap = FileService.processUploadedFiles(req.files);
 
-                  section.questions.forEach(async (question) => {
-                    const questionQuery = `
-            insert into questions (questionText, questionType, imagePath, sectionId) 
-          values (?, ?, ?, ?)`;
-
-                    if (isSet(question.image)) {
-                      db.query(
-                        questionQuery,
-                        [
-                          question.question_text,
-                          question.question_type,
-                          question.image,
-                          resultsInsertId,
-                        ],
-                        (err: any, results: any) => {
-                          if (err) {
-                            throw err;
-                          }
-
-                          const questionInsertId = results.insertId;
-
-                          if (question.question_type === "choice") {
-                            question.choices?.forEach(async (choice) => {
-                              const choiceQuery = `insert into questionchoices (choiceText, status, questionId, imagePath) 
-                          values (?, ?, ?, ?)`;
-
-                              if (isSet(choice.image)) {
-                                db.query(choiceQuery, [
-                                  choice.answer_choice,
-                                  choice.status,
-                                  questionInsertId,
-                                  choice.image,
-                                ]);
-                              } else {
-                                db.query(choiceQuery, [
-                                  choice.answer_choice,
-                                  choice.status,
-                                  questionInsertId,
-                                  null,
-                                ]);
-                              }
-                            });
-                          }
-                        }
-                      );
-                    } else {
-                      db.query(
-                        questionQuery,
-                        [
-                          question.question_text,
-                          question.question_type,
-                          null,
-                          resultsInsertId,
-                        ],
-                        (err: any, results: any) => {
-                          if (err) {
-                            throw err;
-                          }
-
-                          const questionInsertId = results.insertId;
-
-                          if (question.question_type === "choice") {
-                            question.choices?.forEach(async (choice) => {
-                              const choiceQuery = `insert into questionchoices (choiceText, status, questionId, imagePath) 
-                          values (?, ?, ?, ?)`;
-
-                              if (isSet(choice.image)) {
-                                db.query(choiceQuery, [
-                                  choice.answer_choice,
-                                  choice.status,
-                                  questionInsertId,
-                                  choice.image,
-                                ]);
-                              } else {
-                                db.query(choiceQuery, [
-                                  choice.answer_choice,
-                                  choice.status,
-                                  questionInsertId,
-                                  null,
-                                ]);
-                              }
-                            });
-                          }
-                        }
-                      );
-                    }
-
-                    const imagePath =
-                      (question.image?.toLowerCase(), Date.now());
-
-                    db.query(
-                      questionQuery,
-                      [
-                        question.question_text,
-                        question.question_type,
-                        imagePath,
-                        resultsInsertId,
-                      ],
-                      (err: any, results: any) => {
-                        if (err) {
-                          throw err;
-                        }
-
-                        const questionInsertId = results.insertId;
-
-                        if (question.question_type === "choice") {
-                          question.choices?.forEach(async (choice) => {
-                            const choiceQuery = `insert into questionchoices (choiceText, status, questionId, imagePath) 
-                          values (?, ?, ?, ?)`;
-
-                            const imagePath = (choice.image?.toLowerCase,
-                            Date.now).toString;
-
-                            db.query(choiceQuery, [
-                              choice.answer_choice,
-                              choice.status,
-                              questionInsertId,
-                              imagePath,
-                            ]);
-                          });
-                        }
-                      }
-                    );
-                  });
-                }
-              );
-            });
-          } catch (error) {
-            res.status(500).send(`error sending questions ${error}`);
-          }
-          res.status(201).send(JSON.stringify("successfully created surveys"));
-        }
+      const updatedSurveyData = FileService.mapImagesToSurveyData(
+        surveyData,
+        fileMap,
       );
+
+      const surveyId =
+        await surveyService.createCompleteSurvey(updatedSurveyData);
+
+      return res.status(201).json({
+        success: true,
+        message: "survey sucessfully created",
+        data: {
+          surveyId: surveyId,
+          uploadedFiles: Array.from(fileMap.entries()),
+        },
+      });
     } catch (error) {
-      res.status(500).send("error creating survey");
+      console.error("survey creation error: ", error);
+      return res.status(500).json({
+        success: false,
+        message: `survey creation failed: ${error}`,
+      });
     }
   }
 
@@ -181,10 +65,17 @@ export class surveyController {
     try {
       const surveyId = req.params.surveyId;
 
-      // Get survey basic info
+      if (!surveyId) {
+        return res(400).json({
+          success: false,
+          error: "Required parameters missing",
+        });
+      }
+
+      // get survey basic info
       const surveyQuery = `SELECT * FROM surveys WHERE id = ?`;
 
-      // Promisify database queries for easier async handling
+      // promise database queries for easier async handling
       const queryAsync = (query: string, params: any[]) => {
         return new Promise((resolve, reject) => {
           db.query(query, params, (err, results) => {
@@ -197,7 +88,9 @@ export class surveyController {
       const surveyResults: any = await queryAsync(surveyQuery, [surveyId]);
 
       if (!surveyResults || surveyResults.length === 0) {
-        return res.status(404).json({ error: "Survey not found" });
+        return res
+          .status(404)
+          .json({ success: false, error: "Survey not found" });
       }
 
       const survey = surveyResults[0];
@@ -237,7 +130,7 @@ export class surveyController {
               }
 
               return questionData;
-            })
+            }),
           );
 
           return {
@@ -245,7 +138,7 @@ export class surveyController {
             surveyId: section.surveyId,
             questions: questionsWithChoices,
           };
-        })
+        }),
       );
 
       const response = {
@@ -257,10 +150,12 @@ export class surveyController {
         sections: sectionsWithQuestions,
       };
 
-      res.status(200).json(response);
+      return res.status(200).json(response);
     } catch (error) {
       console.error("Error fetching survey:", error);
-      res.status(500).json({ error: "Internal server error" });
+      return res
+        .status(500)
+        .json({ success: false, error: "Internal server error" });
     }
   }
 }
