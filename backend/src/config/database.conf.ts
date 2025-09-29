@@ -3,6 +3,7 @@ import { createConnection } from "mysql2";
 
 dotenv.config({ path: "../../.env" });
 
+
 const host = process.env.DATABASE_HOST;
 const db = process.env.DATABASE_NAME;
 const db_user = process.env.DATABASE_USER;
@@ -21,6 +22,7 @@ connection.connect(function (err: any) {
     console.error(`error: ${err} `);
   } else {
     console.info("Connected to Database");
+
   }
 });
 

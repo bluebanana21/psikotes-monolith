@@ -14,10 +14,11 @@ bcrypt.hash(plainPassword, saltRounds, (error, hashedPassword) => {
   WHERE NOT EXISTS (SELECT 1 FROM users WHERE name = 'test' AND email = 'test@gmail.com');
 `;
 
-  db.query(insertUsers, function (err: any, result: any) {
+  db.query(insertUsers, function(err: any) {
     if (err) throw err;
     console.log("successfully inserted users");
     console.log("Connection successfully established. Request away");
+
   });
 });
 

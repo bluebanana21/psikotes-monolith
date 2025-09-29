@@ -1,4 +1,3 @@
-// server/index.ts or src/server.ts
 import express, { type Request, type Response } from "express";
 import cors from "cors";
 import path from "path";
@@ -7,6 +6,9 @@ import insertUsers from "../database/db.user.create.ts";
 import authRouter from "../routes/authRoutes.ts";
 import surveyRouter from "../routes/surveyRoutes.ts";
 import answerRouter from "../routes/answerRoutes.ts";
+import jwt from "jsonwebtoken";
+import db from "../config/database.conf.ts";
+
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -25,6 +27,26 @@ app.get("/api/health", (req: Request, res: Response) => {
   res.json({
     message: "Welcome to Node.js + TypeScript API",
     status: "healthy",
+  });
+});
+
+app.get('/verify/:token/:email', (req, res) => {
+  const token = req.params.token;
+  const email = req.params.email;
+
+  jwt.verify(token, 'ourSecretKey', function(err, decoded) {
+    if (err) {
+      console.log(err);
+      res.send("email validation failed, link is possibly invalid or expired");
+    } else {
+
+      const query = `update users set status='verified' where email = ?`
+      db.query(query, email, (err, res) => {
+        if (err) throw err;
+      })
+
+      res.send("Email verified succesfully");
+    }
   });
 });
 
