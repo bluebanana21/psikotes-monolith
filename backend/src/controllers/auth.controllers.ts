@@ -144,6 +144,7 @@ export class authController {
         password: string;
         email: string;
         status: string;
+        role: string;
       };
 
       // check if password exists in database
@@ -195,6 +196,7 @@ export class authController {
         user: {
           email: user.email,
           status: user.status,
+          role: user.role,
         },
       });
     } catch (error) {

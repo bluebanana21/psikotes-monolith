@@ -19,7 +19,18 @@ function Login() {
       });
 
       if (response.ok) {
-        navigate("/admin/dashboard");
+        console.log("ffffff");
+        const data = await response.json();
+
+        console.log(data.user.role)
+        localStorage.setItem("role", data.user.role);
+        localStorage.setItem("token", data.token);
+        if (data.user.role === "super_admin") {
+          alert("super, admin");
+          navigate("/super-admin/dashboard");
+        } else {
+          navigate("/admin/dashboard")
+        }
       } else {
         const message = await response.text();
         alert(message || "Username or password invalid");

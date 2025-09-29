@@ -6,10 +6,11 @@ create table if not exists users (
     name varchar(255),
     email varchar(255) UNIQUE,
     password varchar(255),
+    gender ENUM('Laki-laki','Perempuan'),
     DoB date,
     PoB varchar(255),
+    role ENUM('admin', 'super_admin', 'user'),
     JWT LONGTEXT,
-    gender ENUM('Laki-laki','Perempuan'),
     status ENUM('unverified','verified')
 );
 

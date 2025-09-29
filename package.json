@@ -16,12 +16,10 @@
     "test": "npm run test:backend && npm run test:frontend",
     "test:backend": "cd backend && npm test",
     "test:frontend": "cd frontend && npm test",
-
     "db:fresh": "concurrently \" npx ts-node backend/src/server/index.ts\" \"cd backend/src/database && node db.delete.ts && node db.create.ts && node db.user.create.ts\" "
   },
   "devDependencies": {
     "concurrently": "^8.2.2",
-
     "rimraf": "^5.0.10"
   },
   "workspaces": [
@@ -40,6 +38,8 @@
     "nodemailer": "^7.0.6",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-resize-detector": "^12.3.0",
+    "recharts": "^3.2.1",
     "tailwindcss": "^4.1.13",
     "tsx": "^4.20.5"
   }
