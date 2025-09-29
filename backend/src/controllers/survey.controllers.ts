@@ -1,4 +1,7 @@
 import db from "../config/database.conf.ts";
+import type { Survey } from "../interfaces/survey.interface.ts";
+import { FileService } from "../services/file.service.ts";
+import { surveyService } from "../services/survey.service.ts";
 
 // Kolo mo upload image nanti namanya harus diganti dari sisi frontend
 // terus tambahin input hidden make nama image yang udah ke ganti.
@@ -8,144 +11,52 @@ import db from "../config/database.conf.ts";
 export class surveyController {
   static async createSurvey(req: any, res: any) {
     try {
-      const { title, description, startDate, endDate } = req.body;
-
-      if (!title || !description || !startDate || !endDate) {
+      let surveyData: Survey;
+      try {
+        surveyData = JSON.parse(req.body.surveyData);
+      } catch (error) {
         return res.status(400).json({
           success: false,
-          message:
-            "Title, description, start date and end date are required fields!",
+          message: "invalid survey data fromat. send in 'surveyData' field",
         });
       }
 
-      // Handle uploaded files
-      const uploadedFiles = req.files as {
-        [fieldname: string]: Express.Multer.File[];
-      };
-      let imagePath = null;
-
       if (
-        uploadedFiles &&
-        uploadedFiles["image-file"] &&
-        uploadedFiles["image-file"].length > 0
+        !surveyData.title ||
+        !surveyData.description ||
+        !surveyData.startDate ||
+        !surveyData.endDate
       ) {
-        // Get the first uploaded file
-        imagePath = uploadedFiles["image-file"][0]?.path;
-        // Or just the filename if you want relative path
-        // imagePath = uploadedFiles['image-file'][0].filename;
+        return res.status(400).json({
+          success: false,
+          message:
+            "title, description, start date and end date are required fields.",
+        });
       }
 
-      const surveyQuery = `INSERT INTO surveys (title, description, startDate, endDate) VALUES (?, ?, ?, ?);`;
+      const fileMap = FileService.processUploadedFiles(req.files);
 
-      db.query(
-        surveyQuery,
-        [title, description, startDate, endDate],
-        async (err: any, results: any) => {
-          if (err) {
-            return res.status(500).json({
-              success: false,
-              message: `Database error: ${err}`,
-            });
-          }
-
-          const surveyInsertId = results.insertId;
-
-          try {
-            // Create a section for this survey
-            const sectionQuery = `INSERT INTO sections (surveyId) VALUES (?);`;
-
-            db.query(
-              sectionQuery,
-              [surveyInsertId],
-              (sectionErr: any, sectionResults: any) => {
-                if (sectionErr) {
-                  return res.status(500).json({
-                    success: false,
-                    message: `Section creation error: ${sectionErr}`,
-                  });
-                }
-
-                const sectionInsertId = sectionResults.insertId;
-
-                // Create a sample question with the uploaded image
-                const questionQuery = `
-              INSERT INTO questions (questionText, questionType, imagePath, sectionId) 
-              VALUES (?, ?, ?, ?);
-            `;
-
-                db.query(
-                  questionQuery,
-                  ["How are you?", "choice", imagePath, sectionInsertId],
-                  (questionErr: any, questionResults: any) => {
-                    if (questionErr) {
-                      return res.status(500).json({
-                        success: false,
-                        message: `Question creation error: ${questionErr}`,
-                      });
-                    }
-
-                    const questionInsertId = questionResults.insertId;
-
-                    // Create sample choices
-                    const choiceQuery = `
-                  INSERT INTO questionchoices (choiceText, status, questionId, imagePath) 
-                  VALUES (?, ?, ?, ?);
-                `;
-
-                    const choices = [
-                      { text: "Very satisfied", status: 1 },
-                      { text: "Satisfied", status: 1 },
-                      { text: "Neutral", status: 1 },
-                      { text: "Dissatisfied", status: 1 },
-                    ];
-
-                    // Insert all choices
-                    const choicePromises = choices.map((choice) => {
-                      return new Promise((resolve, reject) => {
-                        db.query(
-                          choiceQuery,
-                          [choice.text, choice.status, questionInsertId, null],
-                          (choiceErr: any, choiceResults: any) => {
-                            if (choiceErr) reject(choiceErr);
-                            else resolve(choiceResults);
-                          },
-                        );
-                      });
-                    });
-
-                    Promise.all(choicePromises)
-                      .then(() => {
-                        return res.status(201).json({
-                          success: true,
-                          message: "Survey created successfully!",
-                          data: {
-                            surveyId: surveyInsertId,
-                            imagePath: imagePath,
-                          },
-                        });
-                      })
-                      .catch((choiceError) => {
-                        return res.status(500).json({
-                          success: false,
-                          message: `Choice creation error: ${choiceError}`,
-                        });
-                      });
-                  },
-                );
-              },
-            );
-          } catch (error) {
-            return res.status(500).json({
-              success: false,
-              message: `Error creating survey structure: ${error}`,
-            });
-          }
-        },
+      const updatedSurveyData = FileService.mapImagesToSurveyData(
+        surveyData,
+        fileMap,
       );
+
+      const surveyId =
+        await surveyService.createCompleteSurvey(updatedSurveyData);
+
+      return res.status(201).json({
+        success: true,
+        message: "survey sucessfully created",
+        data: {
+          surveyId: surveyId,
+          uploadedFiles: Array.from(fileMap.entries()),
+        },
+      });
     } catch (error) {
+      console.error("survey creation error: ", error);
       return res.status(500).json({
         success: false,
-        message: "Error creating survey",
+        message: `survey creation failed: ${error}`,
       });
     }
   }
