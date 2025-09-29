@@ -13,11 +13,11 @@ export class surveyController {
     try {
       let surveyData: Survey;
       try {
-        surveyData = JSON.parse(req.body.surveyData);
+        surveyData = req.body.surveyData;
       } catch (error) {
         return res.status(400).json({
           success: false,
-          message: "invalid survey data fromat. send in 'surveyData' field",
+          message: `invalid survey data format. send in 'surveyData' field. error: ${error}`,
         });
       }
 

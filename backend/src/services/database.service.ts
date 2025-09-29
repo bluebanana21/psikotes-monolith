@@ -6,7 +6,8 @@ export class databaseService {
     surveyData: Omit<Survey, "sections">,
   ): Promise<number> {
     return new Promise((resolve, reject) => {
-      const query = `insert into surveys (title, description, startDate, endDate) values (?,?,?,?);`;
+      const query =
+        "INSERT INTO surveys (title, description, startDate, endDate) values (?,?,?,?)";
 
       db.query(
         query,
@@ -46,7 +47,7 @@ export class databaseService {
     sectionId: number,
   ): Promise<number> {
     return new Promise((resolve, reject) => {
-      const query = `insert into questions (questionText, questionType, sectionId, imagePah)`;
+      const query = `insert into questions (questionText, questionType, sectionId, imagePath) values (?,?,?,?)`;
 
       db.query(
         query,
@@ -72,7 +73,7 @@ export class databaseService {
     questionId: number,
   ): Promise<number> {
     return new Promise((resolve, reject) => {
-      const query = `insert into questionchoices (choiceText, questionId,status, imagePath)`;
+      const query = `insert into questionchoices (choiceText, questionId,status, imagePath) values (?,?,?,?)`;
 
       db.query(
         query,
@@ -86,7 +87,7 @@ export class databaseService {
           if (err) {
             reject(err);
           } else {
-            return resolve(results.insertId);
+            resolve(results.insertId);
           }
         },
       );
