@@ -19,15 +19,15 @@ function Login() {
       });
 
       if (response.ok) {
-        console.log("ffffff");
         const data = await response.json();
-
-        console.log(data.user.role)
         localStorage.setItem("role", data.user.role);
         localStorage.setItem("token", data.token);
         if (data.user.role === "super_admin") {
+
           alert("super, admin");
           navigate("/super-admin/super-dashboard");
+
+
         } else {
           navigate("/admin/dashboard")
         }
