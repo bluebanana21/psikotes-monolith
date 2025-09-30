@@ -27,7 +27,7 @@ function Login() {
         localStorage.setItem("token", data.token);
         if (data.user.role === "super_admin") {
           alert("super, admin");
-          navigate("/super-admin/dashboard");
+          navigate("/super-admin/super-dashboard");
         } else {
           navigate("/admin/dashboard")
         }

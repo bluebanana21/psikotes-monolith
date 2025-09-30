@@ -1,4 +1,4 @@
-import AdminLayout from "../../layouts/AdminLayout";
+import AdminLayout from "../../layout/AdminLayout";
 
 const Dashboard = () => {
   return (

@@ -13,7 +13,7 @@ export const connection = createConnection({
   host: host || "127.0.0.1",
   database: db || "psikotes_mono",
   user: db_user || "root",
-  password: db_pass || "root",
+  password: db_pass || "",
   multipleStatements: true,
 });
 
