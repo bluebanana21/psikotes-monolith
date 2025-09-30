@@ -29,7 +29,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
     <div className="flex z-50">
       {/* Sidebar */}
       <motion.div
-        animate={{ width: open ? 250 : 80 }}
+        animate={{ width: open ? "16rem" : "5rem" }}
         transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }} // smooth cubic-bezier
         className="sticky top-16 h-[calc(100vh-5rem)] left-0 flex-col bg-card p-4 shadow-sm"
       >
@@ -92,7 +92,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
               transition={{ duration: 0.4, ease: "easeOut" }}
               className="py-3 px-4 mt-45 max-w-sm mx-auto bg-white rounded-xl shadow-lg flex items-center gap-4"
             >
-              <div className="bg-neutral text-neutral-content w-12 h-12 rounded-full flex items-center justify-center">
+              <div className="bg-neutral text-neutral-content sm:w-12 sm:h-12 w-10 h-10 rounded-full flex items-center justify-center">
                 <span className="text-xl font-bold">D</span>
               </div>
               <div>
