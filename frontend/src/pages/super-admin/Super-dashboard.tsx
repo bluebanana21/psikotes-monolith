@@ -24,12 +24,12 @@ const SuperDashboard = () => {
       </div>
 
       <div className="flex gap-6 mt-12">
-        <div className="card card-border bg-base-100 flex-[3] h-[400px]">
+        <div className="card card-border bg-base-100 w-[700px] h-[350px]">
           <div className="card-body">
             <ChartWrapper />
           </div>
         </div>
-        <div className="card card-border bg-base-100 flex-[2]">
+        <div className="card card-border bg-base-100 flex-[2]"> 
           <div className="card-body overflow-x-auto">
             <div className="overflow-x-auto">
               <table className="table">
