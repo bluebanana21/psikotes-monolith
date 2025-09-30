@@ -17,9 +17,9 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
 
   const sidebarItems = [
 
-    { id: "Home", icons: <IoAppsOutline size={22} />, title: "Home", path: "" },
+    { id: "Home", icons: <IoAppsOutline size={22} />, title: "Home", path: "/super-admin/super-dashboard" },
     { id: "User", icons: <IoPeopleOutline size={22} />, title: "User", path: "/super-admin/super-user" },
-    { id: "Dashboard", icons: <IoAlbumsOutline size={22} />, title: "Dashboard", path: "/super-admin/super-dashboard" },
+    { id: "Dashboard", icons: <IoAlbumsOutline size={22} />, title: "Dashboard", path: "" },
     { id: "Modul", icons: <IoLogoBuffer size={22} />, title: "Modul Soal", path: "/super-admin/modul" },
     { id: "Reports", icons: <TbReportSearch size={22} />, title: "Survey", path: "" },
 
