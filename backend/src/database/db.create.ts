@@ -79,7 +79,6 @@ create table if not exists reviews(
     score int,
     CONSTRAINT FK_reviewResult FOREIGN KEY (resultId) REFERENCES results(id)
 );
-
 `;
 
 db.query(initializeTables, function (err: any) {

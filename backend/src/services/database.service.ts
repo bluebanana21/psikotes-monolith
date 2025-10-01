@@ -1,5 +1,10 @@
 import type { Choice, Question, Survey } from "../interfaces/survey.interface";
 import db from "../config/database.conf";
+import type {
+  Answer,
+  Answer_choice,
+  results,
+} from "../interfaces/answer.interface";
 
 export class databaseService {
   static async createSurvey(
@@ -88,6 +93,70 @@ export class databaseService {
             reject(err);
           } else {
             resolve(results.insertId);
+          }
+        },
+      );
+    });
+  }
+
+  static async createAnswer(
+    answerData: Answer,
+    questionId: number,
+  ): Promise<number> {
+    return new Promise((resolve, reject) => {
+      const query = `insert into answers (takerId, answerText, questiondId) values (?, ?, ?)`;
+
+      db.query(
+        query,
+        [answerData.takerId, answerData.answerText, answerData.questionId],
+        (err: any, results: any) => {
+          if (err) {
+            reject(err);
+          } else {
+            resolve(results.insertId);
+          }
+        },
+      );
+    });
+  }
+
+  static async createAnswerChoices(
+    answerChoiceData: Answer_choice,
+    questionChoiceId: number,
+  ): Promise<number> {
+    return new Promise((resolve, reject) => {
+      const query = `insert into answerchoices(takerId, questionChoiceId) values (?, ?)`;
+
+      db.query(
+        query,
+        [answerChoiceData.takerId, answerChoiceData.questionChoiceId],
+        (err: any, results: any) => {
+          if (err) {
+            reject(err);
+          } else {
+            resolve(results.insertId);
+          }
+        },
+      );
+    });
+  }
+
+  static async createResults(resultData: results): Promise<number> {
+    return new Promise((resolve, reject) => {
+      const query = `insert into results (takerId, surveyId, results) values (?, ?, ?)`;
+
+      db.query(
+        query,
+        [
+          resultData.takerId,
+          resultData.surveyId,
+          JSON.stringify(resultData.answers),
+        ],
+        (err: any, result: any) => {
+          if (err) {
+            reject(err);
+          } else {
+            resolve(result.insertId);
           }
         },
       );

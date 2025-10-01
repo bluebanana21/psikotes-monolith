@@ -1,7 +1,20 @@
 export interface Answer {
-    answer_text: string;
+  takerId: number;
+  answerText: string;
+  questionId: number;
 }
 
 export interface Answer_choice {
-    question_choice_id: string;
+  takerId: number;
+  questionChoiceId: number;
+}
+
+export interface AnswerRequest {
+  answers: [];
+}
+
+export interface results {
+  takerId: number;
+  surveyId: number;
+  answers: [];
 }
