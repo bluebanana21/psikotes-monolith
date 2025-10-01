@@ -36,6 +36,7 @@ function AppRouter() {
         >
           <Route path="super-dashboard" element={<SuperDashboard />} />
           <Route path="super-user" element={<SuperUser />} />
+          
         </Route>
       </Routes>
     </Router>

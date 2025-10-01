@@ -5,7 +5,7 @@ import { div } from "framer-motion/client";
 
 const SuperDashboard = () => {
   return (
-    <div className="z-30 p-1">
+    <div className="h-full flex flex-col gap-5 z-30 p-1">
       <h1 className="text-2xl font-bold">Dashboard</h1>
       <p>Selamat </p>
 
@@ -23,8 +23,8 @@ const SuperDashboard = () => {
         ))}
       </div>
 
-      <div className="flex gap-6 mt-12">
-        <div className="card card-border bg-base-100 w-[700px] h-[350px]">
+      <div className="h-full flex gap-6">
+        <div className="card card-border bg-base-100 w-1/2 h-full">
           <div className="card-body">
             <ChartWrapper />
           </div>

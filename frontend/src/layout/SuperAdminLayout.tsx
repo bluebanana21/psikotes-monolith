@@ -18,7 +18,7 @@ const SuperAdminLayout = () => {
         <Navbar open={open} setOpen={setOpen} />
 
         {/* Main */}
-        <main className="flex-1 p-6 mt-16 bg-slate-50">
+        <main className="flex-1 p-6 mt-16 bg-slate-50 h-84/100">
           <div className="breadcrumbs text-sm">
             <ul>
               <li><a>Home</a></li>
