@@ -80,6 +80,54 @@ create table if not exists reviews(
     score int,
     CONSTRAINT FK_reviewResult FOREIGN KEY (resultId) REFERENCES results(id)
 );
+
+create table if not exists kostickresults (
+  id int PRIMARY KEY AUTO_INCREMENT,
+  userId int,
+  G int,
+  L int, 
+  I int,
+  T int,
+  V int, 
+  S int,
+  R int, 
+  D int,
+  C int, 
+  E int,
+  N int, 
+  A int, 
+  P int, 
+  X int, 
+  B int, 
+  O int, 
+  Z int, 
+  K int, 
+  F int, 
+  W int,
+  CONSTRAINT FK_papiKResultUser FOREIGN KEY  (userId) REFERENCES users(id)
+);
+
+create table if not exists aspect(
+  id int PRIMARY KEY AUTO_INCREMENT,
+  aspect varchar(255)
+);
+
+create table if not exists traits (
+  id int PRIMARY KEY AUTO_INCREMENT,
+  sifat varchar(255),
+  code varchar(1),
+  aspectId int,
+  CONSTRAINT FK_traitsAspect FOREIGN KEY(aspectId) REFERENCES aspect(id)
+);
+
+create table if not exists papiKrules (
+  id int PRIMARY KEY AUTO_INCREMENT,
+  traitId int,
+  threshold int,
+  highValueText varchar(255),
+  lowValueText varchar(255),
+  CONSTRAINT FK_papiKRulesTraits FOREIGN KEY(traitId) REFERENCES traits(id)
+);
 `;
 
 db.query(initializeTables, function (err: any) {
