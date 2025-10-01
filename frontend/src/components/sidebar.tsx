@@ -15,13 +15,16 @@ interface SidebarProps {
 const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
   const [activeItem, setActiveItem] = useState<string>("Home");
 
+  const storedRole = localStorage.getItem("role") || "admin";
+  const role: "admin" | "super_admin" = storedRole as "admin" | "super_admin";
+
   const sidebarItems = [
 
-    { id: "Home", icons: <IoAppsOutline size={22} />, title: "Home", path: "/super-admin/super-dashboard" },
-    { id: "User", icons: <IoPeopleOutline size={22} />, title: "User", path: "/super-admin/super-user" },
+    { id: "Home", icons: <IoAppsOutline size={22} />, title: "Home", path: "/super-admin/super-dashboard", roles: ["admin","super_admin"] },
+    { id: "User", icons: <IoPeopleOutline size={22} />, title: "User", path: "/super-admin/super-user", roles: ["admin","super_admin"] },
     { id: "Dashboard", icons: <IoAlbumsOutline size={22} />, title: "Dashboard", path: "" },
-    { id: "Modul", icons: <IoLogoBuffer size={22} />, title: "Modul Soal", path: "/super-admin/modul" },
-    { id: "Reports", icons: <TbReportSearch size={22} />, title: "Survey", path: "" },
+    { id: "Modul", icons: <IoLogoBuffer size={22} />, title: "Modul Soal", path: "/super-admin/modul", roles: ["","super_admin"]},
+    { id: "Reports", icons: <TbReportSearch size={22} />, title: "Survey", path: "", roles: ["admin","super_admin"] },
 
   ];
 
@@ -47,7 +50,9 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
 
         {/* Menu Items */}
         <div className="space-y-3 mt-10">
-          {sidebarItems.map((item) => (
+          {sidebarItems
+          .filter((item) => item.roles?.includes(role))
+          .map((item) => (
             <NavLink
               key={item.id}
               to={item.path}
@@ -91,9 +96,10 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -182 }}
               transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-              className="py-3 px-4 mt-45 max-w-sm mx-auto bg-white rounded-xl shadow-lg flex items-center gap-4"
+              className="py-3 px-4 mt-45 max-w-sm mx-auto bg-white rounded-xl shadow-lg flex flex-col items-center gap-4"
             >
-              <div className="bg-neutral text-neutral-content sm:w-12 sm:h-12 w-10 h-10 rounded-full flex items-center justify-center">
+              <div className="flex gap-6">
+              <div className="bg-neutral text-neutral-content sm:w-12 sm:h-12 w-10 h-10 rounded-full flex flex-col items-center justify-center">
                 <span className="text-xl font-bold">D</span>
               </div>
               <div>
@@ -104,6 +110,8 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
                   Product Engineer
                 </p>
               </div>
+              </div>
+              <button className="btn btn-sm btn-wide btn-outline btn-error font-semibold">Logout</button>
             </motion.div>
           )}
         </AnimatePresence>

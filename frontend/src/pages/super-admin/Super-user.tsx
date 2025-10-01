@@ -6,12 +6,12 @@ import { div } from "framer-motion/client";
 const Superuser = () => {
   return (
 
-    <div>
+    <div className="h-full flex flex-col gap-1 p-1">
       <div className="">
         <input type="text" placeholder="Type here" className="input" />
         <button className="btn btn-normal ml-5 rounded-2xl">Send</button>
       </div>
-      <div className="card card-border mt-10 bg-base-100 flex-1 min-w-250 max-w-340 h-100">
+      <div className="card card-border h-auto bg-base-100 flex min-w-250 max-w-340 ">
         <div className="card-body">
           <div className="overflow-x-auto">
             <table className="table">

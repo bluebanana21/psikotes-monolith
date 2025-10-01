@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Psikotes application with separate frontend and backend",
   "scripts": {
-    "dev": "concurrently \"node backend/src/server/index.ts\" \"npm run dev:frontend\"",
+    "dev": "concurrently \"bun backend/src/server/index.ts\" \"npm run dev:frontend\"",
     "abhi": "concurrently \"cd backend && npx tsx src/server/index.ts\" \"npm run dev:frontend\"",
     "dev:backend": "cd backend && npm run dev",
     "dev:frontend": "cd frontend && npm run dev",
@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@types/react-router-dom": "^5.3.3",
-    "concurrently": "^8.2.2",
+    "concurrently": "^9.2.1",
     "rimraf": "^5.0.10"
   },
   "workspaces": [
