@@ -31,35 +31,36 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       <motion.div
         animate={{ width: open ? "16rem" : "5rem" }}
         transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }} // smooth cubic-bezier
-        className="sticky top-16 h-[calc(100vh-5rem)] left-0 flex-col bg-card p-4 shadow-sm"
+        className="sticky top-16 h-[calc(100vh-65px)] left-0 flex flex-col justify-between bg-card p-4 shadow-sm"
       >
-        {/* Toggle Button */}
+        {/* Toggle Button */} 
         <button
           onClick={() => setOpen(!open)}
           className="absolute -right-3 top-6 bg-primary rounded-full p-1 text-primary-foreground shadow-sm"
         >
-          {open ? <FiChevronLeft className="w-4 h-4" /> : <FiChevronRight className="w-4 h-4" />}
+          {open ? (
+            <FiChevronLeft className="w-4 h-4" />
+          ) : (
+            <FiChevronRight className="w-4 h-4" /> 
+          )}
         </button>
 
         {/* Menu Items */}
         <div className="space-y-3 mt-10">
           {sidebarItems.map((item) => (
-
             <NavLink
               key={item.id}
               to={item.path}
-              className={({ isActive }) => (
-                "block w-full"
-              )
-              }
+              className={({ isActive }) => "block w-full"}
             >
               <motion.button
                 key={item.id}
                 onClick={() => setActiveItem(item.id)}
-                className={`w-full flex items-center gap-3 p-3 rounded-md transition-colors ${activeItem === item.id
+                className={`w-full flex items-center gap-3 p-3 rounded-md transition-colors ${
+                  activeItem === item.id
                     ? "bg-primary text-primary-foreground"
                     : "hover:bg-gray-200 text-foreground"
-                  }`}
+                }`}
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
               >
@@ -86,18 +87,22 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
         <AnimatePresence>
           {open && (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
+              initial={{ opacity: 0, x: -182 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -182 }}
+              transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
               className="py-3 px-4 mt-45 max-w-sm mx-auto bg-white rounded-xl shadow-lg flex items-center gap-4"
             >
               <div className="bg-neutral text-neutral-content sm:w-12 sm:h-12 w-10 h-10 rounded-full flex items-center justify-center">
                 <span className="text-xl font-bold">D</span>
               </div>
               <div>
-                <p className="text-black font-semibold">Erin Lindford</p>
-                <p className="text-slate-500 text-sm">Product Engineer</p>
+                <p className="text-black font-semibold text-nowrap">
+                  Erin Lindford
+                </p>
+                <p className="text-slate-500 text-sm text-nowrap">
+                  Product Engineer
+                </p>
               </div>
             </motion.div>
           )}
@@ -112,7 +117,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       >
         {/* Konten utama */}
       </motion.div>
-    </div>
+    </div>
   );
 };
 
