@@ -27,18 +27,26 @@ export class answerController {
         });
       }
 
-      const resultsId = await AnswerService.createCompleteResults(answerTest);
+      try {
+        const resultsId = await AnswerService.createCompleteResults(answerTest);
 
-      return res.status(201).json({
-        success: true,
-        message: "Answers successfully sent",
-        data: {
-          resultsId: resultsId,
-        },
-      });
+        return res.status(201).json({
+          success: true,
+          message: "Answers successfully sent",
+          data: {
+            resultsId: resultsId,
+          },
+        });
+      } catch (error) {
+        console.error(`Results creation error: ${error}`);
+        return res.status(400).json({
+          success: false,
+          message: `results creation failed: ${error}`,
+        });
+      }
     } catch (error) {
       console.error(`Results creation error: ${error}`);
-      return res.status(500).json({
+      return res.status(400).json({
         success: false,
         message: `results creation failed: ${error}`,
       });

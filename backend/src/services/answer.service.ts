@@ -14,18 +14,21 @@ export class AnswerService {
       const answersData = resultData.answers;
       console.log(answersData);
 
-      answersData.forEach(async (answer: Answer) => {
-        if (answer.answerText) {
-          await databaseService.createAnswer(answer);
-          console.log("created an essay answer in db");
-        } else {
-          const questionId = await databaseService.getChoiceQuestionId(
-            answer.questionChoiceId!,
-          );
-          await databaseService.createAnswerChoices(answer, questionId);
-          console.log("created choice answer in db");
-        }
-      });
+      await Promise.all(
+        answersData.map(async (answer: Answer) => {
+          if (answer.answerText) {
+            await databaseService.createAnswer(answer);
+            console.log("created an essay answer in db");
+          } else {
+            const questionId = await databaseService.getChoiceQuestionId(
+              answer.questionChoiceId!,
+            );
+            await databaseService.createAnswerChoices(answer, questionId);
+            console.log("created choice answer in db");
+          }
+        }),
+      );
+
       return resultsId;
     } catch (error) {
       throw new Error(`Failed to create results: ${error}`);
