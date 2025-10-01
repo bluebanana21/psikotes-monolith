@@ -99,12 +99,9 @@ export class databaseService {
     });
   }
 
-  static async createAnswer(
-    answerData: Answer,
-    questionId: number,
-  ): Promise<number> {
+  static async createAnswer(answerData: Answer): Promise<number> {
     return new Promise((resolve, reject) => {
-      const query = `insert into answers (takerId, answerText, questiondId) values (?, ?, ?)`;
+      const query = `insert into answers (takerId, answerText, questionId) values (?, ?, ?)`;
 
       db.query(
         query,
@@ -121,7 +118,7 @@ export class databaseService {
   }
 
   static async createAnswerChoices(
-    answerChoiceData: Answer_choice,
+    answerChoiceData: Answer,
     questionChoiceId: number,
   ): Promise<number> {
     return new Promise((resolve, reject) => {
@@ -160,6 +157,20 @@ export class databaseService {
           }
         },
       );
+    });
+  }
+
+  static async getChoiceQuestionId(questionChoiceId: number): Promise<number> {
+    return new Promise((resolve, reject) => {
+      const query = `select questions.id from ((questions inner join questionchoices on questions.id = questionchoices.id) inner join answerchoices on questionchoices.id = ?)`;
+
+      db.query(query, [questionChoiceId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(results);
+        }
+      });
     });
   }
 }

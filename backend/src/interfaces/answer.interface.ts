@@ -1,7 +1,8 @@
 export interface Answer {
   takerId: number;
-  answerText: string;
-  questionId: number;
+  answerText?: string | null;
+  questionId?: number | null;
+  questionChoiceId?: number | null;
 }
 
 export interface Answer_choice {
