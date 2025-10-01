@@ -136,7 +136,7 @@ export class authController {
       if (results.length === 0) {
         return res.status(401).json({
           success: false,
-          message: "invalid credentials", // dont reveal if user exists or not
+          message: "invalid credentials",
         });
       }
 
@@ -156,7 +156,7 @@ export class authController {
         });
       }
 
-      // check user verification status
+      // check user verification
       if (user.status === "unverified" || user.status === "pending") {
         return res.status(403).json({
           success: false,
@@ -180,6 +180,7 @@ export class authController {
         {
           userId: user.id,
           email: user.email,
+          role: user.role,
         },
         process.env.JWT_SECRET || "ourSecretKey",
         {
