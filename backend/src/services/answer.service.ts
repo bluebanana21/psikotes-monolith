@@ -2,8 +2,8 @@ import type {
   Answer,
   AnswerRequest,
   results,
-} from "../interfaces/answer.interface";
-import { databaseService } from "./database.service";
+} from "../interfaces/answer.interface.ts";
+import { databaseService } from "./database.service.ts";
 
 export class AnswerService {
   static async createCompleteResults(resultData: results): Promise<number> {
@@ -20,9 +20,10 @@ export class AnswerService {
             await databaseService.createAnswer(answer);
             console.log("created an essay answer in db");
           } else {
-            const questionId = await databaseService.getChoiceQuestionId(
-              answer.questionChoiceId!,
-            );
+            const questionId =
+              await databaseService.getQuestionByChoiceQuestionId(
+                answer.questionChoiceId!,
+              );
             await databaseService.createAnswerChoices(answer, questionId);
             console.log("created choice answer in db");
           }

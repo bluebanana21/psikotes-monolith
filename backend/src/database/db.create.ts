@@ -30,6 +30,7 @@ create table if not exists sections(
 
 create table if not exists questions(
     id int PRIMARY KEY AUTO_INCREMENT,
+    noSoal int,
     questionText varchar(255),
     questionType ENUM('choice', 'essay', 'scale'),
     sectionId int ,

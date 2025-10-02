@@ -14,8 +14,34 @@ export interface AnswerRequest {
   answers: [];
 }
 
+//results yang ini hasil jawaban dari user
 export interface results {
   takerId: number;
   surveyId: number;
   answers: [];
+}
+
+//results ini nanti buat nilai survey kosticknya
+export interface kostickResults {
+  userId: number;
+  G: number;
+  L: number;
+  I: number;
+  T: number;
+  V: number;
+  S: number;
+  R: number;
+  D: number;
+  C: number;
+  E: number;
+  N: number;
+  A: number;
+  P: number;
+  X: number;
+  B: number;
+  O: number;
+  Z: number;
+  K: number;
+  F: number;
+  W: number;
 }

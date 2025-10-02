@@ -3,7 +3,7 @@ import type {
   Question,
   Section,
   Survey,
-} from "../interfaces/survey.interface";
+} from "../interfaces/survey.interface.ts";
 
 export class FileService {
   static processUploadedFiles(files: {
