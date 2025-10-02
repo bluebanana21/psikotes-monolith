@@ -22,6 +22,10 @@ function Login() {
         const data = await response.json();
         localStorage.setItem("role", data.user.role);
         localStorage.setItem("token", data.token);
+
+        console.log("Token disimpan:", localStorage.getItem("token"));
+        console.log("Role disimpan:", localStorage.getItem("role"));
+
         if (data.user.role === "super_admin") {
 
           alert("super, admin");
@@ -39,6 +43,7 @@ function Login() {
       console.error("Login error:", error);
       alert("Something went wrong. Please try again.");
     }
+
   };
 
   return (

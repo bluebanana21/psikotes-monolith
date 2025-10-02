@@ -1,4 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import authorizeRole from "../../../backend/src/middleware/role.middleware";
+import authenticateToken from "../../../backend/src/middleware/token.middleware";
 import Login from "@/pages/auth/login";
 import AdminLayout from "@/layout/AdminLayout";
 import SuperAdminLayout from "@/layout/SuperAdminLayout";
@@ -23,9 +25,17 @@ function AppRouter() {
             </ProtectedRoute>
           }
         >
-          <Route path="dashboard" element={<Dashboard />} />
+          <Route
+            path="dashboard"
+            element={
+              <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
         </Route>
-        {/*super*/}
+
+        {/* Super Admin */}
         <Route
           path="/super-admin"
           element={
@@ -34,9 +44,22 @@ function AppRouter() {
             </ProtectedRoute>
           }
         >
-          <Route path="super-dashboard" element={<SuperDashboard />} />
-          <Route path="super-user" element={<SuperUser />} />
-          
+          <Route
+            path="super-dashboard"
+            element={
+              <ProtectedRoute allowedRoles={["super_admin"]}>
+                <SuperDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="super-user"
+            element={
+              <ProtectedRoute allowedRoles={["super_admin"]}>
+                <SuperUser />
+              </ProtectedRoute>
+            }
+          />
         </Route>
       </Routes>
     </Router>
