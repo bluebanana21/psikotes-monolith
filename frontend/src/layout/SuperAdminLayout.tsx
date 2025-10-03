@@ -1,16 +1,44 @@
 import Navbar from "../components/navbar";
 import Sidebar from "../components/sidebar";
 import { Outlet } from "react-router-dom";
-import { useState,useRef } from "react";
-
+import React, { useState, useRef } from "react";
 
 const SuperAdminLayout = () => {
   const [open, setOpen] = useState(true);
 
   const modalRef = useRef<HTMLDialogElement>(null);
-const openModal = () => {
-  modalRef.current?.showModal();
-};
+  const openModal = () => {
+    modalRef.current?.showModal();
+  };
+
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+
+  const handelSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    try {
+      const response = await fetch("http://localhost:3005/api/register", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${localStorage.getItem("token")}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ name, email }),
+      })
+
+      if (response.ok) {
+        alert("success")
+      } else {
+        alert("Fail")
+      }
+
+    } catch (error) {
+      console.error(`User registration error: ${error}`);
+      alert("Something went wrong please try again");
+    }
+  };
+
 
   return (
     <div className="flex min-h-screen">
@@ -65,23 +93,27 @@ const openModal = () => {
           </div>
         </div>
 
-        <dialog 
-        ref={modalRef}
-        id="my_modal_5"
-        className="modal modal-bottom sm:modal-middle"
+        <dialog
+          ref={modalRef}
+          id="my_modal_5"
+          className="modal modal-bottom sm:modal-middle"
         >
           <div className="modal-box">
             <h3 className="font-bold text-lg">Register user</h3>
-            <form method="dialog" className="space-y-4">
-              <input 
-              type="text"
-              placeholder="Name"
-              className="input input-bordered w-full"
+            <form method="dialog" className="space-y-4" onSubmit={handelSubmit}>
+              <input
+                type="text"
+                placeholder="Name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="input input-bordered w-full"
               />
-              <input 
-              type="text" 
-              placeholder="Email"
-              className="input input-bordered w-full"
+              <input
+                type="text"
+                placeholder="Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="input input-bordered w-full"
               />
 
               <div className="modal-action">
