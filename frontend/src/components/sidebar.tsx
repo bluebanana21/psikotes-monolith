@@ -29,7 +29,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
   ];
 
   return (
-    <div className="flex z-50">
+    <div className="flex z-40">
       {/* Sidebar */}
       <motion.div
         animate={{ width: open ? "16rem" : "5rem" }}

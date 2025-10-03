@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAlert } from "@/components/alert";
 
 function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const { showAlert } = useAlert();
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -27,50 +29,48 @@ function Login() {
         console.log("Role disimpan:", localStorage.getItem("role"));
 
         if (data.user.role === "super_admin") {
-
-          alert("super, admin");
-          navigate("/super-admin/super-dashboard");
-
-
+          showAlert("selamat datang super admin");
+          setTimeout(() => navigate("/super-admin/super-dashboard"), 5000);
         } else {
-          navigate("/admin/dashboard")
+          showAlert("selamat datang admin!");
+          setTimeout(() => navigate("/admin/dashboard"), 5000);
         }
       } else {
         const message = await response.text();
-        alert(message || "Username or password invalid");
+        showAlert("Username or password invalid");
       }
     } catch (error) {
       console.error("Login error:", error);
-      alert("Something went wrong. Please try again.");
+      showAlert("Something went wrong. Please try again.");
     }
-
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-base-200">
-      <div className="card w-96 bg-base-100 shadow-xl p-6">
-        <h2 className="text-2xl font-bold text-center mb-4">Login Admin</h2>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <input
-            type="text"
-            placeholder="Username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            className="input input-bordered w-full"
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="input input-bordered w-full"
-          />
-          <button type="submit" className="btn btn-primary w-full">
-            Login
-          </button>
-        </form>
+      <div className="flex items-center justify-center min-h-screen bg-base-200">
+        <div className="card w-96 bg-base-100 shadow-xl p-6">
+          <h2 className="text-2xl font-bold text-center mb-4">Login Admin</h2>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <input
+              type="text"
+              placeholder="Username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              className="input input-bordered w-full"
+            />
+            <input
+              type="password"
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="input input-bordered w-full"
+            />
+            <button type="submit" className="btn btn-primary w-full">
+              Login
+            </button>
+          </form>
+        </div>
       </div>
-    </div>
   );
 }
 

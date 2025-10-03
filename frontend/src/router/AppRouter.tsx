@@ -7,9 +7,11 @@ import SuperDashboard from "@/pages/super-admin/Super-dashboard";
 import SuperUser from "@/pages/super-admin/Super-user";
 import Modul from "@/pages/super-admin/Modul";
 import ProtectedRoute from "./ProtectedRoute";
+import { AlertProvider } from "@/components/alert";
 
 function AppRouter() {
   return (
+    <AlertProvider>
     <Router>
       <Routes>
         {/* Login */}
@@ -70,6 +72,7 @@ function AppRouter() {
         </Route>
       </Routes>
     </Router>
+    </AlertProvider>
   );
 }
 

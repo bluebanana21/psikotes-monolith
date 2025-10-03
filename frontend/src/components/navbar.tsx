@@ -9,7 +9,7 @@ interface NavbarProps {
 const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
   return (
     <motion.div
-      className="navbar fixed top-0 right-0 left-0 bg-white outline-1 outline-gray-100 shadow-sm z-40"
+      className="navbar fixed top-0 right-0 left-0 bg-white outline-1 outline-gray-100 shadow-sm z-30"
     >
 
       {/* Start */}
