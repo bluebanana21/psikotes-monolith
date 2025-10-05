@@ -6,6 +6,7 @@ import type {
   results,
 } from "../interfaces/answer.interface.ts";
 import { AnswerService } from "../services/answer.service.ts";
+import { evalService } from "../services/eval.service.ts";
 
 export class answerController {
   static async testSendAnswers(req: any, res: any) {
