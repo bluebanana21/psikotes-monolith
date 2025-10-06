@@ -4,7 +4,9 @@ import { Outlet } from "react-router-dom";
 import { useState } from "react";
 
 const AdminLayout = () => {
-  const [open, setOpen] = useState(true);
+
+  const [open, setOpen] = useState(true); 
+
 
   return (
     <div className="flex min-h-screen">

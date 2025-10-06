@@ -34,7 +34,7 @@ export class authController {
       const trimmedName = name.trim();
       const trimmedEmail = email.toLowerCase().trim();
 
-      if (!trimmedEmail || !trimmedEmail) {
+      if (!trimmedName || !trimmedEmail) {
         return res.status(400).json({
           success: false,
           message: "Name and Email cant be empty",
@@ -73,7 +73,7 @@ export class authController {
 
       // send email
       try {
-        await tokenSender.sendEmail(email);
+        await tokenSender.sendEmail(trimmedEmail);
 
         return res.status(200).json({
           success: true,
@@ -81,16 +81,16 @@ export class authController {
         });
       } catch (emailError) {
         console.error(`error sending email: ${emailError}`);
-        res.status(500).json({
+        return res.status(500).json({
           success: false,
           message: `error sending verification email: ${emailError}`,
         });
       }
     } catch (error: any) {
       console.error(`registration error: ${error}`);
-
-      if (error.code == "ER_DUP_ENTRY") {
-        res.status(409).json({
+      console.info(error.code);
+      if (error.code === "ER_DUP_ENTRY") {
+        return res.status(409).json({
           success: false,
           message: "An account with this email aready exists",
         });
@@ -136,7 +136,7 @@ export class authController {
       if (results.length === 0) {
         return res.status(401).json({
           success: false,
-          message: "invalid credentials", // dont reveal if user exists or not
+          message: "invalid credentials",
         });
       }
 
@@ -156,7 +156,7 @@ export class authController {
         });
       }
 
-      // check user verification status
+      // check user verification
       if (user.status === "unverified" || user.status === "pending") {
         return res.status(403).json({
           success: false,
@@ -180,6 +180,7 @@ export class authController {
         {
           userId: user.id,
           email: user.email,
+          role: user.role,
         },
         process.env.JWT_SECRET || "ourSecretKey",
         {
@@ -188,7 +189,7 @@ export class authController {
       );
 
       console.log(`successful login for user: ${user.email}`);
-      return res.status(200).json({
+      res.status(200).json({
         success: true,
 
         message: "login successful",
@@ -294,10 +295,12 @@ export class authController {
         });
       }
 
-      return res.status(200).json({
+      res.status(200).json({
         success: true,
         message: "successfully changed password",
       });
+
+      res.end();
     } catch (error: any) {
       console.error(`Change password error: ${error}`);
 

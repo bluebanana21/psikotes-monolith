@@ -1,54 +1,36 @@
 import AdminLayout from "@/layout/AdminLayout";
 import Chart from "@/components/chart";
 import ChartWrapper from "@/components/chartwrapper";
+import { div } from "framer-motion/client";
 
 const SuperDashboard = () => {
   return (
-    <div className="z-30">
+    <div className="h-full flex flex-col gap-5 z-30 p-1">
       <h1 className="text-2xl font-bold">Dashboard</h1>
       <p>Selamat </p>
 
-      <div className="flex mt-4 gap-7">
-        <div className="card card-border flex-1 bg-base-100 min-w-40 max-w-65 h-30">
-          <div className="card-body">
-            <h2 className="card-title">Card Title</h2>
-            <p>A card </p>
+      <div className="flex gap-6">
+        {[...Array(5)].map((_, i) => (
+          <div 
+          key={i}
+          className="card card-border flex-1 bg-base-100 h-32"
+          >
+            <div className="card-body">
+              <h2 className="card-title">card {i + 1}</h2>
+              <p>A Card</p>
+            </div>
           </div>
-        </div>
-        <div className="card card-border flex-1 bg-base-100 min-w-40 max-w-65 h-30">
-          <div className="card-body">
-            <h2 className="card-title">Card Title</h2>
-            <p>A card </p>
-          </div>
-        </div>
-        <div className="card card-border flex-1 bg-base-100 min-w-40 max-w-65 h-30">
-          <div className="card-body">
-            <h2 className="card-title">Card Title</h2>
-            <p>A card </p>
-          </div>
-        </div>
-        <div className="card card-border flex-1 bg-base-100 min-w-40 max-w-65 h-30">
-          <div className="card-body">
-            <h2 className="card-title">Card Title</h2>
-            <p>A card </p>
-          </div>
-        </div>
-        <div className="card card-border flex-1 bg-base-100 min-w-40 max-w-65 h-30">
-          <div className="card-body">
-            <h2 className="card-title">Card Title</h2>
-            <p>A card </p>
-          </div>
-        </div>
+        ))}
       </div>
 
-      <div className="flex mt-20 gap-8">
-        <div className="card card-border bg-base-100 w-180 h-[400px]">
+      <div className="h-full flex gap-6">
+        <div className="card card-border bg-base-100 w-1/2 h-full">
           <div className="card-body">
             <ChartWrapper />
           </div>
         </div>
-        <div className="card card-border bg-base-100 flex-1 min-w-50 max-w-150 h-100">
-          <div className="card-body">
+        <div className="card card-border bg-base-100 flex-[2]"> 
+          <div className="card-body overflow-x-auto">
             <div className="overflow-x-auto">
               <table className="table">
                 {/* head */}

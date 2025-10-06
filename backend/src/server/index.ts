@@ -44,7 +44,7 @@ app.get("/verify/:token/:email", (req, res) => {
         if (err) throw err;
       });
 
-      res.send("Email verified succesfully");
+      return res.send("Email verified succesfully");
     }
   });
 });

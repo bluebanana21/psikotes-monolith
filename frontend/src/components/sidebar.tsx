@@ -15,51 +15,57 @@ interface SidebarProps {
 const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
   const [activeItem, setActiveItem] = useState<string>("Home");
 
+  const storedRole = localStorage.getItem("role") || "admin";
+  const role: "admin" | "super_admin" = storedRole as "admin" | "super_admin";
+
   const sidebarItems = [
 
-    { id: "Home", icons: <IoAppsOutline size={22} />, title: "Home", path: "" },
-    { id: "User", icons: <IoPeopleOutline size={22} />, title: "User", path: "/super-admin/super-user" },
-    { id: "Dashboard", icons: <IoAlbumsOutline size={22} />, title: "Dashboard", path: "/super-admin/super-dashboard" },
-    { id: "Modul", icons: <IoLogoBuffer size={22} />, title: "Modul Soal", path: "/super-admin/modul" },
-    { id: "Reports", icons: <TbReportSearch size={22} />, title: "Survey", path: "" },
+    { id: "Home", icons: <IoAppsOutline size={22} />, title: "Home", path: "/super-admin/super-dashboard", roles: ["admin","super_admin"] },
+    { id: "User", icons: <IoPeopleOutline size={22} />, title: "User", path: "/super-admin/super-user", roles: ["admin","super_admin"] },
+    { id: "Dashboard", icons: <IoAlbumsOutline size={22} />, title: "Dashboard", path: "" },
+    { id: "Modul", icons: <IoLogoBuffer size={22} />, title: "Modul Soal", path: "/super-admin/modul", roles: ["","super_admin"]},
+    { id: "Reports", icons: <TbReportSearch size={22} />, title: "Survey", path: "", roles: ["admin","super_admin"] },
 
   ];
 
   return (
-    <div className="flex z-50">
+    <div className="flex z-40">
       {/* Sidebar */}
       <motion.div
-        animate={{ width: open ? 250 : 80 }}
+        animate={{ width: open ? "16rem" : "5rem" }}
         transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }} // smooth cubic-bezier
-        className="sticky top-16 h-[calc(100vh-5rem)] left-0 flex-col bg-card p-4 shadow-sm"
+        className="sticky top-16 h-[calc(100vh-65px)] left-0 flex flex-col justify-between bg-card p-4 shadow-sm"
       >
-        {/* Toggle Button */}
+        {/* Toggle Button */} 
         <button
           onClick={() => setOpen(!open)}
           className="absolute -right-3 top-6 bg-primary rounded-full p-1 text-primary-foreground shadow-sm"
         >
-          {open ? <FiChevronLeft className="w-4 h-4" /> : <FiChevronRight className="w-4 h-4" />}
+          {open ? (
+            <FiChevronLeft className="w-4 h-4" />
+          ) : (
+            <FiChevronRight className="w-4 h-4" /> 
+          )}
         </button>
 
         {/* Menu Items */}
         <div className="space-y-3 mt-10">
-          {sidebarItems.map((item) => (
-
+          {sidebarItems
+          .filter((item) => item.roles?.includes(role))
+          .map((item) => (
             <NavLink
               key={item.id}
               to={item.path}
-              className={({ isActive }) => (
-                "block w-full"
-              )
-              }
+              className={({ isActive }) => "block w-full"}
             >
               <motion.button
                 key={item.id}
                 onClick={() => setActiveItem(item.id)}
-                className={`w-full flex items-center gap-3 p-3 rounded-md transition-colors ${activeItem === item.id
+                className={`w-full flex items-center gap-3 p-3 rounded-md transition-colors ${
+                  activeItem === item.id
                     ? "bg-primary text-primary-foreground"
                     : "hover:bg-gray-200 text-foreground"
-                  }`}
+                }`}
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
               >
@@ -86,19 +92,26 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
         <AnimatePresence>
           {open && (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
-              className="py-3 px-4 mt-45 max-w-sm mx-auto bg-white rounded-xl shadow-lg flex items-center gap-4"
+              initial={{ opacity: 0, x: -182 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -182 }}
+              transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
+              className="py-3 px-4 mt-45 max-w-sm mx-auto bg-white rounded-xl shadow-lg flex flex-col items-center gap-4"
             >
-              <div className="bg-neutral text-neutral-content w-12 h-12 rounded-full flex items-center justify-center">
+              <div className="flex gap-6">
+              <div className="bg-neutral text-neutral-content sm:w-12 sm:h-12 w-10 h-10 rounded-full flex flex-col items-center justify-center">
                 <span className="text-xl font-bold">D</span>
               </div>
               <div>
-                <p className="text-black font-semibold">Erin Lindford</p>
-                <p className="text-slate-500 text-sm">Product Engineer</p>
+                <p className="text-black font-semibold text-nowrap">
+                  Erin Lindford
+                </p>
+                <p className="text-slate-500 text-sm text-nowrap">
+                  Product Engineer
+                </p>
               </div>
+              </div>
+              <button className="btn btn-sm btn-wide btn-outline btn-error font-semibold">Logout</button>
             </motion.div>
           )}
         </AnimatePresence>
@@ -112,7 +125,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       >
         {/* Konten utama */}
       </motion.div>
-    </div>
+    </div>
   );
 };
 

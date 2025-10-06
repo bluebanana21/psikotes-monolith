@@ -7,6 +7,7 @@ const surveyRouter = Router();
 surveyRouter.post(
   "/create-survey",
   multipleImageUpload,
+
   surveyController.createSurvey,
 );
 surveyRouter.get("/get-survey/:surveyId", surveyController.getSurvey);
