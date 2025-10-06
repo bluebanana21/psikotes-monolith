@@ -29,19 +29,19 @@ function Login() {
         console.log("Role disimpan:", localStorage.getItem("role"));
 
         if (data.user.role === "super_admin") {
-          showAlert("selamat datang super admin");
-          setTimeout(() => navigate("/super-admin/super-dashboard"), 5000);
+          showAlert("selamat datang super admin", "success");
+          setTimeout(() => navigate("/super-admin/super-dashboard"), 3000);
         } else {
-          showAlert("selamat datang admin!");
-          setTimeout(() => navigate("/admin/dashboard"), 5000);
+          showAlert("selamat datang admin!", "success");
+          setTimeout(() => navigate("/admin/dashboard"), 3000);
         }
       } else {
         const message = await response.text();
-        showAlert("Username or password invalid");
+        showAlert("Username or password invalid", "error");
       }
     } catch (error) {
       console.error("Login error:", error);
-      showAlert("Something went wrong. Please try again.");
+      showAlert("Something went wrong. Please try again.", "error");
     }
   };
 
