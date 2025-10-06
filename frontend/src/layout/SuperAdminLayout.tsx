@@ -1,6 +1,7 @@
 import Navbar from "../components/navbar";
 import Sidebar from "../components/sidebar";
 import { Outlet } from "react-router-dom";
+import Breadcrums from "@/components/breadcrumbs";
 import React, { useState, useRef } from "react";
 
 const SuperAdminLayout = () => {
@@ -52,17 +53,7 @@ const SuperAdminLayout = () => {
 
         {/* Main */}
         <main className="flex-1 p-6 mt-16 bg-slate-50 h-84/100">
-          <div className="breadcrumbs text-sm">
-            <ul>
-              <li>
-                <a>Home</a>
-              </li>
-              <li>
-                <a>Documents</a>
-              </li>
-              <li>Add Document</li>
-            </ul>
-          </div>
+          <Breadcrums/>
           <Outlet />
         </main>
 
@@ -73,7 +64,7 @@ const SuperAdminLayout = () => {
             role="button"
             className="btn btn-lg btn-circle btn-info"
           >
-            F
+            0
           </div>
 
           {/* close button should not be focusable so it can close the FAB when clicked. It's just a visual placeholder */}

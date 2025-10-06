@@ -2,8 +2,18 @@ import AdminLayout from "@/layout/AdminLayout";
 import Chart from "@/components/chart";
 import ChartWrapper from "@/components/chartwrapper";
 import { div } from "framer-motion/client";
+import { useBreadcrumb } from "@/context/breadcrumbContext";
+import { useEffect } from "react";
 
 const SuperDashboard = () => {
+  const { setBreadcrumbs } = useBreadcrumb();
+
+  useEffect(() => {
+    setBreadcrumbs([
+      { label: "Dashboard", path: "/super-admin/super-dashboard"}
+    ]);
+  }, [setBreadcrumbs]);
+  
   return (
     <div className="h-full flex flex-col gap-5 z-30 p-1">
       <h1 className="text-2xl font-bold">Dashboard</h1>

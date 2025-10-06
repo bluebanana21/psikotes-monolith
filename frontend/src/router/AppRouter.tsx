@@ -8,10 +8,12 @@ import SuperUser from "@/pages/super-admin/Super-user";
 import Modul from "@/pages/super-admin/Modul";
 import ProtectedRoute from "./ProtectedRoute";
 import { AlertProvider } from "@/components/alert";
+import { BreadcrumbProvider } from "@/context/breadcrumbContext";
 
 function AppRouter() {
   return (
     <AlertProvider>
+    <BreadcrumbProvider>
     <Router>
       <Routes>
         {/* Login */}
@@ -72,6 +74,7 @@ function AppRouter() {
         </Route>
       </Routes>
     </Router>
+    </BreadcrumbProvider>
     </AlertProvider>
   );
 }
