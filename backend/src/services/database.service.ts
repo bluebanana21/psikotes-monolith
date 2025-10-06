@@ -1068,4 +1068,22 @@ export class databaseService {
         .catch(reject);
     });
   }
+
+  static async getKostickResults(
+    kostickResultId: number,
+  ): Promise<kostickResults> {
+    return new Promise((resolve, reject) => {
+      const query = `select * from kostickresults where id=?`;
+
+      db.query(query, [kostickResultId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("failed to get results"));
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
 }

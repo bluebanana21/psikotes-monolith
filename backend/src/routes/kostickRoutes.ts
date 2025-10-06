@@ -8,4 +8,9 @@ kostickRouter.post(
   kostickController.sendKostickForEval,
 );
 
+kostickRouter.get(
+  "/user-kostick-results/:rawKostickId",
+  kostickController.getKostickResults,
+);
+
 export default kostickRouter;
