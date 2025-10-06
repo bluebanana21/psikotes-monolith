@@ -1,20 +1,25 @@
-import type { results } from "../interfaces/answer.interface.ts";
+import type { results, resultsFromDb } from "../interfaces/answer.interface.ts";
+import { databaseService } from "../services/database.service.ts";
 import { evalService } from "../services/eval.service.ts";
 
 export class kostickController {
   static async sendKostickForEval(req: any, res: any) {
     try {
-      let rawResults!: results;
-      try {
-        rawResults = req.body;
-      } catch (error) {
-        res.status(400).json({
-          succss: false,
-          message: `Invalid data format: ${error}`,
+      const { rawResultsId } = req.params;
+      let rawResults: resultsFromDb;
+
+      const resultsId = Number(rawResultsId);
+
+      if (!resultsId || isNaN(resultsId)) {
+        return res.status(400).json({
+          success: false,
+          message: `failed to get results`,
         });
       }
 
-      if (!rawResults.answers) {
+      rawResults = await databaseService.getResults(resultsId);
+
+      if (!rawResults.results) {
         return res.status(400).json({
           success: false,
           message: "Failed to send answers",
@@ -27,6 +32,9 @@ export class kostickController {
         return res.status(201).json({
           success: true,
           messsage: "sorta works. ig",
+          data: {
+            kostickId: kostickId,
+          },
         });
       } catch (error) {
         console.error(`Kostick eval failed ${error}`);
@@ -36,7 +44,7 @@ export class kostickController {
         });
       }
     } catch (error) {
-      return res.statsi(500).json({
+      return res.status(500).json({
         success: false,
         message: `internal server ${error}`,
       });

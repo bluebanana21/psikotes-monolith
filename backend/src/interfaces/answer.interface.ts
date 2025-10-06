@@ -14,11 +14,18 @@ export interface AnswerRequest {
   answers: [];
 }
 
-//results yang ini hasil jawaban dari user
+//results yang ini hasil jawaban langsung dari request POST user
 export interface results {
   takerId: number;
   surveyId: number;
   answers: [];
+}
+
+// results yang ini columnnya sama kaya yang di db
+export interface resultsFromDb {
+  takerId: number;
+  surveyId: number;
+  results: [];
 }
 
 //results ini nanti buat nilai survey kosticknya
