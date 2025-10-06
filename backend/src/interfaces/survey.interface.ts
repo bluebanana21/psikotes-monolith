@@ -7,6 +7,7 @@ export interface Choice {
 
 export interface Question {
   section_id: number;
+  no_soal: number;
   question_text: string;
   question_type: "essay" | "choice" | "scale";
   choices?: Choice[];
@@ -24,4 +25,3 @@ export interface Survey {
   endDate: string;
   sections: Section[];
 }
-

@@ -5,6 +5,7 @@ import authenticateToken from "../middleware/token.middleware.ts";
 
 const answerRouter = Router();
 
+answerRouter.post("/send-test/:surveyId", answerController.testSendAnswers);
 answerRouter.post(
   "/send-answers/:surveyId",
   authenticateToken,
@@ -13,4 +14,3 @@ answerRouter.post(
 );
 
 export default answerRouter;
-

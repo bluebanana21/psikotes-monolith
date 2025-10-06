@@ -73,7 +73,7 @@ export class surveyController {
       }
 
       // get survey basic info
-      const surveyQuery = `SELECT * FROM surveys WHERE id = ?`;
+      const surveyQuery = `select * from surveys where id = ?`;
 
       // promise database queries for easier async handling
       const queryAsync = (query: string, params: any[]) => {
@@ -95,12 +95,12 @@ export class surveyController {
 
       const survey = surveyResults[0];
 
-      const sectionQuery = `SELECT * FROM sections WHERE surveyId = ?`;
+      const sectionQuery = `select * from sections where surveyId = ?`;
       const sectionResults: any = await queryAsync(sectionQuery, [surveyId]);
 
       const sectionsWithQuestions = await Promise.all(
         sectionResults.map(async (section: any) => {
-          const questionQuery = `SELECT * FROM questions WHERE sectionId = ?`;
+          const questionQuery = `SELECT * FROM questions where sectionId = ?`;
           const questionResults: any = await queryAsync(questionQuery, [
             section.id,
           ]);
@@ -116,7 +116,7 @@ export class surveyController {
               };
 
               if (question.questionType === "choice") {
-                const choiceQuery = `SELECT * FROM questionChoices WHERE questionId = ?`;
+                const choiceQuery = `select * from questionChoices where questionId = ?`;
                 const choiceResults: any = await queryAsync(choiceQuery, [
                   question.id,
                 ]);

@@ -17,8 +17,6 @@ bcrypt.hash(plainPassword, saltRounds, (error, hashedPassword) => {
   SELECT 'testadmin', 'admin@gmail.com', '${hashedPassword}', DATE('2013-02-12'), 'Jakarta', 'Laki-laki', 'verified', 'admin'
   FROM dual
   WHERE NOT EXISTS (SELECT 1 FROM users WHERE name = 'testadmin' AND email = 'admin@gmail.com');
-
-
 `;
 
   db.query(insertUsers, function (err: any) {
