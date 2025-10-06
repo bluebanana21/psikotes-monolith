@@ -3,6 +3,7 @@ import Sidebar from "../components/sidebar";
 import { Outlet } from "react-router-dom";
 import Breadcrums from "@/components/breadcrumbs";
 import React, { useState, useRef } from "react";
+import { IoMail } from "react-icons/io5";
 
 const SuperAdminLayout = () => {
   const [open, setOpen] = useState(true);
@@ -31,7 +32,7 @@ const SuperAdminLayout = () => {
       if (response.ok) {
         alert("success")
       } else {
-        alert("Fail")
+        alert(`Fail ${response.status} ${response.statusText}`)
       }
 
     } catch (error) {
@@ -58,7 +59,7 @@ const SuperAdminLayout = () => {
         </main>
 
         <div className="fab">
-          {/* a focusable div with tabIndex is necessary to work on all browsers. role="button" is necessary for accessibility */}
+          
           <div
             tabIndex={0}
             role="button"
@@ -67,26 +68,20 @@ const SuperAdminLayout = () => {
             0
           </div>
 
-          {/* close button should not be focusable so it can close the FAB when clicked. It's just a visual placeholder */}
+          
           <div className="fab-close">
             Close <span className="btn btn-circle btn-lg btn-error">✕</span>
           </div>
 
-          {/* buttons that show up when FAB is open */}
+          
           <div>
-            Label A <button className="btn btn-lg btn-circle" onClick={openModal}>A</button>
-          </div>
-          <div>
-            Label B <button className="btn btn-lg btn-circle">B</button>
-          </div>
-          <div>
-            Label C <button className="btn btn-lg btn-circle">C</button>
+            Invite user <button className="btn btn-lg btn-circle" onClick={openModal}><IoMail/></button>
           </div>
         </div>
 
         <dialog
           ref={modalRef}
-          id="my_modal_5"
+          id="my_modal_1"
           className="modal modal-bottom sm:modal-middle"
         >
           <div className="modal-box">
