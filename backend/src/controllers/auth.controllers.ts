@@ -189,7 +189,7 @@ export class authController {
       );
 
       console.log(`successful login for user: ${user.email}`);
-      res.status(200).json({
+      return res.status(200).json({
         success: true,
 
         message: "login successful",
@@ -206,6 +206,16 @@ export class authController {
         success: false,
         message: "internal server error",
       });
+    }
+  }
+
+  static async logout(req: any, res: any) {
+    try {
+      localStorage.removeItem("token");
+      localStorage.removeItem("role");
+    } catch (error) {
+      console.log(`Error in logout controller: ${error}`);
+      return res.status(500).json({ error: "Internal Server Error" });
     }
   }
 
@@ -295,12 +305,10 @@ export class authController {
         });
       }
 
-      res.status(200).json({
+      return res.status(200).json({
         success: true,
         message: "successfully changed password",
       });
-
-      res.end();
     } catch (error: any) {
       console.error(`Change password error: ${error}`);
 
