@@ -9,6 +9,7 @@ export class surveyService {
       console.info("checkpoint 1");
 
       for (const section of surveyData.sections) {
+        noSoal = 0;
         const sectionId = await databaseService.createSection(surveyId);
 
         console.info("checkpoint 2");

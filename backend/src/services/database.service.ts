@@ -74,7 +74,7 @@ export class databaseService {
     noSoal: number,
   ): Promise<number> {
     return new Promise((resolve, reject) => {
-      const query = `insert into questions (noSoal, questionText, questionType, sectionId, imagePath) values (?, ?,?,?,?)`;
+      const query = `insert into questions (noSoal, questionText, questionType, sectionId, imagePath, example) values (?, ?,?,?,?,?)`;
 
       db.query(
         query,
@@ -84,6 +84,7 @@ export class databaseService {
           questionData.question_type,
           sectionId,
           questionData.image,
+          questionData.example,
         ],
         (err: any, results: any) => {
           if (err) {
@@ -235,17 +236,17 @@ export class databaseService {
     });
   }
 
-  static async getQuestionByChoiceQuestionId(
+  static async getQuestionByQuestionChoiceId(
     questionChoiceId: number,
-  ): Promise<number> {
+  ): Promise<Question> {
     return new Promise((resolve, reject) => {
-      const query = `select questions.id from ((questions inner join questionchoices on questions.id = questionchoices.id) inner join answerchoices on questionchoices.id = ?)`;
+      const query = `SELECT q.* FROM questionchoices qc JOIN questions q ON qc.questionId = q.id WHERE qc.id = ?;)`;
 
       db.query(query, [questionChoiceId], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else {
-          resolve(results);
+          resolve(results[0]);
         }
       });
     });
@@ -292,6 +293,11 @@ export class databaseService {
       Promise.all(
         answerData.map(async (answer: Answer) => {
           if (answer.questionChoiceId) {
+            const question = await this.getQuestionByQuestionChoiceId(
+              answer.questionChoiceId,
+            );
+            const questionExample = question.example;
+
             const noSoal = await this.getNosoalByChoiceQuestionId(
               answer.questionChoiceId,
             );
@@ -302,82 +308,157 @@ export class databaseService {
 
             const answerStat = questionChoice.status;
 
+            let s24 = 0,
+              s25 = 0,
+              s26 = 0,
+              s27 = 0,
+              s28 = 0,
+              s29 = 0,
+              s30 = 0,
+              s31 = 0,
+              s32 = 0,
+              s33 = 0,
+              s34 = 0,
+              s35 = 0,
+              s36 = 0,
+              s37 = 0;
+
             switch (noSoal) {
               case 24:
                 if (answerStat == 1) {
-                  jumlahBenar += 0.5;
+                  s24 += 0.5;
                 }
                 break;
               case 25:
                 if (answerStat == 1) {
-                  jumlahBenar += 0.5;
+                  s25 += 0.5;
                 }
                 break;
               case 26:
                 if (answerStat == 1) {
-                  jumlahBenar += 0.5;
+                  s26 += 0.5;
                 }
                 break;
               case 27:
                 if (answerStat == 1) {
-                  jumlahBenar += 0.5;
+                  s27 += 0.5;
                 }
                 break;
               case 28:
                 if (answerStat == 1) {
-                  jumlahBenar += 0.5;
+                  s28 += 0.5;
                 }
                 break;
               case 29:
                 if (answerStat == 1) {
-                  jumlahBenar += 0.5;
+                  s29 += 0.5;
                 }
                 break;
               case 30:
                 if (answerStat == 1) {
-                  jumlahBenar += 0.5;
+                  s30 += 0.5;
                 }
                 break;
               case 31:
                 if (answerStat == 1) {
-                  jumlahBenar += 0.5;
+                  s31 += 0.5;
                 }
                 break;
               case 32:
                 if (answerStat == 1) {
-                  jumlahBenar += 0.5;
+                  s32 += 0.5;
                 }
                 break;
               case 33:
                 if (answerStat == 1) {
-                  jumlahBenar += 0.5;
+                  s33 += 0.5;
                 }
                 break;
               case 34:
                 if (answerStat == 1) {
-                  jumlahBenar += 0.5;
+                  s34 += 0.5;
                 }
                 break;
               case 35:
                 if (answerStat == 1) {
-                  jumlahBenar += 0.5;
+                  s35 += 0.5;
                 }
                 break;
               case 36:
                 if (answerStat == 1) {
-                  jumlahBenar += 0.5;
+                  s36 += 0.5;
                 }
                 break;
               case 37:
                 if (answerStat == 1) {
-                  jumlahBenar += 0.5;
+                  s37 += 0.5;
                 }
                 break;
               default:
+                if (questionExample) {
+                  break;
+                }
+
                 if (answerStat == 1) {
                   jumlahBenar++;
                 }
+
                 break;
+            }
+
+            if (s24 == 1) {
+              jumlahBenar++;
+            }
+
+            if (s25 == 1) {
+              jumlahBenar++;
+            }
+
+            if (s26 == 1) {
+              jumlahBenar++;
+            }
+
+            if (s27 == 1) {
+              jumlahBenar++;
+            }
+
+            if (s28 == 1) {
+              jumlahBenar++;
+            }
+
+            if (s29 == 1) {
+              jumlahBenar++;
+            }
+
+            if (s30 == 1) {
+              jumlahBenar++;
+            }
+
+            if (s31 == 1) {
+              jumlahBenar++;
+            }
+
+            if (s32 == 1) {
+              jumlahBenar++;
+            }
+
+            if (s33 == 1) {
+              jumlahBenar++;
+            }
+
+            if (s34 == 1) {
+              jumlahBenar++;
+            }
+
+            if (s35 == 1) {
+              jumlahBenar++;
+            }
+
+            if (s36 == 1) {
+              jumlahBenar++;
+            }
+            if (s37 == 1) {
+              jumlahBenar++;
             }
           }
         }),

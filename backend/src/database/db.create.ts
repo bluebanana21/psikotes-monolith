@@ -35,6 +35,7 @@ create table if not exists questions(
     questionType ENUM('choice', 'essay', 'scale'),
     sectionId int ,
     imagePath LONGTEXT,
+    example boolean,
     CONSTRAINT FK_questionSection FOREIGN KEY (sectionId) REFERENCES sections(id)    
 );
 
@@ -107,29 +108,7 @@ create table if not exists kostickresults (
   K int, 
   F int, 
   W int,
-  CONSTRAINT FK_papiKResultUser FOREIGN KEY  (userId) REFERENCES users(id)
-);
-
-create table if not exists aspect(
-  id int PRIMARY KEY AUTO_INCREMENT,
-  aspect varchar(255)
-);
-
-create table if not exists traits (
-  id int PRIMARY KEY AUTO_INCREMENT,
-  sifat varchar(255),
-  code varchar(1),
-  aspectId int,
-  CONSTRAINT FK_traitsAspect FOREIGN KEY(aspectId) REFERENCES aspect(id)
-);
-
-create table if not exists papiKrules (
-  id int PRIMARY KEY AUTO_INCREMENT,
-  traitId int,
-  threshold int,
-  highValueText varchar(255),
-  lowValueText varchar(255),
-  CONSTRAINT FK_papiKRulesTraits FOREIGN KEY(traitId) REFERENCES traits(id)
+  CONSTRAINT FK_papiKResultUser FOREIGN KEY (userId) REFERENCES users(id)
 );
 `;
 
