@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { results, resultsFromDb } from "../interfaces/answer.interface.ts";
 import { databaseService } from "../services/database.service.ts";
 import { evalService } from "../services/eval.service.ts";
@@ -5,12 +6,13 @@ import { evalService } from "../services/eval.service.ts";
 export class kostickController {
   static async sendKostickForEval(req: any, res: any) {
     try {
-      const { rawResultsId } = req.params;
+      const { rawResultsId, rawUserId } = req.params;
       let rawResults: resultsFromDb;
 
       const resultsId = Number(rawResultsId);
+      const userId = Number(rawUserId);
 
-      if (!resultsId || isNaN(resultsId)) {
+      if (!resultsId || isNaN(resultsId) || !userId || isNaN(userId)) {
         return res.status(400).json({
           success: false,
           message: `failed to get results`,
@@ -27,7 +29,7 @@ export class kostickController {
       }
 
       try {
-        const kostickId = await evalService.evaluateAnswer(rawResults);
+        const kostickId = await evalService.evaluateAnswer(rawResults, userId);
 
         return res.status(201).json({
           success: true,

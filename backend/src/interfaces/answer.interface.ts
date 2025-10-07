@@ -23,6 +23,7 @@ export interface results {
 
 // results yang ini columnnya sama kaya yang di db
 export interface resultsFromDb {
+  id: number;
   takerId: number;
   surveyId: number;
   results: [];

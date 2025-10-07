@@ -4,7 +4,7 @@ import { kostickController } from "../controllers/kostick.controller.ts";
 const kostickRouter = Router();
 
 kostickRouter.post(
-  "/kostick-results/:rawResultsId",
+  "/kostick-results/:rawResultsId/:rawUserId",
   kostickController.sendKostickForEval,
 );
 

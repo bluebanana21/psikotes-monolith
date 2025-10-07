@@ -116,7 +116,7 @@ export class surveyController {
               };
 
               if (question.questionType === "choice") {
-                const choiceQuery = `select * from questionChoices where questionId = ?`;
+                const choiceQuery = `select * from questionchoices where questionId = ?`;
                 const choiceResults: any = await queryAsync(choiceQuery, [
                   question.id,
                 ]);
@@ -158,4 +158,6 @@ export class surveyController {
         .json({ success: false, error: "Internal server error" });
     }
   }
+
+  static async sendReview() {}
 }

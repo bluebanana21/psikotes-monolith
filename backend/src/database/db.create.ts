@@ -42,7 +42,7 @@ create table if not exists questionchoices(
     id int PRIMARY KEY AUTO_INCREMENT,
     choiceText varchar(255),
     questionId int ,
-    status boolean, 
+    status int, 
     imagePath LONGTEXT,
     CONSTRAINT FK_questionChoiceQuestion FOREIGN KEY (questionId) REFERENCES questions(id)
 );
@@ -77,8 +77,10 @@ create table if not exists results(
 create table if not exists reviews(
     id int PRIMARY KEY AUTO_INCREMENT,
     resultId int NOT NULL,
-    keterangan ENUM('disarankan', 'dipertimbangkan', 'tidak disarankan'),
-    score int,
+    jumlahBenar int,
+    description ENUM('disarankan', 'dipertimbangkan', 'tidak disarankan'),
+    IQscore int,
+    scale int,
     CONSTRAINT FK_reviewResult FOREIGN KEY (resultId) REFERENCES results(id)
 );
 

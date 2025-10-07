@@ -12,6 +12,7 @@ import type {
   resultsFromDb,
 } from "../interfaces/answer.interface";
 import { AnswerService } from "./answer.service.ts";
+import { MD5 } from "bun";
 
 export class databaseService {
   static async createSurvey(
@@ -268,8 +269,318 @@ export class databaseService {
     });
   }
 
+  static async createReview(rawResults: resultsFromDb): Promise<number> {
+    return new Promise((resolve, reject) => {
+      let IQ = 0,
+        jumlahBenar = 0,
+        scale = 0,
+        description = "";
+
+      let answerData = rawResults.results;
+
+      if (typeof answerData === "string") {
+        try {
+          answerData = JSON.parse(answerData);
+        } catch (error) {
+          reject(new Error("failed to parse answer Data"));
+          return;
+        }
+      }
+
+      const query = `insert into reviews (resultId, jumlahBenar, description, IQscore, scale) values (?, ?, ?, ?, ?)`;
+
+      Promise.all(
+        answerData.map(async (answer: Answer) => {
+          if (answer.questionChoiceId) {
+            const noSoal = await this.getNosoalByChoiceQuestionId(
+              answer.questionChoiceId,
+            );
+
+            const questionChoice: any = await this.getQuestionChoiceById(
+              answer.questionChoiceId,
+            );
+
+            const answerStat = questionChoice.status;
+
+            switch (noSoal) {
+              case 24:
+                if (answerStat == 1) {
+                  jumlahBenar += 0.5;
+                }
+                break;
+              case 25:
+                if (answerStat == 1) {
+                  jumlahBenar += 0.5;
+                }
+                break;
+              case 26:
+                if (answerStat == 1) {
+                  jumlahBenar += 0.5;
+                }
+                break;
+              case 27:
+                if (answerStat == 1) {
+                  jumlahBenar += 0.5;
+                }
+                break;
+              case 28:
+                if (answerStat == 1) {
+                  jumlahBenar += 0.5;
+                }
+                break;
+              case 29:
+                if (answerStat == 1) {
+                  jumlahBenar += 0.5;
+                }
+                break;
+              case 30:
+                if (answerStat == 1) {
+                  jumlahBenar += 0.5;
+                }
+                break;
+              case 31:
+                if (answerStat == 1) {
+                  jumlahBenar += 0.5;
+                }
+                break;
+              case 32:
+                if (answerStat == 1) {
+                  jumlahBenar += 0.5;
+                }
+                break;
+              case 33:
+                if (answerStat == 1) {
+                  jumlahBenar += 0.5;
+                }
+                break;
+              case 34:
+                if (answerStat == 1) {
+                  jumlahBenar += 0.5;
+                }
+                break;
+              case 35:
+                if (answerStat == 1) {
+                  jumlahBenar += 0.5;
+                }
+                break;
+              case 36:
+                if (answerStat == 1) {
+                  jumlahBenar += 0.5;
+                }
+                break;
+              case 37:
+                if (answerStat == 1) {
+                  jumlahBenar += 0.5;
+                }
+                break;
+              default:
+                if (answerStat == 1) {
+                  jumlahBenar++;
+                }
+                break;
+            }
+          }
+        }),
+      )
+        .then(() => {
+          if (jumlahBenar >= 32) {
+            scale = 7;
+            description = "Jauh diatas rata-rata";
+          } else if (jumlahBenar >= 29) {
+            scale = 6;
+            description = "Diatas rata-rata";
+          } else if (jumlahBenar >= 26) {
+            scale = 5;
+            description = "Rata-rata atas";
+          } else if (jumlahBenar >= 19) {
+            scale = 4;
+            description = "Rata-rata";
+          } else if (jumlahBenar >= 16) {
+            scale = 3;
+            description = "Rata-rata bawah";
+          } else if (jumlahBenar >= 12) {
+            scale = 2;
+            description = "Dibawah rata-rata";
+          } else {
+            scale = 1;
+            description = "Jauh dibawah rata-rata";
+          }
+
+          switch (jumlahBenar) {
+            case 50:
+              IQ = 183;
+              break;
+            case 49:
+              IQ = 179;
+              break;
+            case 48:
+              IQ = 176;
+              break;
+            case 47:
+              IQ = 173;
+              break;
+            case 46:
+              IQ = 169;
+              break;
+            case 45:
+              IQ = 167;
+              break;
+            case 44:
+              IQ = 165;
+              break;
+            case 43:
+              IQ = 161;
+              break;
+            case 42:
+              IQ = 159;
+              break;
+            case 41:
+              IQ = 157;
+              break;
+            case 40:
+              IQ = 155;
+              break;
+            case 39:
+              IQ = 152;
+              break;
+            case 38:
+              IQ = 149;
+              break;
+            case 37:
+              IQ = 145;
+              break;
+            case 36:
+              IQ = 142;
+              break;
+            case 35:
+              IQ = 140;
+              break;
+            case 34:
+              IQ = 137;
+              break;
+            case 33:
+              IQ = 133;
+              break;
+            case 32:
+              IQ = 131;
+              break;
+            case 31:
+              IQ = 128;
+              break;
+            case 30:
+              IQ = 124;
+              break;
+            case 29:
+              IQ = 121;
+              break;
+            case 28:
+              IQ = 119;
+              break;
+            case 27:
+              IQ = 116;
+              break;
+            case 26:
+              IQ = 112;
+              break;
+            case 25:
+              IQ = 109;
+              break;
+            case 24:
+              IQ = 106;
+              break;
+            case 23:
+              IQ = 103;
+              break;
+            case 22:
+              IQ = 100;
+              break;
+            case 21:
+              IQ = 96;
+              break;
+            case 20:
+              IQ = 94;
+              break;
+            case 19:
+              IQ = 91;
+              break;
+            case 18:
+              IQ = 88;
+              break;
+            case 17:
+              IQ = 85;
+              break;
+            case 16:
+              IQ = 81;
+              break;
+            case 15:
+              IQ = 78;
+              break;
+            case 14:
+              IQ = 75;
+              break;
+            case 13:
+              IQ = 72;
+              break;
+            case 12:
+              IQ = 70;
+              break;
+            case 11:
+              IQ = 67;
+              break;
+            case 10:
+              IQ = 63;
+              break;
+            case 9:
+              IQ = 60;
+              break;
+            case 8:
+              IQ = 57;
+              break;
+            case 7:
+              IQ = 55;
+              break;
+            case 6:
+              IQ = 52;
+              break;
+            case 5:
+              IQ = 48;
+              break;
+            case 4:
+              IQ = 47;
+              break;
+            case 3:
+              IQ = 45;
+              break;
+            case 2:
+              IQ = 43;
+              break;
+            case 1:
+              IQ = 40;
+              break;
+            default:
+              IQ = 0;
+              break;
+          }
+
+          db.query(
+            query,
+            [rawResults.id, jumlahBenar, description, IQ, scale],
+            (err: any, results: any) => {
+              if (err) {
+                reject(err);
+              } else {
+                resolve(results);
+              }
+            },
+          );
+        })
+        .catch(reject);
+    });
+  }
+
   static async createKostickResults(
     rawResults: resultsFromDb,
+    userId: number,
   ): Promise<number> {
     return new Promise((resolve, reject) => {
       let G = 0,
@@ -302,6 +613,10 @@ export class databaseService {
           reject(new Error("failed to parse answer Data"));
           return;
         }
+      }
+
+      if (!userId || isNaN(userId)) {
+        reject(new Error("user id not found"));
       }
 
       if (!Array.isArray(answerData)) {
@@ -1068,6 +1383,8 @@ export class databaseService {
         .catch(reject);
     });
   }
+
+  static async kostickDetail() {}
 
   static async getKostickResults(
     kostickResultId: number,
