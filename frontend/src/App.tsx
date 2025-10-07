@@ -2,7 +2,7 @@ import AppRouter from "./router/AppRouter";
 
 function App() {
   return (
-    <div data-theme="corporate">
+    <div>
       <AppRouter />
     </div>
   );

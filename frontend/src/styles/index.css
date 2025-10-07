@@ -1,5 +1,20 @@
 @import "tailwindcss";
 @plugin "daisyui";
 @plugin "daisyui" {
-   themes: corporate --default;
+   themes: corporate --default, business --prefersdark;
  }
+
+@layer base {
+
+  [data-theme="corporate"] {
+    --color-slate: #f8fafc;
+  }
+
+  [data-theme="business"] {
+    --color-slate: #0f172a;
+  }
+}
+
+
+
+

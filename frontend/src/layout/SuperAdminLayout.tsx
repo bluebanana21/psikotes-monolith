@@ -53,7 +53,9 @@ const SuperAdminLayout = () => {
         <Navbar open={open} setOpen={setOpen} />
 
         {/* Main */}
-        <main className="flex-1 p-6 mt-16 bg-slate-50 h-84/100">
+
+        //slate belum bisa jalan
+        <main className="flex-1 p-6 mt-16 bg-slate text-base-content h-84/100">
           <Breadcrums/>
           <Outlet />
         </main>
@@ -67,13 +69,9 @@ const SuperAdminLayout = () => {
           >
             0
           </div>
-
-          
           <div className="fab-close">
             Close <span className="btn btn-circle btn-lg btn-error">✕</span>
           </div>
-
-          
           <div>
             Invite user <button className="btn btn-lg btn-circle" onClick={openModal}><IoMail/></button>
           </div>
@@ -84,6 +82,7 @@ const SuperAdminLayout = () => {
           id="my_modal_1"
           className="modal modal-bottom sm:modal-middle"
         >
+          <input type="checknox" id="my_modal_1" className="modal-toggle" />
           <div className="modal-box">
             <h3 className="font-bold text-lg">Register user</h3>
             <form method="dialog" className="space-y-4" onSubmit={handelSubmit}>
@@ -103,23 +102,19 @@ const SuperAdminLayout = () => {
               />
 
               <div className="modal-action">
-                <button className="btn">Cancel</button>
                 <button className="btn-primary" type="submit">
                   Register
                 </button>
-              </div>
+                </div>
             </form>
-
+              
           </div>
-
+          <form method="dialog" className="modal-backdrop">
+            <button>close</button>
+          </form>
         </dialog>
 
-        {/* Footer */}
-        <footer className="footer sm:footer-horizontal justify-center bg-slate-50 p-4">
-          <aside className="flex grid-flow-col text-black">
-            <p>Copyright © {new Date().getFullYear()} - All right reserved</p>
-          </aside>
-        </footer>
+        
       </div>
     </div>
   );

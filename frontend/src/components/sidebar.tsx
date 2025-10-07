@@ -34,7 +34,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       <motion.div
         animate={{ width: open ? "16rem" : "5rem" }}
         transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }} // smooth cubic-bezier
-        className="sticky top-16 h-[calc(100vh-65px)] left-0 flex flex-col justify-between bg-card p-4 shadow-sm"
+        className="sticky top-16 h-[calc(100vh-65px)] left-0 flex flex-col justify-between bg-base-100 text-base-content p-4 shadow-md"
       >
         {/* Toggle Button */} 
         <button
@@ -96,14 +96,14 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -182 }}
               transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-              className="py-3 px-4 mt-45 max-w-sm mx-auto bg-white rounded-xl shadow-lg flex flex-col items-center gap-4"
+              className="py-3 px-4 mt-45 max-w-sm mx-auto bg-base-100 text-base-content rounded-xl shadow-lg flex flex-col items-center gap-4"
             >
               <div className="flex gap-6">
               <div className="bg-neutral text-neutral-content sm:w-12 sm:h-12 w-10 h-10 rounded-full flex flex-col items-center justify-center">
                 <span className="text-xl font-bold">D</span>
               </div>
               <div>
-                <p className="text-black font-semibold text-nowrap">
+                <p className="text-base-content font-semibold text-nowrap">
                   Erin Lindford
                 </p>
                 <p className="text-slate-500 text-sm text-nowrap">
