@@ -10,4 +10,10 @@ export default {
   daisyui: {
     themes: ["corporate"], // default corporate
   },
+  safelist: [
+    "alert-success",
+    "alert-error",
+    "alert-warning",
+    "alert-info",
+  ],
 };

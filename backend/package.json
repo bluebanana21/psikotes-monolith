@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Backend API for Psikotes application",
   "main": "dist/index.js",
+  "type": "module",
   "scripts": {
     "drop": "node src/database/db.delete.ts",
     "dev": "nodemon --exec ts-node src/server/index.ts",

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Psikotes application with separate frontend and backend",
   "scripts": {
-    "dev": "concurrently \"node backend/src/server/index.ts\" \"npm run dev:frontend\"",
+    "dev": "concurrently \"bun backend/src/server/index.ts\" \"npm run dev:frontend\"",
     "abhi": "concurrently \"cd backend && npx tsx src/server/index.ts\" \"npm run dev:frontend\"",
     "dev:backend": "cd backend && npm run dev",
     "dev:frontend": "cd frontend && npm run dev",
@@ -16,9 +16,11 @@
     "test": "npm run test:backend && npm run test:frontend",
     "test:backend": "cd backend && npm test",
     "test:frontend": "cd frontend && npm test",
-    "db:fresh": "concurrently \"node backend/src/server/index.ts\" \"cd backend/src/database && node db.delete.ts && node db.create.ts && node db.user.create.ts\" "
+    "db:fresh": "concurrently \" npx ts-node backend/src/server/index.ts\" \"cd backend/src/database && node db.delete.ts && node db.create.ts && node db.user.create.ts\" "
   },
   "devDependencies": {
+    "@types/jwt-decode": "^3.1.0",
+    "@types/react-router-dom": "^5.3.3",
     "concurrently": "^9.2.1",
     "rimraf": "^5.0.10"
   },
@@ -28,16 +30,25 @@
   ],
   "dependencies": {
     "@types/bun": "^1.2.22",
+    "@types/cors": "^2.8.19",
     "@types/multer": "^2.0.0",
     "@types/nodemailer": "^7.0.1",
     "bun-plugin-tailwind": "^0.0.15",
     "daisyui": "^5.1.12",
+    "dotenv": "^17.2.2",
+    "framer-motion": "^12.23.22",
     "jsonwebtoken": "^9.0.2",
+    "jwt-decode": "^4.0.0",
+    "memo": "^1.0.1",
     "multer": "^2.0.2",
     "nodemailer": "^7.0.6",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-icon": "^1.0.0",
+    "react-resize-detector": "^12.3.0",
+    "react-router-dom": "^7.9.3",
+    "recharts": "^3.2.1",
     "tailwindcss": "^4.1.13",
-    "tsx": "^4.20.5"
+    "tsx": "^4.20.6"
   }
 }

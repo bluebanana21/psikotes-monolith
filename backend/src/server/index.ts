@@ -8,10 +8,10 @@ import surveyRouter from "../routes/surveyRoutes.ts";
 import answerRouter from "../routes/answerRoutes.ts";
 import jwt from "jsonwebtoken";
 import db from "../config/database.conf.ts";
-
+import kostickRouter from "../routes/kostickRoutes.ts";
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3005;
 
 app.use(cors());
 app.use(express.json());
@@ -21,7 +21,7 @@ if (process.env.NODE_ENV === "production") {
   app.use(express.static(path.join(__dirname, "../build")));
 }
 
-app.use("/api", [authRouter, surveyRouter, answerRouter]);
+app.use("/api", [authRouter, surveyRouter, answerRouter, kostickRouter]);
 
 app.get("/api/health", (req: Request, res: Response) => {
   res.json({
@@ -30,22 +30,21 @@ app.get("/api/health", (req: Request, res: Response) => {
   });
 });
 
-app.get('/verify/:token/:email', (req, res) => {
+app.get("/verify/:token/:email", (req, res) => {
   const token = req.params.token;
   const email = req.params.email;
 
-  jwt.verify(token, 'ourSecretKey', function(err, decoded) {
+  jwt.verify(token, "ourSecretKey", function (err, decoded) {
     if (err) {
       console.log(err);
       res.send("email validation failed, link is possibly invalid or expired");
     } else {
-
-      const query = `update users set status='verified' where email = ?`
+      const query = `update users set status='verified' where email = ?`;
       db.query(query, email, (err, res) => {
         if (err) throw err;
-      })
+      });
 
-      res.send("Email verified succesfully");
+      return res.send("Email verified succesfully");
     }
   });
 });
