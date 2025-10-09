@@ -54,8 +54,7 @@ const SuperAdminLayout = () => {
 
         {/* Main */}
 
-        //slate belum bisa jalan
-        <main className="flex-1 p-6 mt-16 bg-slate text-base-content h-84/100">
+        <main className="flex-1 p-6 mt-16 bg-primary-slate text-base-content min-h-max">
           <Breadcrums/>
           <Outlet />
         </main>

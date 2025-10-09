@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { IoAlbumsOutline, IoAppsOutline, IoLogoBuffer, IoPeopleOutline } from "react-icons/io5";
+import {LiaUserCogSolid} from "react-icons/lia"
 import { TbReportSearch } from "react-icons/tb";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
@@ -20,11 +21,11 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
 
   const sidebarItems = [
 
-    { id: "Home", icons: <IoAppsOutline size={22} />, title: "Home", path: "/super-admin/super-dashboard", roles: ["admin","super_admin"] },
-    { id: "User", icons: <IoPeopleOutline size={22} />, title: "User", path: "/super-admin/super-user", roles: ["admin","super_admin"] },
-    { id: "Dashboard", icons: <IoAlbumsOutline size={22} />, title: "Dashboard", path: "" },
-    { id: "Modul", icons: <IoLogoBuffer size={22} />, title: "Modul Soal", path: "/super-admin/modul", roles: ["","super_admin"]},
-    { id: "Reports", icons: <TbReportSearch size={22} />, title: "Survey", path: "", roles: ["admin","super_admin"] },
+    { id: "Home", icons: <IoAppsOutline className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />, title: "Home", path: "/super-admin/super-dashboard", roles: ["admin","super_admin"] },
+    { id: "User", icons: <IoPeopleOutline className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />, title: "User", path: "/super-admin/super-user", roles: ["admin","super_admin"] },
+    { id: "User_controller", icons: <LiaUserCogSolid className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />, title: "User Controller", path: "/super-admin/super-user", roles: ["super_admin"] },
+    { id: "Modul", icons: <IoLogoBuffer className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />, title: "Modul Soal", path: "/super-admin/modul", roles: ["","super_admin"]},
+    { id: "Reports", icons: <TbReportSearch className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />, title: "Survey", path: "", roles: ["admin","super_admin"] },
 
   ];
 
@@ -34,7 +35,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       <motion.div
         animate={{ width: open ? "16rem" : "5rem" }}
         transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }} // smooth cubic-bezier
-        className="sticky top-16 h-[calc(100vh-65px)] left-0 flex flex-col justify-between bg-base-100 text-base-content p-4 shadow-md"
+        className="sticky top-16 h-[calc(100vh-65px)] left-0 flex flex-col justify-between bg-base-100 text-base-content p-2 shadow-md"
       >
         {/* Toggle Button */} 
         <button
@@ -64,7 +65,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
                 className={`w-full flex items-center gap-3 p-3 rounded-md transition-colors ${
                   activeItem === item.id
                     ? "bg-primary text-primary-foreground"
-                    : "hover:bg-gray-200 text-foreground"
+                    : "hover:bg-hover text-foreground"
                 }`}
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}

@@ -18,19 +18,21 @@ export default {
       {
       corporate: {
         ...require ("daisyui/src/theming/themes") ["corporate"],
+        "base-500" : "#f8fafc",
         "base-100" : "#ffffff",
         "base-200" : "#f9fafb",
         "base-300" : "#f3f4f6",
-        "slate": "#f8fafc",
+        
       },
     },
     {
        business: {
           ...require("daisyui/src/theming/themes")["business"],
+          "base-500" : "#0f172a",
           "base-100": "#1e293b",
           "base-200": "#0f172a",
           "base-300": "#020617",
-          "slate": "#0f172a",
+          
         },
       },
     ], 
