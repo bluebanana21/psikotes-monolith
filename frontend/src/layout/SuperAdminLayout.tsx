@@ -54,7 +54,7 @@ const SuperAdminLayout = () => {
 
         {/* Main */}
 
-        <main className="flex-1 p-6 mt-16 bg-primary-slate text-base-content min-h-max">
+        <main className="flex flex-col p-6 mt-16 bg-primary-slate text-base-content min-h-max">
           <Breadcrums/>
           <Outlet />
         </main>

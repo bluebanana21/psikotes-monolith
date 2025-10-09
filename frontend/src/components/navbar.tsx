@@ -27,7 +27,7 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
   }, [])
   
   return (
-    <motion.div className="navbar fixed top-0 right-0 left-0 bg-base-100 text-base-content shadow-sm border-b border-base-200 z-30">
+    <motion.div className="navbar fixed top-0 right-0 left-0 bg-base-100 text-base-content shadow-sm border-b border-base-200 z-99">
       {/* Start */}
       <div className="navbar-start">
         <img
