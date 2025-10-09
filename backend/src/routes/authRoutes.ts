@@ -12,6 +12,12 @@ authRouter.post(
   authController.register,
 );
 authRouter.post("/login", authController.login);
+authRouter.post(
+  "/send-email/:userId",
+  authenticateToken,
+  authorizeRole(["super_admin", "admin"]),
+  authController.sendEmail,
+);
 authRouter.put(
   "/change-password",
   authenticateToken,

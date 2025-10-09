@@ -110,6 +110,70 @@ export class authController {
     }
   }
 
+  static async sendEmail(req: any, res: any) {
+    try {
+      const { userId } = req.params;
+
+      if (!userId) {
+        return res.status(400).json({
+          success: false,
+          message: `bad request, userId is required`,
+        });
+      }
+
+      const query = `select * from users where id = ?`;
+
+      const results = await new Promise<RowDataPacket[]>((resolve, reject) => {
+        db.query<RowDataPacket[]>(query, [userId], (err, results) => {
+          if (err) reject(err);
+          else resolve(results);
+        });
+      });
+
+      // check if user exists in database
+      if (results.length === 0) {
+        return res.status(401).json({
+          success: false,
+          message: "invalid credentials",
+        });
+      }
+
+      const user = results[0] as RowDataPacket & {
+        password: string;
+        email: string;
+        status: string;
+        role: string;
+      };
+
+      // check user verification
+      if (user.status === "verified") {
+        return res.status(403).json({
+          success: false,
+          message: "Account is already verified.",
+        });
+      }
+
+      try {
+        await tokenSender.sendEmail(user.email);
+
+        return res.status(200).json({
+          success: true,
+          message: `successfully sent email`,
+        });
+      } catch (error) {
+        return res.status(500).json({
+          success: false,
+          message: `Failed to send email ${error}`,
+        });
+      }
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `Failed to send email ${error}`,
+      });
+    }
+  }
+
   static async login(req: any, res: any) {
     try {
       const { email, password } = req.body;
