@@ -6,6 +6,7 @@ export interface Choice {
 }
 
 export interface Question {
+  id: number;
   section_id: number;
   no_soal: number;
   question_text: string;

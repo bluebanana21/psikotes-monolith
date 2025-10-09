@@ -11,6 +11,9 @@ export class evalService {
         resultData,
         userId,
       );
+
+      const CFITSurveyResultsId = await databaseService.createResults;
+
       return kostickResultsId;
     } catch (error) {
       throw new Error(`Failed to evaluate results: ${error}`);
