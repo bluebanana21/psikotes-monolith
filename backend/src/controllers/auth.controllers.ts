@@ -48,32 +48,32 @@ export class authController {
         });
       }
 
-      const insertQuery = `insert into users (name, email, status) values (?, ?, ?)`;
-
-      // promise database insert
-      const insertResults = await new Promise<ResultSetHeader>(
-        (resolve, reject) => {
-          db.query<ResultSetHeader>(
-            insertQuery,
-            [trimmedName, trimmedEmail, "unverified"],
-            (err, results) => {
-              if (err) reject(err);
-              else resolve(results);
-            },
-          );
-        },
-      );
-
-      if (insertResults.affectedRows === 0) {
-        return res.status(500).json({
-          success: false,
-          message: "Failed to register user",
-        });
-      }
-
       // send email
       try {
         await tokenSender.sendEmail(trimmedEmail);
+
+        const insertQuery = `insert into users (name, email, status) values (?, ?, ?)`;
+
+        // promise database insert
+        const insertResults = await new Promise<ResultSetHeader>(
+          (resolve, reject) => {
+            db.query<ResultSetHeader>(
+              insertQuery,
+              [trimmedName, trimmedEmail, "unverified"],
+              (err, results) => {
+                if (err) reject(err);
+                else resolve(results);
+              },
+            );
+          },
+        );
+
+        if (insertResults.affectedRows === 0) {
+          return res.status(500).json({
+            success: false,
+            message: "Failed to register user",
+          });
+        }
 
         return res.status(200).json({
           success: true,
