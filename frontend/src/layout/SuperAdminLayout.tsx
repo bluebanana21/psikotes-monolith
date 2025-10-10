@@ -2,6 +2,7 @@ import Navbar from "../components/navbar";
 import Sidebar from "../components/sidebar";
 import { Outlet } from "react-router-dom";
 import Breadcrums from "@/components/breadcrumbs";
+import { useAlert } from "@/components/alert";
 import React, { useState, useRef } from "react";
 import { IoMail } from "react-icons/io5";
 
@@ -15,6 +16,7 @@ const SuperAdminLayout = () => {
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const {showAlert} = useAlert();
 
   const handelSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,14 +32,14 @@ const SuperAdminLayout = () => {
       })
 
       if (response.ok) {
-        alert("success")
+        showAlert(`Register berhasil dibuat kepada ${email}`, "success")
       } else {
-        alert(`Fail ${response.status} ${response.statusText}`)
+        showAlert(`Fail bro ${response.status} ${response.statusText}`, "error")
       }
 
     } catch (error) {
       console.error(`User registration error: ${error}`);
-      alert("Something went wrong please try again");
+      showAlert("Something went wrong please try again", "error");
     }
   };
 
@@ -79,10 +81,12 @@ const SuperAdminLayout = () => {
         <dialog
           ref={modalRef}
           id="my_modal_1"
-          className="modal modal-bottom sm:modal-middle"
+          className="modal modal-bottom sm:modal-middle z-44"
         >
+          <div id="alert-portal" className="absolute top-0 left-0 w-full z-9999"/>
           <input type="checknox" id="my_modal_1" className="modal-toggle" />
-          <div className="modal-box">
+          <div className="modal-box relative">
+            
             <h3 className="font-bold text-lg">Register user</h3>
             <form method="dialog" className="space-y-4" onSubmit={handelSubmit}>
               <input

@@ -127,7 +127,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       >
         {/* Konten utama */}
       </motion.div>
-          
+      
     </div>
   );
 };
