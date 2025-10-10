@@ -32,7 +32,7 @@ export class tokenSender {
         <h2>Email Verification</h2>
         <p>Hello! Please click the link below to verify your email address:</p>
         <button type="button">
-        <a href="http://localhost:3000/verify/${token}/${email}">Verify Email</a>
+        <a href="http://localhost:3005/verify/${token}/${email}">Verify Email</a>
         </button>
         <p>This link will expire in 10 minutes.</p>
       `,

@@ -1,5 +1,26 @@
 @import "tailwindcss";
 @plugin "daisyui";
 @plugin "daisyui" {
-   themes: corporate --default, dark --prefersdark;
+   themes: corporate --default, business --prefersdark;
  }
+
+@theme{
+  --color-primary-slate: slate;
+  --color-hover: black;
+}
+
+@plugin "daisyui/theme" {
+  name: "corporate";
+  --color-primary-slate: #f8fafc;
+  --color-hover: "#F0F0F0";
+}
+
+@plugin "daisyui/theme" {
+  name: "business";
+  --color-primary-slate: #1B1B1B;
+  --color-hover: "#1D1D1D";
+}
+
+
+
+

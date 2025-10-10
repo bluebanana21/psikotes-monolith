@@ -1,9 +1,20 @@
 import AdminLayout from "@/layout/AdminLayout";
 import Chart from "@/components/chart";
 import ChartWrapper from "@/components/chartwrapper";
+import Breadcrums from "@/components/breadcrumbs";
 import { div } from "framer-motion/client";
+import { useBreadcrumb } from "@/context/breadcrumbContext";
+import { useEffect } from "react";
 
 const Superuser = () => {
+  const { setBreadcrumbs } = useBreadcrumb();
+
+  useEffect(() => {
+    setBreadcrumbs([
+      {label: "User table", path: "/super-admin/super-user"}
+    ]);
+  }, [setBreadcrumbs]);
+  
   return (
 
     <div className="h-full flex flex-col gap-1 p-1">

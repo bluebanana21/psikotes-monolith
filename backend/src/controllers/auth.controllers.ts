@@ -34,7 +34,7 @@ export class authController {
       const trimmedName = name.trim();
       const trimmedEmail = email.toLowerCase().trim();
 
-      if (!trimmedEmail || !trimmedEmail) {
+      if (!trimmedName || !trimmedEmail) {
         return res.status(400).json({
           success: false,
           message: "Name and Email cant be empty",
@@ -73,7 +73,7 @@ export class authController {
 
       // send email
       try {
-        await tokenSender.sendEmail(email);
+        await tokenSender.sendEmail(trimmedEmail);
 
         return res.status(200).json({
           success: true,
@@ -81,16 +81,16 @@ export class authController {
         });
       } catch (emailError) {
         console.error(`error sending email: ${emailError}`);
-        res.status(500).json({
+        return res.status(500).json({
           success: false,
           message: `error sending verification email: ${emailError}`,
         });
       }
     } catch (error: any) {
       console.error(`registration error: ${error}`);
-
-      if (error.code == "ER_DUP_ENTRY") {
-        res.status(409).json({
+      console.info(error.code);
+      if (error.code === "ER_DUP_ENTRY") {
+        return res.status(409).json({
           success: false,
           message: "An account with this email aready exists",
         });
@@ -206,6 +206,16 @@ export class authController {
         success: false,
         message: "internal server error",
       });
+    }
+  }
+
+  static async logout(req: any, res: any) {
+    try {
+      localStorage.removeItem("token");
+      localStorage.removeItem("role");
+    } catch (error) {
+      console.log(`Error in logout controller: ${error}`);
+      return res.status(500).json({ error: "Internal Server Error" });
     }
   }
 

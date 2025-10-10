@@ -1,31 +1,44 @@
-import { Children } from "react";
 import { Navigate } from "react-router-dom";
+import { jwtDecode } from "jwt-decode";
 
 interface Props {
   children: React.ReactNode;
   allowedRoles: string[];
 }
 
+interface JwtPayload {
+  exp: number;
+  role: string;
+}
+
 const ProtectedRoute = ({ children, allowedRoles }: Props) => {
-  const role = localStorage.getItem("role");
+  const token = localStorage.getItem("token");
 
-
-  if (!role) {
-    return <Navigate to="/" replace />
+  if (!token) {
+    return <Navigate to="/" replace />;
   }
 
-  if (!role || !allowedRoles.includes(role)) {
+  try {
+    const decoded = jwtDecode<JwtPayload>(token);
+    console.log(decoded);
 
-    if (role === "admin") {
-      return <Navigate to="/admin/dashboard" replace />
-    }
-    if (role === "super_admin") {
-      return <Navigate to="/super-admin/super-dashboard" replace />
+    if (decoded.exp * 1000 < Date.now()) {
+      localStorage.removeItem("token");
+      return <Navigate to="/" replace />;
     }
 
+    const role = decoded.role;
+
+    if (!allowedRoles.includes(role)) {
+      return <Navigate to="/" replace />;
+    }
+
+    return <>{children}</>;
+  } catch (error) {
+    console.error("Invalid token:", error);
+    localStorage.removeItem("token");
+    return <Navigate to="/" replace />;
   }
-
-  return <>{children}</>
 };
 
 export default ProtectedRoute;

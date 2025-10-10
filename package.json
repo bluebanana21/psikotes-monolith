@@ -19,6 +19,7 @@
     "db:fresh": "concurrently \" npx ts-node backend/src/server/index.ts\" \"cd backend/src/database && node db.delete.ts && node db.create.ts && node db.user.create.ts\" "
   },
   "devDependencies": {
+    "@types/jwt-decode": "^3.1.0",
     "@types/react-router-dom": "^5.3.3",
     "concurrently": "^9.2.1",
     "rimraf": "^5.0.10"
@@ -37,12 +38,14 @@
     "dotenv": "^17.2.2",
     "framer-motion": "^12.23.22",
     "jsonwebtoken": "^9.0.2",
+    "jwt-decode": "^4.0.0",
     "memo": "^1.0.1",
     "multer": "^2.0.2",
     "nodemailer": "^7.0.6",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-icon": "^1.0.0",
+    "react-icons": "^5.5.0",
     "react-resize-detector": "^12.3.0",
     "react-router-dom": "^7.9.3",
     "recharts": "^3.2.1",
