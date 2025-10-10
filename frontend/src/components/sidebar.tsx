@@ -1,12 +1,9 @@
-import React, { useState } from "react";
+import React, { useLayoutEffect, useMemo, useState } from "react";
 import { NavLink } from "react-router-dom";
-import { IoAlbumsOutline, IoAppsOutline, IoLogoBuffer, IoPeopleOutline } from "react-icons/io5";
-import {LiaUserCogSolid} from "react-icons/lia"
+import { IoAppsOutline, IoLogoBuffer, IoPeopleOutline } from "react-icons/io5";
+import { LiaUserCogSolid } from "react-icons/lia";
 import { TbReportSearch } from "react-icons/tb";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import { motion, AnimatePresence } from "framer-motion";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { path } from "framer-motion/client";
 
 interface SidebarProps {
   open: boolean;
@@ -15,119 +12,127 @@ interface SidebarProps {
 
 const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
   const [activeItem, setActiveItem] = useState<string>("Home");
+  const [navHeight, setNavHeight] = useState<number>(70);
+
+  const ChevronLeftIcon = FiChevronLeft as React.FC<React.SVGProps<SVGSVGElement>>;
+  const ChevronRightIcon = FiChevronRight as React.FC<React.SVGProps<SVGSVGElement>>;
+  const IconApps = IoAppsOutline as React.FC<React.SVGProps<SVGSVGElement>>;
+  const IconPeople = IoPeopleOutline as React.FC<React.SVGProps<SVGSVGElement>>;
+  const IconUserCog = LiaUserCogSolid as React.FC<React.SVGProps<SVGSVGElement>>;
+  const IconLogo = IoLogoBuffer as React.FC<React.SVGProps<SVGSVGElement>>;
+  const IconReport = TbReportSearch as React.FC<React.SVGProps<SVGSVGElement>>;
+
+  useLayoutEffect(() => {
+    const navbar = document.querySelector(".navbar");
+    if (!navbar) return;
+
+    const updateHeight = () => {
+      const measured = navbar.getBoundingClientRect().height;
+      setNavHeight(Math.ceil(measured));
+    };
+
+    updateHeight();
+
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(updateHeight);
+      observer.observe(navbar);
+      return () => observer.disconnect();
+    }
+
+    window.addEventListener("resize", updateHeight);
+    return () => window.removeEventListener("resize", updateHeight);
+  }, []);
 
   const storedRole = localStorage.getItem("role") || "admin";
   const role: "admin" | "super_admin" = storedRole as "admin" | "super_admin";
 
+  const iconClass = "w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6";
+
   const sidebarItems = [
-
-    { id: "Home", icons: <IoAppsOutline className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />, title: "Home", path: "/super-admin/super-dashboard", roles: ["admin","super_admin"] },
-    { id: "User", icons: <IoPeopleOutline className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />, title: "User", path: "/super-admin/super-user", roles: ["admin","super_admin"] },
-    { id: "User_controller", icons: <LiaUserCogSolid className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />, title: "User Controller", path: "/super-admin/super-user", roles: ["super_admin"] },
-    { id: "Modul", icons: <IoLogoBuffer className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />, title: "Modul Soal", path: "/super-admin/modul", roles: ["","super_admin"]},
-    { id: "Reports", icons: <TbReportSearch className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />, title: "Survey", path: "", roles: ["admin","super_admin"] },
-
+    { id: "Home", icons: <IconApps className={iconClass} />, title: "Home", path: "/super-admin/super-dashboard", roles: ["admin", "super_admin"] },
+    { id: "User", icons: <IconPeople className={iconClass} />, title: "User", path: "/super-admin/super-user", roles: ["admin", "super_admin"] },
+    { id: "User_controller", icons: <IconUserCog className={iconClass} />, title: "User Controller", path: "/super-admin/super-user", roles: ["super_admin"] },
+    { id: "Modul", icons: <IconLogo className={iconClass} />, title: "Modul Soal", path: "/super-admin/modul", roles: ["", "super_admin"] },
+    { id: "Reports", icons: <IconReport className={iconClass} />, title: "Survey", path: "", roles: ["admin", "super_admin"] },
   ];
 
-  return (
-    <div className="flex z-40">
-      {/* Sidebar */}
-      <motion.div
-        animate={{ width: open ? "16rem" : "5rem" }}
-        transition={{ duration: 0.35, ease: "easeInOut" }} // align with dashboard layout
-        className="sticky top-[65px] h-[calc(100%-65px)] left-0 flex flex-col justify-between bg-base-100 text-base-content p-2 shadow-md"
-      >
-        {/* Toggle Button */}
-        <button
-          onClick={() => setOpen(!open)}
-          className="absolute -right-3 top-6 bg-primary rounded-full p-1 text-primary-foreground shadow-sm"
-        >
-          {open ? (
-            <FiChevronLeft className="w-4 h-4" />
-          ) : (
-            <FiChevronRight className="w-4 h-4" />
-          )}
-        </button>
+  const sidebarWidth = useMemo(() => (open ? "16rem" : "5rem"), [open]);
+  const sidebarHeight = useMemo(() => `calc(100vh - ${navHeight}px)`, [navHeight]);
+  const topOffset = `${navHeight}px`;
 
-        {/* Menu Items */}
-        <div className="space-y-3 mt-10">
-          {sidebarItems
-            .filter((item) => item.roles?.includes(role))
-            .map((item) => (
-              <NavLink
-                key={item.id}
-                to={item.path}
-                className={({ isActive }) => "block w-full"}
-              >
-                <motion.button
-                  key={item.id}
-                  onClick={() => setActiveItem(item.id)}
-                  className={`w-full flex items-center gap-3 p-3 rounded-md transition-colors ${
-                    activeItem === item.id
-                      ? "bg-primary text-primary-foreground"
-                      : "hover:bg-hover text-foreground"
-                  }`}
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                >
-                  {item.icons}
-                  <AnimatePresence>
-                    {open && (
-                      <motion.span
-                        initial={{ opacity: 0, x: -8 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -8 }}
-                        transition={{ duration: 0.1 }}
-                        className="text-sm font-medium whitespace-nowrap"
+  return (
+    <div className="flex items-start z-40">
+      {/* Sidebar */}
+      <div
+        className="sticky left-0 flex-shrink-0 overflow-visible transition-[width] duration-300 ease-in-out"
+        style={{ width: sidebarWidth, height: sidebarHeight, top: topOffset }}
+      >
+        <div className="relative h-full">
+          <button
+            onClick={() => setOpen(!open)}
+            className="absolute right-0 top-6 z-10 translate-x-1/2 rounded-full bg-primary p-1 text-primary-foreground shadow-sm"
+          >
+            {open ? (
+              <ChevronLeftIcon className="w-4 h-4" />
+            ) : (
+              <ChevronRightIcon className="w-4 h-4" />
+            )}
+          </button>
+
+          <div className="flex h-full flex-col rounded-xl bg-base-100 px-3 py-6 text-base-content shadow-md">
+            <div className="space-y-2 pt-6">
+              {sidebarItems
+                .filter((item) => item.roles?.includes(role))
+                .map((item) => {
+                  const isActive = activeItem === item.id;
+                  return (
+                    <NavLink
+                      key={item.id}
+                      to={item.path}
+                      className={({ isActive: navActive }) => {
+                        const active = navActive || isActive;
+                        return [
+                          "group flex items-center gap-3 overflow-hidden rounded-lg px-3 py-2 transition-colors",
+                          active ? "bg-primary text-primary-foreground" : "hover:bg-hover text-foreground",
+                        ].join(" ");
+                      }}
+                      onClick={() => setActiveItem(item.id)}
+                    >
+                      {item.icons}
+                      <span
+                        className={`block whitespace-nowrap text-sm font-medium transition-all duration-200 ease-in-out ${
+                          open ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"
+                        } ${open ? "max-w-[200px]" : "max-w-0"}`}
                       >
                         {item.title}
-                      </motion.span>
-                    )}
-                  </AnimatePresence>
-                </motion.button>
-              </NavLink>
-            ))}
-        </div>
+                      </span>
+                    </NavLink>
+                  );
+                })}
+            </div>
 
-        {/* User Info */}
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0, x: -182 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -182 }}
-              transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-              className="py-3 px-4 mt-45 max-w-sm mx-auto bg-base-100 text-base-content rounded-xl shadow-lg flex flex-col items-center gap-4"
-            >
-              <div className="flex gap-6">
-                <div className="bg-neutral text-neutral-content sm:w-12 sm:h-12 w-10 h-10 rounded-full flex flex-col items-center justify-center">
-                  <span className="text-xl font-bold">D</span>
+            {open && (
+              <div className="mt-auto rounded-xl border border-base-200 bg-base-100/90 p-4 text-center shadow-sm">
+                <div className="mb-3 flex items-center justify-center gap-4">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-neutral text-neutral-content">
+                    <span className="text-xl font-bold">D</span>
+                  </div>
+                  <div className="text-left">
+                    <p className="text-base-content font-semibold">Erin Lindford</p>
+                    <p className="text-sm text-slate-500">Product Engineer</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-base-content font-semibold text-nowrap">
-                    Erin Lindford
-                  </p>
-                  <p className="text-slate-500 text-sm text-nowrap">
-                    Product Engineer
-                  </p>
-                </div>
+                <button className="btn btn-sm btn-outline btn-error w-full font-semibold">Logout</button>
               </div>
-              <button className="btn btn-sm btn-wide btn-outline btn-error font-semibold">
-                Logout
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
+            )}
+          </div>
+        </div>
+      </div>
       {/* Main Content */}
-      <motion.div
-        animate={{ marginLeft: open ? 0 : 0 }}
-        transition={{ duration: 0.4 }}
-        className="flex-1"
-      >
+      <div className="flex-1">
         {/* Konten utama */}
-      </motion.div>
-      
+      </div>
+          
     </div>
   );
 };
