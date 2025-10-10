@@ -34,7 +34,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       {/* Sidebar */}
       <motion.div
         animate={{ width: open ? "16rem" : "5rem" }}
-        transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }} // smooth cubic-bezier
+        transition={{ duration: 0.35, ease: "easeInOut" }} // align with dashboard layout
         className="sticky top-[65px] h-[calc(100%-65px)] left-0 flex flex-col justify-between bg-base-100 text-base-content p-2 shadow-md"
       >
         {/* Toggle Button */}
