@@ -1,7 +1,7 @@
 import AdminLayout from "@/layout/AdminLayout";
 import Chart from "@/components/chart";
 import ChartWrapper from "@/components/chartwrapper";
-import { div } from "framer-motion/client";
+import { motion } from "framer-motion";
 import { useBreadcrumb } from "@/context/breadcrumbContext";
 import { useEffect } from "react";
 
@@ -19,27 +19,45 @@ const SuperDashboard = () => {
       <h1 className="text-2xl font-bold">Dashboard</h1>
       <p>Selamat </p>
 
-      <div className="flex gap-6">
+      <motion.div
+        layout
+        className="flex gap-6"
+        transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
+      >
         {[...Array(5)].map((_, i) => (
-          <div 
-          key={i}
-          className="card card-border flex-1 bg-base-100 h-32"
+          <motion.div
+            layout
+            key={i}
+            className="card card-border flex-1 bg-base-100 h-32"
+            transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
           >
             <div className="card-body">
               <h2 className="card-title">card {i + 1}</h2>
               <p>A Card</p>
             </div>
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
 
-      <div className="h-full flex gap-6">
-        <div className="card card-border bg-base-100 w-1/2 h-full">
+      <motion.div
+        layout
+        className="h-full flex gap-6"
+        transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
+      >
+        <motion.div
+          layout
+          className="card card-border bg-base-100 w-1/2 overflow-hidden"
+          transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
+        >
           <div className="card-body">
             <ChartWrapper />
           </div>
-        </div>
-        <div className="card card-border bg-base-100 flex-[2]"> 
+        </motion.div>
+        <motion.div
+          layout
+          className="card card-border bg-base-100 flex-[2] overflow-hidden"
+          transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
+        > 
           <div className="card-body overflow-x-auto">
             <div className="overflow-x-auto">
               <table className="table">
@@ -78,8 +96,8 @@ const SuperDashboard = () => {
               </table>
             </div>
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </div>
   );
 };

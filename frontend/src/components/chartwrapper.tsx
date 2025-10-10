@@ -1,15 +1,12 @@
 import { memo } from "react";
-import { useResizeDetector } from "react-resize-detector";
 import Chart from "./chart";
 
+const CHART_HEIGHT = 320;
 
 const ChartWrapper = memo(() => {
-  const { width, height, ref } = useResizeDetector();
-
   return (
-    <div ref={ref} className="w-full h-full">
-      {/* Pastikan Chart menerima width & height */}
-      <Chart width={width} height={height} />
+    <div className="w-full" style={{ height: CHART_HEIGHT }}>
+      <Chart height={CHART_HEIGHT} />
     </div>
   );
 });
