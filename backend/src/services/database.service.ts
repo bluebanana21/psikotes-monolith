@@ -245,6 +245,8 @@ export class databaseService {
       db.query(query, [questionChoiceId], (err: any, results: any) => {
         if (err) {
           reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("failed to get results"));
         } else {
           resolve(results[0]);
         }
@@ -288,17 +290,33 @@ export class databaseService {
         }
       }
 
-      const query = `insert into reviews (resultId, jumlahBenar, description, IQscore, scale) values (?, ?, ?, ?, ?)`;
+      const query = `insert into reviews (resultId, jumlahBenar, description, IQscore, scale) values (?, ?, ?, ?, ?);`;
+
+      const scores: { [key: number]: number } = {
+        1: 0,
+        2: 0,
+        3: 0,
+        4: 0,
+        5: 0,
+        6: 0,
+        7: 0,
+        8: 0,
+        9: 0,
+        10: 0,
+        11: 0,
+        12: 0,
+        13: 0,
+        14: 0,
+      };
 
       Promise.all(
         answerData.map(async (answer: Answer) => {
           if (answer.questionChoiceId) {
-            const question = await this.getQuestionByQuestionChoiceId(
+            const question: any = await this.getQuestionByQuestionChoiceId(
               answer.questionChoiceId,
             );
 
-            const questionExample = question.example;
-            const questionSection = question.section_id;
+            const questionSection = question.sectionId;
 
             const noSoal = await this.getNosoalByChoiceQuestionId(
               answer.questionChoiceId,
@@ -310,33 +328,37 @@ export class databaseService {
 
             const answerStat = questionChoice.status;
 
-            const scores: { [key: number]: number } = {};
+            console.log(`this question is in : ${questionSection}`);
+            console.log(
+              `correct is 1, false is 0 : ${answerStat} for ${noSoal}`,
+            );
 
-            for (let i = 24; i <= 37; i++) {
-              scores[i] = 0;
+            console.log(`total score right now is ${jumlahBenar}`);
+
+            console.log(`Hsdadann ${scores[noSoal]}`);
+
+            if (scores[noSoal] === undefined) {
+              throw new Error(`scores[noSoal] is undeifned`);
             }
-
-            let localScore = scores[noSoal] ?? 0;
 
             if (
               noSoal !== undefined &&
-              scores !== undefined &&
               scores.hasOwnProperty(noSoal) &&
-              answerStat === 1
+              questionSection === 4
             ) {
-              localScore += 0.5;
-            } else if (
-              !questionExample &&
-              questionSection !== 2 &&
-              answerStat === 1
-            ) {
-              jumlahBenar++;
-            }
+              if (answerStat == 1) {
+                console.info("add 0.5 to the local one !!!!!");
 
-            for (let i = 24; i <= 37; i++) {
-              if (scores[i] === 1) {
-                jumlahBenar++;
+                scores[noSoal] += 0.5;
               }
+
+              if (scores[noSoal] === 1) {
+                jumlahBenar++;
+                console.log(`you guessed both of the right holy shit!!!`);
+                scores[noSoal] = 0;
+              }
+            } else if (questionSection !== 4 && answerStat == 1) {
+              jumlahBenar++;
             }
           }
         }),

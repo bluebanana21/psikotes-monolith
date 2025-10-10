@@ -7,14 +7,22 @@ export class evalService {
     userId: number,
   ): Promise<number> {
     try {
-      const kostickResultsId = await databaseService.createKostickResults(
-        resultData,
-        userId,
-      );
+      let reviewId;
+      if (resultData.surveyId == 2) {
+        const kostickResultsId = await databaseService.createKostickResults(
+          resultData,
+          userId,
+        );
 
-      const CFITSurveyResultsId = await databaseService.createResults;
+        reviewId = kostickResultsId;
+      } else {
+        const CFITSurveyReviewId =
+          await databaseService.createReview(resultData);
 
-      return kostickResultsId;
+        reviewId = CFITSurveyReviewId;
+      }
+
+      return reviewId;
     } catch (error) {
       throw new Error(`Failed to evaluate results: ${error}`);
     }

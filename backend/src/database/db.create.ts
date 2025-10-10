@@ -79,7 +79,7 @@ create table if not exists reviews(
     id int PRIMARY KEY AUTO_INCREMENT,
     resultId int NOT NULL,
     jumlahBenar int,
-    description ENUM('disarankan', 'dipertimbangkan', 'tidak disarankan'),
+    description varchar(255),
     IQscore int,
     scale int,
     CONSTRAINT FK_reviewResult FOREIGN KEY (resultId) REFERENCES results(id)

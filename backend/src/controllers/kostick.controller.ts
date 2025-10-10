@@ -4,6 +4,7 @@ import { databaseService } from "../services/database.service.ts";
 import { evalService } from "../services/eval.service.ts";
 
 export class kostickController {
+  // !!-- THIS FUNC IS UNUSED NOW --!!
   static async sendKostickForEval(req: any, res: any) {
     try {
       const { rawResultsId, rawUserId } = req.params;

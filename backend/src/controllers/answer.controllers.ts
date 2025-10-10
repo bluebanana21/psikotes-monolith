@@ -37,16 +37,16 @@ export class answerController {
             });
           }
 
-          const kostickId = await evalService.evaluateAnswer(
+          const reviewId = await evalService.evaluateAnswer(
             rawResults,
             answerTest.takerId,
           );
 
           return res.status(201).json({
             success: true,
-            messsage: "sorta works. ig",
+            messsage: "sorta works. ig (check if either kostick or CFIT)",
             data: {
-              kostickId: kostickId,
+              reviewId: reviewId,
             },
           });
         } catch (error) {
