@@ -9,6 +9,16 @@ import { surveyService } from "../services/survey.service.ts";
 // Kolo make api tester kaya postman atau curl gakbisa, Harus make frontend
 
 export class surveyController {
+  // this is broken
+  static async queryAsync(query: string, params: any[]) {
+    return new Promise((resolve, reject) => {
+      db.query(query, params, (err, results) => {
+        if (err) reject(err);
+        else resolve(results);
+      });
+    });
+  }
+
   static async createSurvey(req: any, res: any) {
     try {
       let surveyData: Survey;
@@ -66,7 +76,7 @@ export class surveyController {
       const surveyId = req.params.surveyId;
 
       if (!surveyId) {
-        return res(400).json({
+        return res.status(400).json({
           success: false,
           error: "Required parameters missing",
         });
@@ -157,6 +167,62 @@ export class surveyController {
         .status(500)
         .json({ success: false, error: "Internal server error" });
     }
+  }
+
+  static async getSurveySection(req: any, res: any) {
+    const { sectionId } = req.params;
+    const sectionQuery = `select * from sections where id = ?`;
+    const sectionResults: any = await this.queryAsync(sectionQuery, [
+      sectionId,
+    ]);
+
+    const sectionsWithQuestions = await Promise.all(
+      sectionResults.map(async (section: any) => {
+        const questionQuery = `SELECT * FROM questions where sectionId = ?`;
+        const questionResults: any = await this.queryAsync(questionQuery, [
+          section.id,
+        ]);
+
+        const questionsWithChoices = await Promise.all(
+          questionResults.map(async (question: any) => {
+            let questionData = {
+              id: question.id,
+              question_text: question.questionText,
+              question_type: question.questionType,
+              image: question.imagePath,
+              choices: [] as any[],
+            };
+
+            if (question.questionType === "choice") {
+              const choiceQuery = `select * from questionchoices where questionId = ?`;
+              const choiceResults: any = await this.queryAsync(choiceQuery, [
+                question.id,
+              ]);
+
+              questionData.choices = choiceResults.map((choice: any) => ({
+                id: choice.id,
+                answer_choice: choice.choiceText,
+                status: choice.status,
+                image: choice.imagePath,
+              }));
+            }
+
+            return questionData;
+          }),
+        );
+
+        return {
+          id: section.id,
+          surveyId: section.surveyId,
+          questions: questionsWithChoices,
+        };
+      }),
+    );
+    const response = {
+      sections: sectionsWithQuestions,
+    };
+
+    return res.status(200).json(response);
   }
 
   static async sendReview() {}

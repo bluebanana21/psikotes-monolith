@@ -10,6 +10,12 @@ surveyRouter.post(
   surveyController.createSurvey,
 );
 surveyRouter.get("/get-survey/:surveyId", surveyController.getSurvey);
+
+// this one is broken
+surveyRouter.get(
+  "/get-survey-section/:sectionId",
+  surveyController.getSurveySection,
+);
 surveyRouter.post("/send-survey-review", surveyController.sendReview);
 
 export default surveyRouter;

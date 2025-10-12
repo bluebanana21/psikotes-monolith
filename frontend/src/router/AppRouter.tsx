@@ -9,6 +9,7 @@ import Modul from "@/pages/super-admin/Modul";
 import ProtectedRoute from "./ProtectedRoute";
 import { AlertProvider } from "@/components/alert";
 import GetImage from "@/pages/test/get-image";
+import Survey from "@/pages/test/getSurvey";
 
 function AppRouter() {
   return (
@@ -77,6 +78,12 @@ function AppRouter() {
             path="getImage"
             element={
               <GetImage />
+            }
+          />
+          <Route
+            path="getSurvey"
+            element={
+              <Survey />
             }
           />
         </Routes>
