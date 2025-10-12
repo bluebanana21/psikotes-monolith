@@ -12,7 +12,7 @@ export const connection = createConnection({
   host: host || "127.0.0.1",
   database: db || "psikotes_mono",
   user: db_user || "root",
-  password: db_pass || "" ,
+  password: db_pass || "root",
   // ini root yang di password dikosongin kolo kagakbisa
   // abhi kosong affan root :)
   multipleStatements: true,

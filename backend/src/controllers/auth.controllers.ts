@@ -211,8 +211,10 @@ export class authController {
 
   static async logout(req: any, res: any) {
     try {
-      localStorage.removeItem("token");
-      localStorage.removeItem("role");
+      return res.status(200).json({
+        success: true,
+        message: `successfully logged out`,
+      });
     } catch (error) {
       console.log(`Error in logout controller: ${error}`);
       return res.status(500).json({ error: "Internal Server Error" });

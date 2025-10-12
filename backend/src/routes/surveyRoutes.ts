@@ -6,7 +6,6 @@ const surveyRouter = Router();
 
 surveyRouter.post(
   "/create-survey",
-  multipleImageUpload,
 
   surveyController.createSurvey,
 );
