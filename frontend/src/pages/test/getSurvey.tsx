@@ -29,12 +29,17 @@ function Survey() {
       {survey.sections.map((data) => {
         return (
           <div key={data.id}>{data.questions.map((question: any) => {
+
             return (
-              <div>
-                <img src={`url('${question.image}')`} alt="Image" />
-
-                <h1>{question.question_type}</h1>
-
+              <div key={question.id}>
+                <img src={question.image} alt="Question" />
+                {question.choices.map((choice: any) => {
+                  return (
+                    <div key={choice.id}>
+                      <img src={choice.image} alt={`Choice 1}`} />
+                    </div>
+                  )
+                })}
               </div>
             )
           })}</div>

@@ -74,7 +74,7 @@ export class databaseService {
     noSoal: number,
   ): Promise<number> {
     return new Promise((resolve, reject) => {
-      const query = `insert into questions (noSoal, questionText, questionType, sectionId, imagePath, example) values (?, ?,?,?,?,?)`;
+      const query = `insert into questions (noSoal, questionText, questionType, sectionId, imagePath) values (?, ?,?,?,?)`;
 
       db.query(
         query,
