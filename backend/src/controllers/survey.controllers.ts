@@ -44,6 +44,7 @@ export class surveyController {
         });
       }
 
+      // DELETE THIS
       const fileMap = FileService.processUploadedFiles(req.files);
 
       const updatedSurveyData = FileService.mapImagesToSurveyData(

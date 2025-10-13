@@ -12,7 +12,6 @@ export interface Question {
   question_text: string;
   question_type: "essay" | "choice" | "scale";
   choices?: Choice[];
-  example: boolean;
   image?: string | null;
 }
 

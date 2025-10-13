@@ -6,13 +6,10 @@ import type {
 import db from "../config/database.conf.ts";
 import type {
   Answer,
-  Answer_choice,
   kostickResults,
   results,
   resultsFromDb,
 } from "../interfaces/answer.interface";
-import { AnswerService } from "./answer.service.ts";
-import { MD5 } from "bun";
 
 export class databaseService {
   static async createSurvey(
@@ -84,7 +81,6 @@ export class databaseService {
           questionData.question_type,
           sectionId,
           questionData.image,
-          questionData.example,
         ],
         (err: any, results: any) => {
           if (err) {

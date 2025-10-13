@@ -1,16 +1,15 @@
 import db from "../config/database.conf.ts";
 
 const initializeTables = `
+
 create table if not exists users (
     id int PRIMARY KEY AUTO_INCREMENT,
     name varchar(255),
     email varchar(255) UNIQUE,
     password varchar(255),
-    gender ENUM('Laki-laki','Perempuan'),
     DoB date,
     PoB varchar(255),
     role ENUM('admin', 'super_admin', 'user'),
-    JWT LONGTEXT,
     status ENUM('unverified','verified')
 );
 
@@ -35,7 +34,6 @@ create table if not exists questions(
     questionType ENUM('choice', 'essay', 'scale'),
     sectionId int ,
     imagePath LONGTEXT,
-    example boolean,
     CONSTRAINT FK_questionSection FOREIGN KEY (sectionId) REFERENCES sections(id)    
 );
 
