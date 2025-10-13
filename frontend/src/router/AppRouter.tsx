@@ -9,6 +9,7 @@ import Modul from "@/pages/super-admin/Modul";
 import ProtectedRoute from "./ProtectedRoute";
 import { AlertProvider } from "@/components/alert";
 import { BreadcrumbProvider } from "@/context/breadcrumbContext";
+import Survey from "@/pages/super-admin/Survey";
 
 function AppRouter() {
   return (
@@ -71,6 +72,13 @@ function AppRouter() {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="Survey"
+            element={
+              <ProtectedRoute allowedRoles={["super_admin"]}>
+                <Survey />
+              </ProtectedRoute>
+            }/>
         </Route>
       </Routes>
     </Router>

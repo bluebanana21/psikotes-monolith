@@ -6,7 +6,7 @@
   type AlertType = "success" | "error" | "info" | "warning";
 
   type AlertContextProps = {
-    showAlert: (message: string, type?: AlertType) => void;
+    showAlert: (message: string, type?: AlertType, customTarget?: HTMLElement) => void;
   };
 
   const icons: Record<AlertType, JSX.Element> = {
@@ -90,15 +90,16 @@
   }) => {
     const [alertMessage, setAlertMessage] = useState<string | null>(null);
     const [alertType, setAlertType] = useState<AlertType>("success");
+    const [customPortal, setCustomPortal] = useState<HTMLElement | null>(null)
 
-    const showAlert = (message: string, type: AlertType = "success") => {
+    const showAlert = (message: string, type: AlertType = "success", customTarget?: HTMLElement) => {
       setAlertMessage(message);
       setAlertType(type);
-
+      setCustomPortal(customTarget || null);
       setTimeout(() => setAlertMessage(null), 2000);
     };
 
-    const portalTarget = document.getElementById("alert-portal") || document.body;
+    const portalTarget = customPortal || document.body;
 
     return (
       <AlertContext.Provider value={{ showAlert }}>
@@ -113,7 +114,7 @@
               exit={{ opacity: 0, y: -40 }}
               transition={{ duration: 0.2, ease: "easeOut"}}
               role="alert"
-              className={`fixed top-4 left-1/2 -translate-x-1/2 alert alert-${alertType} z-1000 pointer-events-none shadow-lg`}
+              className={`fixed top-4 left-1/2 -translate-x-1/2 alert alert-${alertType} z-[2147483647] pointer-events-none shadow-lg`}
             >
               {icons[alertType]}
               <span>{alertMessage}</span>            

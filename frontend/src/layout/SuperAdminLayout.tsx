@@ -14,7 +14,7 @@ const SuperAdminLayout = () => {
   
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen relative z-0">
       {/* Sidebar */}
       <Sidebar open={open} setOpen={setOpen} />
 

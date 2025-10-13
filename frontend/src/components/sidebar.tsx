@@ -93,7 +93,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       id: "Reports",
       icons: <TbReportSearch className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
       title: "Survey",
-      path: "",
+      path: "/super-admin/survey",
       roles: ["admin", "super_admin"],
     },
   ];

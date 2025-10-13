@@ -28,9 +28,9 @@ const Modal = () =>{
       })
 
       if (response.ok) {
-        showAlert(`Register berhasil dibuat kepada ${email}`, "success")
+        showAlert(`Register berhasil dibuat kepada ${email}`, "success", modalRef.current!)
       } else {
-        showAlert(`Fail bro ${response.status} ${response.statusText}`, "error")
+        showAlert(`Fail bro ${response.status} ${response.statusText}`, "error", modalRef.current!)
       }
 
     } catch (error) {
@@ -63,7 +63,6 @@ const Modal = () =>{
           id="my_modal_1"
           className="modal modal-bottom sm:modal-middle z-44"
         >
-          <div id="alert-portal" className="absolute top-0 left-0 w-full z-9999"/>
           <input type="checkbox" id="my_modal_1" className="modal-toggle" />
           <div className="modal-box relative">
             
