@@ -6,11 +6,14 @@ import authenticateToken from "../middleware/token.middleware.ts";
 const answerRouter = Router();
 
 answerRouter.post("/send-test/:surveyId", answerController.testSendAnswers);
-answerRouter.post(
-  "/send-answers/:surveyId",
-  authenticateToken,
-  authorizeRole(["user", "super_admin"]),
-  answerController.sendAnswers,
-);
+
+// THIS FUNC IS UNUSED. DONT FORGET TO PUT THE MIDDLEWARE IN THE ROUTE ABOVE ^
+//answerRouter.post(
+//  "/send-answers/:surveyId",
+//  authenticateToken,
+//  authorizeRole(["user", "super_admin"]),
+//  answerController.sendAnswers,
+//);
 
 export default answerRouter;
+

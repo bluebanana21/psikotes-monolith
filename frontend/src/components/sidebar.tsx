@@ -19,6 +19,7 @@ interface SidebarProps {
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
+
 const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
   const { showAlert } = useAlert();
   const navigate = useNavigate();

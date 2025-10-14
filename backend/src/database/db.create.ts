@@ -1,16 +1,15 @@
 import db from "../config/database.conf.ts";
 
 const initializeTables = `
+
 create table if not exists users (
     id int PRIMARY KEY AUTO_INCREMENT,
     name varchar(255),
     email varchar(255) UNIQUE,
     password varchar(255),
-    gender ENUM('Laki-laki','Perempuan'),
     DoB date,
     PoB varchar(255),
     role ENUM('admin', 'super_admin', 'user'),
-    JWT LONGTEXT,
     status ENUM('unverified','verified')
 );
 
@@ -42,7 +41,7 @@ create table if not exists questionchoices(
     id int PRIMARY KEY AUTO_INCREMENT,
     choiceText varchar(255),
     questionId int ,
-    status boolean, 
+    status int, 
     imagePath LONGTEXT,
     CONSTRAINT FK_questionChoiceQuestion FOREIGN KEY (questionId) REFERENCES questions(id)
 );
@@ -77,8 +76,10 @@ create table if not exists results(
 create table if not exists reviews(
     id int PRIMARY KEY AUTO_INCREMENT,
     resultId int NOT NULL,
-    keterangan ENUM('disarankan', 'dipertimbangkan', 'tidak disarankan'),
-    score int,
+    jumlahBenar int,
+    description varchar(255),
+    IQscore int,
+    scale int,
     CONSTRAINT FK_reviewResult FOREIGN KEY (resultId) REFERENCES results(id)
 );
 
@@ -105,29 +106,7 @@ create table if not exists kostickresults (
   K int, 
   F int, 
   W int,
-  CONSTRAINT FK_papiKResultUser FOREIGN KEY  (userId) REFERENCES users(id)
-);
-
-create table if not exists aspect(
-  id int PRIMARY KEY AUTO_INCREMENT,
-  aspect varchar(255)
-);
-
-create table if not exists traits (
-  id int PRIMARY KEY AUTO_INCREMENT,
-  sifat varchar(255),
-  code varchar(1),
-  aspectId int,
-  CONSTRAINT FK_traitsAspect FOREIGN KEY(aspectId) REFERENCES aspect(id)
-);
-
-create table if not exists papiKrules (
-  id int PRIMARY KEY AUTO_INCREMENT,
-  traitId int,
-  threshold int,
-  highValueText varchar(255),
-  lowValueText varchar(255),
-  CONSTRAINT FK_papiKRulesTraits FOREIGN KEY(traitId) REFERENCES traits(id)
+  CONSTRAINT FK_papiKResultUser FOREIGN KEY (userId) REFERENCES users(id)
 );
 `;
 

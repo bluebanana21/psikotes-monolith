@@ -8,6 +8,8 @@ import SuperUser from "@/pages/super-admin/Super-user";
 import Modul from "@/pages/super-admin/Modul";
 import ProtectedRoute from "./ProtectedRoute";
 import { AlertProvider } from "@/components/alert";
+import GetImage from "@/pages/test/get-image";
+import Survey from "@/pages/test/getSurvey";
 import { BreadcrumbProvider } from "@/context/breadcrumbContext";
 import Survey from "@/pages/super-admin/Survey";
 
@@ -20,56 +22,71 @@ function AppRouter() {
         {/* Login */}
         <Route path="/" element={<Login />} />
 
-        {/* Admin */}
-        <Route
-          path="/admin"
-          element={
-            <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
-              <AdminLayout />
-            </ProtectedRoute>
-          }
-        >
+          {/* Admin */}
           <Route
-            path="dashboard"
+            path="/admin"
             element={
               <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
-                <Dashboard />
+                <AdminLayout />
               </ProtectedRoute>
             }
-          />
-        </Route>
+          >
+            <Route
+              path="dashboard"
+              element={
+                <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+                  <Dashboard />
+                </ProtectedRoute>
+              }
+            />
+          </Route>
 
-        {/* Super Admin */}
-        <Route
-          path="/super-admin"
-          element={
-            <ProtectedRoute allowedRoles={["super_admin"]}>
-              <SuperAdminLayout />
-            </ProtectedRoute>
-          }
-        >
+          {/* Super Admin */}
           <Route
-            path="super-dashboard"
+            path="/super-admin"
             element={
               <ProtectedRoute allowedRoles={["super_admin"]}>
-                <SuperDashboard />
+                <SuperAdminLayout />
               </ProtectedRoute>
+            }
+          >
+            <Route
+              path="super-dashboard"
+              element={
+                <ProtectedRoute allowedRoles={["super_admin"]}>
+                  <SuperDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="super-user"
+              element={
+                <ProtectedRoute allowedRoles={["super_admin"]}>
+                  <SuperUser />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="Modul"
+              element={
+                <ProtectedRoute allowedRoles={["super_admin"]}>
+                  <Modul />
+                </ProtectedRoute>
+              }
+            />
+          </Route>
+
+          {/* Route buat testing */}
+          <Route
+            path="getImage"
+            element={
+              <GetImage />
             }
           />
           <Route
-            path="super-user"
+            path="getSurvey/:surveyId"
             element={
-              <ProtectedRoute allowedRoles={["super_admin"]}>
-                <SuperUser />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="Modul"
-            element={
-              <ProtectedRoute allowedRoles={["super_admin"]}>
-                <Modul />
-              </ProtectedRoute>
+              <Survey />
             }
           />
           <Route
