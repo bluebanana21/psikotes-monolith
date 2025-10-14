@@ -10,6 +10,10 @@ interface SurveyType {
 }
 
 // FIX THIS BULLSHIT
+// BULLSHIT IS FIXED
+
+// Ambil id user masih belom itu mah dari frontend aja pas 
+// udah digabungin semuanya, kayanya gampang idk tho
 
 function Survey() {
   const [survey, setSurvey] = useState<SurveyType | null>(null);
@@ -104,7 +108,6 @@ function Survey() {
                   </div>
                 </div>
               )
-
             })
             }</div>
           )
