@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import React, { useState,useEffect } from "react";
+import { nav } from "framer-motion/client";
+import React, { useState,useEffect,useLayoutEffect } from "react";
 
 interface NavbarProps {
   open: boolean;
@@ -10,6 +11,7 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
   const [dark, setDark] = useState(
     localStorage.getItem("theme") === "business"
   );
+  
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", dark? "business" : "corporate");
@@ -27,7 +29,7 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
   }, [])
   
   return (
-    <motion.div className="navbar fixed top-0 right-0 left-0 bg-base-100 text-base-content shadow-sm border-b border-base-200 z-45">
+    <motion.nav className="navbar fixed top-0 right-0 left-0 bg-base-100 text-base-content shadow-sm border-b border-base-200 z-45">
       {/* Start */}
       <div className="navbar-start">
         <img
@@ -108,7 +110,7 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
           </div>
         </button>
       </div>
-    </motion.div>
+    </motion.nav>
   );
 };
 

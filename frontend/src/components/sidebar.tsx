@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useLayoutEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
   IoAlbumsOutline,
@@ -22,6 +22,20 @@ interface SidebarProps {
 const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
   const { showAlert } = useAlert();
   const navigate = useNavigate();
+
+  const [navHeight, setNavHeight] = useState(0);
+  
+    useLayoutEffect(()=>{
+      const navbar = document.querySelector("nav");
+      if (navbar) {
+        const updateHeight = () => setNavHeight(navbar.offsetHeight);
+        updateHeight();
+  
+        const observer = new ResizeObserver(updateHeight);
+        observer.observe(navbar);
+        return () => observer.disconnect();
+      }
+    })
 
   const handleLogout = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -102,9 +116,14 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
     <div className="flex z-40">
       {/* Sidebar */}
       <motion.div
+        initial={false}
         animate={{ width: open ? "16rem" : "5rem" }}
         transition={{ duration: 0.35, ease: "easeInOut" }} // align with dashboard layout
-        className="sticky top-[65px] h-[calc(100%-65px)] left-0 flex flex-col justify-between bg-base-100 text-base-content p-2 shadow-md"
+        className="sticky left-0 flex-shrink-0 p-2 overflow-visible bg-base-100 text-base-content shadow-md"
+        style={{
+          height: `calc(100vh - ${navHeight}px)`,
+          top: `${navHeight}px`
+        }}
       >
         {/* Toggle Button */}
         <button
