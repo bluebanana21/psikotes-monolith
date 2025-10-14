@@ -18,14 +18,13 @@ authRouter.post(
   authenticateToken,
   authorizeRole(["super_admin", "admin"]),
   authController.sendEmail,
-
+);
 
 authRouter.post(
   "/logout",
   authenticateToken,
   authorizeRole(["super_admin", "admin", "user"]),
   authController.logout,
-
 );
 authRouter.put(
   "/change-password",

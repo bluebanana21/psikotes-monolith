@@ -21,13 +21,13 @@ const validatePassword = (password: string) => {
 export class authController {
   static async register(req: any, res: any) {
     try {
-      const { name, email } = req.body;
+      const { name, email, role } = req.body;
 
       // input validation
-      if (!name || !email) {
+      if (!name || !email || !role) {
         return res.status(400).json({
           success: false,
-          message: "Name and Email are required.",
+          message: "Name, Email and Role are required.",
         });
       }
 
@@ -52,14 +52,14 @@ export class authController {
       try {
         await tokenSender.sendEmail(trimmedEmail);
 
-        const insertQuery = `insert into users (name, email, status) values (?, ?, ?)`;
+        const insertQuery = `insert into users (name, email, role,status) values (?, ?, ?, ?)`;
 
         // promise database insert
         const insertResults = await new Promise<ResultSetHeader>(
           (resolve, reject) => {
             db.query<ResultSetHeader>(
               insertQuery,
-              [trimmedName, trimmedEmail, "unverified"],
+              [trimmedName, trimmedEmail, role, "unverified"],
               (err, results) => {
                 if (err) reject(err);
                 else resolve(results);

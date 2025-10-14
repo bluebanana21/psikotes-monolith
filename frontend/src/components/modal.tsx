@@ -11,9 +11,14 @@ const Modal = () => {
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [role, setRole] = useState("");
 
   const openInviteModal = () => InviteRef.current?.showModal();
   const openAddModal = () => AddUserRef.current?.showModal();
+
+  const changeRole = (newRole: string): void => {
+    setRole(newRole)
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,8 +30,10 @@ const Modal = () => {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ name, email }),
+        body: JSON.stringify({ name, email, role }),
       });
+
+      console.log(response)
 
       if (response.ok) {
         showAlert(
@@ -133,27 +140,15 @@ const Modal = () => {
               onChange={(e) => setEmail(e.target.value)}
               className="input input-bordered w-full"
             />
-            <input
-              type="pasword"
-              placeholder="Pasword"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="input input-bordered w-full"
-            />
-            <input
-              type="password"
-              placeholder="Validation Password"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="input input-bordered w-full"
-            />
             <select
-              defaultValue="Pick a color"
+              defaultValue={"admin"}
               className="select appearance-none"
+              onChange={(event) => changeRole(event.target.value)}
+              value={role}
             >
-              <option disabled={true}>Select Role</option>
-              <option>Admin</option>
-              <option>Super Admin</option>
+              <option hidden={true}>Select Role</option>
+              <option value="admin">Admin</option>
+              <option value="super_admin">Super Admin</option>
             </select>
 
             <div className="modal-action">
