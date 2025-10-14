@@ -120,6 +120,7 @@ export class surveyController {
             questionResults.map(async (question: any) => {
               let questionData = {
                 id: question.id,
+                noSoal: question.noSoal,
                 question_text: question.questionText,
                 question_type: question.questionType,
                 image: question.imagePath,

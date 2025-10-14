@@ -13,16 +13,17 @@ interface SurveyType {
 
 function Survey() {
   const [survey, setSurvey] = useState<SurveyType | null>(null);
-  const [fields, setFields] = useState([]);
-  const [formData, setFormData] = useState([])
+  const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    for (let i = 0; i < questions.length; i++) {
-      console.log(questions[i]);
+    const answers = Object.entries(selectedAnswers).map(([questionId, choiceId]) => ({
+      takerId: 1,
+      questionChoiceId: choiceId
+    }))
 
-    }
+    console.log("sending answers: ", answers);
 
     try {
       const response = await fetch("http://localhost:3005/api/send-test/1", {
@@ -34,7 +35,7 @@ function Survey() {
           answerData: {
             takerId: 1,
             surveyId: 1,
-            answers: 1
+            answers: answers
           }
         })
 
@@ -48,8 +49,15 @@ function Survey() {
         console.log("You fucked up!!!")
       }
     } catch (error) {
-      console.error("survey sending error:", error);
+      console.error("survey sending error: ", error);
     }
+  }
+
+  const handleChoiceChange = (questionId: number, choiceId: number) => {
+    setSelectedAnswers(prev => ({
+      ...prev,
+      [questionId]: choiceId
+    }))
   }
 
   useEffect(() => {
@@ -58,10 +66,8 @@ function Survey() {
       .then((data) => {
         setSurvey(data);
 
-      })
+      }).catch(error => console.error(`Error fetching survey: ${error}`))
   }, [])
-
-  var questions: any = [];
 
   if (!survey) return <div>survey not found</div>
 
@@ -73,22 +79,28 @@ function Survey() {
         {survey.sections.map((data) => {
           return (
             <div key={data.id}>{data.questions.map((question: any) => {
-              questions[question.id] = "among"
               return (
                 <div key={question.id}>
+                  <h1>{question.noSoal}</h1>
                   <img src={question.image} alt="Question" />
-                  {question.choices.map((choice: any) => {
-                    return (
-                      <div key={choice.id}>
-                        <input type="radio" id={choice.image} value={choice.id} name={question.image} />
-                        <img src={choice.image} alt={`Choice 1}`} />
-                      </div>
-                    )
-                  })}
+                  <div>
+                    {question.choices.map((choice: any) => {
+                      return (
+                        <div key={choice.id}>
+                          <input type="radio" id={`choice-${choice.id}`} value={choice.id} name={`question-${question.id}`} checked={selectedAnswers[question.id] === choice.id} onChange={() => handleChoiceChange(question.id, choice.id)} />
+                          <label htmlFor={`choice-${choice.id}`}>
+                            <img src={choice.image} alt={`Choice 1}`} />
+
+                          </label>
+                        </div>
+                      )
+                    })}
+                  </div>
                 </div>
               )
 
-            })}</div>
+            })
+            }</div>
           )
         })}
         <input type="submit" />
