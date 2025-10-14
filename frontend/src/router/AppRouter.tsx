@@ -81,7 +81,7 @@ function AppRouter() {
             }
           />
           <Route
-            path="getSurvey"
+            path="getSurvey/:surveyId"
             element={
               <Survey />
             }

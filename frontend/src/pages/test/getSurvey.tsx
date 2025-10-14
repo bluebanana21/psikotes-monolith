@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-
+import { useParams } from 'react-router-dom';
 interface SurveyType {
   id: number;
   title: string;
@@ -14,6 +14,7 @@ interface SurveyType {
 function Survey() {
   const [survey, setSurvey] = useState<SurveyType | null>(null);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
+  const { surveyId: surveyId } = useParams();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,18 +24,21 @@ function Survey() {
       questionChoiceId: choiceId
     }))
 
+
     console.log("sending answers: ", answers);
 
     try {
-      const response = await fetch("http://localhost:3005/api/send-test/1", {
+      const response = await fetch(`http://localhost:3005/api/send-test/${surveyId}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
+
+
         body: JSON.stringify({
           answerData: {
             takerId: 1,
-            surveyId: 1,
+            surveyId: surveyId,
             answers: answers
           }
         })
@@ -61,7 +65,8 @@ function Survey() {
   }
 
   useEffect(() => {
-    fetch('http://localhost:3005/api/get-survey/1')
+
+    fetch(`http://localhost:3005/api/get-survey/${surveyId}`)
       .then((res) => res.json())
       .then((data) => {
         setSurvey(data);
@@ -89,6 +94,7 @@ function Survey() {
                         <div key={choice.id}>
                           <input type="radio" id={`choice-${choice.id}`} value={choice.id} name={`question-${question.id}`} checked={selectedAnswers[question.id] === choice.id} onChange={() => handleChoiceChange(question.id, choice.id)} />
                           <label htmlFor={`choice-${choice.id}`}>
+                            <p>{choice.answer_choice}</p>
                             <img src={choice.image} alt={`Choice 1}`} />
 
                           </label>
