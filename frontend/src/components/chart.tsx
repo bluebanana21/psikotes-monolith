@@ -1,3 +1,5 @@
+// @ts-nocheck
+import React from "react";
 import {
   LineChart,
   Line,
@@ -9,7 +11,6 @@ import {
 } from "recharts";
 
 type ChartProps = {
-  width?: number;
   height?: number;
 };
 
@@ -24,10 +25,12 @@ const data = [
 ];
 
 
-export default function Chart({ width, height }: ChartProps) {
+export default function Chart({ height }: ChartProps) {
+  const chartHeight = height && height > 0 ? Math.floor(height) : 320;
+
   return (
-    <ResponsiveContainer width="100%" height="100%">
-      <LineChart data={data}>
+    <ResponsiveContainer width="100%" height={chartHeight}>
+      <LineChart data={data} margin={{ top: 16, right: 24, bottom: 8, left: 16 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
         <XAxis dataKey="bulan" />
         <YAxis />

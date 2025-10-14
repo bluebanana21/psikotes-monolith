@@ -1,11 +1,18 @@
-import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
-import { IoAlbumsOutline, IoAppsOutline, IoLogoBuffer, IoPeopleOutline } from "react-icons/io5";
+import React, { useState, useLayoutEffect } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
+import {
+  IoAlbumsOutline,
+  IoAppsOutline,
+  IoLogoBuffer,
+  IoPeopleOutline,
+} from "react-icons/io5";
+import { LiaUserCogSolid } from "react-icons/lia";
 import { TbReportSearch } from "react-icons/tb";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { path } from "framer-motion/client";
+import { useAlert } from "@/components/alert";
 
 interface SidebarProps {
   open: boolean;
@@ -14,28 +21,110 @@ interface SidebarProps {
 
 
 const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
+  const { showAlert } = useAlert();
+  const navigate = useNavigate();
+
+  const [navHeight, setNavHeight] = useState(0);
+  
+    useLayoutEffect(()=>{
+      const navbar = document.querySelector("nav");
+      if (navbar) {
+        const updateHeight = () => setNavHeight(navbar.offsetHeight);
+        updateHeight();
+  
+        const observer = new ResizeObserver(updateHeight);
+        observer.observe(navbar);
+        return () => observer.disconnect();
+      }
+    })
+
+  const handleLogout = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    try {
+      const response = await fetch("http://localhost:3005/api/logout", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+      });
+
+      if (response.ok) {
+        await response.json();
+  
+        showAlert("successfully logged out", "success");
+        localStorage.removeItem("token");
+        localStorage.removeItem("role");
+        setTimeout(() => navigate("/"), 2000);
+      } else {
+        showAlert(`unable to logout ${response}`, "error");
+      }
+    } catch (error) {
+      console.error(`logout error: ${error}`);
+      showAlert(`error ${error}`, "error");
+    }
+  };
+
   const [activeItem, setActiveItem] = useState<string>("Home");
 
   const storedRole = localStorage.getItem("role") || "admin";
   const role: "admin" | "super_admin" = storedRole as "admin" | "super_admin";
 
   const sidebarItems = [
-
-    { id: "Home", icons: <IoAppsOutline size={22} />, title: "Home", path: "/super-admin/super-dashboard", roles: ["admin", "super_admin"] },
-    { id: "User", icons: <IoPeopleOutline size={22} />, title: "User", path: "/super-admin/super-user", roles: ["admin", "super_admin"] },
-    { id: "Dashboard", icons: <IoAlbumsOutline size={22} />, title: "Dashboard", path: "" },
-    { id: "Modul", icons: <IoLogoBuffer size={22} />, title: "Modul Soal", path: "/super-admin/modul", roles: ["", "super_admin"] },
-    { id: "Reports", icons: <TbReportSearch size={22} />, title: "Survey", path: "", roles: ["admin", "super_admin"] },
-
+    {
+      id: "Home",
+      icons: <IoAppsOutline className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      title: "Home",
+      path: "/super-admin/super-dashboard",
+      roles: ["admin", "super_admin"],
+    },
+    {
+      id: "User",
+      icons: (
+        <IoPeopleOutline className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
+      ),
+      title: "User",
+      path: "/super-admin/super-user",
+      roles: ["admin", "super_admin"],
+    },
+    {
+      id: "User_controller",
+      icons: (
+        <LiaUserCogSolid className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
+      ),
+      title: "User Controller",
+      path: "/super-admin/super-user",
+      roles: ["super_admin"],
+    },
+    {
+      id: "Modul",
+      icons: <IoLogoBuffer className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      title: "Modul Soal",
+      path: "/super-admin/modul",
+      roles: ["", "super_admin"],
+    },
+    {
+      id: "Reports",
+      icons: <TbReportSearch className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      title: "Survey",
+      path: "/super-admin/survey",
+      roles: ["admin", "super_admin"],
+    },
   ];
 
   return (
     <div className="flex z-40">
       {/* Sidebar */}
       <motion.div
+        initial={false}
         animate={{ width: open ? "16rem" : "5rem" }}
-        transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }} // smooth cubic-bezier
-        className="sticky top-16 h-[calc(100vh-65px)] left-0 flex flex-col justify-between bg-card p-4 shadow-sm"
+        transition={{ duration: 0.35, ease: "easeInOut" }} // align with dashboard layout
+        className="sticky left-0 flex-shrink-0 p-2 overflow-visible bg-base-100 text-base-content shadow-md"
+        style={{
+          height: `calc(100vh - ${navHeight}px)`,
+          top: `${navHeight}px`
+        }}
       >
         {/* Toggle Button */}
         <button
@@ -62,10 +151,11 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
                 <motion.button
                   key={item.id}
                   onClick={() => setActiveItem(item.id)}
-                  className={`w-full flex items-center gap-3 p-3 rounded-md transition-colors ${activeItem === item.id
+                  className={`w-full flex items-center gap-3 p-3 rounded-md transition-colors ${
+                    activeItem === item.id
                       ? "bg-primary text-primary-foreground"
-                      : "hover:bg-gray-200 text-foreground"
-                    }`}
+                      : "hover:bg-hover text-foreground"
+                  }`}
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                 >
@@ -96,14 +186,14 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -182 }}
               transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-              className="py-3 px-4 mt-45 max-w-sm mx-auto bg-white rounded-xl shadow-lg flex flex-col items-center gap-4"
+              className="py-3 px-4 mt-45 max-w-sm mx-auto bg-base-100 text-base-content rounded-xl shadow-lg flex flex-col items-center gap-4"
             >
               <div className="flex gap-6">
                 <div className="bg-neutral text-neutral-content sm:w-12 sm:h-12 w-10 h-10 rounded-full flex flex-col items-center justify-center">
                   <span className="text-xl font-bold">D</span>
                 </div>
                 <div>
-                  <p className="text-black font-semibold text-nowrap">
+                  <p className="text-base-content font-semibold text-nowrap">
                     Erin Lindford
                   </p>
                   <p className="text-slate-500 text-sm text-nowrap">
@@ -111,12 +201,16 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
                   </p>
                 </div>
               </div>
-              <button onClick={logout} className="btn btn-sm btn-wide btn-outline btn-error font-semibold">Logout</button>
+              <button
+                onClick={handleLogout}
+                className="btn btn-sm btn-wide btn-outline btn-error font-semibold"
+              >
+                Logout
+              </button>
             </motion.div>
           )}
         </AnimatePresence>
       </motion.div>
-
       {/* Main Content */}
       <motion.div
         animate={{ marginLeft: open ? 0 : 0 }}

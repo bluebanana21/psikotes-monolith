@@ -10,14 +10,17 @@ import ProtectedRoute from "./ProtectedRoute";
 import { AlertProvider } from "@/components/alert";
 import GetImage from "@/pages/test/get-image";
 import Survey from "@/pages/test/getSurvey";
+import { BreadcrumbProvider } from "@/context/breadcrumbContext";
+import Survey from "@/pages/super-admin/Survey";
 
 function AppRouter() {
   return (
     <AlertProvider>
-      <Router>
-        <Routes>
-          {/* Login */}
-          <Route path="/" element={<Login />} />
+    <BreadcrumbProvider>
+    <Router>
+      <Routes>
+        {/* Login */}
+        <Route path="/" element={<Login />} />
 
           {/* Admin */}
           <Route
@@ -86,8 +89,17 @@ function AppRouter() {
               <Survey />
             }
           />
-        </Routes>
-      </Router>
+          <Route
+            path="Survey"
+            element={
+              <ProtectedRoute allowedRoles={["super_admin"]}>
+                <Survey />
+              </ProtectedRoute>
+            }/>
+        </Route>
+      </Routes>
+    </Router>
+    </BreadcrumbProvider>
     </AlertProvider>
   );
 }
