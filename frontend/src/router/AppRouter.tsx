@@ -12,6 +12,8 @@ import { AlertProvider } from "@/components/alert";
 import GetImage from "@/pages/test/get-image";
 import GetSurvey from "@/pages/test/getSurvey";
 import { BreadcrumbProvider } from "@/context/breadcrumbContext";
+import kostick from "@/pages/test/kostick";
+import Kostick from "@/pages/test/kostick";
 
 function AppRouter() {
   return (
@@ -87,10 +89,12 @@ function AppRouter() {
             {/* Route buat testing */}
             <Route path="getImage" element={<GetImage />} />
             <Route path="getSurvey/:surveyId" element={<GetSurvey />} />
+            <Route path="getKostick" element={<Kostick />} />
+
           </Routes>
         </Router>
       </BreadcrumbProvider>
-    </AlertProvider>
+    </AlertProvider >
   );
 }
 

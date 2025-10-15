@@ -246,7 +246,7 @@ export class databaseService {
         } else if (!results || results.length === 0) {
           reject(new Error("failed to get results"));
         } else {
-          resolve(results);
+          resolve(results[0]);
         }
       });
     });
