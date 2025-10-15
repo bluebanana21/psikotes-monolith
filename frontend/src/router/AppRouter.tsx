@@ -7,6 +7,7 @@ import SuperDashboard from "@/pages/super-admin/Super-dashboard";
 import SuperUser from "@/pages/super-admin/Super-user";
 import Modul from "@/pages/super-admin/Modul";
 import Survey from "@/pages/super-admin/Survey";
+import SurveyDetail from "@/pages/super-admin/survey_detail";
 import ProtectedRoute from "./ProtectedRoute";
 import { AlertProvider } from "@/components/alert";
 import GetImage from "@/pages/test/get-image";
@@ -47,7 +48,7 @@ function AppRouter() {
               element={
                 <ProtectedRoute allowedRoles={["super_admin"]}>
                   <SuperAdminLayout />
-                </ProtectedRoute>
+                </ProtectedRoute> 
               }
             >
               <Route
@@ -82,6 +83,13 @@ function AppRouter() {
                   </ProtectedRoute>
                 }
               />
+              <Route
+                path="survey/:id"
+                element={
+                  <ProtectedRoute allowedRoles={["super_admin"]}>
+                    <SurveyDetail/>
+                  </ProtectedRoute>
+                }/>
             </Route>
 
             {/* Route buat testing */}

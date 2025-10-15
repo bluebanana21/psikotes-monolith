@@ -89,7 +89,7 @@ const Modal = () => {
         <input type="checkbox" id="my_modal_1" className="modal-toggle" />
         <div className="modal-box relative">
           <h3 className="font-bold text-lg">Register user</h3>
-          <form method="dialog" className="space-y-4" onSubmit={handleSubmit}>
+          <form method="dialog" className="space-y-4 p-4" onSubmit={handleSubmit}>
             <input
               type="text"
               placeholder="Name"
@@ -124,8 +124,8 @@ const Modal = () => {
       >
         <input type="checkbox" id="my_modal_1" className="modal-toggle" />
         <div className="modal-box relative">
-          <h3 className="font-bold text-lg">Add user</h3>
-          <form method="dialog" className="space-y-4" onSubmit={handleSubmit}>
+          <h3 className="font-bold text-lg">Add new user</h3>
+          <form method="dialog" className="space-y-4 p-4" onSubmit={handleSubmit}>
             <input
               type="text"
               placeholder="Name"

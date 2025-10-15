@@ -17,7 +17,7 @@ const SuperDashboard = () => {
   return (
     <div className="h-full flex flex-col gap-5 z-30 p-1">
       <h1 className="text-2xl font-bold">Dashboard</h1>
-      <p>Selamat </p>
+
 
       <motion.div
         layout
