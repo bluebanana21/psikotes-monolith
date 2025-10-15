@@ -7,29 +7,46 @@ export class kostickController {
   static async getKostickResults(req: any, res: any) {
     try {
       const { rawKostickId } = req.params;
-      const kostickId = Number(rawKostickId);
 
-      if (!kostickId || isNaN(kostickId)) {
-        return res.status(400).json({
-          success: false,
-          message: `failed to get results`,
-        });
-      }
+      if (!rawKostickId) {
+        try {
+          const kostickResults = await databaseService.getAllKostickResults();
 
-      try {
-        const kostickResults =
-          await databaseService.getKostickResults(kostickId);
+          return res.status(200).json({
+            success: true,
+            message: `successfully got kostick results`,
+            results: kostickResults,
+          });
+        } catch (error) {
+          return res.status(404).json({
+            success: false,
+            message: `no results found: ${error}`,
+          });
+        }
+      } else {
+        try {
+          const kostickId = Number(rawKostickId);
 
-        return res.status(200).json({
-          success: true,
-          message: `successfully got kostick results`,
-          results: kostickResults,
-        });
-      } catch (error) {
-        return res.status(400).json({
-          success: false,
-          message: `bad request ${error}`,
-        });
+          if (isNaN(kostickId)) {
+            return res.status(400).json({
+              success: false,
+              message: `failed to get results`,
+            });
+          }
+          const kostickResults =
+            await databaseService.getKostickResultsById(kostickId);
+
+          return res.status(200).json({
+            success: true,
+            message: `successfully got kostick results`,
+            results: kostickResults,
+          });
+        } catch (error) {
+          return res.status(400).json({
+            success: false,
+            message: `bad request ${error}`,
+          });
+        }
       }
     } catch (error) {
       return res.status(500).json({

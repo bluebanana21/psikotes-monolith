@@ -10,6 +10,7 @@ import type {
   results,
   resultsFromDb,
 } from "../interfaces/answer.interface";
+import type User from "../interfaces/user.interface.ts";
 
 export class databaseService {
   static async createSurvey(
@@ -1383,7 +1384,7 @@ export class databaseService {
     });
   }
 
-  static async getKostickResults(
+  static async getKostickResultsById(
     kostickResultId: number,
   ): Promise<kostickResults> {
     return new Promise((resolve, reject) => {
@@ -1394,6 +1395,54 @@ export class databaseService {
           reject(err);
         } else if (!results || results.length === 0) {
           reject(new Error("failed to get results"));
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
+  static async getAllKostickResults(): Promise<kostickResults> {
+    return new Promise((resolve, reject) => {
+      const query = `select * from kostickresults`;
+
+      db.query(query, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no results found"));
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getAllUsers(): Promise<User> {
+    return new Promise((resolve, reject) => {
+      const query = `select * from users`;
+
+      db.query(query, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no users found"));
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getUserById(userId: number): Promise<User> {
+    return new Promise((resolve, reject) => {
+      const query = `select * from users where id = ?`;
+
+      db.query(query, userId, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no users found"));
         } else {
           resolve(results[0]);
         }

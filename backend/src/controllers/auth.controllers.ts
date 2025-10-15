@@ -4,6 +4,7 @@ import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import jwt from "jsonwebtoken";
 import tokenSender from "../config/tokenSender.ts";
 import { resolve } from "path";
+import { databaseService } from "../services/database.service.ts";
 
 // email validation
 const validateEmail = (email: string) => {
@@ -388,6 +389,34 @@ export class authController {
       return res.status(500).json({
         success: false,
         message: "Internal server error",
+      });
+    }
+  }
+
+  static async getUser(req: any, res: any) {
+    const { userId } = req.params;
+    try {
+      if (userId) {
+        const results = await databaseService.getUserById(userId);
+
+        return res.status(200).json({
+          success: true,
+          message: "got users",
+          data: results,
+        });
+      } else {
+        const results = await databaseService.getAllUsers();
+
+        return res.status(200).json({
+          success: true,
+          message: "got users",
+          data: results,
+        });
+      }
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `error occured: ${error}`,
       });
     }
   }
