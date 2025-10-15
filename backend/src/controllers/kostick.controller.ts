@@ -1,7 +1,4 @@
-import { useId } from "react";
-import type { results, resultsFromDb } from "../interfaces/answer.interface.ts";
 import { databaseService } from "../services/database.service.ts";
-import { evalService } from "../services/eval.service.ts";
 
 export class kostickController {
   static async getKostickResults(req: any, res: any) {
@@ -52,6 +49,32 @@ export class kostickController {
       return res.status(500).json({
         success: false,
         message: `internal server ${error}`,
+      });
+    }
+  }
+
+  static async getByUserId(req: any, res: any) {
+    try {
+      const { userId } = req.params;
+
+      if (isNaN(userId)) {
+        return res.status(400).json({
+          success: false,
+          message: `Bad request`,
+        });
+      }
+
+      const kostickResults = await databaseService.getKostickByUserId(userId);
+
+      return res.status(200).json({
+        success: true,
+        message: "successfully go data",
+        data: kostickResults,
+      });
+    } catch (error) {
+      return res.status(400).json({
+        success: false,
+        message: `bad request ${error}`,
       });
     }
   }

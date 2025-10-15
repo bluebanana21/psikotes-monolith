@@ -53,3 +53,12 @@ export interface kostickResults {
   F: number;
   W: number;
 }
+
+export interface CIFTResults {
+  id: number;
+  resultId: number;
+  jumlahBenar: number;
+  description: string;
+  IQ: number;
+  scale: number;
+}

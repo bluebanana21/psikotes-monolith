@@ -6,6 +6,7 @@ import type {
 import db from "../config/database.conf.ts";
 import type {
   Answer,
+  CIFTResults,
   kostickResults,
   results,
   resultsFromDb,
@@ -245,7 +246,7 @@ export class databaseService {
         } else if (!results || results.length === 0) {
           reject(new Error("failed to get results"));
         } else {
-          resolve(results[0]);
+          resolve(results);
         }
       });
     });
@@ -1445,6 +1446,70 @@ export class databaseService {
           reject(new Error("no users found"));
         } else {
           resolve(results[0]);
+        }
+      });
+    });
+  }
+
+  static async getKostickByUserId(userId: number): Promise<kostickResults> {
+    return new Promise((resolve, reject) => {
+      const query = `select * from kostickresults where userId = ?`;
+
+      db.query(query, userId, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no results belonging to user found"));
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
+  static async getAllCIFTResults(): Promise<CIFTResults> {
+    return new Promise((resolve, reject) => {
+      const query = `select * from reviews`;
+
+      db.query(query, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no results found"));
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getCIFTById(id: number): Promise<CIFTResults> {
+    return new Promise((resolve, reject) => {
+      const query = `select * from reviews where id=?`;
+
+      db.query(query, [id], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no results found"));
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
+  static async getCIFTByUserId(userId: number) {
+    return new Promise((resolve, reject) => {
+      const query = `select cr.* from  results re join reviews cr on re.id = cr.resultId where re.takerId = ?`;
+
+      db.query(query, [userId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no results found"));
+        } else {
+          resolve(results);
         }
       });
     });
