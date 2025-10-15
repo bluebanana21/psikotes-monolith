@@ -1,6 +1,5 @@
 import express, { type Request, type Response } from "express";
 import cors from "cors";
-import path from "path";
 import initializeDatabase from "../database/db.create.ts";
 import insertUsers from "../database/db.user.create.ts";
 import authRouter from "../routes/authRoutes.ts";
@@ -9,13 +8,16 @@ import answerRouter from "../routes/answerRoutes.ts";
 import jwt from "jsonwebtoken";
 import db from "../config/database.conf.ts";
 import kostickRouter from "../routes/kostickRoutes.ts";
+import path from "path";
 
 const app = express();
 const PORT = process.env.PORT || 3005;
-
 app.use(cors());
 app.use(express.json());
+
 app.use(express.urlencoded({ extended: true }));
+
+app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
 
 if (process.env.NODE_ENV === "production") {
   app.use(express.static(path.join(__dirname, "../build")));

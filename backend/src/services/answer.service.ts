@@ -8,9 +8,6 @@ import { databaseService } from "./database.service.ts";
 export class AnswerService {
   static async createCompleteResults(resultData: results): Promise<number> {
     try {
-      const resultsId = await databaseService.createResults(resultData);
-      console.log("checkpoint 1 for r");
-
       const answersData = resultData.answers;
       console.log(answersData);
 
@@ -21,14 +18,17 @@ export class AnswerService {
             console.log("created an essay answer in db");
           } else {
             const questionId =
-              await databaseService.getQuestionByChoiceQuestionId(
+              await databaseService.getQuestionByQuestionChoiceId(
                 answer.questionChoiceId!,
               );
-            await databaseService.createAnswerChoices(answer, questionId);
+            await databaseService.createAnswerChoices(answer, questionId.id);
             console.log("created choice answer in db");
           }
         }),
       );
+
+      const resultsId = await databaseService.createResults(resultData);
+      console.log("checkpoint 1 for r");
 
       return resultsId;
     } catch (error) {

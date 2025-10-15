@@ -8,7 +8,7 @@ const Breadcrums = () => {
     if (!breadcrumbs.length) return null;
 
     return (
-    <div className="breadcrumbs text-sm mb-4">
+    <div className="breadcrumbs text-sm">
         <ul>
             {breadcrumbs.map((item, index) => {
                 const isLast = index === breadcrumbs.length - 1;
@@ -17,7 +17,7 @@ const Breadcrums = () => {
                         {isLast ? (
                             <span className="font-medium">{item.label}</span>
                         ) : (
-                            <Link to={item.path || "#"}>{}item.label</Link>
+                            <Link to={item.path || "#"}>{item.label}</Link>
                         )}
                     </li>
                 )

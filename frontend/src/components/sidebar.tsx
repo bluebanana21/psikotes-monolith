@@ -1,41 +1,130 @@
-import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
-import { IoAlbumsOutline, IoAppsOutline, IoLogoBuffer, IoPeopleOutline } from "react-icons/io5";
-import {LiaUserCogSolid} from "react-icons/lia"
+import React, { useState, useLayoutEffect } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
+import {
+  IoAlbumsOutline,
+  IoAppsOutline,
+  IoLogoBuffer,
+  IoPeopleOutline,
+} from "react-icons/io5";
+import { LiaUserCogSolid } from "react-icons/lia";
 import { TbReportSearch } from "react-icons/tb";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { path } from "framer-motion/client";
+import { useAlert } from "@/components/alert";
 
 interface SidebarProps {
   open: boolean;
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
+
 const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
+  const { showAlert } = useAlert();
+  const navigate = useNavigate();
+
+  const [navHeight, setNavHeight] = useState(0);
+  
+    useLayoutEffect(()=>{
+      const navbar = document.querySelector("nav");
+      if (navbar) {
+        const updateHeight = () => setNavHeight(navbar.offsetHeight);
+        updateHeight();
+  
+        const observer = new ResizeObserver(updateHeight);
+        observer.observe(navbar);
+        return () => observer.disconnect();
+      }
+    })
+
+  const handleLogout = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    try {
+      const response = await fetch("http://localhost:3005/api/logout", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+      });
+
+      if (response.ok) {
+        await response.json();
+  
+        showAlert("successfully logged out", "success");
+        localStorage.removeItem("token");
+        localStorage.removeItem("role");
+        setTimeout(() => navigate("/"), 2000);
+      } else {
+        showAlert(`unable to logout ${response}`, "error");
+      }
+    } catch (error) {
+      console.error(`logout error: ${error}`);
+      showAlert(`error ${error}`, "error");
+    }
+  };
+
   const [activeItem, setActiveItem] = useState<string>("Home");
 
   const storedRole = localStorage.getItem("role") || "admin";
   const role: "admin" | "super_admin" = storedRole as "admin" | "super_admin";
 
   const sidebarItems = [
-
-    { id: "Home", icons: <IoAppsOutline className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />, title: "Home", path: "/super-admin/super-dashboard", roles: ["admin","super_admin"] },
-    { id: "User", icons: <IoPeopleOutline className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />, title: "User", path: "/super-admin/super-user", roles: ["admin","super_admin"] },
-    { id: "User_controller", icons: <LiaUserCogSolid className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />, title: "User Controller", path: "/super-admin/super-user", roles: ["super_admin"] },
-    { id: "Modul", icons: <IoLogoBuffer className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />, title: "Modul Soal", path: "/super-admin/modul", roles: ["","super_admin"]},
-    { id: "Reports", icons: <TbReportSearch className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />, title: "Survey", path: "", roles: ["admin","super_admin"] },
-
+    {
+      id: "Home",
+      icons: <IoAppsOutline className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      title: "Home",
+      path: "/super-admin/super-dashboard",
+      roles: ["admin", "super_admin"],
+    },
+    {
+      id: "User",
+      icons: (
+        <IoPeopleOutline className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
+      ),
+      title: "User",
+      path: "/super-admin/super-user",
+      roles: ["admin", "super_admin"],
+    },
+    {
+      id: "User_controller",
+      icons: (
+        <LiaUserCogSolid className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
+      ),
+      title: "User Controller",
+      path: "/super-admin/super-user",
+      roles: ["super_admin"],
+    },
+    {
+      id: "Modul",
+      icons: <IoLogoBuffer className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      title: "Modul Soal",
+      path: "/super-admin/modul",
+      roles: ["", "super_admin"],
+    },
+    {
+      id: "Reports",
+      icons: <TbReportSearch className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      title: "Survey",
+      path: "/super-admin/survey",
+      roles: ["admin", "super_admin"],
+    },
   ];
 
   return (
     <div className="flex z-40">
       {/* Sidebar */}
       <motion.div
+        initial={false}
         animate={{ width: open ? "16rem" : "5rem" }}
         transition={{ duration: 0.35, ease: "easeInOut" }} // align with dashboard layout
-        className="sticky top-[65px] h-[calc(100%-65px)] left-0 flex flex-col justify-between bg-base-100 text-base-content p-2 shadow-md"
+        className="sticky left-0 flex-shrink-0 p-2 overflow-visible bg-base-100 text-base-content shadow-md"
+        style={{
+          height: `calc(100vh - ${navHeight}px)`,
+          top: `${navHeight}px`
+        }}
       >
         {/* Toggle Button */}
         <button
@@ -112,7 +201,10 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
                   </p>
                 </div>
               </div>
-              <button className="btn btn-sm btn-wide btn-outline btn-error font-semibold">
+              <button
+                onClick={handleLogout}
+                className="btn btn-sm btn-wide btn-outline btn-error font-semibold"
+              >
                 Logout
               </button>
             </motion.div>
@@ -127,7 +219,6 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       >
         {/* Konten utama */}
       </motion.div>
-      
     </div>
   );
 };

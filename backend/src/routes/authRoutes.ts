@@ -14,6 +14,13 @@ authRouter.post(
 authRouter.post("/login", authController.login);
 
 authRouter.post(
+  "/send-email/:userId",
+  authenticateToken,
+  authorizeRole(["super_admin", "admin"]),
+  authController.sendEmail,
+);
+
+authRouter.post(
   "/logout",
   authenticateToken,
   authorizeRole(["super_admin", "admin", "user"]),

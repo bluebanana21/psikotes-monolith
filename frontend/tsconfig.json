@@ -7,6 +7,8 @@
     "moduleDetection": "force",
     "jsx": "react-jsx",
     "allowJs": true,
+    "noImplicitThis": false,
+    "typeRoots" : ["node_modules/@types", "src/types"],
 
     // Bundler mode
     "moduleResolution": "bundler",

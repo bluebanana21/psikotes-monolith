@@ -13,12 +13,18 @@
   name: "corporate";
   --color-primary-slate: #f8fafc;
   --color-hover: "#F0F0F0";
+  --color-my-gradient: linear-gradient(to right bottom, #fde68a, #f59e0b);
 }
 
 @plugin "daisyui/theme" {
   name: "business";
   --color-primary-slate: #1B1B1B;
   --color-hover: "#1D1D1D";
+  --color-my-gradient: linear-gradient(to right, #1e3a8a, #1e1a78, #3730a3);
+}
+
+.bg-my-gradient{
+  background: var(--color-my-gradient);
 }
 
 

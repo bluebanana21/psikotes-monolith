@@ -21,13 +21,13 @@ const validatePassword = (password: string) => {
 export class authController {
   static async register(req: any, res: any) {
     try {
-      const { name, email } = req.body;
+      const { name, email, role } = req.body;
 
       // input validation
-      if (!name || !email) {
+      if (!name || !email || !role) {
         return res.status(400).json({
           success: false,
-          message: "Name and Email are required.",
+          message: "Name, Email and Role are required.",
         });
       }
 
@@ -48,32 +48,32 @@ export class authController {
         });
       }
 
-      const insertQuery = `insert into users (name, email, status) values (?, ?, ?)`;
-
-      // promise database insert
-      const insertResults = await new Promise<ResultSetHeader>(
-        (resolve, reject) => {
-          db.query<ResultSetHeader>(
-            insertQuery,
-            [trimmedName, trimmedEmail, "unverified"],
-            (err, results) => {
-              if (err) reject(err);
-              else resolve(results);
-            },
-          );
-        },
-      );
-
-      if (insertResults.affectedRows === 0) {
-        return res.status(500).json({
-          success: false,
-          message: "Failed to register user",
-        });
-      }
-
       // send email
       try {
         await tokenSender.sendEmail(trimmedEmail);
+
+        const insertQuery = `insert into users (name, email, role,status) values (?, ?, ?, ?)`;
+
+        // promise database insert
+        const insertResults = await new Promise<ResultSetHeader>(
+          (resolve, reject) => {
+            db.query<ResultSetHeader>(
+              insertQuery,
+              [trimmedName, trimmedEmail, role, "unverified"],
+              (err, results) => {
+                if (err) reject(err);
+                else resolve(results);
+              },
+            );
+          },
+        );
+
+        if (insertResults.affectedRows === 0) {
+          return res.status(500).json({
+            success: false,
+            message: "Failed to register user",
+          });
+        }
 
         return res.status(200).json({
           success: true,
@@ -106,6 +106,70 @@ export class authController {
       return res.status(500).json({
         success: false,
         message: "Internal server error",
+      });
+    }
+  }
+
+  static async sendEmail(req: any, res: any) {
+    try {
+      const { userId } = req.params;
+
+      if (!userId) {
+        return res.status(400).json({
+          success: false,
+          message: `bad request, userId is required`,
+        });
+      }
+
+      const query = `select * from users where id = ?`;
+
+      const results = await new Promise<RowDataPacket[]>((resolve, reject) => {
+        db.query<RowDataPacket[]>(query, [userId], (err, results) => {
+          if (err) reject(err);
+          else resolve(results);
+        });
+      });
+
+      // check if user exists in database
+      if (results.length === 0) {
+        return res.status(401).json({
+          success: false,
+          message: "invalid credentials",
+        });
+      }
+
+      const user = results[0] as RowDataPacket & {
+        password: string;
+        email: string;
+        status: string;
+        role: string;
+      };
+
+      // check user verification
+      if (user.status === "verified") {
+        return res.status(403).json({
+          success: false,
+          message: "Account is already verified.",
+        });
+      }
+
+      try {
+        await tokenSender.sendEmail(user.email);
+
+        return res.status(200).json({
+          success: true,
+          message: `successfully sent email`,
+        });
+      } catch (error) {
+        return res.status(500).json({
+          success: false,
+          message: `Failed to send email ${error}`,
+        });
+      }
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `Failed to send email ${error}`,
       });
     }
   }
@@ -211,8 +275,10 @@ export class authController {
 
   static async logout(req: any, res: any) {
     try {
-      localStorage.removeItem("token");
-      localStorage.removeItem("role");
+      return res.status(200).json({
+        success: true,
+        message: `successfully logged out`,
+      });
     } catch (error) {
       console.log(`Error in logout controller: ${error}`);
       return res.status(500).json({ error: "Internal Server Error" });

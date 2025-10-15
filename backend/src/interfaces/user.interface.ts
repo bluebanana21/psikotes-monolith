@@ -5,5 +5,7 @@ export default interface User {
   password: string;
   DoB: string;
   PoB: string;
-  gender: string;
+  role: string;
+  status: string;
 }
+
