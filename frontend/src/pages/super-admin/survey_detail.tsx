@@ -5,6 +5,7 @@ import AdminLayout from "@/layout/AdminLayout";
 import TableData from "@/components/tables";
 import DetailList from "@/components/detail_list";
 import KostickChart from "@/components/kostick_chart";
+import { span } from "framer-motion/client";
 
 const SurveyDetail = () => {
   const { id } = useParams();
@@ -24,6 +25,7 @@ const SurveyDetail = () => {
       gender: "L",
       pendidikan: "SMK",
       tanggalTes: "14 October 20025",
+      nilai_iq: "120"
     };
 
   const items = [
@@ -33,6 +35,7 @@ const SurveyDetail = () => {
     { key: "Gender :", value: <span>{user.gender}</span>},
     { key: "Pendidikan :", value: <span>{user.pendidikan}</span>},
     { key: "Tanggal tes :", value: <span>{user.tanggalTes}</span>},
+    { key: "Nilai IQ :", value: <span>{user.nilai_iq}</span>}
   ]
   
  
@@ -49,7 +52,7 @@ const SurveyDetail = () => {
                 <DetailList title="Detail Peserta" items={items}/>
               </div>
 
-              <div className="card card-border h-full w-auto bg-base-100 overflow-hidden">
+              <div className="card card-border h-full w-full bg-base-100 overflow-hidden">
                 <div className="overflow-x-auto">
                   <KostickChart/>
                 </div>

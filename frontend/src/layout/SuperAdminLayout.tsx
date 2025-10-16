@@ -20,14 +20,16 @@ const SuperAdminLayout = () => {
 
       {/* Konten */}
       <div className={`flex flex-col flex-1 transition-all duration-300 `}>
-
+        
         {/* Navbar */}
         <Navbar open={open} setOpen={setOpen} />
+        
+        <Breadcrums/>
+      
 
+        
         {/* Main */}
-
         <main className="flex flex-col p-6 mt-16 bg-primary-slate text-base-content min-h-max">
-          <Breadcrums/>
           <Outlet />
         </main>
         <Modal/>

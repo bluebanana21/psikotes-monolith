@@ -22,7 +22,7 @@ const DetailList: React.FC<Props> = ({ items, title, className = "", bordered = 
                     {title}
                 </h3>}
 
-                <dl className="divide-y divide-base-200">
+                <dl className="divide-y divide-base-200 space-y-1">
                     {items.map((it, idx) => (
                         <div
                            key={idx}
@@ -33,7 +33,7 @@ const DetailList: React.FC<Props> = ({ items, title, className = "", bordered = 
                                 <span className="w-2 h-2 rounded-sm bg-primary inline-block"/>
                                 <span>{it.key}</span>
                             </dt>
-                            <dd className="text-sm font-medium text-base-content text-right max-w-[60%] break-words">
+                            <dd className="text-sm font-medium text-base-content max-w-[60%] break-words">
                                 {it.value}
                             </dd>
                            </div>
