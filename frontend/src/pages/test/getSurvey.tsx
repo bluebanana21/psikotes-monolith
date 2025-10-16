@@ -61,6 +61,11 @@ function Survey() {
     }
   }
 
+  const showTab = (n: any) => {
+    var x = document.getElementsByClassName("tab");
+    x[n].style.display = "block";
+  }
+
   const handleChoiceChange = (questionId: number, choiceId: number) => {
     setSelectedAnswers(prev => ({
       ...prev,
@@ -81,25 +86,25 @@ function Survey() {
   if (!survey) return <div>survey not found</div>
 
   return (
-    <div>
+    <div className="items-center flex justify-center min-h-screen bg-primary-slate">
       {survey.title}
       {survey.description}
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} className="bg-base-100 border border-base-200 p-4">
         {survey.sections.map((data) => {
           return (
-            <div key={data.id}>{data.questions.map((question: any) => {
+            <div key={data.id} className="" >{data.questions.map((question: any) => {
               return (
-                <div key={question.id}>
+                <div key={question.id} className="card-border bg-blue-100 rounded-md p-4 m-4">
                   <h1>{question.noSoal}</h1>
-                  <img src={question.image} alt="Question" />
-                  <div>
+                  <img src={question.image} className="h-8 md:h-24 lg:h-40 object-cover border-1 rounded-md border-zinc-600" alt="Question" />
+                  <div className="grid grid-flow-row grid-cols-6 gap-1">
                     {question.choices.map((choice: any) => {
                       return (
                         <div key={choice.id}>
                           <input type="radio" id={`choice-${choice.id}`} value={choice.id} name={`question-${question.id}`} checked={selectedAnswers[question.id] === choice.id} onChange={() => handleChoiceChange(question.id, choice.id)} />
                           <label htmlFor={`choice-${choice.id}`}>
                             <p>{choice.answer_choice}</p>
-                            <img src={choice.image} alt={`Choice 1}`} />
+                            <img src={choice.image} className="w-8 md:w-24 lg:w-40 object-cover border-1 rounded-md border-zinc-600 aspect-square" alt={`Choice 1}`} />
 
                           </label>
                         </div>
@@ -112,7 +117,7 @@ function Survey() {
             }</div>
           )
         })}
-        <input type="submit" />
+        <input type="submit" className="btn btn-primary w-full" />
       </form>
     </div>
   )

@@ -1514,4 +1514,20 @@ export class databaseService {
       });
     });
   }
+
+  static async getSectionsBySurveyId(surveyId: number) {
+    return new Promise((resolve, reject) => {
+      const query = `select * from sections where surveyId = ?`;
+
+      db.query(query, [surveyId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no results found"));
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
 }
