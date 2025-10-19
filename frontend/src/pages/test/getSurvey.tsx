@@ -110,12 +110,12 @@ function Survey() {
             Section {currentStep + 1} of {survey.sections.length} test
           </span>
           <span>
-            {Math.round(((currentStep + 1) / survey.sections.length) * 100)}% complete
+            {Math.round(((currentStep) / survey.sections.length) * 100)}% complete
           </span>
         </div>
 
         <div className="w-full bg-gray-200 rounded-full h-2">
-          <div >
+          <div className="bg-blue-600 h-2 rounded-full transition-all duration-300" style={{ width: `${((currentStep) / survey.sections.length) * 100}%` }}>
           </div>
         </div>
       </div>
@@ -153,7 +153,7 @@ function Survey() {
               Next
             </button>
           ) : (
-            <button type="submit" disabled={!isCurrentSectionComplete()}>
+            <button type="submit" className="btn btn-primary disabled:opacity-45 disabled:cursor-not-allowed" disabled={!isCurrentSectionComplete()}>
               Submit survey
             </button>
           )}
