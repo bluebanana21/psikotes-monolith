@@ -81,18 +81,14 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
     },
     {
       id: "User",
-      icons: (
-        <IoPeopleOutline className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
-      ),
+      icons: <IoPeopleOutline className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
       title: "User",
       path: "/super-admin/super-user",
       roles: ["admin", "super_admin"],
     },
     {
       id: "User_controller",
-      icons: (
-        <LiaUserCogSolid className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
-      ),
+      icons: <LiaUserCogSolid className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
       title: "User Controller",
       path: "/super-admin/super-user",
       roles: ["super_admin"],
