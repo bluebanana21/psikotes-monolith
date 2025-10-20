@@ -275,7 +275,8 @@ export class databaseService {
       let IQ = 0,
         jumlahBenar = 0,
         scale = 0,
-        description = "";
+        description = "",
+        testDate = new Date().toJSON().slice(0, 10);
 
       let answerData = rawResults.results;
 
@@ -288,7 +289,7 @@ export class databaseService {
         }
       }
 
-      const query = `insert into reviews (resultId, jumlahBenar, description, IQscore, scale) values (?, ?, ?, ?, ?);`;
+      const query = `insert into reviews (resultId, testDate, jumlahBenar, description, IQscore, scale) values (?, ?, ?, ?, ?, ?);`;
 
       const scores: { [key: number]: number } = {
         1: 0,
@@ -543,7 +544,7 @@ export class databaseService {
 
           db.query(
             query,
-            [rawResults.id, jumlahBenar, description, IQ, scale],
+            [rawResults.id, testDate, jumlahBenar, description, IQ, scale],
             (err: any, results: any) => {
               if (err) {
                 reject(err);
