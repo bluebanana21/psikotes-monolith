@@ -15,6 +15,10 @@ import GetSurvey from "@/pages/test/getSurvey";
 import { BreadcrumbProvider } from "@/context/breadcrumbContext";
 import UserRegister from "@/pages/user/user_register";
 import UserModul from "@/pages/user/user_modul";
+import kostick from "@/pages/test/kostick";
+import Kostick from "@/pages/test/kostick";
+import User from "@/pages/test/getUsers";
+import CIFT from "@/pages/test/getCIFT";
 
 function AppRouter() {
   return (
@@ -99,10 +103,15 @@ function AppRouter() {
             <Route path="getSurvey/:surveyId" element={<GetSurvey />} />
             <Route path="/user_register" element={<UserRegister/>}/>
             <Route path="/user/modul" element={<UserModul/>}/>
+            <Route path="getKostick" element={<Kostick />} />
+            <Route path="getUsers" element={<User />} />
+            <Route path="getCIFT" element={<CIFT />} />
+
+
           </Routes>
         </Router>
       </BreadcrumbProvider>
-    </AlertProvider>
+    </AlertProvider >
   );
 }
 

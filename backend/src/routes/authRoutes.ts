@@ -32,4 +32,6 @@ authRouter.put(
   authController.changePassword,
 );
 
+authRouter.get("/get-users/:userId?", authController.getUser);
+
 export default authRouter;
