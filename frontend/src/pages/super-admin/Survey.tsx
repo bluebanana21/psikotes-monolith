@@ -3,9 +3,11 @@ import TableData from "@/components/tables";
 import { motion } from "framer-motion";
 import { useBreadcrumb } from "@/context/breadcrumbContext";
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { label, path } from "framer-motion/client";
 
 const Survey = () => {
+    const navigate = useNavigate();
     const { setBreadcrumbs } = useBreadcrumb();
 
     useEffect(() => {
@@ -48,9 +50,9 @@ const Survey = () => {
             render: (row) => (
                 <button
                 className="btn btn-sm btn-outline btn-info"
-                onClick={() => console.log("Lihat hasil:", row.id)}
+                onClick={() => navigate(`/super-admin/survey/${row.id}`)}
                 >
-                    Lihat Hassil
+                    Lihat Hasil
                 </button>
             )
         }
