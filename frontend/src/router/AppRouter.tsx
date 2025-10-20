@@ -14,6 +14,7 @@ import GetImage from "@/pages/test/get-image";
 import GetSurvey from "@/pages/test/getSurvey";
 import { BreadcrumbProvider } from "@/context/breadcrumbContext";
 import UserRegister from "@/pages/user/user_register";
+import UserModul from "@/pages/user/user_modul";
 
 function AppRouter() {
   return (
@@ -97,6 +98,7 @@ function AppRouter() {
             <Route path="getImage" element={<GetImage />} />
             <Route path="getSurvey/:surveyId" element={<GetSurvey />} />
             <Route path="/user_register" element={<UserRegister/>}/>
+            <Route path="/user/modul" element={<UserModul/>}/>
           </Routes>
         </Router>
       </BreadcrumbProvider>

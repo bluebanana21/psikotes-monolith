@@ -7,8 +7,9 @@ import { Chart as ChartJS, RadialLinearScale, PointElement, LineElement, Filler,
 ChartJS.register(RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend);
 
 const labels = [
-  "Z", "E", "K", "F", "W", "N", "G", "A", "L", "P", "I", "T",
-  "V", "S", "B", "O", "X", "C", "D", "R", "E", "Z", "K", "W",
+ 'Z', 'E', 'K', 'F', 'W', 'N', 'G', 'A', 'L', 'P', 'I', 'T',
+'V', 'S', 'B', 'O', 'X', 'C', 'D', 'R', 'E', 'Z', 'K', 'W',
+
 ];
 
 const data = {

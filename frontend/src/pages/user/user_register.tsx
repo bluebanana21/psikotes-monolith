@@ -15,7 +15,7 @@ function UserRegister() {
   const navigate = useNavigate();
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-base-200">
+    <div className="flex items-center justify-center min-h-screen bg-primary-slate">
       <div className="card w-1/3 bg-base-100 shadow-xl p-6">
         <h2 className="text-2xl font-bold text-center p-6">Register form</h2>
         <form className="space-y-4">
@@ -64,8 +64,8 @@ function UserRegister() {
             />
             {/*input date emang eror kalo value belum diganti*/}
 
-            <label className="select">
-              <LiaGraduationCapSolid />
+            <label className="select ">
+              <LiaGraduationCapSolid className="w-1/7"/>
               <select defaultValue="Pendidikan">
                 <option disabled={true}>Pendidikan</option>
                 <option>SMA</option>
@@ -81,7 +81,7 @@ function UserRegister() {
           <button
             type="submit"
             className="btn btn-primary w-full"
-            onClick={() => navigate("/")}
+            onClick={() => navigate("/user/modul")}
           >
             Login
           </button>
