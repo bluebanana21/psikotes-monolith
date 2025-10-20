@@ -7,6 +7,11 @@ const surveyRouter = Router();
 surveyRouter.post("/create-survey", surveyController.createSurvey);
 surveyRouter.get("/get-survey/:surveyId", surveyController.getSurvey);
 
+surveyRouter.get(
+  "/get-user-scores/:userId?",
+  surveyController.getUserTestScores,
+);
+
 // gets a section based on the id
 surveyRouter.get(
   "/get-survey-section/:sectionId",

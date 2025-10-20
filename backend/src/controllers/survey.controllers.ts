@@ -236,4 +236,38 @@ export class surveyController {
       });
     }
   }
+
+  static async getUserTestScores(req: any, res: any) {
+    const { userId } = req.params;
+    try {
+      if (!userId) {
+        const response = await databaseService.getAllUserScores();
+
+        return res.status(200).json({
+          success: true,
+          message: `successfully fetched data`,
+          data: response,
+        });
+      } else {
+        if (isNaN(userId)) {
+          return res.status(400).json({
+            success: false,
+            message: `Bad request, user id has to be a number`,
+          });
+        }
+
+        const response = await databaseService.getUserScores(userId);
+        return res.status(200).json({
+          success: true,
+          message: `successfully fetched data`,
+          data: response,
+        });
+      }
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `internal server error: ${error}`,
+      });
+    }
+  }
 }

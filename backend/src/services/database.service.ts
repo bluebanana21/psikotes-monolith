@@ -1515,6 +1515,7 @@ export class databaseService {
     });
   }
 
+  // DELETE THIS
   static async getSectionsBySurveyId(surveyId: number) {
     return new Promise((resolve, reject) => {
       const query = `select * from sections where surveyId = ?`;
@@ -1526,6 +1527,38 @@ export class databaseService {
           reject(new Error("no results found"));
         } else {
           resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getAllUserScores() {
+    return new Promise((resolve, reject) => {
+      const query = `select users.*, kostickresults.*, reviews.* from users join kostickresults on users.id = kostickresults.userId join results on results.id = users.id join reviews on reviews.resultId = results.id `;
+
+      db.query(query, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no results found"));
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getUserScores(userId: number) {
+    return new Promise((resolve, reject) => {
+      const query = `select users.*, kostickresults.*, reviews.* from users join kostickresults on users.id = kostickresults.userId join results on results.id = users.id join reviews on reviews.resultId = results.id where users.id = ?;`;
+
+      db.query(query, [userId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no results found"));
+        } else {
+          resolve(results[0]);
         }
       });
     });
