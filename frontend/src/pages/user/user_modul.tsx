@@ -7,86 +7,51 @@ import {
   LiaTransgenderSolid,
   LiaUser,
 } from "react-icons/lia";
+import StepsProgress from "@/components/stepproggress";
 
 function UserModul() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [currentStep, setCustomStep] = useState(2);
   const { showAlert } = useAlert();
   const navigate = useNavigate();
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-base-200">
-      <div className="card w-1/3 bg-base-100 shadow-xl p-6">
-        <h2 className="text-2xl font-bold text-center p-6">Register form</h2>
-        <form className="space-y-4">
-          <label className="input input-bordered w-full">
-            <LiaUser />
-            <input
-              type="text"
-              placeholder="Username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-            />
-          </label>
-
-          <label className="input validator w-full">
-            <LiaKeySolid />
-            <input
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </label>
-
-          <label className="select w-full">
-            <select defaultValue="Gender">
-              <option disabled={true}>Gender</option>
-              <option>Laki-laki</option>
-              <option>Perempuan</option>
-            </select>
-          </label>
-
-          <p className="validator-hint hidden">
-            Must be more than 8 characters, including
-            <br />
-            At least one number <br />
-            At least one lowercase letter <br />
-            At least one uppercase letter
-          </p>
-
-          <div className="flex gap-4">
-            <input
-              type="date"
-              placeholder="Tanggal lahir"
-              value={username}
-              className="input input-bordered w-1/2"
-            />
-            {/*input date emang eror kalo value belum diganti*/}
-
-            <label className="select ">
-              <LiaGraduationCapSolid className="w-1/7"/>
-              <select defaultValue="Pendidikan">
-                <option disabled={true}>Pendidikan</option>
-                <option>SMA</option>
-                <option>SMK</option>
-                <option>S1</option>
-                <option>S2</option>
-                <option>S3</option>
-                <option>D4</option>
-              </select>
-            </label>
+    <div className="">
+      <div className="flex justify-center items-center p-8 gap-20">
+        <div className="card w-96 bg-base-100 card-lg shadow-sm">
+          <div className="card-body">
+            <h2 className="card-title">Large Card</h2>
+            <p>
+              A card component has a figure, a body part, and inside body there
+              are title and actions parts
+            </p>
           </div>
+          <div className="w-full h-20 rounded-b-l bg-my-gradient">
+            <div className="justify-end card-actions">
+              <button className="btn btn-primary">Buy Now</button>
+            </div>
+          </div>
+        </div>
 
-          <button
-            type="submit"
-            className="btn btn-primary w-full"
-            onClick={() => navigate("/")}
-          >
-            Login
-          </button>
-        </form>
+        <div className="card w-96 bg-base-100 card-lg shadow-sm">
+          <div className="card-body">
+            <h2 className="card-title">Large Card</h2>
+            <p>
+              A card component has a figure, a body part, and inside body there
+              are title and actions parts
+            </p>
+          </div>
+          <div className="w-full h-20 rounded-b-l bg-my-gradient">
+            <div className="justify-end card-actions">
+              <button className="btn btn-primary">Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+        
       </div>
+      <StepsProgress currentStep={currentStep}/>
     </div>
   );
 }

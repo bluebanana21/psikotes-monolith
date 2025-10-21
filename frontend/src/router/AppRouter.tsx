@@ -15,6 +15,7 @@ import GetSurvey from "@/pages/test/getSurvey";
 import { BreadcrumbProvider } from "@/context/breadcrumbContext";
 import UserRegister from "@/pages/user/user_register";
 import UserModul from "@/pages/user/user_modul";
+import UserLayout from "@/layout/UserLayout";
 
 function AppRouter() {
   return (
@@ -24,6 +25,7 @@ function AppRouter() {
           <Routes>
             {/* Login */}
             <Route path="/" element={<Login />} />
+            <Route path="user_register" element={<UserRegister/>}/>
 
             {/* Admin */}
             <Route
@@ -91,14 +93,34 @@ function AppRouter() {
                   <ProtectedRoute allowedRoles={["super_admin"]}>
                     <SurveyDetail/>
                   </ProtectedRoute>
-                }/>
+                }
+              />
+            </Route>
+
+            {/* User */}
+
+            <Route
+              path="user"
+              element={
+                <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <UserLayout/>
+                </ProtectedRoute>
+              }
+            >
+              <Route path="user_modul" 
+              element={
+                <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <UserModul/>
+                </ProtectedRoute>
+              }
+            />
+            
             </Route>
 
             {/* Route buat testing */}
             <Route path="getImage" element={<GetImage />} />
             <Route path="getSurvey/:surveyId" element={<GetSurvey />} />
-            <Route path="/user_register" element={<UserRegister/>}/>
-            <Route path="/user/modul" element={<UserModul/>}/>
+            
           </Routes>
         </Router>
       </BreadcrumbProvider>
