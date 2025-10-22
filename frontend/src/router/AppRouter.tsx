@@ -20,6 +20,8 @@ import kostick from "@/pages/test/kostick";
 import Kostick from "@/pages/test/kostick";
 import User from "@/pages/test/getUsers";
 import CIFT from "@/pages/test/getCIFT";
+import Modul1 from "@/pages/user/modul1";
+import Modul2 from "@/pages/user/modul2";
 
 function AppRouter() {
   return (
@@ -126,6 +128,8 @@ function AppRouter() {
             <Route path="getSurvey/:surveyId" element={<GetSurvey />} />
             <Route path="/user_register" element={<UserRegister/>}/>
             <Route path="/user/modul" element={<UserModul/>}/>
+            <Route path="/modul1" element={<Modul1/>}/>
+            <Route path="/modul2" element={<Modul2/>}/>
             <Route path="getKostick" element={<Kostick />} />
             <Route path="getUsers" element={<User />} />
             <Route path="getCIFT" element={<CIFT />} />
