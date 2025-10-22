@@ -84,7 +84,7 @@ function UserRegister() {
           <button
             type="submit"
             className="btn btn-primary w-full"
-            onClick={() => {navigate("/user/user_modul"), setCurrentStep(currentStep + 1)}}
+            onClick={() => {navigate("/user/modul"), setCurrentStep(currentStep + 1)}}
           >
             Login
           </button>

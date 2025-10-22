@@ -48,7 +48,8 @@ function UserModul() {
             <div className="justify-end card-actions">
               <button 
               className="btn btn-primary"
-              onClick={() => navigate("/modul1")}
+              onClick={() => navigate("/user/modul-deskripsi/1")}
+              disabled={progress.modul1Done}
               >
                 {progress.modul1Done ? "selesai" : "mulai"}
               </button>
@@ -69,7 +70,7 @@ function UserModul() {
               <button 
               className="btn btn-primary"
               onClick={() => {
-                if (progress.modul1Done && !progress.modul2Done) navigate("/modul2");
+                if (progress.modul1Done && !progress.modul2Done) navigate("/user/modul-deskripsi/2");
               }}
                 disabled={!progress.modul1Done || progress.modul2Done}
               >

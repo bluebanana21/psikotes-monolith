@@ -7,7 +7,7 @@ function Modul2 () {
     
     const handleFinish = () => {
         localStorage.setItem("modul2Done", "true");
-        navigate("/user/user_modul")
+        navigate("/user/modul")
     };
 
     return (

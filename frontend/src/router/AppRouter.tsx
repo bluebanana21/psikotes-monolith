@@ -22,6 +22,7 @@ import User from "@/pages/test/getUsers";
 import CIFT from "@/pages/test/getCIFT";
 import Modul1 from "@/pages/user/modul1";
 import Modul2 from "@/pages/user/modul2";
+import ModulDeskripsi from "@/pages/user/modulDeskripsi";
 
 function AppRouter() {
   return (
@@ -113,22 +114,45 @@ function AppRouter() {
                 </ProtectedRoute>
               }
             >
-              <Route path="user_modul" 
+              <Route path="/user/modul" 
               element={
                 <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
                   <UserModul/>
                 </ProtectedRoute>
               }
             />
+
+              <Route path="/user/modul-deskripsi/:id" 
+              element={
+                <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <ModulDeskripsi/>
+                </ProtectedRoute>
+              }
+            />
+
+              <Route path="/user/modul1" 
+              element={
+                <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <Modul1/>
+                </ProtectedRoute>
+              }
+            />
+
+              <Route path="/user/modul2" 
+              element={
+                <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <Modul2/>
+                </ProtectedRoute>
+              }
+            />
+              
             
             </Route>
 
             {/* Route buat testing */}
             <Route path="getImage" element={<GetImage />} />
             <Route path="getSurvey/:surveyId" element={<GetSurvey />} />
-            <Route path="/user_register" element={<UserRegister/>}/>
-            <Route path="/user/modul" element={<UserModul/>}/>
-            <Route path="/modul1" element={<Modul1/>}/>
+            <Route path="/user/register" element={<UserRegister/>}/>
             <Route path="/modul2" element={<Modul2/>}/>
             <Route path="getKostick" element={<Kostick />} />
             <Route path="getUsers" element={<User />} />
