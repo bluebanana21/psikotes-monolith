@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from 'react-router-dom';
+import User from "./getUsers";
 
 interface SurveyType {
   id: number;
@@ -21,30 +22,27 @@ function Survey() {
     e.preventDefault();
 
     const radioAnswers = Object.entries(selectedAnswers).map(([questionId, choiceId]) => ({
-      takerId: 1,
       questionChoiceId: choiceId
     }));
 
     const checkboxAnswers = Object.entries(selectedCheckboxes).flatMap(([questionId, choiceIds]) =>
       choiceIds.map(choiceId => ({
-        takerId: 1,
         questionChoiceId: choiceId
       }))
     );
 
     const combinedAnswers = [...radioAnswers, ...checkboxAnswers];
 
-    console.log("sending answers: ", combinedAnswers);
-
     try {
       const response = await fetch(`http://localhost:3005/api/send-test/${surveyId}`, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+
         },
         body: JSON.stringify({
           answerData: {
-            takerId: 1,
             surveyId: surveyId,
             answers: combinedAnswers
           }

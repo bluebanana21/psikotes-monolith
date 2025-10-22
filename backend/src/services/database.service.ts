@@ -120,12 +120,15 @@ export class databaseService {
     });
   }
 
-  static async createAnswer(answerData: Answer): Promise<number> {
+  static async createAnswer(
+    takerId: number,
+    answerData: Answer,
+  ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query = `insert into answers (takerId, answerText, questionId) values (?, ?, ?)`;
       db.query(
         query,
-        [answerData.takerId, answerData.answerText, answerData.questionId],
+        [takerId, answerData.answerText, answerData.questionId],
         (err: any, results: any) => {
           if (err) {
             reject(err);
@@ -140,19 +143,16 @@ export class databaseService {
   static async createAnswerChoices(
     answerChoiceData: Answer,
     questionChoiceId: number,
+    takerId: number,
   ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query = `insert into answerchoices(takerId, questionChoiceId) values (?, ?)`;
-      if (
-        !answerChoiceData.takerId ||
-        !answerChoiceData.questionChoiceId ||
-        !questionChoiceId
-      ) {
+      if (!takerId || !answerChoiceData.questionChoiceId || !questionChoiceId) {
         throw new Error(`All answer choice fields are required`);
       }
       db.query(
         query,
-        [answerChoiceData.takerId, answerChoiceData.questionChoiceId],
+        [takerId, answerChoiceData.questionChoiceId],
         (err: any, results: any) => {
           if (err) {
             reject(err);
@@ -164,17 +164,16 @@ export class databaseService {
     });
   }
 
-  static async createResults(resultData: results): Promise<number> {
+  static async createResults(
+    takerId: number,
+    resultData: results,
+  ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query = `insert into results (takerId, surveyId, results) values (?, ?, ?)`;
 
       db.query(
         query,
-        [
-          resultData.takerId,
-          resultData.surveyId,
-          JSON.stringify(resultData.answers),
-        ],
+        [takerId, resultData.surveyId, JSON.stringify(resultData.answers)],
         (err: any, result: any) => {
           if (err) {
             reject(err);
