@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from 'react-router-dom';
+
 interface SurveyType {
   id: number;
   title: string;
@@ -9,25 +10,31 @@ interface SurveyType {
   sections: any[];
 }
 
-// Ambil id user masih belom itu mah dari frontend aja pas 
-// udah digabungin semuanya, kayanya gampang idk tho
-
 function Survey() {
   const [survey, setSurvey] = useState<SurveyType | null>(null);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
+  const [selectedCheckboxes, setSelectedCheckboxes] = useState<Record<number, number[]>>({});
   const [currentStep, setCurrentStep] = useState(0);
-  const { surveyId: surveyId } = useParams();
+  const { surveyId } = useParams();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const answers = Object.entries(selectedAnswers).map(([questionId, choiceId]) => ({
+    const radioAnswers = Object.entries(selectedAnswers).map(([questionId, choiceId]) => ({
       takerId: 1,
       questionChoiceId: choiceId
-    }))
+    }));
 
+    const checkboxAnswers = Object.entries(selectedCheckboxes).flatMap(([questionId, choiceIds]) =>
+      choiceIds.map(choiceId => ({
+        takerId: 1,
+        questionChoiceId: choiceId
+      }))
+    );
 
-    console.log("sending answers: ", answers);
+    const combinedAnswers = [...radioAnswers, ...checkboxAnswers];
+
+    console.log("sending answers: ", combinedAnswers);
 
     try {
       const response = await fetch(`http://localhost:3005/api/send-test/${surveyId}`, {
@@ -35,66 +42,96 @@ function Survey() {
         headers: {
           "Content-Type": "application/json"
         },
-
-
         body: JSON.stringify({
           answerData: {
             takerId: 1,
             surveyId: surveyId,
-            answers: answers
+            answers: combinedAnswers
           }
         })
-
       });
 
       if (response.ok) {
         const data = await response.json();
         console.log("survey successfully sent");
-        console.log(data)
+        console.log(data);
       } else {
-        console.log("You fucked up!!!")
+        console.log("You fucked up!!!");
       }
     } catch (error) {
       console.error("survey sending error: ", error);
     }
-  }
+  };
 
   const handleChoiceChange = (questionId: number, choiceId: number) => {
     setSelectedAnswers(prev => ({
       ...prev,
       [questionId]: choiceId
-    }))
-  }
+    }));
+  };
+
+  const handleCheckboxChange = (questionId: number, choiceId: number, isChecked: boolean) => {
+    setSelectedCheckboxes(prev => {
+      const currentSelections = prev[questionId] || [];
+
+      if (isChecked) {
+        if (currentSelections.length >= 2) {
+          return prev;
+        }
+        return {
+          ...prev,
+          [questionId]: [...currentSelections, choiceId]
+        };
+      } else {
+        // Remove the unchecked choice
+        return {
+          ...prev,
+          [questionId]: currentSelections.filter(id => id !== choiceId)
+        };
+      }
+    });
+  };
 
   const handleNext = () => {
     if (survey && currentStep < survey.sections.length - 1) {
-      setCurrentStep(prev => prev + 1)
+      setCurrentStep(prev => prev + 1);
     }
-  }
+  };
 
   const handlePrevious = () => {
     if (currentStep > 0) {
       setCurrentStep(prev => prev - 1);
     }
-  }
+  };
 
   const isCurrentSectionComplete = () => {
     if (!survey) return false;
     const currentSection = survey.sections[currentStep];
-    return currentSection.questions.every((question: any) => selectedAnswers[question.id] !== undefined)
-  }
+
+    // Check if section uses checkboxes (sections 3 and 4)
+    const isCheckboxSection = currentSection.id === 3 || currentSection.id === 4;
+
+    return currentSection.questions.every((question: any) => {
+      if (isCheckboxSection) {
+        // For checkbox sections, require exactly 2 selections
+        return selectedCheckboxes[question.id]?.length === 2;
+      } else {
+        // For radio sections, require 1 selection
+        return selectedAnswers[question.id] !== undefined;
+      }
+    });
+  };
 
   useEffect(() => {
-
     fetch(`http://localhost:3005/api/get-survey/${surveyId}`)
       .then((res) => res.json())
       .then((data) => {
         setSurvey(data);
+      })
+      .catch(error => console.error(`Error fetching survey: ${error}`));
+  }, [surveyId]);
 
-      }).catch(error => console.error(`Error fetching survey: ${error}`))
-  }, [surveyId])
-
-  if (!survey) return <div>survey not found</div>
+  if (!survey) return <div>survey not found</div>;
 
   const currentSection = survey.sections[currentStep];
   const isLastStep = currentStep === survey.sections.length - 1;
@@ -107,7 +144,7 @@ function Survey() {
 
         <div className="flex items-center justify-between mb-2">
           <span>
-            Section {currentStep + 1} of {survey.sections.length} test
+            Section {currentStep + 1} of {survey.sections.length}
           </span>
           <span>
             {Math.round(((currentStep) / survey.sections.length) * 100)}% complete
@@ -115,52 +152,123 @@ function Survey() {
         </div>
 
         <div className="w-full bg-gray-200 rounded-full h-2">
-          <div className="bg-blue-600 h-2 rounded-full transition-all duration-300" style={{ width: `${((currentStep) / survey.sections.length) * 100}%` }}>
-          </div>
+          <div
+            className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+            style={{ width: `${((currentStep) / survey.sections.length) * 100}%` }}
+          />
         </div>
       </div>
 
       <form onSubmit={handleSubmit} className="bg-base-100 border border-base-200 p-6 rounded-lg">
         <div key={currentSection.id}>
-          {currentSection.questions.map((question: any) => (
-            <div key={question.id} className="card-border bg-blue-100 rounded-md border-zinc-600 mb-4">
-              <h3 className="font-medium mb-2">{question.noSoal}</h3>
-              {question.image && (
-                <img src={question.image} className="h-8 md:h-24 lg:h-40 object-cover border-1 rounded-md border-zinc-600 mb-4" alt="question" />
-              )}
+          {currentSection.questions.map((question: any) => {
+            const isCheckboxQuestion = currentSection.id === 3 || currentSection.id === 4;
+            const selectedCount = selectedCheckboxes[question.id]?.length || 0;
 
-              <div className="grid grid-flow-row grid-cols-6 gap-1">
-                {question.choices.map((choice: any) => (
-                  <div key={choice.id}>
-                    <input type="radio" id={`choice-${choice.id}`} checked={selectedAnswers[question.id] === choice.id} onChange={() => handleChoiceChange(question.id, choice.id)} />
-                    <label htmlFor={`choice-${choice.id}`}>
-                      <p>{choice.answer_choice}</p>
-                      {choice.image && (<img src={choice.image} className="w-8 md:w-24 lg:w-40 object-cover border-1 rounded-md border-zinc-600 aspect-square" alt={`Choice ${choice.answe_choice}`} />)}
-                    </label>
-                  </div>
-                ))}
+            return (
+              <div key={question.id} className="card-border bg-blue-100 rounded-md border-zinc-600 mb-4 p-4">
+                <h3 className="font-medium mb-2">{question.noSoal}</h3>
+                {isCheckboxQuestion && (
+                  <p className="text-sm text-gray-600 mb-2">
+                    Select exactly 2 options ({selectedCount}/2 selected)
+                  </p>
+                )}
+                {question.image && (
+                  <img
+                    src={question.image}
+                    className="h-8 md:h-24 lg:h-40 object-cover border-1 rounded-md border-zinc-600 mb-4"
+                    alt="question"
+                  />
+                )}
+
+                <div className="grid grid-flow-row grid-cols-6 gap-1">
+                  {question.choices.map((choice: any) => {
+                    if (isCheckboxQuestion) {
+                      const isChecked = selectedCheckboxes[question.id]?.includes(choice.id) || false;
+                      const isDisabled = !isChecked && selectedCount >= 2;
+
+                      return (
+                        <div key={choice.id}>
+                          <input
+                            type="checkbox"
+                            id={`choice-${choice.id}`}
+                            checked={isChecked}
+                            disabled={isDisabled}
+                            onChange={(e) => handleCheckboxChange(question.id, choice.id, e.target.checked)}
+                          />
+                          <label htmlFor={`choice-${choice.id}`} className={isDisabled ? 'opacity-50' : ''}>
+                            <p>{choice.answer_choice}</p>
+                            {choice.image && (
+                              <img
+                                src={choice.image}
+                                className="w-8 md:w-24 lg:w-40 object-cover border-1 rounded-md border-zinc-600 aspect-square"
+                                alt={`Choice ${choice.answer_choice}`}
+                              />
+                            )}
+                          </label>
+                        </div>
+                      );
+                    } else {
+                      return (
+                        <div key={choice.id}>
+                          <input
+                            type="radio"
+                            id={`choice-${choice.id}`}
+                            name={`question-${question.id}`}
+                            checked={selectedAnswers[question.id] === choice.id}
+                            onChange={() => handleChoiceChange(question.id, choice.id)}
+                          />
+                          <label htmlFor={`choice-${choice.id}`}>
+                            <p>{choice.answer_choice}</p>
+                            {choice.image && (
+                              <img
+                                src={choice.image}
+                                className="w-8 md:w-24 lg:w-40 object-cover border-1 rounded-md border-zinc-600 aspect-square"
+                                alt={`Choice ${choice.answer_choice}`}
+                              />
+                            )}
+                          </label>
+                        </div>
+                      );
+                    }
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className="flex justify-between">
-          <button type="button" className="btn btn-primary disabled:opacity-45 disabled:cursor-not-allowed" onClick={handlePrevious} disabled={currentStep === 0}>
+          <button
+            type="button"
+            className="btn btn-primary disabled:opacity-45 disabled:cursor-not-allowed"
+            onClick={handlePrevious}
+            disabled={currentStep === 0}
+          >
             Previous
           </button>
           {!isLastStep ? (
-            <button type="button" className="btn btn-primary disabled:opacity-45 disabled:cursor-not-allowed" onClick={handleNext} disabled={!isCurrentSectionComplete()}>
+            <button
+              type="button"
+              className="btn btn-primary disabled:opacity-45 disabled:cursor-not-allowed"
+              onClick={handleNext}
+              disabled={!isCurrentSectionComplete()}
+            >
               Next
             </button>
           ) : (
-            <button type="submit" className="btn btn-primary disabled:opacity-45 disabled:cursor-not-allowed" disabled={!isCurrentSectionComplete()}>
+            <button
+              type="submit"
+              className="btn btn-primary disabled:opacity-45 disabled:cursor-not-allowed"
+              disabled={!isCurrentSectionComplete()}
+            >
               Submit survey
             </button>
           )}
         </div>
       </form>
-    </div >
-  )
+    </div>
+  );
 }
 
 export default Survey;

@@ -327,12 +327,11 @@ export class databaseService {
 
             const answerStat = questionChoice.status;
 
-            console.log(`this question is in : ${questionSection}`);
+            console.log("---- Checking new question ----");
+            console.log(`this question is in section : ${questionSection}`);
             console.log(
-              `correct is 1, false is 0 : ${answerStat} for ${noSoal}`,
+              `correct is 1, false is 0 : ${answerStat} for question number ${noSoal}`,
             );
-
-            console.log(`total score right now is ${jumlahBenar}`);
 
             console.log(`Hsdadann ${scores[noSoal]}`);
 
@@ -359,6 +358,8 @@ export class databaseService {
             } else if (questionSection !== 4 && answerStat == 1) {
               jumlahBenar++;
             }
+
+            console.log(`total score right now is ${jumlahBenar}`);
           }
         }),
       )
@@ -391,28 +392,28 @@ export class databaseService {
               IQ = 183;
               break;
             case 49:
-              IQ = 179;
+              IQ = 183;
               break;
             case 48:
-              IQ = 176;
+              IQ = 179;
               break;
             case 47:
-              IQ = 173;
+              IQ = 176;
               break;
             case 46:
-              IQ = 169;
+              IQ = 173;
               break;
             case 45:
-              IQ = 167;
+              IQ = 169;
               break;
             case 44:
-              IQ = 165;
+              IQ = 167;
               break;
             case 43:
-              IQ = 161;
+              IQ = 165;
               break;
             case 42:
-              IQ = 159;
+              IQ = 161;
               break;
             case 41:
               IQ = 157;
@@ -460,7 +461,7 @@ export class databaseService {
               IQ = 116;
               break;
             case 26:
-              IQ = 112;
+              IQ = 113;
               break;
             case 25:
               IQ = 109;
