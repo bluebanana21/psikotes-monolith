@@ -15,10 +15,14 @@ import GetSurvey from "@/pages/test/getSurvey";
 import { BreadcrumbProvider } from "@/context/breadcrumbContext";
 import UserRegister from "@/pages/user/user_register";
 import UserModul from "@/pages/user/user_modul";
+import UserLayout from "@/layout/UserLayout";
 import kostick from "@/pages/test/kostick";
 import Kostick from "@/pages/test/kostick";
 import User from "@/pages/test/getUsers";
 import CIFT from "@/pages/test/getCIFT";
+import Modul1 from "@/pages/user/modul1";
+import Modul2 from "@/pages/user/modul2";
+import ModulDeskripsi from "@/pages/user/modulDeskripsi";
 
 function AppRouter() {
   return (
@@ -28,6 +32,7 @@ function AppRouter() {
           <Routes>
             {/* Login */}
             <Route path="/" element={<Login />} />
+            <Route path="user_register" element={<UserRegister/>}/>
 
             {/* Admin */}
             <Route
@@ -95,14 +100,60 @@ function AppRouter() {
                   <ProtectedRoute allowedRoles={["super_admin"]}>
                     <SurveyDetail/>
                   </ProtectedRoute>
-                }/>
+                }
+              />
+            </Route>
+
+            {/* User */}
+
+            <Route
+              path="user"
+              element={
+                <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <UserLayout/>
+                </ProtectedRoute>
+              }
+            >
+              <Route path="/user/modul" 
+              element={
+                <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <UserModul/>
+                </ProtectedRoute>
+              }
+            />
+
+              <Route path="/user/modul-deskripsi/:id" 
+              element={
+                <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <ModulDeskripsi/>
+                </ProtectedRoute>
+              }
+            />
+
+              <Route path="/user/modul1" 
+              element={
+                <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <Modul1/>
+                </ProtectedRoute>
+              }
+            />
+
+              <Route path="/user/modul2" 
+              element={
+                <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <Modul2/>
+                </ProtectedRoute>
+              }
+            />
+              
+            
             </Route>
 
             {/* Route buat testing */}
             <Route path="getImage" element={<GetImage />} />
             <Route path="getSurvey/:surveyId" element={<GetSurvey />} />
-            <Route path="/user_register" element={<UserRegister/>}/>
-            <Route path="/user/modul" element={<UserModul/>}/>
+            <Route path="/user/register" element={<UserRegister/>}/>
+            <Route path="/modul2" element={<Modul2/>}/>
             <Route path="getKostick" element={<Kostick />} />
             <Route path="getUsers" element={<User />} />
             <Route path="getCIFT" element={<CIFT />} />

@@ -114,7 +114,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       {/* Sidebar */}
       <motion.div
         initial={false}
-        animate={{ width: open ? "16rem" : "5rem" }}
+        animate={{ width: open ? "16rem" : "4rem" }}
         transition={{ duration: 0.35, ease: "easeInOut" }}  
         className="sticky left-0 flex flex-col justify-between p-2 overflow-visible bg-base-100 text-base-content shadow-md"
         style={{

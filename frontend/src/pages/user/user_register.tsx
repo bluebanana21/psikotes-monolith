@@ -7,15 +7,17 @@ import {
   LiaTransgenderSolid,
   LiaUser,
 } from "react-icons/lia";
+import StepsProgress from "@/components/stepproggress";
 
 function UserRegister() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [currentStep, setCurrentStep] = useState(1);
   const { showAlert } = useAlert();
   const navigate = useNavigate();
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-primary-slate">
+    <div className="flex flex-col items-center justify-center min-h-screen bg-primary-slate">
       <div className="card w-1/3 bg-base-100 shadow-xl p-6">
         <h2 className="text-2xl font-bold text-center p-6">Register form</h2>
         <form className="space-y-4">
@@ -38,6 +40,13 @@ function UserRegister() {
               onChange={(e) => setPassword(e.target.value)}
             />
           </label>
+          <p className="validator-hint hidden">
+            Must be more than 8 characters, including
+            <br />
+            At least one number <br />
+            At least one lowercase letter <br />
+            At least one uppercase letter
+          </p>
 
           <label className="select w-full">
             <select defaultValue="Gender">
@@ -47,13 +56,7 @@ function UserRegister() {
             </select>
           </label>
 
-          <p className="validator-hint hidden">
-            Must be more than 8 characters, including
-            <br />
-            At least one number <br />
-            At least one lowercase letter <br />
-            At least one uppercase letter
-          </p>
+          
 
           <div className="flex gap-4">
             <input
@@ -81,12 +84,17 @@ function UserRegister() {
           <button
             type="submit"
             className="btn btn-primary w-full"
-            onClick={() => navigate("/user/modul")}
+            onClick={() => {navigate("/user/modul"), setCurrentStep(currentStep + 1)}}
           >
             Login
           </button>
         </form>
       </div>
+
+      <div className="">
+        <StepsProgress currentStep={currentStep}/>
+      </div>
+      
     </div>
   );
 }
