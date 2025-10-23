@@ -35,6 +35,10 @@ function UserModul() {
 
   return (
     <div className="">
+
+      <div className="card bg-base-100 w-full h-25 shadow-sm rounded-xl items-start p-2 ">
+
+      </div>
       <div className="flex justify-center items-center p-8 gap-20">
         <div className="card w-1/4 bg-base-100 card-lg shadow-sm">
           <div className="card-body">
