@@ -1,32 +1,74 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import { useAlert } from "@/components/alert";
 import {
   LiaGraduationCapSolid,
   LiaKeySolid,
-  LiaTransgenderSolid,
   LiaUser,
 } from "react-icons/lia";
 import StepsProgress from "@/components/stepproggress";
 
 function UserRegister() {
-  const [username, setUsername] = useState("");
+  const [name, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [gender, setGender] = useState("");
+  const [DoB, setDoB] = useState("");
+  const [pendidikan, setPendidikan] = useState("");
   const [currentStep, setCurrentStep] = useState(1);
+  const { token, email } = useParams()
   const { showAlert } = useAlert();
   const navigate = useNavigate();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const response = await fetch(`http://localhost:3005/api/user-register`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ name, password, gender, DoB, pendidikan, email })
+      });
+
+      if (response.ok) {
+        console.log("user registration finished")
+        navigate("/user/modul");
+        setCurrentStep(currentStep + 1)
+      } else {
+        console.log("user failed to register");
+        showAlert("Failed to finish registraion", "error")
+      }
+
+      console.log(response)
+      console.log(`name is ${name}`)
+      console.log(`password is ${password}`)
+      console.log(`gender is ${gender}`)
+      console.log(`DoB is ${DoB}`)
+      console.log(`pendidikan is ${pendidikan}`)
+      console.log(`email is ${email}`)
+    }
+    catch (error) {
+      console.error("Login error:", error);
+      showAlert("Something went wrong. Please try again.", "error");
+    }
+
+  }
+
+  useEffect(() => {
+    fetch(`http://localhost:3005/verify/${token}/${email}`)
+  })
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-primary-slate">
       <div className="card w-1/3 bg-base-100 shadow-xl p-6">
         <h2 className="text-2xl font-bold text-center p-6">Register form</h2>
-        <form className="space-y-4">
+        <form className="space-y-4" onSubmit={handleSubmit}>
           <label className="input input-bordered w-full">
             <LiaUser />
             <input
               type="text"
               placeholder="Username"
-              value={username}
+              value={name}
               onChange={(e) => setUsername(e.target.value)}
             />
           </label>
@@ -49,34 +91,33 @@ function UserRegister() {
           </p>
 
           <label className="select w-full">
-            <select defaultValue="Gender">
-              <option disabled={true}>Gender</option>
-              <option>Laki-laki</option>
-              <option>Perempuan</option>
+            <select defaultValue="Laki-laki" value={gender} onChange={(e) => setGender(e.target.value)}>
+              <option hidden={true}>Gender</option>
+              <option value="Laki-laki">Laki-laki</option>
+              <option value="Perempuan">Perempuan</option>
             </select>
           </label>
-
-          
 
           <div className="flex gap-4">
             <input
               type="date"
               placeholder="Tanggal lahir"
-              value={username}
+              value={DoB}
               className="input input-bordered w-1/2"
+              onChange={(e) => setDoB(e.target.value)}
             />
             {/*input date emang eror kalo value belum diganti*/}
 
             <label className="select ">
-              <LiaGraduationCapSolid className="w-1/7"/>
-              <select defaultValue="Pendidikan">
-                <option disabled={true}>Pendidikan</option>
-                <option>SMA</option>
-                <option>SMK</option>
-                <option>S1</option>
-                <option>S2</option>
-                <option>S3</option>
-                <option>D4</option>
+              <LiaGraduationCapSolid className="w-1/7" />
+              <select defaultValue={"SMA"} value={pendidikan} onChange={(e) => setPendidikan(e.target.value)} >
+                <option hidden={true}>Pendidikan</option>
+                <option value="SMA">SMA</option>
+                <option value="SMK">SMK</option>
+                <option value="S1">S1</option>
+                <option value="S2">S2</option>
+                <option value="S3">S3</option>
+                <option value="D4">D4</option>
               </select>
             </label>
           </div>
@@ -84,7 +125,6 @@ function UserRegister() {
           <button
             type="submit"
             className="btn btn-primary w-full"
-            onClick={() => {navigate("/user/modul"), setCurrentStep(currentStep + 1)}}
           >
             Login
           </button>
@@ -92,9 +132,9 @@ function UserRegister() {
       </div>
 
       <div className="">
-        <StepsProgress currentStep={currentStep}/>
+        <StepsProgress currentStep={currentStep} />
       </div>
-      
+
     </div>
   );
 }

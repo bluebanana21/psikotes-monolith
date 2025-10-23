@@ -1564,4 +1564,29 @@ export class databaseService {
       });
     });
   }
+
+  static async userRegister(
+    name: string,
+    password: string,
+    gender: string,
+    DoB: any,
+    pendidikan: string,
+    email: string,
+  ) {
+    return new Promise((resolve, reject) => {
+      const query = `update users set name = ?, password = ?, jenisKelamin = ?, DoB= ?, education=? where email = ?`;
+
+      db.query(
+        query,
+        [name, password, gender, DoB, pendidikan, email],
+        (err: any, results: any) => {
+          if (err) {
+            reject(err);
+          } else {
+            resolve(results);
+          }
+        },
+      );
+    });
+  }
 }

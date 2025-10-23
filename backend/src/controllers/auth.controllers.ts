@@ -421,4 +421,40 @@ export class authController {
       });
     }
   }
+
+  static async userRegister(req: any, res: any) {
+    try {
+      const { name, password, gender, DoB, pendidikan, email } = req.body;
+
+      if (!name || !password || !gender || !DoB || !pendidikan || !email) {
+        return res.status(400).json({
+          success: false,
+          message: `All fields are required`,
+        });
+      }
+
+      const saltRounds = 10;
+      const hashedPassword = await bcrypt.hash(password, saltRounds);
+
+      const response = await databaseService.userRegister(
+        name,
+        hashedPassword,
+        gender,
+        DoB,
+        pendidikan,
+        email,
+      );
+
+      return res.status(200).json({
+        success: true,
+        message: `user successfully update`,
+        data: response,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `error: ${error}`,
+      });
+    }
+  }
 }

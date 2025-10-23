@@ -148,6 +148,8 @@ const Modal = () => {
               value={role}
             >
               <option hidden={true}>Select Role</option>
+              <option value="user">User</option>
+
               <option value="admin">Admin</option>
               <option value="super_admin">Super Admin</option>
             </select>

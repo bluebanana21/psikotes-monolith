@@ -33,7 +33,7 @@ export class tokenSender {
         <h2>Email Verification</h2>
         <h3>Hello! Please click the link below to verify your email address:</h3>
         <button type="button" style="padding: 5px; background-color: #0082ce; border:none; color: white; border-radius: 4px;">
-        <a href="http://localhost:3005/verify/${token}/${email}" style="text-decoration: none; color: white;">
+        <a href="http://localhost:5173/user/register/${token}/${email}" style="text-decoration: none; color: white;">
           <h3>Verify E-mail</h3>
           </a>
         </button>
