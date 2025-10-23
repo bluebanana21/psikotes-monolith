@@ -12,6 +12,7 @@ const Modal = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
+  const [position, setPosition] = useState("");
 
   const openInviteModal = () => InviteRef.current?.showModal();
   const openAddModal = () => AddUserRef.current?.showModal();
@@ -30,7 +31,7 @@ const Modal = () => {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ name, email, role }),
+        body: JSON.stringify({ name, email, role, position }),
       });
 
       console.log(response)
@@ -150,6 +151,18 @@ const Modal = () => {
               <option value="admin">Admin</option>
               <option value="super_admin">Super Admin</option>
             </select>
+            <select
+              defaultValue={"HR"}
+              className="select appearance-none"
+              onChange={(event) => setPosition(event.target.value)}
+              value={position}
+            >
+              <option hidden={true}>Select Position</option>
+              <option value="HR">HR</option>
+              <option value="IT">IT</option>
+              <option value="Finance">Finance</option>
+            </select>
+
 
             <div className="modal-action">
               <button className="btn-primary" type="submit">
