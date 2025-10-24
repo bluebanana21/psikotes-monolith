@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from 'react-router-dom';
 import User from "./getUsers";
 
@@ -16,12 +16,24 @@ function Survey() {
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
   const [selectedCheckboxes, setSelectedCheckboxes] = useState<Record<number, number[]>>({});
   const [currentStep, setCurrentStep] = useState(0);
-  const [time, setTime] = useState(600);
+  const [time, setTime] = useState(100);
   const { surveyId } = useParams();
+  const submitButton = useRef<HTMLButtonElement>(null)
+  const hasSubmitted = useRef(false)
   const navigate = useNavigate()
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (e?: React.FormEvent) => {
+    if (e) {
+
+      e.preventDefault();
+    }
+
+    if (hasSubmitted.current) {
+      return;
+    }
+    hasSubmitted.current = true;
+
+    console.log("Submitting form")
 
     const radioAnswers = Object.entries(selectedAnswers).map(([questionId, choiceId]) => ({
       questionChoiceId: choiceId
@@ -124,7 +136,10 @@ function Survey() {
     });
   };
 
+  let element: HTMLElement = document.getElementsByName('submit-btn')[0] as HTMLElement;
+
   useEffect(() => {
+
     fetch(`http://localhost:3005/api/get-survey/${surveyId}`)
       .then((res) => res.json())
       .then((data) => {
@@ -132,14 +147,33 @@ function Survey() {
       })
       .catch(error => console.error(`Error fetching survey: ${error}`));
 
+    {/* INI Kode buat Timer survey CIFT 50 menit, Kostick 30 menit, ngitngnya pake detij*/ }
+    if (Number(surveyId) == 1) {
+      setTime(3000)
+    } else {
+      setTime(1800)
+    }
+
     let timer = setInterval(() => {
       setTime((time) => {
         if (time === 0) {
+          clearInterval(timer);
           return 0;
         } else return time - 1
       })
     }, 1000)
+
+    return () => clearInterval(timer)
+
   }, [surveyId]);
+
+  useEffect(() => {
+    if (time === 0 && !hasSubmitted.current) {
+      console.log("Auto submit form");
+      handleSubmit();
+    }
+  }, [time])
+
 
   if (!survey) return <div>survey not found</div>;
 
@@ -151,6 +185,10 @@ function Survey() {
       <div>
         <h1>{survey.title}</h1>
         <p>{survey.description}</p>
+
+        {/* INI TAMPILAN BUAT TIMER */}
+        <h1>Time left: {`${Math.floor(time / 60)}`.padStart(2, '0')}:
+          {`${time % 60}`.padStart(2, '0')}</h1>
 
         <div className="flex items-center justify-between mb-2">
           <span>
@@ -268,6 +306,8 @@ function Survey() {
             </button>
           ) : (
             <button
+              name="submit-btn"
+              ref={submitButton}
               type="submit"
               className="btn btn-primary disabled:opacity-45 disabled:cursor-not-allowed"
               disabled={!isCurrentSectionComplete()}

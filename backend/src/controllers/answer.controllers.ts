@@ -3,7 +3,6 @@ import type { results } from "../interfaces/answer.interface.ts";
 import { AnswerService } from "../services/answer.service.ts";
 import { databaseService } from "../services/database.service.ts";
 import { evalService } from "../services/eval.service.ts";
-import jwt from "jsonwebtoken";
 
 export class answerController {
   static async testSendAnswers(req: any, res: any) {
@@ -48,10 +47,7 @@ export class answerController {
             });
           }
 
-          const reviewId = await evalService.evaluateAnswer(
-            rawResults,
-            answerTest.takerId,
-          );
+          const reviewId = await evalService.evaluateAnswer(rawResults, userId);
 
           return res.status(201).json({
             success: true,
