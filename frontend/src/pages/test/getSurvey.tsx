@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import User from "./getUsers";
 
 interface SurveyType {
@@ -16,7 +16,9 @@ function Survey() {
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
   const [selectedCheckboxes, setSelectedCheckboxes] = useState<Record<number, number[]>>({});
   const [currentStep, setCurrentStep] = useState(0);
+  const [time, setTime] = useState(600);
   const { surveyId } = useParams();
+  const navigate = useNavigate()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,6 +55,8 @@ function Survey() {
         const data = await response.json();
         console.log("survey successfully sent");
         console.log(data);
+        localStorage.setItem(`modul${surveyId}Done`, "true");
+        navigate("/user/modul")
       } else {
         console.log("You fucked up!!!");
       }
@@ -127,6 +131,14 @@ function Survey() {
         setSurvey(data);
       })
       .catch(error => console.error(`Error fetching survey: ${error}`));
+
+    let timer = setInterval(() => {
+      setTime((time) => {
+        if (time === 0) {
+          return 0;
+        } else return time - 1
+      })
+    }, 1000)
   }, [surveyId]);
 
   if (!survey) return <div>survey not found</div>;
