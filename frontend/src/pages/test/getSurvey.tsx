@@ -127,10 +127,10 @@ function Survey() {
 
     return currentSection.questions.every((question: any) => {
       if (isCheckboxSection) {
-        // For checkbox sections, require exactly 2 selections
+        // For checkbox sections, select only 2 chocices
         return selectedCheckboxes[question.id]?.length === 2;
       } else {
-        // For radio sections, require 1 selection
+        // For radio sections, require 1 choice
         return selectedAnswers[question.id] !== undefined;
       }
     });
@@ -147,7 +147,7 @@ function Survey() {
       })
       .catch(error => console.error(`Error fetching survey: ${error}`));
 
-    {/* INI Kode buat Timer survey CIFT 50 menit, Kostick 30 menit, ngitngnya pake detij*/ }
+    {/* Ini Kode buat Timer survey CIFT 50 menit, Kostick 30 menit, ngitngnya pake detij*/ }
     if (Number(surveyId) == 1) {
       setTime(3000)
     } else {
@@ -186,7 +186,7 @@ function Survey() {
         <h1>{survey.title}</h1>
         <p>{survey.description}</p>
 
-        {/* INI TAMPILAN BUAT TIMER */}
+        {/* Ini kode buat tampilan timer*/}
         <h1>Time left: {`${Math.floor(time / 60)}`.padStart(2, '0')}:
           {`${time % 60}`.padStart(2, '0')}</h1>
 
