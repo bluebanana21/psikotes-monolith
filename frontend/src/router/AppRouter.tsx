@@ -153,6 +153,7 @@ function AppRouter() {
             <Route path="getImage" element={<GetImage />} />
             <Route path="getSurvey/:surveyId" element={<GetSurvey />} />
             <Route path="/user/register" element={<UserRegister/>}/>
+            <Route path="/user/test" element={<UserModul/>}/>
             <Route path="/modul2" element={<Modul2/>}/>
             <Route path="getKostick" element={<Kostick />} />
             <Route path="getUsers" element={<User />} />

@@ -1,13 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAlert } from "@/components/alert";
-import {
-  LiaGraduationCapSolid,
-  LiaKeySolid,
-  LiaTransgenderSolid,
-  LiaUser,
-} from "react-icons/lia";
 import StepsProgress from "@/components/stepproggress";
+import { LiaUser } from "react-icons/lia";
 
 function UserModul() {
   const [username, setUsername] = useState("");
@@ -18,105 +13,112 @@ function UserModul() {
 
   const [progress, setProgress] = useState({
     modul1Done: localStorage.getItem("modul1Done") === "true",
-    modul2Done: localStorage.getItem("modul2Done") === "true"
+    modul2Done: localStorage.getItem("modul2Done") === "true",
   });
 
   useEffect(() => {
     const handleStorageChange = () => {
       setProgress({
         modul1Done: localStorage.getItem("modul1Done") === "true",
-        modul2Done: localStorage.getItem("modul2Done") === "true"
+        modul2Done: localStorage.getItem("modul2Done") === "true",
       });
     };
 
     window.addEventListener("storage", handleStorageChange);
     return () => window.removeEventListener("storage", handleStorageChange);
-  }, [])
+  }, []);
 
   return (
-    <div className="">
-
-      <div className="card bg-base-100 w-full h-25 shadow-sm rounded-xl items-start p-2 ">
-
+    <div className="flex flex-col items-center px-6 md:px-20 py-10 space-y-10">
+      {/* UPPER */}
+      <div className="card flex items-start bg-card-gradient w-full max-w-4xl shadow-sm rounded-xl p-6 gap-4 ">
+        <div className="p-3 bg-primary/10 rounded-full">
+          <LiaUser size={32} />
+        </div>
+        <div>
+          <h2 className="text-xl font-semibold">Selamat Datang, {username}!</h2>
+          <p>
+            Silahkan pilih modul psikotes yang tersedia di bawah untuk memulai.
+          </p>
+        </div>
       </div>
-      <div className="flex justify-center items-center p-8 gap-20">
-        <div className="card w-1/4 bg-base-100 card-lg shadow-sm">
+
+      {/* MIDDLE */}
+      <div className="flex flex-wrap w-full max-w-5xl justify-center items-stretch gap-10">
+
+        <div className="card w-full sm:w-80 bg-base-100 rounded-xl shadow-sm">
           <div className="card-body">
-            <h2 className="card-title">Modul 1</h2>
-            <p>
-              A card component has a figure, a body part, and inside body there
-              are title and actions parts
-            </p>
+            <h2 className="card-title text-lg font-semibold">Modul 1</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
           </div>
-          <div className="w-full h-20 rounded-b-l bg-my-gradient">
-            <div className="justify-end card-actions">
-              <button 
-              className="btn btn-primary"
+          <div className="w-full rounded-b-xl bg-base-100 flex items-center justify-end px-4 py-4">
+            <button
+              className="btn btn-outline btn-accent"
               onClick={() => navigate("/user/modul-deskripsi/1")}
               disabled={progress.modul1Done}
-              >
-                {progress.modul1Done ? "selesai" : "mulai"}
-              </button>
-            </div>
+            >
+              {progress.modul1Done ? "selesai" : "Lihat Detail"}
+            </button>
           </div>
         </div>
-
-        <div className="card w-1/4 bg-base-100 card-lg shadow-sm">
+        
+        <div className="card w-full sm:w-80 bg-base-100 rounded-xl shadow-sm">
           <div className="card-body">
-            <h2 className="card-title">Modul 2</h2>
-            <p>
-              A card component has a figure, a body part, and inside body there
-              are title and actions parts
-            </p>
+            <h2 className="card-title text-lg font-semibold">Modul 2</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
           </div>
-          <div className="w-full h-20 rounded-b-l bg-my-gradient">
-            <div className="justify-end card-actions">
-              <button 
-              className="btn btn-primary"
-              onClick={() => {
-                if (progress.modul1Done && !progress.modul2Done) navigate("/user/modul-deskripsi/2");
-              }}
+          <div className="w-full rounded-b-xl bg-base-100 flex items-center justify-end px-4 py-4">
+            
+              <button
+                className="btn btn-outline btn-accent"
+                onClick={() => {
+                  if (progress.modul1Done && !progress.modul2Done)
+                    navigate("/user/modul-deskripsi/2");
+                }}
                 disabled={!progress.modul1Done || progress.modul2Done}
               >
-                {!progress.modul1Done 
-                ? "Locked" 
-                : progress.modul2Done
-                ? "selesai"
-                : "Mulai"}
+                {!progress.modul1Done
+                  ? "Locked"
+                  : progress.modul2Done
+                  ? "selesai"
+                  : "Lihat Detail"}
               </button>
-            </div>
           </div>
         </div>
 
-        
       </div>
-      <StepsProgress currentStep={
-        progress.modul2Done
-        ? 3
-        : progress.modul1Done 
-        ? 2 
-        : 1
-      }
-    />
 
-    {progress.modul2Done && (
-      <div className="flex justify-center mt-6">
-        <button 
-        className="btn btn-error"
-        onClick={() => {
-          localStorage.removeItem("modul1Done");
-          localStorage.removeItem("modul2Done");
-          navigate("/user_register");
-          window.location.reload();
-        }}
-        >
-          Reset
-        </button>
+      {/* MIDDLE */}
+      
+      <div className="w-full max-w-5xl">
+      <StepsProgress
+        currentStep={
+          progress.modul2Done
+           ? 3 
+           : progress.modul1Done 
+           ? 2 
+           : 1
+        }
+      />
       </div>
-    )}
+
+      {progress.modul2Done && (
+        <div className="flex justify-center mt-6">
+          <button
+            className="btn btn-error"
+            onClick={() => {
+              localStorage.removeItem("modul1Done");
+              localStorage.removeItem("modul2Done");
+              navigate("/user_register");
+              window.location.reload();
+            }}
+          >
+            Reset
+          </button>
+        </div>
+      )}
     </div>
   );
 }
 
 export default UserModul;
-
