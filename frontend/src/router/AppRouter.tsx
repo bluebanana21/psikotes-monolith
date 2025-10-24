@@ -32,7 +32,7 @@ function AppRouter() {
           <Routes>
             {/* Login */}
             <Route path="/" element={<Login />} />
-            <Route path="user_register" element={<UserRegister/>}/>
+            <Route path="user_register" element={<UserRegister />} />
 
             {/* Admin */}
             <Route
@@ -59,7 +59,7 @@ function AppRouter() {
               element={
                 <ProtectedRoute allowedRoles={["super_admin"]}>
                   <SuperAdminLayout />
-                </ProtectedRoute> 
+                </ProtectedRoute>
               }
             >
               <Route
@@ -98,7 +98,7 @@ function AppRouter() {
                 path="survey/:id"
                 element={
                   <ProtectedRoute allowedRoles={["super_admin"]}>
-                    <SurveyDetail/>
+                    <SurveyDetail />
                   </ProtectedRoute>
                 }
               />
@@ -110,50 +110,50 @@ function AppRouter() {
               path="user"
               element={
                 <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
-                  <UserLayout/>
+                  <UserLayout />
                 </ProtectedRoute>
               }
             >
-              <Route path="/user/modul" 
-              element={
-                <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
-                  <UserModul/>
-                </ProtectedRoute>
-              }
-            />
+              <Route path="/user/modul"
+                element={
+                  <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                    <UserModul />
+                  </ProtectedRoute>
+                }
+              />
 
-              <Route path="/user/modul-deskripsi/:id" 
-              element={
-                <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
-                  <ModulDeskripsi/>
-                </ProtectedRoute>
-              }
-            />
+              <Route path="/user/modul-deskripsi/:id"
+                element={
+                  <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                    <ModulDeskripsi />
+                  </ProtectedRoute>
+                }
+              />
 
-              <Route path="/user/modul1" 
-              element={
-                <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
-                  <Modul1/>
-                </ProtectedRoute>
-              }
-            />
+              <Route path="/user/modul1"
+                element={
+                  <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                    <Modul1 />
+                  </ProtectedRoute>
+                }
+              />
 
-              <Route path="/user/modul2" 
-              element={
-                <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
-                  <Modul2/>
-                </ProtectedRoute>
-              }
-            />
-              
-            
+              <Route path="/user/modul2"
+                element={
+                  <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                    <Modul2 />
+                  </ProtectedRoute>
+                }
+              />
+
+
             </Route>
 
             {/* Route buat testing */}
             <Route path="getImage" element={<GetImage />} />
             <Route path="getSurvey/:surveyId" element={<GetSurvey />} />
-            <Route path="/user/register" element={<UserRegister/>}/>
-            <Route path="/modul2" element={<Modul2/>}/>
+            <Route path="/user/register/:token?/:email?" element={<UserRegister />} />
+            <Route path="/modul2" element={<Modul2 />} />
             <Route path="getKostick" element={<Kostick />} />
             <Route path="getUsers" element={<User />} />
             <Route path="getCIFT" element={<CIFT />} />
