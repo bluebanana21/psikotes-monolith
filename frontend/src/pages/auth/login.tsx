@@ -46,31 +46,31 @@ function Login() {
   };
 
   return (
-      <div className="flex items-center justify-center min-h-screen bg-base-200">
-        <div className="card w-1/3 bg-base-100 shadow-xl p-6">
-          <h2 className="text-2xl font-bold text-center p-6">Login Admin</h2>
+    <div className="flex items-center justify-center min-h-screen bg-base-200">
+      <div className="card w-1/3 bg-base-100 shadow-xl p-6">
+        <h2 className="text-2xl font-bold text-center p-6">Login Admin</h2>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <input
-              type="text"
-              placeholder="Email"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              className="input input-bordered w-full"
-            />
-            <input
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="input input-bordered w-full"
-            />
-            <button type="submit" className="btn btn-primary w-full">
-              Login
-            </button>
-          </form>
-        </div>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <input
+            type="text"
+            placeholder="Email"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            className="input input-bordered w-full"
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="input input-bordered w-full"
+          />
+          <button type="submit" className="btn btn-primary w-full">
+            Login
+          </button>
+        </form>
       </div>
+    </div>
   );
 }
 

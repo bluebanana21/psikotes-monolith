@@ -120,12 +120,15 @@ export class databaseService {
     });
   }
 
-  static async createAnswer(answerData: Answer): Promise<number> {
+  static async createAnswer(
+    takerId: number,
+    answerData: Answer,
+  ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query = `insert into answers (takerId, answerText, questionId) values (?, ?, ?)`;
       db.query(
         query,
-        [answerData.takerId, answerData.answerText, answerData.questionId],
+        [takerId, answerData.answerText, answerData.questionId],
         (err: any, results: any) => {
           if (err) {
             reject(err);
@@ -140,19 +143,16 @@ export class databaseService {
   static async createAnswerChoices(
     answerChoiceData: Answer,
     questionChoiceId: number,
+    takerId: number,
   ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query = `insert into answerchoices(takerId, questionChoiceId) values (?, ?)`;
-      if (
-        !answerChoiceData.takerId ||
-        !answerChoiceData.questionChoiceId ||
-        !questionChoiceId
-      ) {
+      if (!takerId || !answerChoiceData.questionChoiceId || !questionChoiceId) {
         throw new Error(`All answer choice fields are required`);
       }
       db.query(
         query,
-        [answerChoiceData.takerId, answerChoiceData.questionChoiceId],
+        [takerId, answerChoiceData.questionChoiceId],
         (err: any, results: any) => {
           if (err) {
             reject(err);
@@ -164,17 +164,16 @@ export class databaseService {
     });
   }
 
-  static async createResults(resultData: results): Promise<number> {
+  static async createResults(
+    takerId: number,
+    resultData: results,
+  ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query = `insert into results (takerId, surveyId, results) values (?, ?, ?)`;
 
       db.query(
         query,
-        [
-          resultData.takerId,
-          resultData.surveyId,
-          JSON.stringify(resultData.answers),
-        ],
+        [takerId, resultData.surveyId, JSON.stringify(resultData.answers)],
         (err: any, result: any) => {
           if (err) {
             reject(err);
@@ -327,12 +326,11 @@ export class databaseService {
 
             const answerStat = questionChoice.status;
 
-            console.log(`this question is in : ${questionSection}`);
+            console.log("---- Checking new question ----");
+            console.log(`this question is in section : ${questionSection}`);
             console.log(
-              `correct is 1, false is 0 : ${answerStat} for ${noSoal}`,
+              `correct is 1, false is 0 : ${answerStat} for question number ${noSoal}`,
             );
-
-            console.log(`total score right now is ${jumlahBenar}`);
 
             console.log(`Hsdadann ${scores[noSoal]}`);
 
@@ -359,6 +357,8 @@ export class databaseService {
             } else if (questionSection !== 4 && answerStat == 1) {
               jumlahBenar++;
             }
+
+            console.log(`total score right now is ${jumlahBenar}`);
           }
         }),
       )
@@ -391,28 +391,28 @@ export class databaseService {
               IQ = 183;
               break;
             case 49:
-              IQ = 179;
+              IQ = 183;
               break;
             case 48:
-              IQ = 176;
+              IQ = 179;
               break;
             case 47:
-              IQ = 173;
+              IQ = 176;
               break;
             case 46:
-              IQ = 169;
+              IQ = 173;
               break;
             case 45:
-              IQ = 167;
+              IQ = 169;
               break;
             case 44:
-              IQ = 165;
+              IQ = 167;
               break;
             case 43:
-              IQ = 161;
+              IQ = 165;
               break;
             case 42:
-              IQ = 159;
+              IQ = 161;
               break;
             case 41:
               IQ = 157;
@@ -460,7 +460,7 @@ export class databaseService {
               IQ = 116;
               break;
             case 26:
-              IQ = 112;
+              IQ = 113;
               break;
             case 25:
               IQ = 109;
@@ -1562,6 +1562,31 @@ export class databaseService {
           resolve(results[0]);
         }
       });
+    });
+  }
+
+  static async userRegister(
+    name: string,
+    password: string,
+    gender: string,
+    DoB: any,
+    pendidikan: string,
+    email: string,
+  ) {
+    return new Promise((resolve, reject) => {
+      const query = `update users set name = ?, password = ?, jenisKelamin = ?, DoB= ?, education=? where email = ?`;
+
+      db.query(
+        query,
+        [name, password, gender, DoB, pendidikan, email],
+        (err: any, results: any) => {
+          if (err) {
+            reject(err);
+          } else {
+            resolve(results);
+          }
+        },
+      );
     });
   }
 }

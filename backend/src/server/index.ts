@@ -73,7 +73,7 @@ async function startServer() {
     insertUsers;
     console.log("Database initialized successfully");
 
-    app.listen(Number(PORT),"0.0.0.0", () => {
+    app.listen(Number(PORT), "0.0.0.0", () => {
       console.log(`Server is running at http://10.9.0.226:${PORT}`);
       console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
     });
