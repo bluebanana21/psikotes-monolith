@@ -7,6 +7,9 @@ create table if not exists users (
     name varchar(255),
     email varchar(255) UNIQUE,
     password varchar(255),
+    jenisKelamin ENUM('Laki-laki','Perempuan'),
+    education varchar(255),
+    position varchar(255),
     DoB date,
     PoB varchar(255),
     role ENUM('admin', 'super_admin', 'user'),
@@ -76,6 +79,7 @@ create table if not exists results(
 create table if not exists reviews(
     id int PRIMARY KEY AUTO_INCREMENT,
     resultId int NOT NULL,
+    testDate DATE,
     jumlahBenar int,
     description varchar(255),
     IQscore int,

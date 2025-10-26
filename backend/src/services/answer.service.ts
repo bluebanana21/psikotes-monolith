@@ -6,28 +6,36 @@ import type {
 import { databaseService } from "./database.service.ts";
 
 export class AnswerService {
-  static async createCompleteResults(resultData: results): Promise<number> {
+  static async createCompleteResults(
+    resultData: results,
+    userId: number,
+  ): Promise<number> {
     try {
       const answersData = resultData.answers;
       console.log(answersData);
+      console.info(`USER ID IS ${userId} !!!!!!`);
 
       await Promise.all(
         answersData.map(async (answer: Answer) => {
           if (answer.answerText) {
-            await databaseService.createAnswer(answer);
+            await databaseService.createAnswer(userId, answer);
             console.log("created an essay answer in db");
           } else {
             const questionId =
               await databaseService.getQuestionByQuestionChoiceId(
                 answer.questionChoiceId!,
               );
-            await databaseService.createAnswerChoices(answer, questionId.id);
+            await databaseService.createAnswerChoices(
+              answer,
+              questionId.id,
+              userId,
+            );
             console.log("created choice answer in db");
           }
         }),
       );
 
-      const resultsId = await databaseService.createResults(resultData);
+      const resultsId = await databaseService.createResults(userId, resultData);
       console.log("checkpoint 1 for r");
 
       return resultsId;

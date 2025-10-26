@@ -9,6 +9,7 @@ import jwt from "jsonwebtoken";
 import db from "../config/database.conf.ts";
 import kostickRouter from "../routes/kostickRoutes.ts";
 import path from "path";
+import CIFTRouter from "../routes/CIFTRoutes.ts";
 
 const app = express();
 const PORT = process.env.PORT || 3005;
@@ -23,7 +24,13 @@ if (process.env.NODE_ENV === "production") {
   app.use(express.static(path.join(__dirname, "../build")));
 }
 
-app.use("/api", [authRouter, surveyRouter, answerRouter, kostickRouter]);
+app.use("/api", [
+  authRouter,
+  surveyRouter,
+  answerRouter,
+  kostickRouter,
+  CIFTRouter,
+]);
 
 app.get("/api/health", (req: Request, res: Response) => {
   res.json({
@@ -52,6 +59,8 @@ app.get("/verify/:token/:email", (req, res) => {
 });
 
 if (process.env.NODE_ENV === "production") {
+  app.use(express.static(path.join(__dirname, "../build")));
+
   app.get("*", (req: Request, res: Response) => {
     res.sendFile(path.join(__dirname, "../build", "index.html"));
   });
@@ -64,8 +73,8 @@ async function startServer() {
     insertUsers;
     console.log("Database initialized successfully");
 
-    app.listen(PORT, () => {
-      console.log(`Server is running on port ${PORT}`);
+    app.listen(Number(PORT), "0.0.0.0", () => {
+      console.log(`Server is running at http://10.9.0.226:${PORT}`);
       console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
     });
   } catch (error) {

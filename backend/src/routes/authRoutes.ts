@@ -11,6 +11,9 @@ authRouter.post(
   authorizeRole(["super_admin"]),
   authController.register,
 );
+
+authRouter.post("/user-register", authController.userRegister);
+
 authRouter.post("/login", authController.login);
 
 authRouter.post(
@@ -31,5 +34,7 @@ authRouter.put(
   authenticateToken,
   authController.changePassword,
 );
+
+authRouter.get("/get-users/:userId?", authController.getUser);
 
 export default authRouter;

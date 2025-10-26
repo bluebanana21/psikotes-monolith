@@ -1,5 +1,6 @@
 import db from "../config/database.conf.ts";
 import type { Survey } from "../interfaces/survey.interface.ts";
+import { databaseService } from "../services/database.service.ts";
 import { FileService } from "../services/file.service.ts";
 import { surveyService } from "../services/survey.service.ts";
 
@@ -9,16 +10,6 @@ import { surveyService } from "../services/survey.service.ts";
 // Kolo make api tester kaya postman atau curl gakbisa, Harus make frontend
 
 export class surveyController {
-  // this is broken
-  static async queryAsync(query: string, params: any[]) {
-    return new Promise((resolve, reject) => {
-      db.query(query, params, (err, results) => {
-        if (err) reject(err);
-        else resolve(results);
-      });
-    });
-  }
-
   static async createSurvey(req: any, res: any) {
     try {
       let surveyData: Survey;
@@ -173,59 +164,110 @@ export class surveyController {
 
   static async getSurveySection(req: any, res: any) {
     const { sectionId } = req.params;
-    const sectionQuery = `select * from sections where id = ?`;
-    const sectionResults: any = await this.queryAsync(sectionQuery, [
-      sectionId,
-    ]);
 
-    const sectionsWithQuestions = await Promise.all(
-      sectionResults.map(async (section: any) => {
-        const questionQuery = `SELECT * FROM questions where sectionId = ?`;
-        const questionResults: any = await this.queryAsync(questionQuery, [
-          section.id,
-        ]);
-
-        const questionsWithChoices = await Promise.all(
-          questionResults.map(async (question: any) => {
-            let questionData = {
-              id: question.id,
-              question_text: question.questionText,
-              question_type: question.questionType,
-              image: question.imagePath,
-              choices: [] as any[],
-            };
-
-            if (question.questionType === "choice") {
-              const choiceQuery = `select * from questionchoices where questionId = ?`;
-              const choiceResults: any = await this.queryAsync(choiceQuery, [
-                question.id,
-              ]);
-
-              questionData.choices = choiceResults.map((choice: any) => ({
-                id: choice.id,
-                answer_choice: choice.choiceText,
-                status: choice.status,
-                image: choice.imagePath,
-              }));
-            }
-
-            return questionData;
-          }),
-        );
-
-        return {
-          id: section.id,
-          surveyId: section.surveyId,
-          questions: questionsWithChoices,
-        };
-      }),
-    );
-    const response = {
-      sections: sectionsWithQuestions,
+    const queryAsync = (query: string, params: any[]) => {
+      return new Promise((resolve, reject) => {
+        db.query(query, params, (err, results) => {
+          if (err) reject(err);
+          else resolve(results);
+        });
+      });
     };
 
-    return res.status(200).json(response);
+    const questionQuery = `SELECT * FROM questions where sectionId = ?`;
+    const questionResults: any = await queryAsync(questionQuery, [sectionId]);
+
+    const questionsWithChoices = await Promise.all(
+      questionResults.map(async (question: any) => {
+        let questionData = {
+          id: question.id,
+          question_text: question.questionText,
+          question_type: question.questionType,
+          image: question.imagePath,
+          choices: [] as any[],
+        };
+
+        if (question.questionType === "choice") {
+          const choiceQuery = `select * from questionchoices where questionId = ?`;
+          const choiceResults: any = await queryAsync(choiceQuery, [
+            question.id,
+          ]);
+
+          questionData.choices = choiceResults.map((choice: any) => ({
+            id: choice.id,
+            answer_choice: choice.choiceText,
+            status: choice.status,
+            image: choice.imagePath,
+          }));
+        }
+
+        return questionData;
+      }),
+    );
+
+    return res.status(200).json({
+      questions: questionsWithChoices,
+    });
   }
 
-  static async sendReview() {}
+  static async getSectionsBySurvey(req: any, res: any) {
+    try {
+      const { surveyId } = req.params;
+
+      if (!surveyId || isNaN(surveyId)) {
+        return res.status(400).json({
+          success: false,
+          message: `Bad request, korn style`,
+        });
+      }
+
+      const sectionResults =
+        await databaseService.getSectionsBySurveyId(surveyId);
+
+      return res.status(200).json({
+        success: true,
+        message: `successfully fetched data`,
+        data: sectionResults,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `internal server error ${error}`,
+      });
+    }
+  }
+
+  static async getUserTestScores(req: any, res: any) {
+    const { userId } = req.params;
+    try {
+      if (!userId) {
+        const response = await databaseService.getAllUserScores();
+
+        return res.status(200).json({
+          success: true,
+          message: `successfully fetched data`,
+          data: response,
+        });
+      } else {
+        if (isNaN(userId)) {
+          return res.status(400).json({
+            success: false,
+            message: `Bad request, user id has to be a number`,
+          });
+        }
+
+        const response = await databaseService.getUserScores(userId);
+        return res.status(200).json({
+          success: true,
+          message: `successfully fetched data`,
+          data: response,
+        });
+      }
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `internal server error: ${error}`,
+      });
+    }
+  }
 }

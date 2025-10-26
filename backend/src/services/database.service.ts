@@ -6,10 +6,12 @@ import type {
 import db from "../config/database.conf.ts";
 import type {
   Answer,
+  CIFTResults,
   kostickResults,
   results,
   resultsFromDb,
 } from "../interfaces/answer.interface";
+import type User from "../interfaces/user.interface.ts";
 
 export class databaseService {
   static async createSurvey(
@@ -118,12 +120,15 @@ export class databaseService {
     });
   }
 
-  static async createAnswer(answerData: Answer): Promise<number> {
+  static async createAnswer(
+    takerId: number,
+    answerData: Answer,
+  ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query = `insert into answers (takerId, answerText, questionId) values (?, ?, ?)`;
       db.query(
         query,
-        [answerData.takerId, answerData.answerText, answerData.questionId],
+        [takerId, answerData.answerText, answerData.questionId],
         (err: any, results: any) => {
           if (err) {
             reject(err);
@@ -138,19 +143,16 @@ export class databaseService {
   static async createAnswerChoices(
     answerChoiceData: Answer,
     questionChoiceId: number,
+    takerId: number,
   ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query = `insert into answerchoices(takerId, questionChoiceId) values (?, ?)`;
-      if (
-        !answerChoiceData.takerId ||
-        !answerChoiceData.questionChoiceId ||
-        !questionChoiceId
-      ) {
+      if (!takerId || !answerChoiceData.questionChoiceId || !questionChoiceId) {
         throw new Error(`All answer choice fields are required`);
       }
       db.query(
         query,
-        [answerChoiceData.takerId, answerChoiceData.questionChoiceId],
+        [takerId, answerChoiceData.questionChoiceId],
         (err: any, results: any) => {
           if (err) {
             reject(err);
@@ -162,17 +164,16 @@ export class databaseService {
     });
   }
 
-  static async createResults(resultData: results): Promise<number> {
+  static async createResults(
+    takerId: number,
+    resultData: results,
+  ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query = `insert into results (takerId, surveyId, results) values (?, ?, ?)`;
 
       db.query(
         query,
-        [
-          resultData.takerId,
-          resultData.surveyId,
-          JSON.stringify(resultData.answers),
-        ],
+        [takerId, resultData.surveyId, JSON.stringify(resultData.answers)],
         (err: any, result: any) => {
           if (err) {
             reject(err);
@@ -273,7 +274,8 @@ export class databaseService {
       let IQ = 0,
         jumlahBenar = 0,
         scale = 0,
-        description = "";
+        description = "",
+        testDate = new Date().toJSON().slice(0, 10);
 
       let answerData = rawResults.results;
 
@@ -286,7 +288,7 @@ export class databaseService {
         }
       }
 
-      const query = `insert into reviews (resultId, jumlahBenar, description, IQscore, scale) values (?, ?, ?, ?, ?);`;
+      const query = `insert into reviews (resultId, testDate, jumlahBenar, description, IQscore, scale) values (?, ?, ?, ?, ?, ?);`;
 
       const scores: { [key: number]: number } = {
         1: 0,
@@ -324,12 +326,11 @@ export class databaseService {
 
             const answerStat = questionChoice.status;
 
-            console.log(`this question is in : ${questionSection}`);
+            console.log("---- Checking new question ----");
+            console.log(`this question is in section : ${questionSection}`);
             console.log(
-              `correct is 1, false is 0 : ${answerStat} for ${noSoal}`,
+              `correct is 1, false is 0 : ${answerStat} for question number ${noSoal}`,
             );
-
-            console.log(`total score right now is ${jumlahBenar}`);
 
             console.log(`Hsdadann ${scores[noSoal]}`);
 
@@ -356,6 +357,8 @@ export class databaseService {
             } else if (questionSection !== 4 && answerStat == 1) {
               jumlahBenar++;
             }
+
+            console.log(`total score right now is ${jumlahBenar}`);
           }
         }),
       )
@@ -388,28 +391,28 @@ export class databaseService {
               IQ = 183;
               break;
             case 49:
-              IQ = 179;
+              IQ = 183;
               break;
             case 48:
-              IQ = 176;
+              IQ = 179;
               break;
             case 47:
-              IQ = 173;
+              IQ = 176;
               break;
             case 46:
-              IQ = 169;
+              IQ = 173;
               break;
             case 45:
-              IQ = 167;
+              IQ = 169;
               break;
             case 44:
-              IQ = 165;
+              IQ = 167;
               break;
             case 43:
-              IQ = 161;
+              IQ = 165;
               break;
             case 42:
-              IQ = 159;
+              IQ = 161;
               break;
             case 41:
               IQ = 157;
@@ -457,7 +460,7 @@ export class databaseService {
               IQ = 116;
               break;
             case 26:
-              IQ = 112;
+              IQ = 113;
               break;
             case 25:
               IQ = 109;
@@ -541,7 +544,7 @@ export class databaseService {
 
           db.query(
             query,
-            [rawResults.id, jumlahBenar, description, IQ, scale],
+            [rawResults.id, testDate, jumlahBenar, description, IQ, scale],
             (err: any, results: any) => {
               if (err) {
                 reject(err);
@@ -1383,7 +1386,7 @@ export class databaseService {
     });
   }
 
-  static async getKostickResults(
+  static async getKostickResultsById(
     kostickResultId: number,
   ): Promise<kostickResults> {
     return new Promise((resolve, reject) => {
@@ -1398,6 +1401,192 @@ export class databaseService {
           resolve(results[0]);
         }
       });
+    });
+  }
+
+  static async getAllKostickResults(): Promise<kostickResults> {
+    return new Promise((resolve, reject) => {
+      const query = `select * from kostickresults`;
+
+      db.query(query, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no results found"));
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getAllUsers(): Promise<User> {
+    return new Promise((resolve, reject) => {
+      const query = `select * from users`;
+
+      db.query(query, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no users found"));
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getUserById(userId: number): Promise<User> {
+    return new Promise((resolve, reject) => {
+      const query = `select * from users where id = ?`;
+
+      db.query(query, userId, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no users found"));
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
+  static async getKostickByUserId(userId: number): Promise<kostickResults> {
+    return new Promise((resolve, reject) => {
+      const query = `select * from kostickresults where userId = ?`;
+
+      db.query(query, userId, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no results belonging to user found"));
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
+  static async getAllCIFTResults(): Promise<CIFTResults> {
+    return new Promise((resolve, reject) => {
+      const query = `select * from reviews`;
+
+      db.query(query, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no results found"));
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getCIFTById(id: number): Promise<CIFTResults> {
+    return new Promise((resolve, reject) => {
+      const query = `select * from reviews where id=?`;
+
+      db.query(query, [id], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no results found"));
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
+  static async getCIFTByUserId(userId: number) {
+    return new Promise((resolve, reject) => {
+      const query = `select cr.* from  results re join reviews cr on re.id = cr.resultId where re.takerId = ?`;
+
+      db.query(query, [userId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no results found"));
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  // DELETE THIS
+  static async getSectionsBySurveyId(surveyId: number) {
+    return new Promise((resolve, reject) => {
+      const query = `select * from sections where surveyId = ?`;
+
+      db.query(query, [surveyId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no results found"));
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getAllUserScores() {
+    return new Promise((resolve, reject) => {
+      const query = `select users.*, kostickresults.*, reviews.* from users join kostickresults on users.id = kostickresults.userId join results on results.id = users.id join reviews on reviews.resultId = results.id `;
+
+      db.query(query, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no results found"));
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getUserScores(userId: number) {
+    return new Promise((resolve, reject) => {
+      const query = `select users.*, kostickresults.*, reviews.* from users join kostickresults on users.id = kostickresults.userId join results on results.id = users.id join reviews on reviews.resultId = results.id where users.id = ?;`;
+
+      db.query(query, [userId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no results found"));
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
+  static async userRegister(
+    name: string,
+    password: string,
+    gender: string,
+    DoB: any,
+    pendidikan: string,
+    email: string,
+  ) {
+    return new Promise((resolve, reject) => {
+      const query = `update users set name = ?, password = ?, jenisKelamin = ?, DoB= ?, education=? where email = ?`;
+
+      db.query(
+        query,
+        [name, password, gender, DoB, pendidikan, email],
+        (err: any, results: any) => {
+          if (err) {
+            reject(err);
+          } else {
+            resolve(results);
+          }
+        },
+      );
     });
   }
 }

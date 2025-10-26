@@ -81,18 +81,14 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
     },
     {
       id: "User",
-      icons: (
-        <IoPeopleOutline className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
-      ),
+      icons: <IoPeopleOutline className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
       title: "User",
       path: "/super-admin/super-user",
       roles: ["admin", "super_admin"],
     },
     {
       id: "User_controller",
-      icons: (
-        <LiaUserCogSolid className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
-      ),
+      icons: <LiaUserCogSolid className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
       title: "User Controller",
       path: "/super-admin/super-user",
       roles: ["super_admin"],
@@ -118,9 +114,9 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       {/* Sidebar */}
       <motion.div
         initial={false}
-        animate={{ width: open ? "16rem" : "5rem" }}
-        transition={{ duration: 0.35, ease: "easeInOut" }} // align with dashboard layout
-        className="sticky left-0 flex-shrink-0 p-2 overflow-visible bg-base-100 text-base-content shadow-md"
+        animate={{ width: open ? "16rem" : "4rem" }}
+        transition={{ duration: 0.35, ease: "easeInOut" }}  
+        className="sticky left-0 flex flex-col justify-between p-2 overflow-visible bg-base-100 text-base-content shadow-md"
         style={{
           height: `calc(100vh - ${navHeight}px)`,
           top: `${navHeight}px`
@@ -186,7 +182,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -182 }}
               transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-              className="py-3 px-4 mt-45 max-w-sm mx-auto bg-base-100 text-base-content rounded-xl shadow-lg flex flex-col items-center gap-4"
+              className="py-3 px-4 max-w-sm mx-auto bg-base-100 text-base-content rounded-xl border border-base-200 shadow-lg flex flex-col items-center gap-4"
             >
               <div className="flex gap-6">
                 <div className="bg-neutral text-neutral-content sm:w-12 sm:h-12 w-10 h-10 rounded-full flex flex-col items-center justify-center">
