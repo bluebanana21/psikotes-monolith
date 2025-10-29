@@ -39,10 +39,6 @@ const Superuser = () => {
 
   console.log(userArray)
 
-  const UserData = [
-    { id: 1, name: "Yua", status: "online", waktu: "10:30" },
-    { id: 2, name: "Raditya", status: "offline", waktu: "09:00" },
-  ];
   if (!userResponse) return <div>users not found</div>
   return (
     <TableData

@@ -23,6 +23,7 @@ import CIFT from "@/pages/test/getCIFT";
 import Modul1 from "@/pages/user/modul1";
 import Modul2 from "@/pages/user/modul2";
 import ModulDeskripsi from "@/pages/user/modulDeskripsi";
+import TableExport from "@/pages/test/tableForExport";
 
 function AppRouter() {
   return (
@@ -157,7 +158,7 @@ function AppRouter() {
             <Route path="getKostick" element={<Kostick />} />
             <Route path="getUsers" element={<User />} />
             <Route path="getCIFT" element={<CIFT />} />
-
+            <Route path="TableForExp" element={<TableExport />} />
 
           </Routes>
         </Router>

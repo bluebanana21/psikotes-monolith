@@ -1589,4 +1589,34 @@ export class databaseService {
       );
     });
   }
+
+  static async haveYouEverPlayedThe(userId: number) {
+    return new Promise((resolve, reject) => {
+      const query = `select users.*, kostickresults.*, reviews.* from users left join kostickresults on users.id = kostickresults.userId left join results on results.id = users.id left join reviews on reviews.resultId = results.id where users.id = ?;`;
+
+      db.query(query, [userId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no results found"));
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
+  static async hitGameAmongUs() {
+    return new Promise((resolve, reject) => {
+      const query = `select users.*, kostickresults.*, reviews.* from users left join kostickresults on users.id = kostickresults.userId left join results on results.id = users.id left join reviews on reviews.resultId = results.id where users.id;`;
+
+      db.query(query, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
 }
