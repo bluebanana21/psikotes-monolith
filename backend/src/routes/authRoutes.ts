@@ -12,8 +12,6 @@ authRouter.post(
   authController.register,
 );
 
-authRouter.post("/user-register", authController.userRegister);
-
 authRouter.post("/login", authController.login);
 
 authRouter.post(
@@ -23,20 +21,17 @@ authRouter.post(
   authController.sendEmail,
 );
 
-authRouter.post("/create-position", authController.createPosition);
-
 authRouter.post(
   "/logout",
   authenticateToken,
   authorizeRole(["super_admin", "admin", "user"]),
   authController.logout,
 );
+
 authRouter.put(
   "/change-password",
   authenticateToken,
   authController.changePassword,
 );
-
-authRouter.get("/get-users/:userId?", authController.getUser);
 
 export default authRouter;

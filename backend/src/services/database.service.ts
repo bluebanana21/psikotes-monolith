@@ -11,7 +11,7 @@ import type {
   results,
   resultsFromDb,
 } from "../interfaces/answer.interface";
-import type User from "../interfaces/user.interface.ts";
+import type { User } from "../interfaces/user.interface.ts";
 import type { PositionRules } from "../interfaces/user.interface.ts";
 
 export class databaseService {
