@@ -12,6 +12,7 @@ import type {
   resultsFromDb,
 } from "../interfaces/answer.interface";
 import type User from "../interfaces/user.interface.ts";
+import type { PositionRules } from "../interfaces/user.interface.ts";
 
 export class databaseService {
   static async createSurvey(
@@ -1516,23 +1517,6 @@ export class databaseService {
     });
   }
 
-  // DELETE THIS
-  static async getSectionsBySurveyId(surveyId: number) {
-    return new Promise((resolve, reject) => {
-      const query = `select * from sections where surveyId = ?`;
-
-      db.query(query, [surveyId], (err: any, results: any) => {
-        if (err) {
-          reject(err);
-        } else if (!results || results.length === 0) {
-          reject(new Error("no results found"));
-        } else {
-          resolve(results);
-        }
-      });
-    });
-  }
-
   static async getAllUserScores() {
     return new Promise((resolve, reject) => {
       const query = `select users.*, kostickresults.*, reviews.* from users join kostickresults on users.id = kostickresults.userId join results on results.id = users.id join reviews on reviews.resultId = results.id `;
@@ -1615,6 +1599,83 @@ export class databaseService {
           reject(err);
         } else {
           resolve(results[0]);
+        }
+      });
+    });
+  }
+
+  static async createPosition(positionData: PositionRules) {
+    return new Promise((resolve, reject) => {
+      const query = `insert into positionrules(positionName ,
+  GStandard ,
+  LStandard ,
+  IStandard ,
+  TStandard ,
+  VStandard , 
+  SStandard ,
+  RStandard , 
+  DStandard ,
+  CStandard , 
+  EStandard ,
+  NStandard , 
+  AStandard , 
+  PStandard , 
+  XStandard , 
+  BStandard , 
+  OStandard , 
+  ZStandard , 
+  KStandard , 
+  FStandard , 
+  WStandard 
+) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
+
+      db.query(
+        query,
+        [
+          positionData.position,
+          positionData.GS,
+          positionData.LS,
+          positionData.IS,
+          positionData.TS,
+          positionData.VS,
+          positionData.SS,
+          positionData.RS,
+          positionData.DS,
+          positionData.CS,
+          positionData.ES,
+          positionData.NS,
+          positionData.AS,
+          positionData.PS,
+          positionData.XS,
+          positionData.BS,
+          positionData.OS,
+          positionData.ZS,
+          positionData.KS,
+          positionData.FS,
+          positionData.WS,
+        ],
+        (err: any, results: any) => {
+          if (err) {
+            reject(err);
+          } else {
+            resolve(results);
+          }
+        },
+      );
+    });
+  }
+
+  static async getPosition() {
+    return new Promise((resolve, reject) => {
+      const query = `select * from positionrules`;
+
+      db.query(query, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error(`results not found`));
+        } else {
+          resolve(results);
         }
       });
     });

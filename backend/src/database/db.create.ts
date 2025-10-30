@@ -9,11 +9,12 @@ create table if not exists users (
     password varchar(255),
     jenisKelamin ENUM('Laki-laki','Perempuan'),
     education varchar(255),
-    position varchar(255),
+    positionId int,
     DoB date,
     PoB varchar(255),
     role ENUM('admin', 'super_admin', 'user'),
-    status ENUM('unverified','verified')
+    status ENUM('unverified','verified'),
+    CONSTRAINT FK_userPosition FOREIGN KEY (positionId) REFERENCES positionrules(id)
 );
 
 create table if not exists surveys (
@@ -111,6 +112,31 @@ create table if not exists kostickresults (
   F int, 
   W int,
   CONSTRAINT FK_papiKResultUser FOREIGN KEY (userId) REFERENCES users(id)
+);
+
+create table if not exists positionrules (
+  id int PRIMARY KEY AUTO_INCREMENT,
+  positionName varchar(255),
+  GStandard int,
+  LStandard int,
+  IStandard int,
+  TStandard int,
+  VStandard int, 
+  SStandard int,
+  RStandard int, 
+  DStandard int,
+  CStandard int, 
+  EStandard int,
+  NStandard int, 
+  AStandard int, 
+  PStandard int, 
+  XStandard int, 
+  BStandard int, 
+  OStandard int, 
+  ZStandard int, 
+  KStandard int, 
+  FStandard int, 
+  WStandard int
 );
 `;
 

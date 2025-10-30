@@ -1,8 +1,19 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useAlert } from "./alert";
 import { IoMail } from "react-icons/io5";
 import { LiaUserPlusSolid } from "react-icons/lia";
 import { use } from "framer-motion/client";
+
+interface responseType {
+  success: string;
+  message: string;
+  data: [];
+}
+
+interface positionType {
+  id: number;
+  positionName: string;
+}
 
 const Modal = () => {
   const InviteRef = useRef<HTMLDialogElement>(null);
@@ -12,7 +23,8 @@ const Modal = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
-  const [position, setPosition] = useState("");
+  const [userPosition, setUserPosition] = useState<any | null>(null);
+  const [position, setPosition] = useState<responseType>()
 
   const openInviteModal = () => InviteRef.current?.showModal();
   const openAddModal = () => AddUserRef.current?.showModal();
@@ -31,7 +43,7 @@ const Modal = () => {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ name, email, role, position }),
+        body: JSON.stringify({ name, email, role, position: userPosition }),
       });
 
       console.log(response)
@@ -54,6 +66,12 @@ const Modal = () => {
       showAlert("Something went wrong please try again", "error");
     }
   };
+
+  useEffect(() => {
+    fetch(`http://localhost:3005/api/get-positions`).then((res) => res.json()).then((data) => { setPosition(data) }).catch(error => console.error(`error fetching positions ${error}`))
+  }, [])
+
+  if (!position) return <div>Position not found</div>
 
   return (
     <div>
@@ -156,13 +174,17 @@ const Modal = () => {
             <select
               defaultValue={"HR"}
               className="select appearance-none"
-              onChange={(event) => setPosition(event.target.value)}
-              value={position}
-            >
-              <option hidden={true}>Select Position</option>
-              <option value="HR">HR</option>
-              <option value="IT">IT</option>
-              <option value="Finance">Finance</option>
+              onChange={(event) => setUserPosition(event.target.value)}
+              value={userPosition}
+            ><div>
+                <option hidden={true}>Select Position</option>
+                {position.data.map((position: positionType) => {
+                  return (
+
+                    <option key={position.id} value={position.id}>{position.positionName}</option>
+                  )
+                })}
+              </div>
             </select>
 
 
@@ -172,12 +194,12 @@ const Modal = () => {
               </button>
             </div>
           </form>
-        </div>
+        </div >
         <form method="dialog" className="modal-backdrop">
           <button>close</button>
         </form>
-      </dialog>
-    </div>
+      </dialog >
+    </div >
   );
 };
 

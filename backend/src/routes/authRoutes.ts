@@ -23,6 +23,8 @@ authRouter.post(
   authController.sendEmail,
 );
 
+authRouter.post("/create-position", authController.createPosition);
+
 authRouter.post(
   "/logout",
   authenticateToken,

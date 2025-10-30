@@ -1,4 +1,4 @@
-export default interface User {
+export interface User {
   id: number;
   name: string;
   email: string;
@@ -9,3 +9,26 @@ export default interface User {
   status: string;
 }
 
+export interface PositionRules {
+  position: string;
+  GS: number;
+  LS: number;
+  IS: number;
+  TS: number;
+  VS: number;
+  SS: number;
+  RS: number;
+  DS: number;
+  CS: number;
+  ES: number;
+  NS: number;
+  AS: number;
+  PS: number;
+  XS: number;
+  BS: number;
+  OS: number;
+  ZS: number;
+  KS: number;
+  FS: number;
+  WS: number;
+}

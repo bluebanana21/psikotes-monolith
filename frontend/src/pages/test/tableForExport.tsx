@@ -51,13 +51,13 @@ function TableExport() {
   }
 
   kostickR.data.map((kostcik: kostcikType) => {
-    kep = (kostcik.L + kostcik.P + kostcik.I)
-    aktif = (kostcik.T + kostcik.V)
-    gaul = (kostcik.X + kostcik.O + kostcik.B + kostcik.S)
-    gayker = (kostcik.R + kostcik.D + kostcik.C)
-    sifat = (kostcik.Z + kostcik.E + kostcik.K)
-    taat = (kostcik.F + kostcik.W)
-    arker = (kostcik.N + kostcik.G + kostcik.A)
+    kep = Math.round((kostcik.L + kostcik.P + kostcik.I) / 3)
+    aktif = Math.round((kostcik.T + kostcik.V) / 2)
+    gaul = Math.round((kostcik.X + kostcik.O + kostcik.B + kostcik.S) / 4)
+    gayker = Math.round((kostcik.R + kostcik.D + kostcik.C) / 3)
+    sifat = ((kostcik.Z + kostcik.K) - kostcik.E)
+    taat = Math.round((kostcik.F + kostcik.W) / 2)
+    arker = Math.round((kostcik.N + kostcik.G + kostcik.A) / 3)
   })
 
   return (

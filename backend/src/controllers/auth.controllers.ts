@@ -53,7 +53,7 @@ export class authController {
       try {
         await tokenSender.sendEmail(trimmedEmail);
 
-        const insertQuery = `insert into users (name, email, role, status, position) values (?, ?, ?, ?, ?)`;
+        const insertQuery = `insert into users (name, email, role, status, positionId) values (?, ?, ?, ?, ?)`;
 
         // promise database insert
         const insertResults = await new Promise<ResultSetHeader>(
@@ -449,6 +449,59 @@ export class authController {
         success: true,
         message: `user successfully update`,
         data: response,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `error: ${error}`,
+      });
+    }
+  }
+
+  static async createPosition(req: any, res: any) {
+    try {
+      const positionData = req.body;
+      console.log(positionData);
+      const requiredFields = [
+        "GS",
+        "LS",
+        "IS",
+        "TS",
+        "VS",
+        "SS",
+        "RS",
+        "DS",
+        "CS",
+        "ES",
+        "NS",
+        "AS",
+        "PS",
+        "XS",
+        "BS",
+        "OS",
+        "ZS",
+        "KS",
+        "FS",
+        "WS",
+      ];
+
+      const isInvalid = requiredFields.some(
+        (field) => !positionData[field] || isNaN(positionData[field]),
+      );
+
+      if (isInvalid || !positionData.position) {
+        return res.status(400).json({
+          success: false,
+          message: "Bad request lol",
+        });
+      }
+
+      const position = await databaseService.createPosition(positionData);
+
+      return res.status(201).json({
+        success: true,
+        message: `position successfully created`,
+        data: position,
       });
     } catch (error) {
       return res.status(500).json({
