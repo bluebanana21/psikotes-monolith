@@ -210,32 +210,7 @@ export class surveyController {
     });
   }
 
-  static async getSectionsBySurvey(req: any, res: any) {
-    try {
-      const { surveyId } = req.params;
-
-      if (!surveyId || isNaN(surveyId)) {
-        return res.status(400).json({
-          success: false,
-          message: `Bad request, korn style`,
-        });
-      }
-
-      const sectionResults =
-        await databaseService.getSectionsBySurveyId(surveyId);
-
-      return res.status(200).json({
-        success: true,
-        message: `successfully fetched data`,
-        data: sectionResults,
-      });
-    } catch (error) {
-      return res.status(500).json({
-        success: false,
-        message: `internal server error ${error}`,
-      });
-    }
-  }
+  // this was where the getSectionsBySurvey func was. I deleted it
 
   static async getUserTestScores(req: any, res: any) {
     const { userId } = req.params;

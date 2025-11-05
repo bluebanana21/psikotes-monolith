@@ -67,14 +67,76 @@ export class userController {
   }
 
   static async getPosition(req: any, res: any) {
+    const { pId } = req.params;
     try {
-      const results = await databaseService.getPosition();
+      if (pId) {
+        if (isNaN(pId)) {
+          return res.status(400).json({
+            success: false,
+            message: `
+Finished with my woman
+'Cause she couldn't help me with my mind
+People think I'm insane
+Because I am frowning all the time
 
-      return res.status(200).json({
-        success: true,
-        message: "fetched all positions",
-        data: results,
-      });
+[Verse 2]
+All day long I think of things
+But nothing seems to satisfy
+Think I'll lose my mind
+If I don't find something to pacify
+
+[Bridge]
+Can you help me
+Occupy my brain?
+Oh yeah
+
+[Verse 3]
+I need someone to show me
+The things in life that I can't find
+I can't see the things that make true happiness
+I must be blind
+
+[Guitar Solo]
+See upcoming rock shows
+Get tickets for your favorite artists
+You might also like
+Iron Man
+Black Sabbath
+War Pigs
+Black Sabbath
+THE HEART PART 6
+Drake
+[Verse 4]
+Make a joke and I will sigh
+And you will laugh and I will cry
+Happiness, I cannot feel
+And love to me is so unreal
+
+[Verse 5]
+And so, as you hear these words
+Telling you now of my state
+I tell you to enjoy life
+I wish I could, but it's too late
+            `,
+          });
+        }
+
+        const results = await databaseService.getPositionById(pId);
+
+        return res.status(200).json({
+          success: true,
+          message: "fetched a position",
+          data: results,
+        });
+      } else {
+        const results = await databaseService.getPosition();
+
+        return res.status(200).json({
+          success: true,
+          message: "fetched all positions",
+          data: results,
+        });
+      }
     } catch (error) {
       return res.status(500).json({
         success: false,

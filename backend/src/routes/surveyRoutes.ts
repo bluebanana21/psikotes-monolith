@@ -19,10 +19,4 @@ surveyRouter.get(
   surveyController.getSurveySection,
 );
 
-// gets a list of section by survey id (without questions or choices)
-surveyRouter.get(
-  "/get-section-by-survey/:surveyId",
-  surveyController.getSectionsBySurvey,
-);
-
 export default surveyRouter;

@@ -11,6 +11,8 @@ export interface User {
 
 export interface PositionRules {
   position: string;
+  KU: number;
+  DT: number;
   GS: number;
   LS: number;
   IS: number;
@@ -31,4 +33,14 @@ export interface PositionRules {
   KS: number;
   FS: number;
   WS: number;
+}
+
+export interface positionConditions {
+  positionId: number;
+  DS1: string;
+  DS2: String;
+  DI1: string;
+  DI2: String;
+  TD1: string;
+  TD2: String;
 }

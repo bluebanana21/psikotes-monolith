@@ -13,6 +13,7 @@ import type {
 } from "../interfaces/answer.interface";
 import type { User } from "../interfaces/user.interface.ts";
 import type { PositionRules } from "../interfaces/user.interface.ts";
+import { resolve } from "path";
 
 export class databaseService {
   static async createSurvey(
@@ -1607,6 +1608,8 @@ export class databaseService {
   static async createPosition(positionData: PositionRules) {
     return new Promise((resolve, reject) => {
       const query = `insert into positionrules(positionName ,
+  KUStandard,
+      DTStandard,
   GStandard ,
   LStandard ,
   IStandard ,
@@ -1627,12 +1630,14 @@ export class databaseService {
   KStandard , 
   FStandard , 
   WStandard 
-) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
+) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
 
       db.query(
         query,
         [
           positionData.position,
+          positionData.KU,
+          positionData.DT,
           positionData.GS,
           positionData.LS,
           positionData.IS,
@@ -1676,6 +1681,22 @@ export class databaseService {
           reject(new Error(`results not found`));
         } else {
           resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getPositionById(pId: number) {
+    return new Promise((resolve, reject) => {
+      const query = `select * from positionrules where id=?`;
+
+      db.query(query, [pId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error(`results not found`));
+        } else {
+          resolve(results[0]);
         }
       });
     });

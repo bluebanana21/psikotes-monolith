@@ -1,6 +1,37 @@
 import db from "../config/database.conf.ts";
 
+//KU = kecerdasan umum
+//DT = Daya tangkap
+
 const initializeTables = `
+
+create table if not exists positionrules (
+  id int PRIMARY KEY AUTO_INCREMENT,
+  positionName varchar(255),
+  KUStandard int,
+  DTStandard int,
+  IQStandard int,
+  GStandard int,
+  LStandard int,
+  IStandard int,
+  TStandard int,
+  VStandard int, 
+  SStandard int,
+  RStandard int, 
+  DStandard int,
+  CStandard int, 
+  EStandard int,
+  NStandard int, 
+  AStandard int, 
+  PStandard int, 
+  XStandard int, 
+  BStandard int, 
+  OStandard int, 
+  ZStandard int, 
+  KStandard int, 
+  FStandard int, 
+  WStandard int
+);
 
 create table if not exists users (
     id int PRIMARY KEY AUTO_INCREMENT,
@@ -114,30 +145,17 @@ create table if not exists kostickresults (
   CONSTRAINT FK_papiKResultUser FOREIGN KEY (userId) REFERENCES users(id)
 );
 
-create table if not exists positionrules (
+create table if not exists positionconditions (
   id int PRIMARY KEY AUTO_INCREMENT,
-  positionName varchar(255),
-  GStandard int,
-  LStandard int,
-  IStandard int,
-  TStandard int,
-  VStandard int, 
-  SStandard int,
-  RStandard int, 
-  DStandard int,
-  CStandard int, 
-  EStandard int,
-  NStandard int, 
-  AStandard int, 
-  PStandard int, 
-  XStandard int, 
-  BStandard int, 
-  OStandard int, 
-  ZStandard int, 
-  KStandard int, 
-  FStandard int, 
-  WStandard int
-);
+  positionId int,
+  DS1 varchar(255),
+  DS2 varchar(255),
+  DI1 varchar(255),
+  DI2 varchar(255),
+  TD1 varchar(255),
+  TD2 varchar(255)
+
+)
 `;
 
 db.query(initializeTables, function (err: any) {
