@@ -65,21 +65,28 @@ function TableExport() {
   const [kostickR, setKostcikR] = useState<responseType>()
   const [userR, setUserR] = useState<responseType>()
   const [position, setPosition] = useState<responseType>()
+  var hasil: string = ""
 
-  var userScores: { [key: string]: number } = { kecerdasanUmum: 0, dayaTangkap: 0, G: 0, L: 0, I: 0, T: 0, V: 0, S: 0, R: 0, D: 0, C: 0, E: 0, N: 0, A: 0, P: 0, X: 0, B: 0, O: 0, Z: 0, K: 0, F: 0, W: 0 };
+  var userScores: { [key: string]: number } = { kecerdasanUmum: 7, dayaTangkap: 7, G: 7, L: 3, I: 2, T: 5, V: 6, S: 4, R: 6, D: 4, C: 3, E: 5, N: 4, A: 5, P: 3, X: 4, B: 3, O: 3, Z: 7, K: 5, F: 4, W: 6 };
+
+  // ini make nilai standard buat level manager
+  var ScoreStandards: any = { id: 0, positionName: "Gamer", KUStandard: 4, DTStandard: 4, GStandard: 3, LStandard: 4, IStandard: 4, TStandard: 3, VStandard: 3, SStandard: 3, RStandard: 3, DStandard: 4, CStandard: 3, EStandard: 3, NStandard: 3, AStandard: 4, PStandard: 3, XStandard: 4, BStandard: 4, OStandard: 3, ZStandard: 3, KStandard: 3, FStandard: 3, WStandard: 3 }
 
   const { kecerdasanUmum, dayaTangkap, ...rest } = userScores;
+  const { id, positionName, KUStandard, DTStandard, ...restOfStandards } = ScoreStandards
 
   let unmetStandards = 0
+  console.log(`Check for g Standard ${restOfStandards["GStandard"]}`)
 
-  // for second condition
+  // check to see how many aspects dont meet standards
   for (const [key, value] of Object.entries(rest)) {
-    if (value < 3) {
+    console.log(key)
+    if (value < restOfStandards[`${key}Standard`]) {
       unmetStandards++;
     }
   }
 
-  console.log(`unmetStandard is ${unmetStandards}`)
+  console.log(`unmetStandards is ${unmetStandards}`)
 
   userScores.kecerdasanUmum = 4;
   userScores.dayaTangkap = 4
@@ -88,14 +95,35 @@ function TableExport() {
   const standar_DT = 3;
 
   const firstCond = eval("userScores.kecerdasanUmum >= standar_KU && userScores.dayaTangkap >= standar_DT ");
-  const secondCond = eval("rest")
-  const thirdCond = eval("")
-  const fourthCond = eval("")
-  const fifthCOnd = eval("userScores.kecerdasanUmum == 1 || userScores.dayaTangkap == 1")
-  const sixthCond = eval("")
+  const secondCond = eval("unmetStandards <= 2 ")
+  const thirdCond = eval("userScores.kecerdasanUmum < (standar_KU - 2) || userScores.dayaTangkap < (standar_DT - 2)")
+  const fourthCond = eval("unmetStandards >= 3 && unmetStandards <= 5 ")
+  const fifthCond = eval("userScores.kecerdasanUmum == 1 || userScores.dayaTangkap == 1")
+  const sixthCond = eval("unmetStandards > 5")
 
   if (firstCond) {
-    console.log("Calon pegawai disarankan, lesgoo")
+    console.log("Calon pegawai disarankan, lesgoo");
+    hasil = "Disarankan"
+  }
+  if (secondCond) {
+    console.log("Masih disarankan~~");
+    hasil = "Disarankan"
+  }
+  if (thirdCond) {
+    console.log("calon Dipertimbangkan")
+    hasil = "Dipertimbangkan"
+  }
+  if (fourthCond) {
+    console.log("Calon masih dipertimbangkan");
+    hasil = "Dipertimbangkan"
+  }
+  if (fifthCond) {
+    console.log("Tidak disarankan");
+    hasil = "Tidak Disarankan"
+  }
+  if (sixthCond) {
+    console.log("masih tidak disarankan")
+    hasil = "Tidak Disarankan"
   }
 
   const targetRef = useRef();
@@ -291,6 +319,11 @@ function TableExport() {
             </tr>
           </tbody>
         </table>
+
+      </div>
+
+      <div className="p-4 m-2 bg-blue-400 border-b border-gray-200">
+        {hasil}
       </div>
     </div>
   );
