@@ -197,4 +197,63 @@ I wish I could, but it's too late
       });
     }
   }
+
+  static async getPositionCondition(req: any, res: any) {
+    try {
+      const { id } = req.params;
+      if (!id || isNaN(id)) {
+        return res.status(400).json({
+          success: false,
+          message: "Bad request",
+        });
+      }
+
+      const results = await databaseService.getPositionConditionsById(id);
+
+      return res.status(200).json({
+        success: true,
+        message: "fetched position conditions",
+        data: results,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `error: ${error}`,
+      });
+    }
+  }
+
+  static async createPositionConditions(req: any, res: any) {
+    try {
+      const conditionsData = req.body;
+      console.log(conditionsData);
+
+      const requiredFields = ["DS1", "DS2", "DI1", "DI2", "TD1", "TD2"];
+      const isInvalid = requiredFields.some((field) => !conditionsData[field]);
+
+      if (
+        isInvalid ||
+        !conditionsData.positionId ||
+        isNaN(conditionsData.positionId)
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "bad request",
+        });
+      }
+
+      const conditions = await databaseService.createConditions(conditionsData);
+
+      return res.status(201).json({
+        success: false,
+        message: "successfully created data",
+        data: conditions,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `error ${error}`,
+      });
+    }
+  }
 }

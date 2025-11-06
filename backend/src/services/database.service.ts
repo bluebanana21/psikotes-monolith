@@ -11,7 +11,7 @@ import type {
   results,
   resultsFromDb,
 } from "../interfaces/answer.interface";
-import type { User } from "../interfaces/user.interface.ts";
+import type { positionConditions, User } from "../interfaces/user.interface.ts";
 import type { PositionRules } from "../interfaces/user.interface.ts";
 import { resolve } from "path";
 
@@ -1691,6 +1691,48 @@ export class databaseService {
       const query = `select * from positionrules where id=?`;
 
       db.query(query, [pId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error(`results not found`));
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
+  static async createConditions(conditions: positionConditions) {
+    return new Promise((resolve, reject) => {
+      const query = `insert into positionconditions(positionId, DS1, DS2, DI1, DI2, TD1, TD2) values (?, ?, ?, ?, ?, ?, ?)`;
+
+      db.query(
+        query,
+        [
+          conditions.positionId,
+          conditions.DS1,
+          conditions.DS2,
+          conditions.DI1,
+          conditions.DI2,
+          conditions.TD1,
+          conditions.TD2,
+        ],
+        (err: any, results: any) => {
+          if (err) {
+            reject(err);
+          } else {
+            resolve(results.insertId);
+          }
+        },
+      );
+    });
+  }
+
+  static async getPositionConditionsById(id: number) {
+    return new Promise((resolve, reject) => {
+      const query = `select * from positionconditions where positionId = ?`;
+
+      db.query(query, [id], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {

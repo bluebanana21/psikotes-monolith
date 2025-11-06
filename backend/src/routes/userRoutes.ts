@@ -5,7 +5,17 @@ const userRouter = Router();
 
 userRouter.get("/get-positions/:pId?", userController.getPosition);
 
+userRouter.get(
+  "/get-position-condition/:id?",
+  userController.getPositionCondition,
+);
+
 userRouter.post("/create-position", userController.createPosition);
+
+userRouter.post(
+  "/create-position-conditions",
+  userController.createPositionConditions,
+);
 
 userRouter.get("/get-users/:userId?", userController.getUser);
 

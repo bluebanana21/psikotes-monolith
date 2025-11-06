@@ -10,7 +10,6 @@ create table if not exists positionrules (
   positionName varchar(255),
   KUStandard int,
   DTStandard int,
-  IQStandard int,
   GStandard int,
   LStandard int,
   IStandard int,

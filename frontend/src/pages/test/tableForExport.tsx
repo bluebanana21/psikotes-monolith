@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type Kostick from "./kostick";
 import html2canvas from "html2canvas"
-import { crc32 } from "zlib";
 
 interface kostcikType {
   id: number;
@@ -34,43 +32,54 @@ interface responseType {
   data: [any];
 }
 
-interface positionThing {
-  id: number;
-  positionName: string;
-  KUStandard: number;
-  DTStandard: number;
-  GStandard: number,
-  LStandard: number,
-  IStandard: number,
-  TStandard: number,
-  VStandard: number,
-  SStandard: number,
-  RStandard: number,
-  DStandard: number,
-  CStandard: number,
-  EStandard: number,
-  NStandard: number,
-  AStandard: number,
-  PStandard: number,
-  XStandard: number,
-  BStandard: number,
-  OStandard: number,
-  ZStandard: number,
-  KStandard: number,
-  FStandard: number,
-  WStandard: number
-}
-
 function TableExport() {
+
+  // kostcik results
   const [kostickR, setKostcikR] = useState<responseType>()
+
+  // CFIT results
+  const [ciftR, setCiftR] = useState<responseType>()
+
+  // data of user profile
   const [userR, setUserR] = useState<responseType>()
+
+  // data of position and position standards
   const [position, setPosition] = useState<responseType>()
+
+  // data of conditions for said position
+  const [conditionsR, setConditionsR] = useState<responseType>()
   var hasil: string = ""
 
   var userScores: { [key: string]: number } = { kecerdasanUmum: 7, dayaTangkap: 7, G: 7, L: 3, I: 2, T: 5, V: 6, S: 4, R: 6, D: 4, C: 3, E: 5, N: 4, A: 5, P: 3, X: 4, B: 3, O: 3, Z: 7, K: 5, F: 4, W: 6 };
 
   // ini make nilai standard buat level manager
-  var ScoreStandards: any = { id: 0, positionName: "Gamer", KUStandard: 4, DTStandard: 4, GStandard: 3, LStandard: 4, IStandard: 4, TStandard: 3, VStandard: 3, SStandard: 3, RStandard: 3, DStandard: 4, CStandard: 3, EStandard: 3, NStandard: 3, AStandard: 4, PStandard: 3, XStandard: 4, BStandard: 4, OStandard: 3, ZStandard: 3, KStandard: 3, FStandard: 3, WStandard: 3 }
+  var ScoreStandards: any = { id: 1, positionName: "Gamer", KUStandard: 4, DTStandard: 4, GStandard: 3, LStandard: 4, IStandard: 4, TStandard: 3, VStandard: 3, SStandard: 3, RStandard: 3, DStandard: 4, CStandard: 3, EStandard: 3, NStandard: 3, AStandard: 4, PStandard: 3, XStandard: 4, BStandard: 4, OStandard: 3, ZStandard: 3, KStandard: 3, FStandard: 3, WStandard: 3 }
+
+  const targetRef = useRef();
+
+  const userId = 1;
+  const positionId = 1;
+
+  useEffect(() => {
+    fetch(`http://localhost:3005/api/kostick-user-results/${userId}`).then((res) => res.json()).then((data) => { setKostcikR(data); }).catch(error => console.error(`error fetching results: ${error}`))
+
+    fetch(`http://localhost:3005/api/get-users/${userId}`).then((res) => res.json()).then((data) => { setUserR(data); }).catch(error => console.error(`error fetching results: ${error}`))
+
+    fetch(`http://localhost:3005/api/get-positions/${positionId}`).then((res) => res.json()).then((data) => { setPosition(data) }).catch(error => console.error(`error fetching positions ${error}`))
+
+    fetch(`http://localhost:3005/api/get-position-condition/${positionId}`).then((res) => res.json()).then((data) => { setConditionsR(data) }).catch(error => console.error(`error fetching conditions: ${error}`))
+
+  }, [])
+
+
+  if (!kostickR || !userR || !position || !conditionsR) {
+    return <div>Kostick results belonging to user {userId} not found</div>
+  }
+
+  console.log(`this is first version of ${ScoreStandards}`)
+
+  var ScoreStandards: any = position.data
+  console.log(`this is second version of ${ScoreStandards}`)
 
   const { kecerdasanUmum, dayaTangkap, ...rest } = userScores;
   const { id, positionName, KUStandard, DTStandard, ...restOfStandards } = ScoreStandards
@@ -122,30 +131,10 @@ function TableExport() {
     console.log("masih tidak disarankan")
     hasil = "Tidak Disarankan"
   }
-
-  const targetRef = useRef();
-
-  const userId = 1;
-  const positionId = 1;
-
-  useEffect(() => {
-    fetch(`http://localhost:3005/api/kostick-user-results/${userId}`).then((res) => res.json()).then((data) => { setKostcikR(data); }).catch(error => console.error(`error fetching results: ${error}`))
-
-    fetch(`http://localhost:3005/api/get-users/${userId}`).then((res) => res.json()).then((data) => { setUserR(data); }).catch(error => console.error(`error fetching results: ${error}`))
-
-    fetch(`http://localhost:3005/api/get-positions/${positionId}`).then((res) => res.json()).then((data) => { setPosition(data) }).catch(error => console.error(`error fetching positions ${error}`))
-
-  }, [])
-
-  console.log(kostickR)
-
-  if (!kostickR || !userR || !position) {
-    return <div>Kostick results belonging to user {userId} not found</div>
-  }
-
   const positionData = position.data
   const kostickData = kostickR.data
   const userData = userR.data
+  const conditionsData = conditionsR.data
 
   return (
     <div ref={targetRef} className="p-6 bg-gray-50 min-h-screen flex justify-center items-start">
@@ -265,7 +254,7 @@ function TableExport() {
               </td>
               <td className="py-3 px-4 border-b border-gray-200"></td>
               <td className="py-3 px-4 border-b border-gray-200">PAPI C</td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.C}</td>
+              <td className="py-3 px-4 border-b border-gray-200">{kostickR.data.C}</td>
               <td className="py-3 px-4 border-b border-gray-200">{positionData.CStandard}</td>
             </tr>
 
@@ -274,7 +263,7 @@ function TableExport() {
                 Motivasi berprestasi
               </td>
               <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI C</td>
+              <td className="py-3 px-4 border-b border-gray-200">PAPI A</td>
               <td className="py-3 px-4 border-b border-gray-200">{kostickData.A}</td>
               <td className="py-3 px-4 border-b border-gray-200">{positionData.AStandard}</td>
             </tr>
@@ -283,7 +272,7 @@ function TableExport() {
                 KePekaan
               </td>
               <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI C</td>
+              <td className="py-3 px-4 border-b border-gray-200">PAPI Z</td>
               <td className="py-3 px-4 border-b border-gray-200">3</td>
               <td className="py-3 px-4 border-b border-gray-200">{positionData.ZStandard}</td>
             </tr>
@@ -292,7 +281,7 @@ function TableExport() {
                 Mobilitas
               </td>
               <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI C</td>
+              <td className="py-3 px-4 border-b border-gray-200">PAPI X</td>
               <td className="py-3 px-4 border-b border-gray-200">3</td>
               <td className="py-3 px-4 border-b border-gray-200">{positionData.XStandard}</td>
             </tr>
@@ -301,7 +290,7 @@ function TableExport() {
                 Kepercayaan diri
               </td>
               <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI C</td>
+              <td className="py-3 px-4 border-b border-gray-200">PAPI D</td>
               <td className="py-3 px-4 border-b border-gray-200">3</td>
               <td className="py-3 px-4 border-b border-gray-200">{positionData.DStandard}</td>
             </tr>
