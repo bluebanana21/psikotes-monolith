@@ -28,6 +28,7 @@ const QuizLayout: React.FC<QuizLayoutProps> = ({
   completedSections = [],
   onSectionChange,
   leftContent,
+  
   rightContent,
 }) => {
 
@@ -47,24 +48,27 @@ const QuizLayout: React.FC<QuizLayoutProps> = ({
         <div className="flex-1 flex flex-col gap-6">{leftContent}</div>
 
         <div className="flex flex-col gap-6 w-full md:w-1/3">
-          <div className="card bg-base-100 rounded-xl shadow-sm p-6">
-            <h2 className="card-title text-lg font-semibold">Status Tes</h2>
+          <div className="card bg-base-100 rounded-xl shadow-sm p-6 space-y-4">
+            <h2 className="card-title text-lg font-semibold">{title}</h2>
             <div className="flex flex-col text-sm text-base-content space-y-2">
-              <Timer time={time} />
               <ProgressBar
-                value={(currentSection / totalSections) * 100}
-                label={`Section ${currentSection} of ${totalSections}`}
+                value={(completedSections.length / totalSections) * 100}
+                label={`Section ${completedSections} of ${totalSections}`}
               />
 
               {rightContent && <div className="mt-2">{rightContent}</div>}
             </div>
           </div>
+
           <div>
             <Pagination
               totalSections={totalSections}
               currentSection={currentSection}
               completedSections={completedSections}
               onSectionChange={onSectionChange}/>
+          </div>
+          <div className="fixed bg-transparent bottom-5 right-5">
+            <Timer time={time} />
           </div>
         </div>
       </div>

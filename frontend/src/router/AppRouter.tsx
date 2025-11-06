@@ -11,18 +11,18 @@ import SurveyDetail from "@/pages/super-admin/survey_detail";
 import ProtectedRoute from "./ProtectedRoute";
 import { AlertProvider } from "@/components/alert";
 import GetImage from "@/pages/test/get-image";
-import GetSurvey from "@/pages/test/getSurvey";
+import GetSurvey from "@/pages/user/quiz/pages/TakeQuizPage";
 import { BreadcrumbProvider } from "@/context/breadcrumbContext";
-import UserRegister from "@/pages/user/user_register";
-import UserModul from "@/pages/user/user_modul";
+import UserRegister from "@/pages/user/quiz/pages/user_register";
+import UserModul from "@/pages/user/quiz/pages/user_modul";
 import UserLayout from "@/layout/UserLayout";
 import kostick from "@/pages/test/kostick";
 import Kostick from "@/pages/test/kostick";
 import User from "@/pages/test/getUsers";
 import CIFT from "@/pages/test/getCIFT";
-import Modul1 from "@/pages/user/modul1";
-import Modul2 from "@/pages/user/modul2";
-import ModulDeskripsi from "@/pages/user/modulDeskripsi";
+import Modul1 from "@/pages/user/quiz/pages/modul1";
+import Modul2 from "@/pages/user/quiz/pages/modul2";
+import ModulDeskripsi from "@/pages/user/quiz/pages/modulDeskripsi";
 
 function AppRouter() {
   return (

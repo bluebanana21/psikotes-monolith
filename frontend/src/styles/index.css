@@ -18,6 +18,7 @@
   --color-option-selected: #85B9FA;
   --color-my-gradient: linear-gradient(to right bottom, #fde68a, #f59e0b);
   --color-card-gradient: linear-gradient(to right, #FCF0FA, #FFFF,#FFFF,#FFFF, #E6FAFA);
+  
 }
 
 @plugin "daisyui/theme" {

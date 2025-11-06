@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import User from "./getUsers";
-import QuizCard from "@/components/quiz/quizcard";
+import User from "../../../test/getUsers";
+import QuizCard from "../components/Quizcard";
 import { button } from "framer-motion/client";
-import QuizLayout from "@/layout/QuizLayout";
+import QuizLayout from "@/pages/user/quiz/components/QuizLayout";
 
 interface SurveyType {
   id: number;
@@ -178,6 +178,7 @@ function Survey() {
       totalSections={survey.sections.length}
       completedSections={completedSections}
       onSectionChange={handleSectionChange}
+
       leftContent={
         <>
           {currentSection.questions.map((question: any) => (
@@ -191,8 +192,11 @@ function Survey() {
               onCheckboxChange={handleCheckboxChange}
             />
           ))}
+          </>
+      }
 
-          <div className="flex justify-between mt-6">
+      rightContent={
+        <div className="flex justify-between mt-6">
             <button
               type="button"
               className="btn btn-outline"
@@ -221,8 +225,9 @@ function Survey() {
               </button>
             )}
           </div>
-        </>
       }
+          
+      
     />
   );
 }
