@@ -91,12 +91,9 @@ function TableExport() {
   userScores.kecerdasanUmum = 4;
   userScores.dayaTangkap = 4
 
-  const standar_KU = 3;
-  const standar_DT = 3;
-
-  const firstCond = eval("userScores.kecerdasanUmum >= standar_KU && userScores.dayaTangkap >= standar_DT ");
+  const firstCond = eval("userScores.kecerdasanUmum >= KUStandard && userScores.dayaTangkap >= DTStandard ");
   const secondCond = eval("unmetStandards <= 2 ")
-  const thirdCond = eval("userScores.kecerdasanUmum < (standar_KU - 2) || userScores.dayaTangkap < (standar_DT - 2)")
+  const thirdCond = eval("userScores.kecerdasanUmum < (KUStandard - 2) || userScores.dayaTangkap < (DTStandard - 2)")
   const fourthCond = eval("unmetStandards >= 3 && unmetStandards <= 5 ")
   const fifthCond = eval("userScores.kecerdasanUmum == 1 || userScores.dayaTangkap == 1")
   const sixthCond = eval("unmetStandards > 5")
