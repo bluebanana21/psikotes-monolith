@@ -48,15 +48,11 @@ function TableExport() {
 
   // data of conditions for said position
   const [conditionsR, setConditionsR] = useState<responseType>()
+
   var hasil: string = ""
 
-  var userScores: { [key: string]: number } = { kecerdasanUmum: 7, dayaTangkap: 7, G: 7, L: 3, I: 2, T: 5, V: 6, S: 4, R: 6, D: 4, C: 3, E: 5, N: 4, A: 5, P: 3, X: 4, B: 3, O: 3, Z: 7, K: 5, F: 4, W: 6 };
-
-  // ini make nilai standard buat level manager
-  var ScoreStandards: any = { id: 1, positionName: "Gamer", KUStandard: 4, DTStandard: 4, GStandard: 3, LStandard: 4, IStandard: 4, TStandard: 3, VStandard: 3, SStandard: 3, RStandard: 3, DStandard: 4, CStandard: 3, EStandard: 3, NStandard: 3, AStandard: 4, PStandard: 3, XStandard: 4, BStandard: 4, OStandard: 3, ZStandard: 3, KStandard: 3, FStandard: 3, WStandard: 3 }
-
+  //variables for testing
   const targetRef = useRef();
-
   const userId = 1;
   const positionId = 1;
 
@@ -69,43 +65,52 @@ function TableExport() {
 
     fetch(`http://localhost:3005/api/get-position-condition/${positionId}`).then((res) => res.json()).then((data) => { setConditionsR(data) }).catch(error => console.error(`error fetching conditions: ${error}`))
 
+    fetch(`http://localhost:3005/api/CIFT-user-reviews/${userId}`).then((res) => res.json()).then((data) => { setCiftR(data) }).catch(error => console.error(`error fetching conditions: ${error}`))
+
   }, [])
 
-
-  if (!kostickR || !userR || !position || !conditionsR) {
+  if (!kostickR || !userR || !position || !conditionsR || !ciftR) {
     return <div>Kostick results belonging to user {userId} not found</div>
   }
 
-  console.log(`this is first version of ${ScoreStandards}`)
+  var userScores: any = { ...ciftR.data, ...kostickR.data }
+  var scoreStandards: any = position.data
 
-  var ScoreStandards: any = position.data
-  console.log(`this is second version of ${ScoreStandards}`)
+  for (const [key, value] of Object.entries(userScores)) {
+    console.log(`key is ${key}`)
+  }
 
-  const { kecerdasanUmum, dayaTangkap, ...rest } = userScores;
-  const { id, positionName, KUStandard, DTStandard, ...restOfStandards } = ScoreStandards
+  console.log(`this is userScores ${userScores}`)
+  console.log(`this is scorestandards ${scoreStandards}`)
+
+  const { scale, ...rest } = userScores;
+  const { id, positionName, KUStandard, DTStandard, ...restOfStandards } = scoreStandards
 
   let unmetStandards = 0
-  console.log(`Check for g Standard ${restOfStandards["GStandard"]}`)
 
   // check to see how many aspects dont meet standards
   for (const [key, value] of Object.entries(rest)) {
     console.log(key)
     if (value < restOfStandards[`${key}Standard`]) {
+      console.log(`user score of ${key} dit not meet the ${key} standard which is ${restOfStandards[`${key}Standard`]}`)
       unmetStandards++;
     }
   }
 
-  console.log(`unmetStandards is ${unmetStandards}`)
+  console.log(`unmetStandards is ${unmetStandards}`);
+  console.log();
+  console.log(`daya tangkap ${scale}`)
 
-  userScores.kecerdasanUmum = 4;
-  userScores.dayaTangkap = 4
+  const kostickData = kostickR.data
+  const userData = userR.data
+  const conditionsData: any = conditionsR.data
 
-  const firstCond = eval("userScores.kecerdasanUmum >= KUStandard && userScores.dayaTangkap >= DTStandard ");
-  const secondCond = eval("unmetStandards <= 2 ")
-  const thirdCond = eval("userScores.kecerdasanUmum < (KUStandard - 2) || userScores.dayaTangkap < (DTStandard - 2)")
-  const fourthCond = eval("unmetStandards >= 3 && unmetStandards <= 5 ")
-  const fifthCond = eval("userScores.kecerdasanUmum == 1 || userScores.dayaTangkap == 1")
-  const sixthCond = eval("unmetStandards > 5")
+  const firstCond = conditionsData.DS1;
+  const secondCond = eval(conditionsData.DS2)
+  const thirdCond = eval(conditionsData.DI1)
+  const fourthCond = eval(conditionsData.DI2)
+  const fifthCond = eval(conditionsData.TD1)
+  const sixthCond = eval(conditionsData.TD2)
 
   if (firstCond) {
     console.log("Calon pegawai disarankan, lesgoo");
@@ -131,10 +136,6 @@ function TableExport() {
     console.log("masih tidak disarankan")
     hasil = "Tidak Disarankan"
   }
-  const positionData = position.data
-  const kostickData = kostickR.data
-  const userData = userR.data
-  const conditionsData = conditionsR.data
 
   return (
     <div ref={targetRef} className="p-6 bg-gray-50 min-h-screen flex justify-center items-start">
@@ -190,7 +191,7 @@ function TableExport() {
                 Skor User
               </th>
               <th className="py-3 px-4 text-left text-sm font-semibold border-b border-gray-200">
-                Level {positionData.positionName}               </th>
+                Level {positionName}               </th>
             </tr>
           </thead>
 
@@ -221,9 +222,9 @@ function TableExport() {
               </td>
               <td className="py-3 px-4 border-b border-gray-200">CFIT</td>
               <td className="py-3 px-4 border-b border-gray-200">IQ CIFT</td>
-              <td className="py-3 px-4 border-b border-gray-200">Skor user 4</td>
+              <td className="py-3 px-4 border-b border-gray-200"></td>
               <td className="py-3 px-4 border-b border-gray-200">
-                {positionData.KUStandard}              </td>
+                {scoreStandards.KUStandard}              </td>
             </tr>
 
             <tr className="hover:bg-gray-50">
@@ -234,7 +235,7 @@ function TableExport() {
               <td className="py-3 px-4 border-b border-gray-200">Skala CIFT</td>
               <td className="py-3 px-4 border-b border-gray-200">Skor user 4</td>
               <td className="py-3 px-4 border-b border-gray-200">
-                {positionData.DTStandard}
+                {scoreStandards.DTStandard}
               </td>
             </tr>
 
@@ -255,7 +256,7 @@ function TableExport() {
               <td className="py-3 px-4 border-b border-gray-200"></td>
               <td className="py-3 px-4 border-b border-gray-200">PAPI C</td>
               <td className="py-3 px-4 border-b border-gray-200">{kostickR.data.C}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{positionData.CStandard}</td>
+              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.CStandard}</td>
             </tr>
 
             <tr className="hover:bg-gray-50 bg-gray-50/40">
@@ -265,7 +266,7 @@ function TableExport() {
               <td className="py-3 px-4 border-b border-gray-200"></td>
               <td className="py-3 px-4 border-b border-gray-200">PAPI A</td>
               <td className="py-3 px-4 border-b border-gray-200">{kostickData.A}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{positionData.AStandard}</td>
+              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.AStandard}</td>
             </tr>
             <tr className="hover:bg-gray-50 bg-gray-50/40">
               <td className="py-3 px-4 border-b border-gray-200 font-medium">
@@ -274,7 +275,7 @@ function TableExport() {
               <td className="py-3 px-4 border-b border-gray-200"></td>
               <td className="py-3 px-4 border-b border-gray-200">PAPI Z</td>
               <td className="py-3 px-4 border-b border-gray-200">3</td>
-              <td className="py-3 px-4 border-b border-gray-200">{positionData.ZStandard}</td>
+              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.ZStandard}</td>
             </tr>
             <tr className="hover:bg-gray-50 bg-gray-50/40">
               <td className="py-3 px-4 border-b border-gray-200 font-medium">
@@ -283,7 +284,7 @@ function TableExport() {
               <td className="py-3 px-4 border-b border-gray-200"></td>
               <td className="py-3 px-4 border-b border-gray-200">PAPI X</td>
               <td className="py-3 px-4 border-b border-gray-200">3</td>
-              <td className="py-3 px-4 border-b border-gray-200">{positionData.XStandard}</td>
+              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.XStandard}</td>
             </tr>
             <tr className="hover:bg-gray-50 bg-gray-50/40">
               <td className="py-3 px-4 border-b border-gray-200 font-medium">
@@ -292,7 +293,7 @@ function TableExport() {
               <td className="py-3 px-4 border-b border-gray-200"></td>
               <td className="py-3 px-4 border-b border-gray-200">PAPI D</td>
               <td className="py-3 px-4 border-b border-gray-200">3</td>
-              <td className="py-3 px-4 border-b border-gray-200">{positionData.DStandard}</td>
+              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.DStandard}</td>
             </tr>
             <tr className="hover:bg-gray-50 bg-gray-50/40">
               <td className="py-3 px-4 border-b border-gray-200 font-medium">
@@ -301,7 +302,7 @@ function TableExport() {
               <td className="py-3 px-4 border-b border-gray-200"></td>
               <td className="py-3 px-4 border-b border-gray-200"></td>
               <td className="py-3 px-4 border-b border-gray-200">3</td>
-              <td className="py-3 px-4 border-b border-gray-200">{positionData.DStandard}</td>
+              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.DStandard}</td>
             </tr>
           </tbody>
         </table>

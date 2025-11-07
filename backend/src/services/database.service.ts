@@ -1512,7 +1512,7 @@ export class databaseService {
         } else if (!results || results.length === 0) {
           reject(new Error("no results found"));
         } else {
-          resolve(results);
+          resolve(results[0]);
         }
       });
     });
