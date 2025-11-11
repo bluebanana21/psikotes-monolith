@@ -81,7 +81,7 @@ const QuizCard: React.FC<QuizCardProps> = ({
                 >
                   <input
                     id={`choice-${choice.id}`}
-                    type="checknox"
+                    type="checkbox"
                     checked={isChecked}
                     disabled={isDisabled}
                     onChange={(e) =>

@@ -1,10 +1,10 @@
 import React from "react";
+import { useQuiz } from "../context/QuizProvider";
 
-type TimerProps = {
-    time: number
-}
 
-const Timer: React.FC<TimerProps> = ({ time }) => {
+const Timer: React.FC = () => {
+    const { time } = useQuiz();
+
     const minutes = Math.floor(time / 60)
     const seconds = time % 60
 

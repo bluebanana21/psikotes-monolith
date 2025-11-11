@@ -1,17 +1,12 @@
 import React, { useState } from "react";
-import Timer from "@/components/quiz/timer";
-import ProgressBar from "@/components/quiz/progresbar";
-import Pagination from "@/components/quiz/pagination";
+import Timer from "@/pages/user/quiz/components/Timer";
+import ProgressBar from "@/pages/user/quiz/hooks/progresbar";
+import Pagination from "@/pages/user/quiz/hooks/pagination";
+import { useQuiz } from "../context/QuizProvider";
 
 type QuizLayoutProps = {
   title: string;
   description?: string;
-  time: number;
-  progress: number;
-  currentSection: number;
-  totalSections: number;
-  completedSections: number[];
-  onSectionChange: (section: number) => void;
   leftContent: React.ReactNode;
   rightContent?: React.ReactNode;
 };
@@ -21,19 +16,27 @@ type QuizLayoutProps = {
 const QuizLayout: React.FC<QuizLayoutProps> = ({
   title,
   description,
-  time,
-  progress,
-  currentSection,
-  totalSections,
-  completedSections = [],
-  onSectionChange,
   leftContent,
-  
   rightContent,
 }) => {
+  const {
+    time,
+    currentStep,
+    handleSectionChange,
+    quiz,
+    selectedAnswers,
+    selectedCheckboxes
+  } = useQuiz();
 
-  const [current, setCurrent] = useState(currentSection);
-  const done = [1,2,3]
+  if (!quiz) return null;
+
+  const totalSections = quiz.sections.length;
+  const completedSections = quiz.sections.filter((section: any) => 
+    section.question.every((question: any) =>
+      selectedAnswers[question.id] !== undefined || 
+      selectedCheckboxes[question.id]?.length > 0
+    )
+).length;
 
   return (
     <div className="bg-primary-slate px-6 md:px-20 py-10">
@@ -52,7 +55,7 @@ const QuizLayout: React.FC<QuizLayoutProps> = ({
             <h2 className="card-title text-lg font-semibold">{title}</h2>
             <div className="flex flex-col text-sm text-base-content space-y-2">
               <ProgressBar
-                value={(completedSections.length / totalSections) * 100}
+                value={(completedSections / totalSections) * 100}
                 label={`Section ${completedSections} of ${totalSections}`}
               />
 
@@ -63,12 +66,13 @@ const QuizLayout: React.FC<QuizLayoutProps> = ({
           <div>
             <Pagination
               totalSections={totalSections}
-              currentSection={currentSection}
+              currentSection={currentStep}
               completedSections={completedSections}
-              onSectionChange={onSectionChange}/>
+              onSectionChange={handleSectionChange}
+            />
           </div>
           <div className="fixed bg-transparent bottom-5 right-5">
-            <Timer time={time} />
+            <Timer/>
           </div>
         </div>
       </div>
