@@ -210,8 +210,6 @@ export class surveyController {
     });
   }
 
-  // this was where the getSectionsBySurvey func was. I deleted it
-
   static async getUserTestScores(req: any, res: any) {
     const { userId } = req.params;
     try {

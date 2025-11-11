@@ -1,3 +1,4 @@
+import type { PositionRules } from "../interfaces/user.interface";
 import { databaseService } from "../services/database.service";
 import bcrypt from "bcrypt";
 
@@ -253,6 +254,87 @@ I wish I could, but it's too late
       return res.status(500).json({
         success: false,
         message: `error ${error}`,
+      });
+    }
+  }
+
+  static async createPositionWConditions(req: any, res: any) {
+    try {
+      const positionData = req.body;
+      console.log(positionData);
+
+      const requiredFields = [
+        "position",
+        "KU",
+        "DT",
+        "GS",
+        "LS",
+        "IS",
+        "TS",
+        "VS",
+        "SS",
+        "RS",
+        "DS",
+        "CS",
+        "ES",
+        "NS",
+        "AS",
+        "PS",
+        "XS",
+        "BS",
+        "OS",
+        "ZS",
+        "KS",
+        "FS",
+        "WS",
+        "DS1",
+        "DS2",
+        "DI1",
+        "DI2",
+        "TD1",
+        "TD2",
+      ];
+
+      const isInvalid = requiredFields.some((field) => !positionData[field]);
+
+      if (
+        isInvalid ||
+        !positionData.positionId ||
+        isNaN(positionData.positionId)
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "bad request",
+        });
+      }
+
+      let positionFields: any = [];
+      let conditionsFields: any = [];
+      let i = 0;
+
+      positionData.forEach((item: any) => {
+        i++;
+        if (i < 23) {
+          conditionsFields.push(item);
+        } else {
+          positionFields.push(item);
+        }
+      });
+
+      const position = await databaseService.createPosition(positionFields);
+      const conditions =
+        await databaseService.createConditions(conditionsFields);
+
+      return res.status(201).json({
+        success: true,
+        message: `successfully created position with conditions`,
+        position: position,
+        conditions: conditions,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `internal server error: ${error}`,
       });
     }
   }

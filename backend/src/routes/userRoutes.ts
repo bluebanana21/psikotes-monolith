@@ -17,6 +17,8 @@ userRouter.post(
   userController.createPositionConditions,
 );
 
+userRouter.post("/create-P-C", userController.createPositionWConditions);
+
 userRouter.get("/get-users/:userId?", userController.getUser);
 
 userRouter.post("/user-register", userController.userRegister);

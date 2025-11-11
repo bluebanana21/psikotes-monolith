@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useAlert } from "./alert";
 import { IoMail } from "react-icons/io5";
 import { LiaUserPlusSolid } from "react-icons/lia";
-import { use } from "framer-motion/client";
+import type { h5 } from "framer-motion/client";
 
 interface responseType {
   success: string;
@@ -18,6 +18,7 @@ interface positionType {
 const Modal = () => {
   const InviteRef = useRef<HTMLDialogElement>(null);
   const AddUserRef = useRef<HTMLDialogElement>(null);
+  const PositionRef = useRef<HTMLDialogElement>(null);
   const { showAlert } = useAlert();
 
   const [name, setName] = useState("");
@@ -25,12 +26,117 @@ const Modal = () => {
   const [role, setRole] = useState("");
   const [userPosition, setUserPosition] = useState<any | null>(null);
   const [position, setPosition] = useState<responseType>()
+  const [positionName, setPositionName] = useState("");
+  const [kecerdasabUmum, setKecerdasanUmum] = useState(0);
+  const [dayaTangkap, setDayaTangkap] = useState(0);
+  const [GS, setGS] = useState(0);
+  const [LS, setLS] = useState(0);
+  const [IS, setIS] = useState(0);
+  const [TS, setTS] = useState(0);
+  const [VS, setVS] = useState(0);
+  const [SS, setSS] = useState(0);
+  const [RS, setRS] = useState(0);
+  const [DS, setDS] = useState(0);
+  const [CS, setCS] = useState(0);
+  const [ES, setES] = useState(0);
+  const [NS, setNS] = useState(0);
+  const [AS, setAS] = useState(0);
+  const [PS, setPS] = useState(0);
+  const [XS, setXS] = useState(0);
+  const [BS, setBS] = useState(0);
+  const [OS, setOS] = useState(0);
+  const [ZS, setZS] = useState(0);
+  const [KS, setKS] = useState(0);
+  const [FS, setFS] = useState(0);
+  const [WS, setWS] = useState(0);
 
-  const openInviteModal = () => InviteRef.current?.showModal();
+  const initConditions: any = {
+    firstCond: { part1: '', part2: '', part3: '', part4: '', part5: '', part6: '' },
+    secondCond: { part1: '', part2: '', part3: '', part4: '', part5: '', part6: '' },
+    thirdCond: { part1: '', part2: '', part3: '', part4: '', part5: '', part6: '' },
+    fourthCond: { part1: '', part2: '', part3: '', part4: '', part5: '', part6: '' },
+    fifthCond: { part1: '', part2: '', part3: '', part4: '', part5: '', part6: '' },
+    sixthCond: { part1: '', part2: '', part3: '', part4: '', part5: '', part6: '' }
+  }
+
+  const [conditions, setConditions] = useState(initConditions);
+
+  const handleOnChange = (text: string, conditionName: string, partName: string) => {
+    setConditions((prev: any) => ({
+      ...prev,
+      [conditionName]: {
+        ...prev[conditionName],
+        [partName]: text
+      }
+    }));
+  }
+
+  const combineConditionParts = (condition: any) => {
+    const parts = [condition.part1, condition.part2, condition.part3, condition.part4, condition.part5, condition.part6];
+    return parts.filter(part => part !== '').join('');
+
+  }
+
+  // get all conditions
+  const getAllCombinedConditions = () => {
+    return Object.entries(conditions).map(([key, value]) => ({
+      name: key,
+      value: combineConditionParts(value as any)
+    })).filter(cond => cond.value !== '')
+  }
+
+  const Modal = () => InviteRef.current?.showModal();
   const openAddModal = () => AddUserRef.current?.showModal();
+  const openPositionModal = () => PositionRef.current?.showModal()
 
   const changeRole = (newRole: string): void => {
     setRole(newRole)
+  }
+  let x = 5;
+  if (3 > x) {
+
+  }
+
+  const handlePositionSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    try {
+      const firstCondString = combineConditionParts(conditions.firtsCond)
+      console.log(`First conditions: ${firstCondString}`);
+
+      const allConditions = getAllCombinedConditions();
+      console.log(`all conditions: ${allConditions}`)
+
+      let allPositionData = [positionName, kecerdasabUmum, dayaTangkap, GS, LS, IS, TS, VS, SS, RS, DS, CS, ES, NS, AS, PS, XS, BS, OS, ZS, KS, FS, WS, ...allConditions]
+
+      const response = await fetch("http://localhost:3005/api/create-P-C", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ allPositionData }),
+      });
+
+      console.log(response);
+
+      if (response.ok) {
+        showAlert(
+          `Register berhasil dibuat kepada ${email}`,
+          "success",
+          InviteRef.current!
+        );
+      } else {
+        showAlert(
+          `Fail bro ${response.status} ${response.statusText}`,
+          "error",
+          InviteRef.current!
+        );
+      }
+    } catch (error) {
+      console.error(`User registration error: ${error}`);
+      showAlert("Something went wrong please try again", "error");
+    }
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -88,13 +194,19 @@ const Modal = () => {
         </div>
         <div>
           Invite user{" "}
-          <button className="btn btn-lg btn-circle" onClick={openInviteModal}>
+          <button className="btn btn-lg btn-circle" onClick={Modal}>
             <IoMail />
           </button>
         </div>
         <div>
           Add New User{" "}
           <button className="btn btn-lg btn-circle" onClick={openAddModal}>
+            <LiaUserPlusSolid />
+          </button>
+        </div>
+        <div>
+          Add New Position{" "}
+          <button className="btn btn-lg btn-circle" onClick={openPositionModal}>
             <LiaUserPlusSolid />
           </button>
         </div>
@@ -135,6 +247,703 @@ const Modal = () => {
           <button>close</button>
         </form>
       </dialog>
+
+      <dialog
+        ref={PositionRef}
+        id="Invite_Modal"
+        className="modal modal-bottom sm:modal-middle z-44"
+      >
+        <input type="checkbox" id="my_modal_1" className="modal-toggle" />
+        <div className="modal-box relative">
+          <h3 className="font-bold text-lg">Register user</h3>
+          <form method="dialog" className="space-y-4 p-4" onSubmit={handleSubmit}>
+            <input
+              type="text"
+              placeholder="Name"
+              value={positionName}
+              onChange={(e) => setPositionName(e.target.value)}
+              className="input input-bordered w-full"
+            />
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={kecerdasabUmum}
+              onChange={(e) => setKecerdasanUmum(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={dayaTangkap}
+              onChange={(e) => setDayaTangkap(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={GS}
+              onChange={(e) => setGS(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={LS}
+              onChange={(e) => setLS(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={IS}
+              onChange={(e) => setIS(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={TS}
+              onChange={(e) => setTS(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={VS}
+              onChange={(e) => setVS(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={SS}
+              onChange={(e) => setSS(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={RS}
+              onChange={(e) => setRS(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={DS}
+              onChange={(e) => setDS(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={CS}
+              onChange={(e) => setCS(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={ES}
+              onChange={(e) => setES(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={NS}
+              onChange={(e) => setNS(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={AS}
+              onChange={(e) => setAS(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={PS}
+              onChange={(e) => setPS(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={XS}
+              onChange={(e) => setXS(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={BS}
+              onChange={(e) => setBS(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={OS}
+              onChange={(e) => setOS(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={ZS}
+              onChange={(e) => setZS(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={KS}
+              onChange={(e) => setKS(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={FS}
+              onChange={(e) => setFS(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+
+            <input
+              type="number"
+              placeholder="Input Min number"
+              value={WS}
+              onChange={(e) => setWS(e.target.valueAsNumber)}
+              min={1}
+              max={9}
+              className="input input-bordered w-full"
+            />
+
+
+            Kondisi 1
+            <div>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+
+              >
+                <option value={"userScores.kecerdasanUmum"}>
+                  Kecerdasan Umum
+                </option>
+                <option value={"userScores.dayaTangkap"}>
+                  Daya Tangkap
+                </option>
+                <option value={"userScores.G"}>
+                  Aspek G
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part2')}
+              >
+                <option value={">"}>
+                  lebih dari
+                </option>
+                <option value={">="}>
+                  lebih dari atau sama dengan
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part3')}
+
+              >
+                <option value={"2"}>
+                  2
+                </option>
+
+                <option value={"3"}>
+                  3
+                </option>
+                <option value={"4"}>
+                  4
+                </option>
+              </select>
+
+            </div>
+            &
+            <div>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part4')}
+
+              >
+                <option value={"userScores.kecerdasanUmum"}>
+                  Kecerdasan Umum
+                </option>
+                <option value={"userScores.dayaTangkap"}>
+                  Daya Tangkap
+                </option>
+                <option value={"userScores.G"}>
+                  Aspek G
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part5')}
+              >
+                <option value={">"}>
+                  lebih dari
+                </option>
+                <option value={">="}>
+                  lebih dari atau sama dengan
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part6')}
+
+              >
+                <option value={"2"}>
+                  2
+                </option>
+
+                <option value={"3"}>
+                  3
+                </option>
+                <option value={"4"}>
+                  4
+                </option>
+              </select>            </div>
+            Kondisi 2
+            <div>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+
+              >
+                <option value={"unmetStandards <= 2"}>
+                  0 atau 2 angka di luar kecerdasan umum & data tangkap (di bawah angka standar)
+                </option>
+                <option value={"unmetStandards <= 3"}>
+                  0 atau 3 angka di luar kecerdasan umum & data tangkap (di bawah angka standar)
+                </option>
+              </select>
+            </div>
+            <div>
+            </div>
+            Kondisi 3
+            <div>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+
+              >
+                <option value={"unmetStandards"}>
+                  angka di luar kecerdasan umum atau daya tangkap
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part2')}
+              >
+                <option value={" > "}>
+                  kurang dari
+                </option>
+                <option value={" >= "}>
+                  kurang dari atau sama dengan
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+
+              >
+                <option value={"3"}>
+                  3
+                </option>
+                <option value={"4"}>
+                  4
+                </option>
+                <option value={"5"}>
+                  5
+                </option>
+              </select>
+
+            </div>
+            &
+            <div>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+
+              >
+                <option value={"unmetStandards"}>
+                  angka di luar kecerdasan umum atau daya tangkap
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part2')}
+              >
+                <option value={" > "}>
+                  kurang dari
+                </option>
+                <option value={" >= "}>
+                  kurang dari atau sama dengan
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+
+              >
+                <option value={"3"}>
+                  3
+                </option>
+                <option value={"4"}>
+                  4
+                </option>
+                <option value={"5"}>
+                  5
+                </option>
+              </select>
+
+            </div>
+            Kondisi 4
+            <div>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+
+              >
+                <option value={"baka 1"}>
+                  baka 1
+                </option>
+                <option value={"tsundere 2"}>
+                  tsundere 2
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part2')}
+              >
+                <option value={"test 1"}>
+                  Test 1
+                </option>
+                <option value={"test 2"}>
+                  Test 2
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+
+              >
+                <option value={"baka 1"}>
+                  baka 1
+                </option>
+                <option value={"tsundere 2"}>
+                  tsundere 2
+                </option>
+              </select>
+
+            </div>
+            &
+            <div>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+
+              >
+                <option value={"baka 1"}>
+                  baka 1
+                </option>
+                <option value={"tsundere 2"}>
+                  tsundere 2
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part2')}
+              >
+                <option value={"test 1"}>
+                  Test 1
+                </option>
+                <option value={"test 2"}>
+                  Test 2
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+
+              >
+                <option value={"baka 1"}>
+                  baka 1
+                </option>
+                <option value={"tsundere 2"}>
+                  tsundere 2
+                </option>
+              </select>
+
+            </div>
+
+            Kondisi 5
+            <div>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+
+              >
+                <option value={"baka 1"}>
+                  baka 1
+                </option>
+                <option value={"tsundere 2"}>
+                  tsundere 2
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part2')}
+              >
+                <option value={"test 1"}>
+                  Test 1
+                </option>
+                <option value={"test 2"}>
+                  Test 2
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+
+              >
+                <option value={"baka 1"}>
+                  baka 1
+                </option>
+                <option value={"tsundere 2"}>
+                  tsundere 2
+                </option>
+              </select>
+
+            </div>
+            &
+            <div>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+
+              >
+                <option value={"baka 1"}>
+                  baka 1
+                </option>
+                <option value={"tsundere 2"}>
+                  tsundere 2
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part2')}
+              >
+                <option value={"test 1"}>
+                  Test 1
+                </option>
+                <option value={"test 2"}>
+                  Test 2
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+
+              >
+                <option value={"baka 1"}>
+                  baka 1
+                </option>
+                <option value={"tsundere 2"}>
+                  tsundere 2
+                </option>
+              </select>
+
+            </div>
+            Kondisi 6
+            <div>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+
+              >
+                <option value={"baka 1"}>
+                  baka 1
+                </option>
+                <option value={"tsundere 2"}>
+                  tsundere 2
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part2')}
+              >
+                <option value={"test 1"}>
+                  Test 1
+                </option>
+                <option value={"test 2"}>
+                  Test 2
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+
+              >
+                <option value={"baka 1"}>
+                  baka 1
+                </option>
+                <option value={"tsundere 2"}>
+                  tsundere 2
+                </option>
+              </select>
+
+            </div>
+            &
+            <div>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+
+              >
+                <option value={"baka 1"}>
+                  baka 1
+                </option>
+                <option value={"tsundere 2"}>
+                  tsundere 2
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part2')}
+              >
+                <option value={"test 1"}>
+                  Test 1
+                </option>
+                <option value={"test 2"}>
+                  Test 2
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+
+              >
+                <option value={"baka 1"}>
+                  baka 1
+                </option>
+                <option value={"tsundere 2"}>
+                  tsundere 2
+                </option>
+              </select>
+
+            </div>
+
+
+          </form>
+        </div>
+        <form method="dialog" className="modal-backdrop">
+          <button>close</button>
+        </form>
+      </dialog>
+
+
 
       <dialog
         ref={AddUserRef}

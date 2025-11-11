@@ -1728,6 +1728,28 @@ export class databaseService {
     });
   }
 
+  static async deletePositionCond(id: number) {
+    return new Promise((resolve, reject) => {
+      const query = `delete from positionconditions where positionId = ?`;
+
+      db.query(query, [id], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error(`results not found`));
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
+  static async updatePositionCond(id: number, conditions: positionConditions) {
+    return new Promise((resolve, reject) => {
+      const query = `update positionconditions set DS1 = ?, DS2 = ?, DI1 = ?, DI2 = ?, TD1 = ? , TD2= ? where positionId = ?`;
+    });
+  }
+
   static async getPositionConditionsById(id: number) {
     return new Promise((resolve, reject) => {
       const query = `select * from positionconditions where positionId = ?`;
