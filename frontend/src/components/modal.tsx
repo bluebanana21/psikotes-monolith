@@ -269,6 +269,7 @@ const Modal = () => {
         <div className="modal-box relative">
           <h3 className="font-bold text-lg">Register user</h3>
           <form method="dialog" className="space-y-4 p-4" onSubmit={handlePositionSubmit}>
+            Jabatan name
             <input
               type="text"
               placeholder="Name"
@@ -276,6 +277,7 @@ const Modal = () => {
               onChange={(e) => setPositionName(e.target.value)}
               className="input input-bordered w-full"
             />
+            nilai standar kecerdasan umum
             <input
               type="number"
               placeholder="Input Min number"
@@ -286,6 +288,8 @@ const Modal = () => {
               defaultValue={2}
               className="input input-bordered w-full"
             />
+            nilai standar Daya tangkap
+
             <input
               type="number"
               placeholder="Input Min number"
@@ -296,6 +300,7 @@ const Modal = () => {
               defaultValue={2}
               className="input input-bordered w-full"
             />
+            nilai standar aspek G
             <input
               type="number"
               placeholder="Input Min number"
@@ -306,7 +311,7 @@ const Modal = () => {
               defaultValue={2}
               className="input input-bordered w-full"
             />
-
+            nilai standar aspek L
             <input
               type="number"
               placeholder="Input Min number"
@@ -317,6 +322,7 @@ const Modal = () => {
               max={9}
               className="input input-bordered w-full"
             />
+            nilai standar aspek I
 
             <input
               type="number"
@@ -328,6 +334,7 @@ const Modal = () => {
               defaultValue={2}
               className="input input-bordered w-full"
             />
+            nilai standar aspek T
 
             <input
               type="number"
@@ -339,7 +346,7 @@ const Modal = () => {
               defaultValue={2}
               className="input input-bordered w-full"
             />
-
+            nilai standar aspek V
             <input
               type="number"
               placeholder="Input Min number"
@@ -350,7 +357,7 @@ const Modal = () => {
               defaultValue={2}
               className="input input-bordered w-full"
             />
-
+            nilai standar aspek S
             <input
               type="number"
               placeholder="Input Min number"
@@ -361,7 +368,7 @@ const Modal = () => {
               max={9}
               className="input input-bordered w-full"
             />
-
+            nilai standar aspek R
             <input
               type="number"
               placeholder="Input Min number"
@@ -372,7 +379,7 @@ const Modal = () => {
               max={9}
               className="input input-bordered w-full"
             />
-
+            nilai standar aspek D
             <input
               type="number"
               placeholder="Input Min number"
@@ -383,7 +390,7 @@ const Modal = () => {
               max={9}
               className="input input-bordered w-full"
             />
-
+            nilai standar aspek C
             <input
               type="number"
               placeholder="Input Min number"
@@ -394,7 +401,7 @@ const Modal = () => {
               max={9}
               className="input input-bordered w-full"
             />
-
+            nilai standar aspek E
             <input
               type="number"
               placeholder="Input Min number"
@@ -405,7 +412,7 @@ const Modal = () => {
               max={9}
               className="input input-bordered w-full"
             />
-
+            nilai standar aspek N
             <input
               type="number"
               placeholder="Input Min number"
@@ -416,7 +423,7 @@ const Modal = () => {
               max={9}
               className="input input-bordered w-full"
             />
-
+            nilai standar aspek A
             <input
               type="number"
               placeholder="Input Min number"
@@ -427,7 +434,7 @@ const Modal = () => {
               max={9}
               className="input input-bordered w-full"
             />
-
+            nilai standar aspek P
             <input
               type="number"
               placeholder="Input Min number"
@@ -438,7 +445,7 @@ const Modal = () => {
               max={9}
               className="input input-bordered w-full"
             />
-
+            nilai standar aspek X
             <input
               type="number"
               placeholder="Input Min number"
@@ -449,7 +456,7 @@ const Modal = () => {
               max={9}
               className="input input-bordered w-full"
             />
-
+            nilai standar aspek B
             <input
               type="number"
               placeholder="Input Min number"
@@ -460,7 +467,7 @@ const Modal = () => {
               max={9}
               className="input input-bordered w-full"
             />
-
+            nilai standar aspek O
             <input
               type="number"
               placeholder="Input Min number"
@@ -471,7 +478,7 @@ const Modal = () => {
               max={9}
               className="input input-bordered w-full"
             />
-
+            nilai standar aspek Z
             <input
               type="number"
               placeholder="Input Min number"
@@ -482,7 +489,7 @@ const Modal = () => {
               max={9}
               className="input input-bordered w-full"
             />
-
+            nilai standar aspek K
             <input
               type="number"
               placeholder="Input Min number"
@@ -493,7 +500,7 @@ const Modal = () => {
               max={9}
               className="input input-bordered w-full"
             />
-
+            nilai standar aspek F
             <input
               type="number"
               placeholder="Input Min number"
@@ -504,7 +511,7 @@ const Modal = () => {
               max={9}
               className="input input-bordered w-full"
             />
-
+            nilai standar aspek W
             <input
               type="number"
               placeholder="Input Min number"
