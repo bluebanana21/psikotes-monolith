@@ -1663,7 +1663,7 @@ export class databaseService {
           if (err) {
             reject(err);
           } else {
-            resolve(results);
+            resolve(results.insertId);
           }
         },
       );
@@ -1702,14 +1702,18 @@ export class databaseService {
     });
   }
 
-  static async createConditions(conditions: positionConditions) {
+  static async createConditions(
+    positionId: any,
+    conditions: positionConditions,
+  ) {
     return new Promise((resolve, reject) => {
       const query = `insert into positionconditions(positionId, DS1, DS2, DI1, DI2, TD1, TD2) values (?, ?, ?, ?, ?, ?, ?)`;
 
       db.query(
         query,
         [
-          conditions.positionId,
+          positionId,
+
           conditions.DS1,
           conditions.DS2,
           conditions.DI1,
@@ -1721,7 +1725,7 @@ export class databaseService {
           if (err) {
             reject(err);
           } else {
-            resolve(results.insertId);
+            resolve(results);
           }
         },
       );

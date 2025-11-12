@@ -297,11 +297,7 @@ I wish I could, but it's too late
 
       const isInvalid = requiredFields.some((field) => !positionData[field]);
 
-      if (
-        isInvalid ||
-        !positionData.positionId ||
-        isNaN(positionData.positionId)
-      ) {
+      if (isInvalid) {
         return res.status(400).json({
           success: false,
           message: "bad request",
@@ -324,9 +320,21 @@ I wish I could, but it's too late
       console.log(positionFields);
       console.log(conditionsFields);
 
-      const position = await databaseService.createPosition(positionFields);
-      const conditions =
-        await databaseService.createConditions(conditionsFields);
+      const position: any =
+        await databaseService.createPosition(positionFields);
+
+      console.log(position);
+      if (!position) {
+        return res.status(400).json({
+          success: false,
+          message: "bad request",
+        });
+      }
+
+      const conditions = await databaseService.createConditions(
+        position,
+        conditionsFields,
+      );
 
       return res.status(201).json({
         success: true,

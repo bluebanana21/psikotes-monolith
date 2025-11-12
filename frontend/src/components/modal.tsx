@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import { useAlert } from "./alert";
 import { IoMail } from "react-icons/io5";
 import { LiaUserPlusSolid } from "react-icons/lia";
-import type { h5 } from "framer-motion/client";
 
 interface responseType {
   success: string;
@@ -27,7 +26,7 @@ const Modal = () => {
   const [userPosition, setUserPosition] = useState<any | null>(null);
   const [position, setPosition] = useState<responseType>()
   const [positionName, setPositionName] = useState("");
-  const [kecerdasabUmum, setKecerdasanUmum] = useState(0);
+  const [kecerdasanUmum, setKecerdasanUmum] = useState(0);
   const [dayaTangkap, setDayaTangkap] = useState(0);
   const [GS, setGS] = useState(0);
   const [LS, setLS] = useState(0);
@@ -56,7 +55,7 @@ const Modal = () => {
     thirdCond: { part1: '', part2: '', part3: '', part4: '', part5: '', part6: '' },
     fourthCond: { part1: '', part2: '', part3: '', part4: '', part5: '', part6: '' },
     fifthCond: { part1: '', part2: '', part3: '', part4: '', part5: '', part6: '' },
-    sixthCond: { part1: '', part2: '', part3: '', part4: '', part5: '', part6: '' }
+    sixthCond: { part1: '', part2: '', part3: '', part4: '', part5: '', part6: '' },
   }
 
   const [conditions, setConditions] = useState(initConditions);
@@ -95,17 +94,23 @@ const Modal = () => {
 
   const handlePositionSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const firstCondString = combineConditionParts(conditions.firstCond);
+    const secondCondString = combineConditionParts(conditions.secondCond);
+    const thirdCondString = combineConditionParts(conditions.thirdCond);
+    const fourthCondString = combineConditionParts(conditions.fourthCond);
+    const fifthCondString = combineConditionParts(conditions.fifthCond);
+    const sixthCondString = combineConditionParts(conditions.sixthCond);
+
+    console.log(`First conditions: ${firstCondString}`);
 
     try {
-      const firstCondString = combineConditionParts(conditions.firtsCond)
+      const firstCondString = combineConditionParts(conditions.firstCond)
       console.log(`First conditions: ${firstCondString}`);
 
       const allConditions = getAllCombinedConditions();
       console.log(`all conditions: ${allConditions}`)
 
-      let allPositionData = [positionName, kecerdasabUmum, dayaTangkap, GS, LS, IS, TS, VS, SS, RS, DS, CS, ES, NS, AS, PS, XS, BS, OS, ZS, KS, FS, WS, ...allConditions]
-
-      console.log(allPositionData)
+      let allPositionData = { position: positionName, KU: kecerdasanUmum, DT: dayaTangkap, GS, LS, IS, TS, VS, SS, RS, DS, CS, ES, NS, AS, PS, XS, BS, OS, ZS, KS, FS, WS, DS1: firstCondString, DS2: secondCondString, DI1: thirdCondString, DI2: fourthCondString, TD1: fifthCondString, TD2: sixthCondString }
 
       const response = await fetch("http://localhost:3005/api/create-P-C", {
         method: "POST",
@@ -113,7 +118,7 @@ const Modal = () => {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ allPositionData }),
+        body: JSON.stringify(allPositionData),
       });
 
       console.log(response);
@@ -131,6 +136,15 @@ const Modal = () => {
           InviteRef.current!
         );
       }
+
+      console.log(`positionsData is ${allPositionData}`)
+
+      for (const [key, value] of Object.entries(allPositionData)) {
+        console.log(`${key}: ${value}`);
+
+      }
+
+
     } catch (error) {
       console.error(`Position creation error: ${error}`);
       showAlert("Something went wrong please try again", "error");
@@ -265,10 +279,11 @@ const Modal = () => {
             <input
               type="number"
               placeholder="Input Min number"
-              value={kecerdasabUmum}
+              value={kecerdasanUmum}
               onChange={(e) => setKecerdasanUmum(e.target.valueAsNumber)}
               min={1}
               max={9}
+              defaultValue={2}
               className="input input-bordered w-full"
             />
             <input
@@ -278,6 +293,7 @@ const Modal = () => {
               onChange={(e) => setDayaTangkap(e.target.valueAsNumber)}
               min={1}
               max={9}
+              defaultValue={2}
               className="input input-bordered w-full"
             />
             <input
@@ -287,6 +303,7 @@ const Modal = () => {
               onChange={(e) => setGS(e.target.valueAsNumber)}
               min={1}
               max={9}
+              defaultValue={2}
               className="input input-bordered w-full"
             />
 
@@ -296,6 +313,7 @@ const Modal = () => {
               value={LS}
               onChange={(e) => setLS(e.target.valueAsNumber)}
               min={1}
+              defaultValue={2}
               max={9}
               className="input input-bordered w-full"
             />
@@ -307,6 +325,7 @@ const Modal = () => {
               onChange={(e) => setIS(e.target.valueAsNumber)}
               min={1}
               max={9}
+              defaultValue={2}
               className="input input-bordered w-full"
             />
 
@@ -317,6 +336,7 @@ const Modal = () => {
               onChange={(e) => setTS(e.target.valueAsNumber)}
               min={1}
               max={9}
+              defaultValue={2}
               className="input input-bordered w-full"
             />
 
@@ -327,6 +347,7 @@ const Modal = () => {
               onChange={(e) => setVS(e.target.valueAsNumber)}
               min={1}
               max={9}
+              defaultValue={2}
               className="input input-bordered w-full"
             />
 
@@ -336,6 +357,7 @@ const Modal = () => {
               value={SS}
               onChange={(e) => setSS(e.target.valueAsNumber)}
               min={1}
+              defaultValue={2}
               max={9}
               className="input input-bordered w-full"
             />
@@ -346,6 +368,7 @@ const Modal = () => {
               value={RS}
               onChange={(e) => setRS(e.target.valueAsNumber)}
               min={1}
+              defaultValue={2}
               max={9}
               className="input input-bordered w-full"
             />
@@ -356,6 +379,7 @@ const Modal = () => {
               value={DS}
               onChange={(e) => setDS(e.target.valueAsNumber)}
               min={1}
+              defaultValue={2}
               max={9}
               className="input input-bordered w-full"
             />
@@ -366,6 +390,7 @@ const Modal = () => {
               value={CS}
               onChange={(e) => setCS(e.target.valueAsNumber)}
               min={1}
+              defaultValue={2}
               max={9}
               className="input input-bordered w-full"
             />
@@ -376,6 +401,7 @@ const Modal = () => {
               value={ES}
               onChange={(e) => setES(e.target.valueAsNumber)}
               min={1}
+              defaultValue={2}
               max={9}
               className="input input-bordered w-full"
             />
@@ -386,6 +412,7 @@ const Modal = () => {
               value={NS}
               onChange={(e) => setNS(e.target.valueAsNumber)}
               min={1}
+              defaultValue={2}
               max={9}
               className="input input-bordered w-full"
             />
@@ -396,6 +423,7 @@ const Modal = () => {
               value={AS}
               onChange={(e) => setAS(e.target.valueAsNumber)}
               min={1}
+              defaultValue={2}
               max={9}
               className="input input-bordered w-full"
             />
@@ -406,6 +434,7 @@ const Modal = () => {
               value={PS}
               onChange={(e) => setPS(e.target.valueAsNumber)}
               min={1}
+              defaultValue={2}
               max={9}
               className="input input-bordered w-full"
             />
@@ -416,6 +445,7 @@ const Modal = () => {
               value={XS}
               onChange={(e) => setXS(e.target.valueAsNumber)}
               min={1}
+              defaultValue={2}
               max={9}
               className="input input-bordered w-full"
             />
@@ -426,6 +456,7 @@ const Modal = () => {
               value={BS}
               onChange={(e) => setBS(e.target.valueAsNumber)}
               min={1}
+              defaultValue={2}
               max={9}
               className="input input-bordered w-full"
             />
@@ -436,6 +467,7 @@ const Modal = () => {
               value={OS}
               onChange={(e) => setOS(e.target.valueAsNumber)}
               min={1}
+              defaultValue={2}
               max={9}
               className="input input-bordered w-full"
             />
@@ -446,6 +478,7 @@ const Modal = () => {
               value={ZS}
               onChange={(e) => setZS(e.target.valueAsNumber)}
               min={1}
+              defaultValue={2}
               max={9}
               className="input input-bordered w-full"
             />
@@ -456,6 +489,7 @@ const Modal = () => {
               value={KS}
               onChange={(e) => setKS(e.target.valueAsNumber)}
               min={1}
+              defaultValue={2}
               max={9}
               className="input input-bordered w-full"
             />
@@ -466,6 +500,7 @@ const Modal = () => {
               value={FS}
               onChange={(e) => setFS(e.target.valueAsNumber)}
               min={1}
+              defaultValue={2}
               max={9}
               className="input input-bordered w-full"
             />
@@ -476,6 +511,7 @@ const Modal = () => {
               value={WS}
               onChange={(e) => setWS(e.target.valueAsNumber)}
               min={1}
+              defaultValue={2}
               max={9}
               className="input input-bordered w-full"
             />
@@ -484,7 +520,7 @@ const Modal = () => {
             Kondisi 1 (Disarankan)
             <div>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
 
@@ -500,7 +536,7 @@ const Modal = () => {
                 </option>
               </select>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part2')}
               >
@@ -512,7 +548,7 @@ const Modal = () => {
                 </option>
               </select>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part3')}
 
@@ -538,7 +574,7 @@ const Modal = () => {
             &
             <div>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part4')}
 
@@ -554,7 +590,7 @@ const Modal = () => {
                 </option>
               </select>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part5')}
               >
@@ -566,7 +602,7 @@ const Modal = () => {
                 </option>
               </select>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part6')}
 
@@ -589,7 +625,7 @@ const Modal = () => {
             Kondisi 2 (Disarankan)
             <div>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'secondCond', 'part1')}
 
@@ -607,7 +643,7 @@ const Modal = () => {
             Kondisi 3 (Diperimbangkan)
             <div>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'thirdCond', 'part1')}
 
@@ -617,7 +653,7 @@ const Modal = () => {
                 </option>
               </select>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'thirdCond', 'part2')}
               >
@@ -629,7 +665,7 @@ const Modal = () => {
                 </option>
               </select>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'thirdCond', 'part3')}
 
@@ -649,7 +685,7 @@ const Modal = () => {
             &
             <div>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'thirdCond', 'part4')}
 
@@ -659,7 +695,7 @@ const Modal = () => {
                 </option>
               </select>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'thirdCond', 'part5')}
               >
@@ -671,7 +707,7 @@ const Modal = () => {
                 </option>
               </select>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'thirdCond', 'part6')}
 
@@ -691,7 +727,7 @@ const Modal = () => {
             Kondisi 4 (Diperimbangkan)
             <div>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'fourthCond', 'part1')}
 
@@ -707,7 +743,7 @@ const Modal = () => {
                 </option>
               </select>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'fourthCond', 'part2')}
               >
@@ -723,7 +759,7 @@ const Modal = () => {
 
               </select>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'fourthCond', 'part3')}
 
@@ -748,9 +784,9 @@ const Modal = () => {
             &
             <div>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'fouthCond', 'part4')}
+                onChange={(event) => handleOnChange(event.target.value, 'fourthCond', 'part4')}
 
               >
                 <option value={"userScores.kecerdasanUmum"}>
@@ -764,7 +800,7 @@ const Modal = () => {
                 </option>
               </select>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'fourthCond', 'part5')}
               >
@@ -776,7 +812,7 @@ const Modal = () => {
                 </option>
               </select>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'fourthCond', 'part6')}
 
@@ -801,7 +837,7 @@ const Modal = () => {
             Kondisi 5 (Tidak disarankan)
             <div>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'fifthCond', 'part1')}
 
@@ -817,7 +853,7 @@ const Modal = () => {
                 </option>
               </select>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'fifthCond', 'part2')}
               >
@@ -832,7 +868,7 @@ const Modal = () => {
                 </option>
               </select>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'fifthCond', 'part3')}
 
@@ -856,7 +892,7 @@ const Modal = () => {
             &
             <div>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'fifthCond', 'part4')}
 
@@ -872,7 +908,7 @@ const Modal = () => {
                 </option>
               </select>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'fifthCond', 'part5')}
               >
@@ -887,7 +923,7 @@ const Modal = () => {
                 </option>
               </select>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
 
                 onChange={(event) => handleOnChange(event.target.value, 'fifthCond', 'part6')}
@@ -912,7 +948,7 @@ const Modal = () => {
             Kondisi 6 (Tidak disarankan)
             <div>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'sixthCond', 'part1')}
 
@@ -920,10 +956,12 @@ const Modal = () => {
                 <option value={"unmetStandards"}>
                   angka di luar kecerdasan umum atau daya tangkap (yang bawa standar)
                 </option>
-
+                <option value={"unmetStandards"}>
+                  angka di luar daya tangkap (yang bawa standar)
+                </option>
               </select>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'sixthCond', 'part2')}
               >
@@ -939,7 +977,7 @@ const Modal = () => {
 
               </select>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'sixthCond', 'part3')}
 
@@ -962,7 +1000,7 @@ const Modal = () => {
             &
             <div>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'sixthCond', 'part4')}
 
@@ -981,7 +1019,7 @@ const Modal = () => {
 
               </select>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'sixthCond', 'part5')}
               >
@@ -993,7 +1031,7 @@ const Modal = () => {
                 </option>
               </select>
               <select
-                defaultValue={""}
+                defaultValue={"test1"}
                 className="select appearance-none"
                 onChange={(event) => handleOnChange(event.target.value, 'sixthCond', 'part6')}
 
