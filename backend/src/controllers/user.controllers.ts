@@ -234,8 +234,6 @@ I wish I could, but it's too late
 
       if (
         isInvalid ||
-        !conditionsData.positionId ||
-        isNaN(conditionsData.positionId)
       ) {
         return res.status(400).json({
           success: false,
