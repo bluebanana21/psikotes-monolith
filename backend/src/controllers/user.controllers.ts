@@ -224,38 +224,6 @@ I wish I could, but it's too late
     }
   }
 
-  static async createPositionConditions(req: any, res: any) {
-    try {
-      const conditionsData = req.body;
-      console.log(conditionsData);
-
-      const requiredFields = ["DS1", "DS2", "DI1", "DI2", "TD1", "TD2"];
-      const isInvalid = requiredFields.some((field) => !conditionsData[field]);
-
-      if (
-        isInvalid ||
-      ) {
-        return res.status(400).json({
-          success: false,
-          message: "bad request",
-        });
-      }
-
-      const conditions = await databaseService.createConditions(conditionsData);
-
-      return res.status(201).json({
-        success: false,
-        message: "successfully created data",
-        data: conditions,
-      });
-    } catch (error) {
-      return res.status(500).json({
-        success: false,
-        message: `error ${error}`,
-      });
-    }
-  }
-
   static async createPositionWConditions(req: any, res: any) {
     try {
       const positionData = req.body;

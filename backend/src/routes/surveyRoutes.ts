@@ -22,9 +22,6 @@ surveyRouter.get(
 
 // this ones useless
 // gets a list of section by quiz id (without questions or choices)
-surveyRouter.get(
-  "/get-quiz-by-quiz/:surveyId",
-  surveyController.getSectionsBySurvey,
-);
+
 
 export default surveyRouter;
