@@ -15,13 +15,14 @@ const steps = [
 
 const StepsProgress: React.FC<StepsProps> = ({ currentStep }) => {
     return (
-        <ul className="steps steps-horizontal w-full justify-center mt-6">
+        <ul className="steps steps-horizontal w-full justify-center mt-6 steps-thin">
+            
             {steps.map((step, index) => (
                 <li
                 key={step.label}
                 className={`step ${index < currentStep ? 'step-success' : ''}`}
                 >
-                <span className="step-icon">
+                <span className="step-icon text-lg">
                 {step.icon}
                 </span>
                 
