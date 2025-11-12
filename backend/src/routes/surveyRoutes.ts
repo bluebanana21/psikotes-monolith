@@ -1,11 +1,11 @@
 import { Router } from "express";
 import { surveyController } from "../controllers/survey.controllers.ts";
-import { multipleImageUpload } from "../middleware/upload.middleware.ts";
 
 const surveyRouter = Router();
 
 surveyRouter.post("/create-survey", surveyController.createSurvey);
-surveyRouter.get("/get-survey/:surveyId", surveyController.getSurvey);
+
+surveyRouter.get("/quiz/:surveyId", surveyController.getSurvey);
 
 surveyRouter.get(
   "/get-user-scores/:userId?",
@@ -14,13 +14,14 @@ surveyRouter.get(
 
 // gets a section based on the id
 surveyRouter.get(
-  "/get-survey-section/:sectionId",
+  "/get-quiz-section/:sectionId",
   surveyController.getSurveySection,
 );
 
+// this ones useless
 // gets a list of section by survey id (without questions or choices)
 surveyRouter.get(
-  "/get-section-by-survey/:surveyId",
+  "/get-quiz-by-survey/:surveyId",
   surveyController.getSectionsBySurvey,
 );
 

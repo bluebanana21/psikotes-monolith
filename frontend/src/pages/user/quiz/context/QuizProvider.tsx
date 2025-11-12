@@ -23,7 +23,7 @@ export const QuizContext = createContext<QuizContextType | null>(null);
 
 export function QuizProvider({ children }: { children: React.ReactNode }) {
   const navigate = useNavigate();
-  const { quizId } = useParams<{ quizId?: string}>();
+  const { quizId } = useParams<{ quizId?: string }>();
 
   const engine = useQuizEngine(quizId! ?? "0");
 
@@ -40,7 +40,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   const [currentStep, setCurrentStep] = useState<number>(0);
   const [time, setTime] = useState<number>(() => engine.loadTime());
 
-   const instructionSections = [1, 3, 5, 7];
+  const instructionSections = [1, 3, 5, 7];
 
   useEffect(() => {
     if (!quizId) return;
@@ -66,8 +66,8 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
       setTime((prev) => {
         if (prev <= 1) {
           if (timerRef.current != null) {
-          clearInterval(timerRef.current!);
-          timerRef.current = null;
+            clearInterval(timerRef.current!);
+            timerRef.current = null;
           }
           void submitQuiz();
           return 0;
@@ -119,7 +119,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
     try {
       const response = await fetch(
-        `http://localhost:3005/api/send-test/${quizId}`,
+        `http://localhost:3005/api/send-quiz/${quizId}`,
         {
           method: "POST",
           headers: {

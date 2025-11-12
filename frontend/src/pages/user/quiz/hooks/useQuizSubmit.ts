@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 export default function useQuizSubmit(
   surveyId: string | undefined,
   selectedAnswers: Record<number, number>,
-  selectedCheckboxes: Record<number, number[]>
+  selectedCheckboxes: Record<number, number[]>,
 ) {
   const hasSubmitted = useRef(false);
   const navigate = useNavigate();
@@ -17,19 +17,19 @@ export default function useQuizSubmit(
     const radioAnswers = Object.entries(selectedAnswers).map(
       ([_, choiceId]) => ({
         questionChoiceId: choiceId,
-      })
+      }),
     );
 
     const checkboxAnswers = Object.entries(selectedCheckboxes).flatMap(
       ([_, choiceIds]) =>
-        choiceIds.map((choiceId) => ({ questionChoiceId: choiceId }))
+        choiceIds.map((choiceId) => ({ questionChoiceId: choiceId })),
     );
 
     const combinedAnswers = [...radioAnswers, ...checkboxAnswers];
 
     try {
       const response = await fetch(
-        `http://localhost:3005/api/send-test/${surveyId}`,
+        `http://localhost:3005/api/send-quiz/${surveyId}`,
         {
           method: "POST",
           headers: {
@@ -42,7 +42,7 @@ export default function useQuizSubmit(
               answers: combinedAnswers,
             },
           }),
-        }
+        },
       );
 
       if (response.ok) {

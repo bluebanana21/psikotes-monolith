@@ -1,7 +1,6 @@
 export type SingleAnswers = Record<number, number>;
 export type MultiAnswers = Record<number, number[]>;
 
-
 export function useQuizEngine(quizId: string) {
   const storageKey = `timer_modul_${quizId}`;
 
@@ -9,8 +8,8 @@ export function useQuizEngine(quizId: string) {
     initState(): {
       selectedAnswers: SingleAnswers;
       selectedCheckboxes: MultiAnswers;
-        currentStep: number;
-        time: number;
+      currentStep: number;
+      time: number;
     } {
       return {
         selectedAnswers: {},
@@ -40,7 +39,7 @@ export function useQuizEngine(quizId: string) {
     handleChoice(
       prev: SingleAnswers,
       questionId: number,
-      choice: number
+      choice: number,
     ): SingleAnswers {
       return { ...prev, [questionId]: choice };
     },
@@ -48,15 +47,16 @@ export function useQuizEngine(quizId: string) {
     handleCheckbox(
       prev: MultiAnswers,
       questionId: number,
-      answerId: number
-    ) : MultiAnswers {
-      const current = prev[questionId] ?? []
-      const exists = current.includes(answerId)
+      answerId: number,
+    ): MultiAnswers {
+      const current = prev[questionId] ?? [];
+      const exists = current.includes(answerId);
 
       return {
-        ...prev, [questionId]: exists
+        ...prev,
+        [questionId]: exists
           ? current.filter((id) => id !== answerId)
-          : [...current, answerId]
+          : [...current, answerId],
       };
     },
 
@@ -79,13 +79,12 @@ export function useQuizEngine(quizId: string) {
       const formatted: Array<{ questionId: number; answerId: number }> = [];
 
       Object.entries(selectedAnswers).forEach(([q, a]) =>
-        formatted.push({ questionId: Number(q), answerId: a })
+        formatted.push({ questionId: Number(q), answerId: a }),
       );
 
       Object.entries(selectedAnswers).forEach((q, a) => {
-        formatted.push({ questionId: Number(q), answerId: a})
-      })
-
+        formatted.push({ questionId: Number(q), answerId: a });
+      });
 
       return formatted;
     },

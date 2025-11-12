@@ -24,15 +24,15 @@ export default function TakeQuizPage() {
     handleCheckboxChange,
   } = useQuiz();
 
-  if(!quiz) return <div>Loading...</div>
+  if (!quiz) return <div>Loading...</div>
 
   const currentSection = quiz.sections[currentStep];
   const isLastStep = currentStep === quiz.sections.length - 1;
 
   const isComplete = currentSection.questions.every((question: any) =>
-    selectedAnswers[question.id] !== undefined 
+    selectedAnswers[question.id] !== undefined
   );
-    
+
 
   return (
     <QuizLayout
@@ -52,43 +52,43 @@ export default function TakeQuizPage() {
               onCheckboxChange={handleCheckboxChange}
             />
           ))}
-          </>
+        </>
       }
 
       rightContent={
         <div className="flex justify-between mt-6">
+          <button
+            type="button"
+            className="btn btn-outline"
+            onClick={handlePrevious}
+            disabled={currentStep === 0}
+          >
+            Previous
+          </button>
+
+          {!isLastStep ? (
             <button
               type="button"
               className="btn btn-outline"
-              onClick={handlePrevious}
-              disabled={currentStep === 0}
+              onClick={handleNext}
+              disabled={!isComplete}
             >
-              Previous
+              Next
             </button>
-
-            {!isLastStep ? (
-              <button
-                type="button"
-                className="btn btn-outline"
-                onClick={handleNext}
-                disabled={!isComplete}
-              >
-                Next
-              </button>
-            ) : (
-              <button
-                type="button"
-                className="btn btn-outline"
-                onClick={() => submitQuiz()}
-                disabled={!isComplete}
-              >
-                Submit
-              </button>
-            )}
-          </div>
+          ) : (
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={() => submitQuiz()}
+              disabled={!isComplete}
+            >
+              Submit
+            </button>
+          )}
+        </div>
       }
-          
-      
+
+
     />
   );
 }
