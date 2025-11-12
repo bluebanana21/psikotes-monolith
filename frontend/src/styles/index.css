@@ -12,8 +12,13 @@
 @plugin "daisyui/theme" {
   name: "corporate";
   --color-primary-slate: #f8fafc;
-  --color-hover: "#F0F0F0";
+  --color-hover: #F0F0F0;
+  --color-option-base: #F5F9FF;
+  --color-option-hover: #DBEAFF;
+  --color-option-selected: #85B9FA;
   --color-my-gradient: linear-gradient(to right bottom, #fde68a, #f59e0b);
+  --color-card-gradient: linear-gradient(to right, #FCF0FA, #FFFF,#FFFF,#FFFF, #E6FAFA);
+  
 }
 
 @plugin "daisyui/theme" {
@@ -21,11 +26,34 @@
   --color-primary-slate: #1B1B1B;
   --color-hover: "#1D1D1D";
   --color-my-gradient: linear-gradient(to right, #1e3a8a, #1e1a78, #3730a3);
+  --color-card-gradient: linear-gradient(to right bottom, #ffd4f3, #FFFF,#FFFF, #C6F5D9);
 }
 
 .bg-my-gradient{
   background: var(--color-my-gradient);
 }
+
+.bg-card-gradient{
+  background: var(--color-card-gradient)
+}
+
+.quiz-option{
+  background: var(--color-option-base);
+}
+
+.quiz-option:hover{
+  background: var(--color-option-hover);
+}
+
+.quiz-option-selected{
+  background: var(--color-option-base);
+  border: 2px solid var(--color-option-selected);
+}
+
+.steps-thin .step::after{
+  height: 1px;
+}
+
 
 
 
