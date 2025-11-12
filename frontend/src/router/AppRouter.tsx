@@ -149,7 +149,7 @@ function AppRouter() {
 
               </Route>
 
-            <Route path="Quiz/:surveyId"
+            <Route path="Quiz/:quizId"
                  element={
                  <ProtectedRoute allowedRoles={["user","super_admin","admin"]}>
                     <QuizProvider>
