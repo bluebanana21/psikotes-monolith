@@ -12,11 +12,6 @@ userRouter.get(
 
 userRouter.post("/create-position", userController.createPosition);
 
-userRouter.post(
-  "/create-position-conditions",
-  userController.createPositionConditions,
-);
-
 userRouter.post("/create-P-C", userController.createPositionWConditions);
 
 userRouter.get("/get-users/:userId?", userController.getUser);
