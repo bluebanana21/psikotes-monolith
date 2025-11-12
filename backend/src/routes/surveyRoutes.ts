@@ -7,6 +7,8 @@ surveyRouter.post("/create-quiz", surveyController.createSurvey);
 
 surveyRouter.get("/quiz/:quizId", surveyController.getSurvey);
 
+surveyRouter.get("/amongass/:userId?");
+
 surveyRouter.get(
   "/get-user-scores/:userId?",
   surveyController.getUserTestScores,

@@ -10,6 +10,7 @@ import db from "../config/database.conf.ts";
 import kostickRouter from "../routes/kostickRoutes.ts";
 import path from "path";
 import CIFTRouter from "../routes/CIFTRoutes.ts";
+import userRouter from "../routes/userRoutes.ts";
 
 const app = express();
 const PORT = process.env.PORT || 3005;
@@ -30,6 +31,7 @@ app.use("/api", [
   answerRouter,
   kostickRouter,
   CIFTRouter,
+  userRouter,
 ]);
 
 app.get("/api/health", (req: Request, res: Response) => {

@@ -36,7 +36,7 @@ export class kostickController {
           return res.status(200).json({
             success: true,
             message: `successfully got kostick results`,
-            results: kostickResults,
+            results: [kostickResults],
           });
         } catch (error) {
           return res.status(400).json({

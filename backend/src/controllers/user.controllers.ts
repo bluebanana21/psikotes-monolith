@@ -1,0 +1,352 @@
+import type { PositionRules } from "../interfaces/user.interface";
+import { databaseService } from "../services/database.service";
+import bcrypt from "bcrypt";
+
+export class userController {
+  static async getUser(req: any, res: any) {
+    const { userId } = req.params;
+    try {
+      if (userId) {
+        const results = await databaseService.getUserById(userId);
+
+        return res.status(200).json({
+          success: true,
+          message: "got users",
+          data: results,
+        });
+      } else {
+        const results = await databaseService.getAllUsers();
+
+        return res.status(200).json({
+          success: true,
+          message: "got users",
+          data: results,
+        });
+      }
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `error occured: ${error}`,
+      });
+    }
+  }
+
+  static async userRegister(req: any, res: any) {
+    try {
+      const { name, password, gender, DoB, pendidikan, email } = req.body;
+
+      if (!name || !password || !gender || !DoB || !pendidikan || !email) {
+        return res.status(400).json({
+          success: false,
+          message: `All fields are required`,
+        });
+      }
+
+      const saltRounds = 10;
+      const hashedPassword = await bcrypt.hash(password, saltRounds);
+
+      const response = await databaseService.userRegister(
+        name,
+        hashedPassword,
+        gender,
+        DoB,
+        pendidikan,
+        email,
+      );
+
+      return res.status(200).json({
+        success: true,
+        message: `user successfully update`,
+        data: response,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `error: ${error}`,
+      });
+    }
+  }
+
+  static async getPosition(req: any, res: any) {
+    const { pId } = req.params;
+    try {
+      if (pId) {
+        if (isNaN(pId)) {
+          return res.status(400).json({
+            success: false,
+            message: `
+Finished with my woman
+'Cause she couldn't help me with my mind
+People think I'm insane
+Because I am frowning all the time
+
+[Verse 2]
+All day long I think of things
+But nothing seems to satisfy
+Think I'll lose my mind
+If I don't find something to pacify
+
+[Bridge]
+Can you help me
+Occupy my brain?
+Oh yeah
+
+[Verse 3]
+I need someone to show me
+The things in life that I can't find
+I can't see the things that make true happiness
+I must be blind
+
+[Guitar Solo]
+See upcoming rock shows
+Get tickets for your favorite artists
+You might also like
+Iron Man
+Black Sabbath
+War Pigs
+Black Sabbath
+THE HEART PART 6
+Drake
+[Verse 4]
+Make a joke and I will sigh
+And you will laugh and I will cry
+Happiness, I cannot feel
+And love to me is so unreal
+
+[Verse 5]
+And so, as you hear these words
+Telling you now of my state
+I tell you to enjoy life
+I wish I could, but it's too late
+            `,
+          });
+        }
+
+        const results = await databaseService.getPositionById(pId);
+
+        return res.status(200).json({
+          success: true,
+          message: "fetched a position",
+          data: results,
+        });
+      } else {
+        const results = await databaseService.getPosition();
+
+        return res.status(200).json({
+          success: true,
+          message: "fetched all positions",
+          data: results,
+        });
+      }
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `Error `,
+      });
+    }
+  }
+
+  static async createPosition(req: any, res: any) {
+    try {
+      const positionData = req.body;
+      console.log(positionData);
+      const requiredFields = [
+        "GS",
+        "LS",
+        "IS",
+        "TS",
+        "VS",
+        "SS",
+        "RS",
+        "DS",
+        "CS",
+        "ES",
+        "NS",
+        "AS",
+        "PS",
+        "XS",
+        "BS",
+        "OS",
+        "ZS",
+        "KS",
+        "FS",
+        "WS",
+      ];
+
+      const isInvalid = requiredFields.some(
+        (field) => !positionData[field] || isNaN(positionData[field]),
+      );
+
+      if (isInvalid || !positionData.position) {
+        return res.status(400).json({
+          success: false,
+          message: "Bad request lol",
+        });
+      }
+
+      const position = await databaseService.createPosition(positionData);
+
+      return res.status(201).json({
+        success: true,
+        message: `position successfully created`,
+        data: position,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `error: ${error}`,
+      });
+    }
+  }
+
+  static async getPositionCondition(req: any, res: any) {
+    try {
+      const { id } = req.params;
+      if (!id || isNaN(id)) {
+        return res.status(400).json({
+          success: false,
+          message: "Bad request",
+        });
+      }
+
+      const results = await databaseService.getPositionConditionsById(id);
+
+      return res.status(200).json({
+        success: true,
+        message: "fetched position conditions",
+        data: results,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `error: ${error}`,
+      });
+    }
+  }
+
+  static async createPositionConditions(req: any, res: any) {
+    try {
+      const conditionsData = req.body;
+      console.log(conditionsData);
+
+      const requiredFields = ["DS1", "DS2", "DI1", "DI2", "TD1", "TD2"];
+      const isInvalid = requiredFields.some((field) => !conditionsData[field]);
+
+      if (
+        isInvalid ||
+        !conditionsData.positionId ||
+        isNaN(conditionsData.positionId)
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "bad request",
+        });
+      }
+
+      const conditions = await databaseService.createConditions(conditionsData);
+
+      return res.status(201).json({
+        success: false,
+        message: "successfully created data",
+        data: conditions,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `error ${error}`,
+      });
+    }
+  }
+
+  static async createPositionWConditions(req: any, res: any) {
+    try {
+      const positionData = req.body;
+      console.log(positionData);
+
+      const requiredFields = [
+        "position",
+        "KU",
+        "DT",
+        "GS",
+        "LS",
+        "IS",
+        "TS",
+        "VS",
+        "SS",
+        "RS",
+        "DS",
+        "CS",
+        "ES",
+        "NS",
+        "AS",
+        "PS",
+        "XS",
+        "BS",
+        "OS",
+        "ZS",
+        "KS",
+        "FS",
+        "WS",
+        "DS1",
+        "DS2",
+        "DI1",
+        "DI2",
+        "TD1",
+        "TD2",
+      ];
+
+      const isInvalid = requiredFields.some((field) => !positionData[field]);
+
+      if (isInvalid) {
+        return res.status(400).json({
+          success: false,
+          message: "bad request",
+        });
+      }
+
+      let positionFields: any = {};
+      let conditionsFields: any = {};
+      let i = 0;
+
+      for (const [key, value] of Object.entries(positionData)) {
+        i++;
+        if (i < 24) {
+          Object.assign(positionFields, { [key]: value });
+        } else {
+          Object.assign(conditionsFields, { [key]: value });
+        }
+      }
+
+      console.log(positionFields);
+      console.log(conditionsFields);
+
+      const position: any =
+        await databaseService.createPosition(positionFields);
+
+      console.log(position);
+      if (!position) {
+        return res.status(400).json({
+          success: false,
+          message: "bad request",
+        });
+      }
+
+      const conditions = await databaseService.createConditions(
+        position,
+        conditionsFields,
+      );
+
+      return res.status(201).json({
+        success: true,
+        message: `successfully created position with conditions`,
+        position: position,
+        conditions: conditions,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `internal server error: ${error}`,
+      });
+    }
+  }
+}
