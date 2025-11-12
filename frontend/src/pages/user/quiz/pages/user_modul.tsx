@@ -32,6 +32,7 @@ function UserModul() {
     <div className="flex flex-col items-center px-6 md:px-20 py-10 space-y-10">
       {/* UPPER */}
       <div className="card flex items-start bg-card-gradient w-full max-w-4xl shadow-sm rounded-xl p-6 gap-4 ">
+        <div className="flex gap-5">
         <div className="p-3 bg-primary/10 rounded-full">
           <LiaUser size={32} />
         </div>
@@ -40,6 +41,7 @@ function UserModul() {
           <p>
             Silahkan pilih modul psikotes yang tersedia di bawah untuk memulai.
           </p>
+        </div>
         </div>
       </div>
 
@@ -90,7 +92,7 @@ function UserModul() {
 
       {/* MIDDLE */}
       
-      <div className="w-full max-w-5xl">
+      <div className="w-full max-w-5xlh">
       <StepsProgress
         currentStep={
           progress.modul2Done

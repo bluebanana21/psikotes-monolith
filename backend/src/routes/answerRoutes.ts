@@ -6,7 +6,7 @@ import authenticateToken from "../middleware/token.middleware.ts";
 const answerRouter = Router();
 
 answerRouter.post(
-  "/send-test/:surveyId",
+  "/send-quiz/:surveyId",
   authenticateToken,
   authorizeRole(["user", "super_admin"]),
   answerController.testSendAnswers,

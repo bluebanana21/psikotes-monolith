@@ -10,19 +10,21 @@ import Survey from "@/pages/super-admin/Survey";
 import SurveyDetail from "@/pages/super-admin/survey_detail";
 import ProtectedRoute from "./ProtectedRoute";
 import { AlertProvider } from "@/components/alert";
-import GetImage from "@/pages/test/get-image";
-import GetSurvey from "@/pages/test/getSurvey";
+import GetQuizImage from "@/pages/test/get-image";
+import TakeQuizPage from "@/pages/user/quiz/pages/TakeQuizPage";
 import { BreadcrumbProvider } from "@/context/breadcrumbContext";
-import UserRegister from "@/pages/user/user_register";
-import UserModul from "@/pages/user/user_modul";
+import UserRegister from "@/pages/user/quiz/pages/user_register";
+import UserModul from "@/pages/user/quiz/pages/user_modul";
 import UserLayout from "@/layout/UserLayout";
 import kostick from "@/pages/test/kostick";
 import Kostick from "@/pages/test/kostick";
 import User from "@/pages/test/getUsers";
 import CIFT from "@/pages/test/getCIFT";
-import Modul1 from "@/pages/user/modul1";
-import Modul2 from "@/pages/user/modul2";
-import ModulDeskripsi from "@/pages/user/modulDeskripsi";
+import Modul1 from "@/pages/user/quiz/pages/modul1";
+import Modul2 from "@/pages/user/quiz/pages/modul2";
+import ModulDeskripsi from "@/pages/user/quiz/pages/modulDeskripsi";
+import TableExport from "@/pages/test/tableForExport";
+import { QuizProvider } from "@/pages/user/quiz/context/QuizProvider";
 
 function AppRouter() {
   return (
@@ -146,18 +148,25 @@ function AppRouter() {
                 }
               />
 
+              </Route>
 
-            </Route>
+            <Route path="Quiz/:quizId"
+                 element={
+                 <ProtectedRoute allowedRoles={["user","super_admin","admin"]}>
+                    <QuizProvider>
+                      <TakeQuizPage />
+                    </QuizProvider>
+                  </ProtectedRoute>} />
 
             {/* Route buat testing */}
-            <Route path="getImage" element={<GetImage />} />
-            <Route path="getSurvey/:surveyId" element={<GetSurvey />} />
+            <Route path="getQuizImage" element={<GetQuizImage />} />
+            
             <Route path="/user/register/:token?/:email?" element={<UserRegister />} />
             <Route path="/modul2" element={<Modul2 />} />
             <Route path="getKostick" element={<Kostick />} />
             <Route path="getUsers" element={<User />} />
             <Route path="getCIFT" element={<CIFT />} />
-
+            <Route path="TableForExp" element={<TableExport />} />
 
           </Routes>
         </Router>
