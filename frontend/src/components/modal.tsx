@@ -92,10 +92,6 @@ const Modal = () => {
   const changeRole = (newRole: string): void => {
     setRole(newRole)
   }
-  let x = 5;
-  if (3 > x) {
-
-  }
 
   const handlePositionSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -108,6 +104,8 @@ const Modal = () => {
       console.log(`all conditions: ${allConditions}`)
 
       let allPositionData = [positionName, kecerdasabUmum, dayaTangkap, GS, LS, IS, TS, VS, SS, RS, DS, CS, ES, NS, AS, PS, XS, BS, OS, ZS, KS, FS, WS, ...allConditions]
+
+      console.log(allPositionData)
 
       const response = await fetch("http://localhost:3005/api/create-P-C", {
         method: "POST",
@@ -122,7 +120,7 @@ const Modal = () => {
 
       if (response.ok) {
         showAlert(
-          `Register berhasil dibuat kepada ${email}`,
+          `Position berhasil dibuat kepada ${email}`,
           "success",
           InviteRef.current!
         );
@@ -134,7 +132,7 @@ const Modal = () => {
         );
       }
     } catch (error) {
-      console.error(`User registration error: ${error}`);
+      console.error(`Position creation error: ${error}`);
       showAlert("Something went wrong please try again", "error");
     }
   }
@@ -256,7 +254,7 @@ const Modal = () => {
         <input type="checkbox" id="my_modal_1" className="modal-toggle" />
         <div className="modal-box relative">
           <h3 className="font-bold text-lg">Register user</h3>
-          <form method="dialog" className="space-y-4 p-4" onSubmit={handleSubmit}>
+          <form method="dialog" className="space-y-4 p-4" onSubmit={handlePositionSubmit}>
             <input
               type="text"
               placeholder="Name"
@@ -483,7 +481,7 @@ const Modal = () => {
             />
 
 
-            Kondisi 1
+            Kondisi 1 (Disarankan)
             <div>
               <select
                 defaultValue={""}
@@ -529,6 +527,11 @@ const Modal = () => {
                 <option value={"4"}>
                   4
                 </option>
+                <option value={"KU"}>
+                  angka standar kecerdasan umum
+                </option>
+
+
               </select>
 
             </div>
@@ -578,13 +581,17 @@ const Modal = () => {
                 <option value={"4"}>
                   4
                 </option>
+                <option value={"DTStandard"}>
+                  angka standar daya tangkap
+                </option>
+
               </select>            </div>
-            Kondisi 2
+            Kondisi 2 (Disarankan)
             <div>
               <select
                 defaultValue={""}
                 className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+                onChange={(event) => handleOnChange(event.target.value, 'secondCond', 'part1')}
 
               >
                 <option value={"unmetStandards <= 2"}>
@@ -597,12 +604,12 @@ const Modal = () => {
             </div>
             <div>
             </div>
-            Kondisi 3
+            Kondisi 3 (Diperimbangkan)
             <div>
               <select
                 defaultValue={""}
                 className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+                onChange={(event) => handleOnChange(event.target.value, 'thirdCond', 'part1')}
 
               >
                 <option value={"unmetStandards"}>
@@ -612,19 +619,19 @@ const Modal = () => {
               <select
                 defaultValue={""}
                 className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part2')}
+                onChange={(event) => handleOnChange(event.target.value, 'thirdCond', 'part2')}
               >
                 <option value={" > "}>
-                  kurang dari
+                  lebih dari
                 </option>
                 <option value={" >= "}>
-                  kurang dari atau sama dengan
+                  lebih dari atau sama dengan
                 </option>
               </select>
               <select
                 defaultValue={""}
                 className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+                onChange={(event) => handleOnChange(event.target.value, 'thirdCond', 'part3')}
 
               >
                 <option value={"3"}>
@@ -644,7 +651,7 @@ const Modal = () => {
               <select
                 defaultValue={""}
                 className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+                onChange={(event) => handleOnChange(event.target.value, 'thirdCond', 'part4')}
 
               >
                 <option value={"unmetStandards"}>
@@ -654,7 +661,7 @@ const Modal = () => {
               <select
                 defaultValue={""}
                 className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part2')}
+                onChange={(event) => handleOnChange(event.target.value, 'thirdCond', 'part5')}
               >
                 <option value={" > "}>
                   kurang dari
@@ -666,7 +673,7 @@ const Modal = () => {
               <select
                 defaultValue={""}
                 className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+                onChange={(event) => handleOnChange(event.target.value, 'thirdCond', 'part6')}
 
               >
                 <option value={"3"}>
@@ -681,44 +688,167 @@ const Modal = () => {
               </select>
 
             </div>
-            Kondisi 4
+            Kondisi 4 (Diperimbangkan)
             <div>
               <select
                 defaultValue={""}
                 className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+                onChange={(event) => handleOnChange(event.target.value, 'fourthCond', 'part1')}
 
               >
-                <option value={"baka 1"}>
-                  baka 1
+                <option value={"userScores.kecerdasanUmum"}>
+                  Kecerdasan Umum
                 </option>
-                <option value={"tsundere 2"}>
-                  tsundere 2
+                <option value={"userScores.dayaTangkap"}>
+                  Daya Tangkap
+                </option>
+                <option value={"userScores.G"}>
+                  Aspek G
                 </option>
               </select>
               <select
                 defaultValue={""}
                 className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part2')}
+                onChange={(event) => handleOnChange(event.target.value, 'fourthCond', 'part2')}
               >
-                <option value={"test 1"}>
-                  Test 1
+                <option value={"=="}>
+                  sama dengan
                 </option>
-                <option value={"test 2"}>
-                  Test 2
+                <option value={"<"}>
+                  kurang dari
+                </option>
+                <option value={"<="}>
+                  kurang dari atau sama dengan
+                </option>
+
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'fourthCond', 'part3')}
+
+              >
+                <option value={"0"}>
+                  0
+                </option>
+                <option value={"1"}>
+                  1
+                </option>
+                <option value={"2"}>
+                  2
+                </option>
+
+                <option value={"3"}>
+                  3
+                </option>
+
+              </select>
+
+            </div>
+            &
+            <div>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'fouthCond', 'part4')}
+
+              >
+                <option value={"userScores.kecerdasanUmum"}>
+                  Kecerdasan Umum
+                </option>
+                <option value={"userScores.dayaTangkap"}>
+                  Daya Tangkap
+                </option>
+                <option value={"userScores.G"}>
+                  Aspek G
                 </option>
               </select>
               <select
                 defaultValue={""}
                 className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+                onChange={(event) => handleOnChange(event.target.value, 'fourthCond', 'part5')}
+              >
+                <option value={"<"}>
+                  kurang dari
+                </option>
+                <option value={"<="}>
+                  kurang dari atau sama dengan
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'fourthCond', 'part6')}
 
               >
-                <option value={"baka 1"}>
-                  baka 1
+                <option value={"0"}>
+                  0
                 </option>
-                <option value={"tsundere 2"}>
-                  tsundere 2
+                <option value={"1"}>
+                  1
+                </option>
+                <option value={"2"}>
+                  2
+                </option>
+
+                <option value={"3"}>
+                  3
+                </option>
+              </select>
+
+            </div>
+
+            Kondisi 5 (Tidak disarankan)
+            <div>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'fifthCond', 'part1')}
+
+              >
+                <option value={"userScores.kecerdasanUmum"}>
+                  Kecerdasan Umum
+                </option>
+                <option value={"userScores.dayaTangkap"}>
+                  Daya Tangkap
+                </option>
+                <option value={"userScores.G"}>
+                  Aspek G
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'fifthCond', 'part2')}
+              >
+                <option value={"=="}>
+                  sama dengan
+                </option>
+                <option value={"<"}>
+                  kurang dari
+                </option>
+                <option value={"<="}>
+                  kurang dari atau sama dengan
+                </option>
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'fifthCond', 'part3')}
+
+              >
+                <option value={"0"}>
+                  0
+                </option>
+                <option value={"1"}>
+                  1
+                </option>
+                <option value={"2"}>
+                  2
+                </option>
+
+                <option value={"3"}>
+                  3
                 </option>
               </select>
 
@@ -728,83 +858,104 @@ const Modal = () => {
               <select
                 defaultValue={""}
                 className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+                onChange={(event) => handleOnChange(event.target.value, 'fifthCond', 'part4')}
 
               >
-                <option value={"baka 1"}>
-                  baka 1
+                <option value={"userScores.kecerdasanUmum"}>
+                  Kecerdasan Umum
                 </option>
-                <option value={"tsundere 2"}>
-                  tsundere 2
+                <option value={"userScores.dayaTangkap"}>
+                  Daya Tangkap
+                </option>
+                <option value={"userScores.G"}>
+                  Aspek G
                 </option>
               </select>
               <select
                 defaultValue={""}
                 className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part2')}
+                onChange={(event) => handleOnChange(event.target.value, 'fifthCond', 'part5')}
               >
-                <option value={"test 1"}>
-                  Test 1
+                <option value={"=="}>
+                  sama dengan
                 </option>
-                <option value={"test 2"}>
-                  Test 2
+                <option value={"<"}>
+                  kurang dari
+                </option>
+                <option value={"<="}>
+                  kurang dari atau sama dengan
                 </option>
               </select>
               <select
                 defaultValue={""}
                 className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+
+                onChange={(event) => handleOnChange(event.target.value, 'fifthCond', 'part6')}
 
               >
-                <option value={"baka 1"}>
-                  baka 1
+                <option value={"0"}>
+                  0
                 </option>
-                <option value={"tsundere 2"}>
-                  tsundere 2
+                <option value={"1"}>
+                  1
+                </option>
+                <option value={"2"}>
+                  2
+                </option>
+
+                <option value={"3"}>
+                  3
                 </option>
               </select>
 
             </div>
-
-            Kondisi 5
+            Kondisi 6 (Tidak disarankan)
             <div>
               <select
                 defaultValue={""}
                 className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+                onChange={(event) => handleOnChange(event.target.value, 'sixthCond', 'part1')}
 
               >
-                <option value={"baka 1"}>
-                  baka 1
+                <option value={"unmetStandards"}>
+                  angka di luar kecerdasan umum atau daya tangkap (yang bawa standar)
                 </option>
-                <option value={"tsundere 2"}>
-                  tsundere 2
-                </option>
+
               </select>
               <select
                 defaultValue={""}
                 className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part2')}
+                onChange={(event) => handleOnChange(event.target.value, 'sixthCond', 'part2')}
               >
-                <option value={"test 1"}>
-                  Test 1
+                <option value={">"}>
+                  lebih dari
                 </option>
-                <option value={"test 2"}>
-                  Test 2
+                <option value={">="}>
+                  lebih dari atau sama dengan
                 </option>
+
+
+
+
               </select>
               <select
                 defaultValue={""}
                 className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+                onChange={(event) => handleOnChange(event.target.value, 'sixthCond', 'part3')}
 
               >
-                <option value={"baka 1"}>
-                  baka 1
+
+                <option value={"1"}>
+                  4
                 </option>
-                <option value={"tsundere 2"}>
-                  tsundere 2
+                <option value={"5"}>
+                  5
                 </option>
+                <option value={"2"}>
+                  6
+                </option>
+
+
               </select>
 
             </div>
@@ -813,129 +964,55 @@ const Modal = () => {
               <select
                 defaultValue={""}
                 className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+                onChange={(event) => handleOnChange(event.target.value, 'sixthCond', 'part4')}
 
               >
-                <option value={"baka 1"}>
-                  baka 1
+                <option value={"G"}>
+                  Aspek G
                 </option>
-                <option value={"tsundere 2"}>
-                  tsundere 2
+                <option value={"A"}>
+                  Aspek A
+                </option>
+
+                <option value={"S"}>
+                  Aspek S
+                </option>
+
+
+              </select>
+              <select
+                defaultValue={""}
+                className="select appearance-none"
+                onChange={(event) => handleOnChange(event.target.value, 'sixthCond', 'part5')}
+              >
+                <option value={"<"}>
+                  kurang dari
+                </option>
+                <option value={"<="}>
+                  kurang dari atau sama dengan
                 </option>
               </select>
               <select
                 defaultValue={""}
                 className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part2')}
-              >
-                <option value={"test 1"}>
-                  Test 1
-                </option>
-                <option value={"test 2"}>
-                  Test 2
-                </option>
-              </select>
-              <select
-                defaultValue={""}
-                className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
+                onChange={(event) => handleOnChange(event.target.value, 'sixthCond', 'part6')}
 
               >
-                <option value={"baka 1"}>
-                  baka 1
+                <option value={"1"}>
+                  1
                 </option>
-                <option value={"tsundere 2"}>
-                  tsundere 2
-                </option>
-              </select>
-
-            </div>
-            Kondisi 6
-            <div>
-              <select
-                defaultValue={""}
-                className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
-
-              >
-                <option value={"baka 1"}>
-                  baka 1
-                </option>
-                <option value={"tsundere 2"}>
-                  tsundere 2
-                </option>
-              </select>
-              <select
-                defaultValue={""}
-                className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part2')}
-              >
-                <option value={"test 1"}>
-                  Test 1
-                </option>
-                <option value={"test 2"}>
-                  Test 2
-                </option>
-              </select>
-              <select
-                defaultValue={""}
-                className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
-
-              >
-                <option value={"baka 1"}>
-                  baka 1
-                </option>
-                <option value={"tsundere 2"}>
-                  tsundere 2
-                </option>
-              </select>
-
-            </div>
-            &
-            <div>
-              <select
-                defaultValue={""}
-                className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
-
-              >
-                <option value={"baka 1"}>
-                  baka 1
-                </option>
-                <option value={"tsundere 2"}>
-                  tsundere 2
-                </option>
-              </select>
-              <select
-                defaultValue={""}
-                className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part2')}
-              >
-                <option value={"test 1"}>
-                  Test 1
-                </option>
-                <option value={"test 2"}>
-                  Test 2
-                </option>
-              </select>
-              <select
-                defaultValue={""}
-                className="select appearance-none"
-                onChange={(event) => handleOnChange(event.target.value, 'firstCond', 'part1')}
-
-              >
-                <option value={"baka 1"}>
-                  baka 1
-                </option>
-                <option value={"tsundere 2"}>
-                  tsundere 2
+                <option value={"2"}>
+                  2
                 </option>
               </select>
 
             </div>
 
-
+            <div className="modal-action">
+              <button className="btn-primary" type="submit">
+                submit
+              </button>
+            </div>
           </form>
         </div>
         <form method="dialog" className="modal-backdrop">

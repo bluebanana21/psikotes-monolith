@@ -308,18 +308,21 @@ I wish I could, but it's too late
         });
       }
 
-      let positionFields: any = [];
-      let conditionsFields: any = [];
+      let positionFields: any = {};
+      let conditionsFields: any = {};
       let i = 0;
 
-      positionData.forEach((item: any) => {
+      for (const [key, value] of Object.entries(positionData)) {
         i++;
-        if (i < 23) {
-          conditionsFields.push(item);
+        if (i < 24) {
+          Object.assign(positionFields, { [key]: value });
         } else {
-          positionFields.push(item);
+          Object.assign(conditionsFields, { [key]: value });
         }
-      });
+      }
+
+      console.log(positionFields);
+      console.log(conditionsFields);
 
       const position = await databaseService.createPosition(positionFields);
       const conditions =
