@@ -116,6 +116,10 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     hasSubmitted.current = true;
 
     const answers = engine.formatAnswers(selectedAnswers, selectedCheckboxes)
+    console.log(answers)
+    for (const [key, value] of Object.entries({ answers })) {
+      console.log(`${key}: ${value}`)
+    }
 
     try {
       const response = await fetch(
@@ -127,10 +131,12 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
           body: JSON.stringify({
-            answersData: { quizId, answers },
+            answerData: { answers },
           }),
         }
       );
+
+      console.log(response.body)
 
       if (response.ok) {
         engine.clearTime()

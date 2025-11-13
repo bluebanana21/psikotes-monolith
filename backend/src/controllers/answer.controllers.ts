@@ -10,6 +10,7 @@ export class answerController {
       let answerTest: results;
       const userId = req.user.userId;
       const quizId = req.params.quizId;
+      console.log(req.body);
       try {
         answerTest = req.body.answerData;
       } catch (error) {
@@ -55,6 +56,7 @@ export class answerController {
           });
         } catch (error) {
           console.error(`Kostick eval failed ${error}`);
+          console.log(req.body);
           return res.status(400).json({
             success: false,
             message: `kostick evaluation failed ${error}`,
@@ -62,6 +64,7 @@ export class answerController {
         }
       } catch (error) {
         console.error(`Results creation error: ${error}`);
+        console.log(req.body);
         return res.status(400).json({
           success: false,
           message: `results creation failed: ${error}`,
@@ -69,6 +72,7 @@ export class answerController {
       }
     } catch (error) {
       console.error(`Results creation error: ${error}`);
+      console.log(req.body);
       return res.status(400).json({
         success: false,
         message: `results creation failed: ${error}`,

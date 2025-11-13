@@ -47,16 +47,16 @@ export function useQuizEngine(quizId: string) {
     handleCheckbox(
       prev: MultiAnswers,
       questionId: number,
-      answerId: number,
+      questionChoiceId: number,
     ): MultiAnswers {
       const current = prev[questionId] ?? [];
-      const exists = current.includes(answerId);
+      const exists = current.includes(questionChoiceId);
 
       return {
         ...prev,
         [questionId]: exists
-          ? current.filter((id) => id !== answerId)
-          : [...current, answerId],
+          ? current.filter((id) => id !== questionChoiceId)
+          : [...current, questionChoiceId],
       };
     },
 
@@ -76,14 +76,14 @@ export function useQuizEngine(quizId: string) {
       selectedAnswers: SingleAnswers,
       selectedCheckboxes: MultiAnswers,
     ) {
-      const formatted: Array<{ questionId: number; answerId: number }> = [];
+      const formatted: Array<{ questionChoiceId: number }> = [];
 
       Object.entries(selectedAnswers).forEach(([q, a]) =>
-        formatted.push({ questionId: Number(q), answerId: a }),
+        formatted.push({ questionChoiceId: a }),
       );
 
-      Object.entries(selectedAnswers).forEach((q, a) => {
-        formatted.push({ questionId: Number(q), answerId: a });
+      Object.entries(selectedCheckboxes).forEach((q, a) => {
+        formatted.push({ questionChoiceId: a });
       });
 
       return formatted;
