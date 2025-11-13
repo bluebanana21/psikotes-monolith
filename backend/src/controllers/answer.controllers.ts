@@ -9,6 +9,7 @@ export class answerController {
     try {
       let answerTest: results;
       const userId = req.user.userId;
+      const quizId = req.params.quizId;
       try {
         answerTest = req.body.answerData;
       } catch (error) {
@@ -19,12 +20,7 @@ export class answerController {
       }
       console.info(`USER ID IS ${userId} !!!!!!`);
 
-      if (
-        !answerTest.surveyId ||
-        !answerTest.answers ||
-        !userId ||
-        isNaN(userId)
-      ) {
+      if (!quizId || !answerTest.answers || !userId || isNaN(userId)) {
         return res.status(400).json({
           success: false,
           message: "Failed to send answers",
@@ -33,6 +29,7 @@ export class answerController {
 
       try {
         const resultsId = await AnswerService.createCompleteResults(
+          quizId,
           answerTest,
           userId,
         );

@@ -1,12 +1,9 @@
-import type {
-  Answer,
-  AnswerRequest,
-  results,
-} from "../interfaces/answer.interface.ts";
+import type { Answer, results } from "../interfaces/answer.interface.ts";
 import { databaseService } from "./database.service.ts";
 
 export class AnswerService {
   static async createCompleteResults(
+    quizId: number,
     resultData: results,
     userId: number,
   ): Promise<number> {
@@ -35,7 +32,11 @@ export class AnswerService {
         }),
       );
 
-      const resultsId = await databaseService.createResults(userId, resultData);
+      const resultsId = await databaseService.createResults(
+        quizId,
+        userId,
+        resultData,
+      );
       console.log("checkpoint 1 for r");
 
       return resultsId;
