@@ -35,23 +35,13 @@ export class surveyController {
         });
       }
 
-      // DELETE THIS
-      const fileMap = FileService.processUploadedFiles(req.files);
-
-      const updatedSurveyData = FileService.mapImagesToSurveyData(
-        surveyData,
-        fileMap,
-      );
-
-      const surveyId =
-        await surveyService.createCompleteSurvey(updatedSurveyData);
+      const surveyId = await surveyService.createCompleteSurvey(surveyData);
 
       return res.status(201).json({
         success: true,
         message: "survey sucessfully created",
         data: {
           surveyId: surveyId,
-          uploadedFiles: Array.from(fileMap.entries()),
         },
       });
     } catch (error) {
@@ -65,7 +55,7 @@ export class surveyController {
 
   static async getSurvey(req: any, res: any) {
     try {
-      const surveyId = req.params.surveyId;
+      const surveyId = req.params.quizId;
 
       if (!surveyId) {
         return res.status(400).json({

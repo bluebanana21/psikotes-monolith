@@ -64,7 +64,7 @@ function ModulDeskripsi() {
   const data = modulData[id ?? "1"];
 
   const handleMulai = () => {
-    navigate(`/getSurvey/${id}`);
+    navigate(`/Quiz/${id}`);
   };
 
   return (

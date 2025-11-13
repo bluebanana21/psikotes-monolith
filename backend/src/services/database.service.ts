@@ -167,6 +167,7 @@ export class databaseService {
   }
 
   static async createResults(
+    quizId: number,
     takerId: number,
     resultData: results,
   ): Promise<number> {
@@ -175,7 +176,7 @@ export class databaseService {
 
       db.query(
         query,
-        [takerId, resultData.surveyId, JSON.stringify(resultData.answers)],
+        [takerId, quizId, JSON.stringify(resultData.answers)],
         (err: any, result: any) => {
           if (err) {
             reject(err);
