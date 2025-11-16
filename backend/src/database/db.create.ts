@@ -5,9 +5,15 @@ import db from "../config/database.conf.ts";
 
 const initializeTables = `
 
+create table if not exists clientpersada(
+  id int PRIMARY KEY AUTO_INCREMENT,
+  clientName varchar(255)
+);
+
 create table if not exists positionrules (
   id int PRIMARY KEY AUTO_INCREMENT,
   positionName varchar(255),
+  clientId int,
   KUStandard int,
   DTStandard int,
   GStandard int,
@@ -29,7 +35,8 @@ create table if not exists positionrules (
   ZStandard int, 
   KStandard int, 
   FStandard int, 
-  WStandard int
+  WStandard int,
+  CONSTRAINT FK_positionClient FOREIGN KEY (clientId) REFERENCES clientpersada(id)
 );
 
 create table if not exists users (
