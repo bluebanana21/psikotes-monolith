@@ -11,6 +11,7 @@ export interface User {
 
 export interface PositionRules {
   position: string;
+  clientId: number;
   KU: number;
   DT: number;
   GS: number;

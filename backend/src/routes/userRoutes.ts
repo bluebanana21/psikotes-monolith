@@ -10,6 +10,10 @@ userRouter.get(
   userController.getPositionCondition,
 );
 
+userRouter.post("/create-client", userController.createClient);
+
+userRouter.get("/get-clients/:clientId?", userController.getClient);
+
 userRouter.post("/create-position", userController.createPosition);
 
 userRouter.post("/create-P-C", userController.createPositionWConditions);

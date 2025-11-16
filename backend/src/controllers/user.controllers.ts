@@ -1,3 +1,4 @@
+import { response } from "express";
 import type { PositionRules } from "../interfaces/user.interface";
 import { databaseService } from "../services/database.service";
 import bcrypt from "bcrypt";
@@ -146,6 +147,33 @@ I wish I could, but it's too late
     }
   }
 
+  static async createClient(req: any, res: any) {
+    try {
+      const clientData = req.body;
+      if (!clientData) {
+        return res.status(400).json({
+          success: false,
+          message: `bad request`,
+        });
+      }
+
+      const response = await databaseService.createClient(
+        clientData.clientName,
+      );
+
+      return res.status(201).json({
+        success: true,
+        message: `client successfully created`,
+        data: response,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `internal server error`,
+      });
+    }
+  }
+
   static async createPosition(req: any, res: any) {
     try {
       const positionData = req.body;
@@ -231,6 +259,7 @@ I wish I could, but it's too late
 
       const requiredFields = [
         "position",
+        "clientId",
         "KU",
         "DT",
         "GS",
@@ -276,7 +305,7 @@ I wish I could, but it's too late
 
       for (const [key, value] of Object.entries(positionData)) {
         i++;
-        if (i < 24) {
+        if (i < 25) {
           Object.assign(positionFields, { [key]: value });
         } else {
           Object.assign(conditionsFields, { [key]: value });
@@ -313,6 +342,43 @@ I wish I could, but it's too late
         success: false,
         message: `internal server error: ${error}`,
       });
+    }
+  }
+
+  static async getClient(req: any, res: any) {
+    const { clientId } = req.params;
+    try {
+      if (!clientId) {
+        const response = await databaseService.getAllClients();
+
+        return res.status(200).json({
+          success: true,
+          message: `successfully fetched data`,
+          data: response,
+        });
+      } else {
+        if (isNaN(clientId)) {
+          return res.status(400).json({
+            success: false,
+            message: `bad request`,
+          });
+        }
+
+        const response = await databaseService.getClientById(clientId);
+
+        return res.status(200).json({
+          success: true,
+          message: `successfully fetched data`,
+          data: response,
+        });
+      }
+    } catch (error) {
+      if (isNaN(clientId)) {
+        return res.status(500).json({
+          success: false,
+          message: `Internal server error`,
+        });
+      }
     }
   }
 }
