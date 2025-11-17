@@ -26,7 +26,6 @@ const Modal = () => {
   const PositionRef = useRef<HTMLDialogElement>(null);
   const clientRef = useRef<HTMLDialogElement>(null);
 
-
   const { showAlert } = useAlert();
 
   const [name, setName] = useState("");
@@ -259,7 +258,6 @@ const Modal = () => {
     }
   };
 
-
   const handleClientSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -373,7 +371,6 @@ const Modal = () => {
           </button>
         </div>
         <div>
-
           Add New User{" "}
           <button className="btn btn-lg btn-circle" onClick={openAddModal}>
             <LiaUserPlusSolid />
@@ -467,64 +464,156 @@ const Modal = () => {
       >
         <input type="checkbox" id="my_modal_1" className="modal-toggle" />
         <div className="modal-box  space-y-2 items-center">
-          <h3 className="font-bold text-lg">Register user</h3>
+          <h3 className="font-bold text-lg">Add new positions</h3>
           <form
             method="dialog"
             className="space-y-2 p-4"
             onSubmit={handlePositionSubmit}
           >
             <div className="flex flex-col items-center">
-              <h3>Client persada</h3>
-              <select
-                defaultValue={1}
-                className="select appearance-none"
-                onChange={(e) => setClientPersada(Number(e.target.value))}
-                value={clientPersada}
-              >
-                <div>
-                  <option hidden={true}> select client</option>
-                  {client.data.map((client: clientType) => {
-                    return (
-                      <option key={client.id} value={client.id}>
-                        {client.clientName}
-                      </option>
-                    );
-                  })}
+              <div className="flex gap-5">
+                <div className="flex flex-col w-full">
+                  <h3>Jabatan name :</h3>
+                  <input
+                    type="text"
+                    placeholder="Name"
+                    value={positionName}
+                    onChange={(e) => setPositionName(e.target.value)}
+                    className="input input-bordered w-full"
+                  />
                 </div>
-              </select>
-
-              <h3>jabatan name</h3>
-              <input
-                type="text"
-                placeholder="Name"
-                value={positionName}
-                onChange={(e) => setPositionName(e.target.value)}
-                className="input input-bordered w-full"
+                <div className="flex flex-col w-full">
+                  <h3>Client persada :</h3>
+                  <select
+                    defaultValue={1}
+                    onChange={(e) => setClientPersada(Number(e.target.value))}
+                    value={clientPersada}
+                    className="select appearance-none w-full"
+                  >
+                    <div>
+                      <option hidden={true}> select client</option>
+                      {client.data.map((client: clientType) => {
+                        return (
+                          <option key={client.id} value={client.id}>
+                            {client.clientName}
+                          </option>
+                        );
+                      })}
+                    </div>
+                  </select>
+                </div>
+              </div>
+              <KostickStandardInput
+                title="Kecerdasan Umum"
+                aspect={kecerdasanUmum}
+                setAspect={setKecerdasanUmum}
               />
-              <KostickStandardInput title="Kecerdasan Umum" aspect={kecerdasanUmum} setAspect={setKecerdasanUmum} />
-              <KostickStandardInput title="Daya tangkap" aspect={dayaTangkap} setAspect={setDayaTangkap} />
-              <KostickStandardInput title="Aspek G" aspect={GS} setAspect={setGS} />
-              <KostickStandardInput title="Aspek L" aspect={LS} setAspect={setLS} />
-              <KostickStandardInput title="Aspek I" aspect={IS} setAspect={setIS} />
-              <KostickStandardInput title="Aspek T" aspect={TS} setAspect={setTS} />
-              <KostickStandardInput title="Aspek V" aspect={VS} setAspect={setVS} />
-              <KostickStandardInput title="Aspek S" aspect={SS} setAspect={setSS} />
-              <KostickStandardInput title="Aspek R" aspect={RS} setAspect={setRS} />
-              <KostickStandardInput title="Aspek D" aspect={DS} setAspect={setDS} />
-              <KostickStandardInput title="Aspek C" aspect={CS} setAspect={setCS} />
-              <KostickStandardInput title="Aspek E" aspect={ES} setAspect={setES} />
-              <KostickStandardInput title="Aspek N" aspect={NS} setAspect={setNS} />
-              <KostickStandardInput title="Aspek A" aspect={AS} setAspect={setAS} />
-              <KostickStandardInput title="Aspek P" aspect={PS} setAspect={setPS} />
-              <KostickStandardInput title="Aspek X" aspect={XS} setAspect={setXS} />
-              <KostickStandardInput title="Aspek B" aspect={BS} setAspect={setBS} />
-              <KostickStandardInput title="Aspek O" aspect={OS} setAspect={setOS} />
-              <KostickStandardInput title="Aspek Z" aspect={ZS} setAspect={setZS} />
-              <KostickStandardInput title="Aspek K" aspect={KS} setAspect={setKS} />
-              <KostickStandardInput title="Aspek F" aspect={FS} setAspect={setFS} />
-              <KostickStandardInput title="Aspek W" aspect={WS} setAspect={setWS} />
+              <KostickStandardInput
+                title="Daya tangkap"
+                aspect={dayaTangkap}
+                setAspect={setDayaTangkap}
+              />
+              <KostickStandardInput
+                title="Aspek G"
+                aspect={GS}
+                setAspect={setGS}
+              />
+              <KostickStandardInput
+                title="Aspek L"
+                aspect={LS}
+                setAspect={setLS}
+              />
+              <KostickStandardInput
+                title="Aspek I"
+                aspect={IS}
+                setAspect={setIS}
+              />
+              <KostickStandardInput
+                title="Aspek T"
+                aspect={TS}
+                setAspect={setTS}
+              />
+              <KostickStandardInput
+                title="Aspek V"
+                aspect={VS}
+                setAspect={setVS}
+              />
+              <KostickStandardInput
+                title="Aspek S"
+                aspect={SS}
+                setAspect={setSS}
+              />
+              <KostickStandardInput
+                title="Aspek R"
+                aspect={RS}
+                setAspect={setRS}
+              />
+              <KostickStandardInput
+                title="Aspek D"
+                aspect={DS}
+                setAspect={setDS}
+              />
+              <KostickStandardInput
+                title="Aspek C"
+                aspect={CS}
+                setAspect={setCS}
+              />
+              <KostickStandardInput
+                title="Aspek E"
+                aspect={ES}
+                setAspect={setES}
+              />
+              <KostickStandardInput
+                title="Aspek N"
+                aspect={NS}
+                setAspect={setNS}
+              />
+              <KostickStandardInput
+                title="Aspek A"
+                aspect={AS}
+                setAspect={setAS}
+              />
+              <KostickStandardInput
+                title="Aspek P"
+                aspect={PS}
+                setAspect={setPS}
+              />
+              <KostickStandardInput
+                title="Aspek X"
+                aspect={XS}
+                setAspect={setXS}
+              />
+              <KostickStandardInput
+                title="Aspek B"
+                aspect={BS}
+                setAspect={setBS}
+              />
+              <KostickStandardInput
+                title="Aspek O"
+                aspect={OS}
+                setAspect={setOS}
+              />
+              <KostickStandardInput
+                title="Aspek Z"
+                aspect={ZS}
+                setAspect={setZS}
+              />
+              <KostickStandardInput
+                title="Aspek K"
+                aspect={KS}
+                setAspect={setKS}
+              />
+              <KostickStandardInput
+                title="Aspek F"
+                aspect={FS}
+                setAspect={setFS}
+              />
+              <KostickStandardInput
+                title="Aspek W"
+                aspect={WS}
+                setAspect={setWS}
+              />
             </div>
-
 
             <div className="flex flex-col p-4 space-y-6">
               <div className="p-4 bg-green-50 border border-green-200 rounded-xl space-y-2">
@@ -590,7 +679,11 @@ const Modal = () => {
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "firstCond", "aspekValues2")
+                      handleOnChange(
+                        event.target.value,
+                        "firstCond",
+                        "aspekValues2"
+                      )
                     }
                   >
                     <option value="">Pilih aspek</option>
@@ -606,7 +699,11 @@ const Modal = () => {
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "firstCond", "operator2")
+                      handleOnChange(
+                        event.target.value,
+                        "firstCond",
+                        "operator2"
+                      )
                     }
                   >
                     <option value="">Pilih operator</option>
@@ -638,7 +735,11 @@ const Modal = () => {
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "secondCond", "aspekValues")
+                      handleOnChange(
+                        event.target.value,
+                        "secondCond",
+                        "aspekValues"
+                      )
                     }
                   >
                     <option value={"unmetStandards"}>
@@ -649,7 +750,11 @@ const Modal = () => {
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "secondCond", "operator")
+                      handleOnChange(
+                        event.target.value,
+                        "secondCond",
+                        "operator"
+                      )
                     }
                   >
                     <option value={" > "}>lebih dari</option>
@@ -673,7 +778,11 @@ const Modal = () => {
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "secondCond", "aspekValues2")
+                      handleOnChange(
+                        event.target.value,
+                        "secondCond",
+                        "aspekValues2"
+                      )
                     }
                   >
                     <option value={"unmetStandards"}>
@@ -684,7 +793,11 @@ const Modal = () => {
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "secondCond", "operator2")
+                      handleOnChange(
+                        event.target.value,
+                        "secondCond",
+                        "operator2"
+                      )
                     }
                   >
                     <option value={" > "}>kurang dari</option>
@@ -711,7 +824,11 @@ const Modal = () => {
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "thirdCond", "aspekValues")
+                      handleOnChange(
+                        event.target.value,
+                        "thirdCond",
+                        "aspekValues"
+                      )
                     }
                   >
                     <option value={"unmetStandards"}>
@@ -722,7 +839,11 @@ const Modal = () => {
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "thirdCond", "operator")
+                      handleOnChange(
+                        event.target.value,
+                        "thirdCond",
+                        "operator"
+                      )
                     }
                   >
                     <option value={" > "}>lebih dari</option>
@@ -746,7 +867,11 @@ const Modal = () => {
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "thirdCond", "aspekValues2")
+                      handleOnChange(
+                        event.target.value,
+                        "thirdCond",
+                        "aspekValues2"
+                      )
                     }
                   >
                     <option value={"unmetStandards"}>
@@ -757,7 +882,11 @@ const Modal = () => {
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "thirdCond", "operator2")
+                      handleOnChange(
+                        event.target.value,
+                        "thirdCond",
+                        "operator2"
+                      )
                     }
                   >
                     <option value={" > "}>kurang dari</option>
@@ -784,20 +913,30 @@ const Modal = () => {
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "fourthCond", "aspekValues")
+                      handleOnChange(
+                        event.target.value,
+                        "fourthCond",
+                        "aspekValues"
+                      )
                     }
                   >
                     <option value={"userScores.kecerdasanUmum"}>
                       Kecerdasan Umum
                     </option>
-                    <option value={"userScores.dayaTangkap"}>Daya Tangkap</option>
+                    <option value={"userScores.dayaTangkap"}>
+                      Daya Tangkap
+                    </option>
                     <option value={"userScores.G"}>Aspek G</option>
                   </select>
                   <select
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "fourthCond", "operator")
+                      handleOnChange(
+                        event.target.value,
+                        "fourthCond",
+                        "operator"
+                      )
                     }
                   >
                     <option value={"=="}>sama dengan</option>
@@ -824,20 +963,30 @@ const Modal = () => {
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "fourthCond", "aspekValues2")
+                      handleOnChange(
+                        event.target.value,
+                        "fourthCond",
+                        "aspekValues2"
+                      )
                     }
                   >
                     <option value={"userScores.kecerdasanUmum"}>
                       Kecerdasan Umum
                     </option>
-                    <option value={"userScores.dayaTangkap"}>Daya Tangkap</option>
+                    <option value={"userScores.dayaTangkap"}>
+                      Daya Tangkap
+                    </option>
                     <option value={"userScores.G"}>Aspek G</option>
                   </select>
                   <select
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "fourthCond", "operator2")
+                      handleOnChange(
+                        event.target.value,
+                        "fourthCond",
+                        "operator2"
+                      )
                     }
                   >
                     <option value={"<"}>kurang dari</option>
@@ -866,20 +1015,30 @@ const Modal = () => {
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "fifthCond", "aspekValues")
+                      handleOnChange(
+                        event.target.value,
+                        "fifthCond",
+                        "aspekValues"
+                      )
                     }
                   >
                     <option value={"userScores.kecerdasanUmum"}>
                       Kecerdasan Umum
                     </option>
-                    <option value={"userScores.dayaTangkap"}>Daya Tangkap</option>
+                    <option value={"userScores.dayaTangkap"}>
+                      Daya Tangkap
+                    </option>
                     <option value={"userScores.G"}>Aspek G</option>
                   </select>
                   <select
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "fifthCond", "operator")
+                      handleOnChange(
+                        event.target.value,
+                        "fifthCond",
+                        "operator"
+                      )
                     }
                   >
                     <option value={"=="}>sama dengan</option>
@@ -906,20 +1065,30 @@ const Modal = () => {
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "fifthCond", "aspekValues2")
+                      handleOnChange(
+                        event.target.value,
+                        "fifthCond",
+                        "aspekValues2"
+                      )
                     }
                   >
                     <option value={"userScores.kecerdasanUmum"}>
                       Kecerdasan Umum
                     </option>
-                    <option value={"userScores.dayaTangkap"}>Daya Tangkap</option>
+                    <option value={"userScores.dayaTangkap"}>
+                      Daya Tangkap
+                    </option>
                     <option value={"userScores.G"}>Aspek G</option>
                   </select>
                   <select
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "fifthCond", "operator2")
+                      handleOnChange(
+                        event.target.value,
+                        "fifthCond",
+                        "operator2"
+                      )
                     }
                   >
                     <option value={"=="}>sama dengan</option>
@@ -949,7 +1118,11 @@ const Modal = () => {
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "sixthCond", "aspekValues")
+                      handleOnChange(
+                        event.target.value,
+                        "sixthCond",
+                        "aspekValues"
+                      )
                     }
                   >
                     <option value={"unmetStandards"}>
@@ -964,7 +1137,11 @@ const Modal = () => {
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "sixthCond", "operator")
+                      handleOnChange(
+                        event.target.value,
+                        "sixthCond",
+                        "operator"
+                      )
                     }
                   >
                     <option value={">"}>lebih dari</option>
@@ -988,7 +1165,11 @@ const Modal = () => {
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "sixthCond", "aspekValues2")
+                      handleOnChange(
+                        event.target.value,
+                        "sixthCond",
+                        "aspekValues2"
+                      )
                     }
                   >
                     <option value={"G"}>Aspek G</option>
@@ -1000,7 +1181,11 @@ const Modal = () => {
                     defaultValue={"test1"}
                     className="select appearance-none"
                     onChange={(event) =>
-                      handleOnChange(event.target.value, "sixthCond", "operator2")
+                      handleOnChange(
+                        event.target.value,
+                        "sixthCond",
+                        "operator2"
+                      )
                     }
                   >
                     <option value={"<"}>kurang dari</option>
@@ -1018,7 +1203,6 @@ const Modal = () => {
                   </select>
                 </div>
               </div>
-
 
               <div className="modal-action">
                 <button className="btn-primary" type="submit">
