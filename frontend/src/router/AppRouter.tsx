@@ -10,7 +10,6 @@ import Survey from "@/pages/super-admin/Survey";
 import SurveyDetail from "@/pages/super-admin/survey_detail";
 import ProtectedRoute from "./ProtectedRoute";
 import { AlertProvider } from "@/components/alert";
-import GetQuizImage from "@/pages/test/get-image";
 import TakeQuizPage from "@/pages/user/quiz/pages/TakeQuizPage";
 import { BreadcrumbProvider } from "@/context/breadcrumbContext";
 import UserRegister from "@/pages/user/quiz/pages/user_register";
@@ -148,19 +147,17 @@ function AppRouter() {
                 }
               />
 
-              </Route>
+            </Route>
 
             <Route path="Quiz/:quizId"
-                 element={
-                 <ProtectedRoute allowedRoles={["user","super_admin","admin"]}>
-                    <QuizProvider>
-                      <TakeQuizPage />
-                    </QuizProvider>
-                  </ProtectedRoute>} />
+              element={
+                <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <QuizProvider>
+                    <TakeQuizPage />
+                  </QuizProvider>
+                </ProtectedRoute>} />
 
             {/* Route buat testing */}
-            <Route path="getQuizImage" element={<GetQuizImage />} />
-            
             <Route path="/user/register/:token?/:email?" element={<UserRegister />} />
             <Route path="/modul2" element={<Modul2 />} />
             <Route path="getKostick" element={<Kostick />} />

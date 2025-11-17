@@ -3,7 +3,6 @@ import Timer from "@/pages/user/quiz/components/Timer";
 import ProgressBar from "@/pages/user/quiz/hooks/progresbar";
 import Pagination from "@/pages/user/quiz/hooks/pagination";
 import { useQuiz } from "../context/QuizProvider";
-import { number } from "framer-motion";
 
 type QuizLayoutProps = {
   title: string;
@@ -38,12 +37,12 @@ const QuizLayout: React.FC<QuizLayoutProps> = ({
     const questions = Array.isArray(section.questions) ? section.questions : [];
     const isComplete = questions.every((questions: any) => {
       const SingleAnswers = selectedAnswers?.[questions.id] !== undefined;
-      const MultiAnswers = (selectedCheckboxes?.[questions.id]?.length ?? 0)> 0;
+      const MultiAnswers = (selectedCheckboxes?.[questions.id]?.length ?? 0) > 0;
       return SingleAnswers || MultiAnswers;
     });
-  return isComplete ? index + 1 : null;
-})
-.filter((v: number | null): v is number => v !== null)
+    return isComplete ? index + 1 : null;
+  })
+    .filter((v: number | null): v is number => v !== null)
 
   return (
     <div className="bg-primary-slate px-6 md:px-20 py-10">
@@ -73,13 +72,13 @@ const QuizLayout: React.FC<QuizLayoutProps> = ({
           <div>
             <Pagination
               totalSections={totalSections}
-              currentSection={currentStep}
+              currentSection={currentStep + 1}
               completedSections={completedSections}
               onSectionChange={handleSectionChange}
             />
           </div>
           <div className="fixed bg-transparent bottom-5 right-5">
-            <Timer/>
+            <Timer />
           </div>
         </div>
       </div>

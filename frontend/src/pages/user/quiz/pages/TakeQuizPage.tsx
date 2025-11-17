@@ -1,14 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
 import QuizCard from "../components/Quizcard";
 import QuizLayout from "@/pages/user/quiz/components/QuizLayout";
-import Timer from "../components/Timer";
 import { useQuiz } from "../context/QuizProvider";
-import useTimer from "../hooks/useTimer";
-import useAnswers from "../hooks/useAnswers";
-import useSection from "../hooks/useSection";
-import useQuizSubmit from "../hooks/useQuizSubmit";
-import { section } from "framer-motion/client";
 
 
 export default function TakeQuizPage() {
@@ -41,17 +33,33 @@ export default function TakeQuizPage() {
 
       leftContent={
         <>
-          {currentSection.questions.map((question: any) => (
-            <QuizCard
-              key={question.id}
-              question={question}
-              isCheckbox={false}
-              selectedAnswers={selectedAnswers}
-              selectedCheckboxes={selectedCheckboxes}
-              onRadioChange={handleChoiceChange}
-              onCheckboxChange={handleCheckboxChange}
-            />
-          ))}
+          {currentSection.questions.map((question: any) => {
+            if (question.question_type == "choice") {
+              return (
+                <QuizCard
+                  key={question.id}
+                  question={question}
+                  isCheckbox={false}
+                  selectedAnswers={selectedAnswers}
+                  selectedCheckboxes={selectedCheckboxes}
+                  onRadioChange={handleChoiceChange}
+                  onCheckboxChange={handleCheckboxChange}
+                />
+              )
+            } else {
+              return (
+                <QuizCard
+                  key={question.id}
+                  question={question}
+                  isCheckbox={true}
+                  selectedAnswers={selectedAnswers}
+                  selectedCheckboxes={selectedCheckboxes}
+                  onRadioChange={handleChoiceChange}
+                  onCheckboxChange={handleCheckboxChange}
+                />
+              )
+            }
+          })}
         </>
       }
 
