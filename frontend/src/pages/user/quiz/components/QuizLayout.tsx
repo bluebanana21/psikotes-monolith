@@ -33,8 +33,8 @@ const QuizLayout: React.FC<QuizLayoutProps> = ({
 
   const totalSections = quiz.sections.length;
   let totalQuestions = 0;
-  let completedQuestions = 0;
   let questionsInCurrentSection = quiz.sections[currentStep].questions.length;
+
 
   quiz.sections.map((section: any, index: any) => {
     section.questions.map((question: any) => {
@@ -45,22 +45,25 @@ const QuizLayout: React.FC<QuizLayoutProps> = ({
   console.log(`totoal questions is ${totalQuestions}`);
   console.log(`current questions amount is ${questionsInCurrentSection}`)
 
-  const completedSections: number[] = quiz.sections.map((section: any, index: number) => {
+  const completedQuestions = quiz.sections.map((section: any, index: number) => {
+    const questions = Array.isArray(section.questions) ? section.questions : [];
+    questions.map((question: any) => {
+      if (selectedAnswers?.[question.id] !== undefined || (selectedCheckboxes?.[question.id]?.length ?? 0) > 0) {
+        index++;
+      }
+    })
+    return index
+  })
+    .filter((v: number | null): v is number => v !== null)
+
+
+  const completedSections: any = quiz.sections.map((section: any, index: number) => {
     const questions = Array.isArray(section.questions) ? section.questions : [];
     const isComplete = questions.every((questions: any) => {
       const SingleAnswers = selectedAnswers?.[questions.id] !== undefined;
       const MultiAnswers = (selectedCheckboxes?.[questions.id]?.length ?? 0) > 0;
       return SingleAnswers || MultiAnswers;
     });
-
-    questions.map((question: any) => {
-      if (selectedAnswers?.[question.id] !== undefined || (selectedCheckboxes?.[question.id]?.length ?? 0) > 0) {
-        completedQuestions++;
-      }
-    })
-
-    console.log(completedQuestions)
-
     return isComplete ? index + 1 : null;
   })
     .filter((v: number | null): v is number => v !== null)
@@ -84,7 +87,7 @@ const QuizLayout: React.FC<QuizLayoutProps> = ({
             <div className="flex flex-col text-sm text-base-content space-y-2">
 
               <ProgressBar
-                value={(completedQuestions / totalQuestions) * 100}
+                value={(completedSections / totalSections) * 100}
                 label={`Section ${completedSections.length} of ${totalSections}`}
               />
 
@@ -96,7 +99,7 @@ const QuizLayout: React.FC<QuizLayoutProps> = ({
             <Pagination
               totalQuestions={questionsInCurrentSection}
               currentQuestion={currentStep + 1}
-              completedSections={completedQuestions}
+              completedQuestions={completedQuestions}
               onSectionChange={handleSectionChange}
             />
           </div>
