@@ -1,5 +1,3 @@
-import { number } from "framer-motion";
-import { div } from "framer-motion/client";
 import React from "react";
 
 type Choice = {
@@ -38,7 +36,6 @@ const QuizCard: React.FC<QuizCardProps> = ({
 }) => {
   const selectedCount = selectedCheckboxes[question.id]?.length || 0;
 
-  //disini ada yang bug ";"
   return (
     <div className="card bg-base-100 shadow-sm mb-5">
       <div className="card-body p-4">
@@ -48,7 +45,6 @@ const QuizCard: React.FC<QuizCardProps> = ({
             Pilih tepat 2 opsi ({selectedCount}/2)
           </p>
         )}
-        ;
         {question.image && (
           <img
             src={question.image}
@@ -56,7 +52,6 @@ const QuizCard: React.FC<QuizCardProps> = ({
             className="h-32 w-auto object-contain mx-auto mb-4 rounded-md"
           />
         )}
-        ;
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
           {question.choices.map((choice) => {
             if (isCheckbox) {
@@ -68,16 +63,14 @@ const QuizCard: React.FC<QuizCardProps> = ({
                   key={choice.id}
                   htmlFor={`choice-${choice.id}`}
                   className={`flex flex-col cursor-pointer items-center justify-center text-center transition border rounded-md p-2 
-                                    ${
-                                      isChecked
-                                        ? "quiz-option-selected text-primary-content"
-                                        : "bg-base-200 hover:bg-base-300"
-                                    }
-                                    ${
-                                      isDisabled
-                                        ? "opacity-40 cursor-not-allowed"
-                                        : "quiz-option hover:"
-                                    }`}
+                                    ${isChecked
+                      ? "quiz-option-selected text-primary-content"
+                      : "bg-base-200 hover:bg-base-300"
+                    }
+                                    ${isDisabled
+                      ? "opacity-40 cursor-not-allowed"
+                      : "quiz-option hover:"
+                    }`}
                 >
                   <input
                     id={`choice-${choice.id}`}
@@ -93,7 +86,7 @@ const QuizCard: React.FC<QuizCardProps> = ({
                     <img
                       src={choice.image}
                       alt="choice"
-                      className="h-16 obhect-contain mb-1"
+                      className="h-16 object-contain mb-1"
                     />
                   )}
                   <span className="text-sm">{choice.answer_choice}</span>
@@ -105,12 +98,11 @@ const QuizCard: React.FC<QuizCardProps> = ({
                   key={choice.id}
                   htmlFor={`choice-${choice.id}`}
                   className={`flex flex-col items-center justify-center text-center transition cursor-pointer rounded-md p-2
-                                        ${
-                                          selectedAnswers[question.id] ===
-                                          choice.id
-                                            ? "quiz-option-selected text-primary-content"
-                                            : "quiz-option hover:"
-                                        }`}
+                                        ${selectedAnswers[question.id] ===
+                      choice.id
+                      ? "quiz-option-selected text-primary-content"
+                      : "quiz-option hover:"
+                    }`}
                 >
                   <input
                     id={`choice-${choice.id}`}
@@ -124,7 +116,7 @@ const QuizCard: React.FC<QuizCardProps> = ({
                     <img
                       src={choice.image}
                       alt="choice"
-                      className="h-16 obhect-contain mb-1"
+                      className="h-16 object-contain mb-1"
                     />
                   )}
                   <span className="text-sm">{choice.answer_choice}</span>

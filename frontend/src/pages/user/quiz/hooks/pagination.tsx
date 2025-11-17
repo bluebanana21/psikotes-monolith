@@ -5,6 +5,7 @@ type PaginationProps = {
   totalQuestions: number;
   currentQuestion: number;
   completedQuestions: number[];
+  onQuestionChange: (question: number) => void;
   onSectionChange: (section: number) => void;
 };
 
@@ -12,6 +13,7 @@ const Pagination: React.FC<PaginationProps> = ({
   totalQuestions,
   currentQuestion,
   completedQuestions = [],
+  onQuestionChange,
   onSectionChange,
 }) => {
   const getButtonClass = (section: number) => {
@@ -26,13 +28,13 @@ const Pagination: React.FC<PaginationProps> = ({
   return (
     <div className="flex justify-start mt-4">
       <div className="flex items-center gap-1 space-x-2">
-        {Array.from({ length: totalQuestions }, (_, i) => i + 1).map((section) => (
+        {Array.from({ length: totalQuestions }, (_, i) => i + 1).map((question) => (
           <button
-            key={section}
-            onClick={() => onSectionChange(section)}
-            className={`btn btn-md btn-outline rounded-md transition-all duration-200 ${getButtonClass(section)}`}
+            key={question}
+            onClick={() => onQuestionChange(question)}
+            className={`btn btn-md btn-outline rounded-md transition-all duration-200 ${getButtonClass(question)}`}
           >
-            {section}
+            {question}
           </button>
         ))}
       </div>

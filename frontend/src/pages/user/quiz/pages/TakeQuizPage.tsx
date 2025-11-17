@@ -2,11 +2,11 @@ import QuizCard from "../components/Quizcard";
 import QuizLayout from "@/pages/user/quiz/components/QuizLayout";
 import { useQuiz } from "../context/QuizProvider";
 
-
 export default function TakeQuizPage() {
   const {
     quiz,
     currentStep,
+    currentQuestionIndex,
     handleNext,
     handlePrevious,
     submitQuiz,
@@ -16,70 +16,69 @@ export default function TakeQuizPage() {
     handleCheckboxChange,
   } = useQuiz();
 
-  if (!quiz) return <div>Loading...</div>
+  if (!quiz) return <div>Loading...</div>;
 
   const currentSection = quiz.sections[currentStep];
+  const currentQuestions = currentSection.questions;
+  const currentQuestion = currentQuestions[currentQuestionIndex];
+
   const isLastStep = currentStep === quiz.sections.length - 1;
+  const isLastQuestionInSection = currentQuestionIndex === currentQuestions.length - 1;
 
-  const isComplete = currentSection.questions.every((question: any) =>
-    selectedAnswers[question.id] !== undefined
+  const isCurrentQuestionAnswered =
+    selectedAnswers[currentQuestion.id] !== undefined ||
+    (selectedCheckboxes[currentQuestion.id]?.length ?? 0) > 0;
+
+  const isSectionComplete = currentQuestions.every((question: any) =>
+    selectedAnswers[question.id] !== undefined ||
+    (selectedCheckboxes[question.id]?.length ?? 0) > 0
   );
-
 
   return (
     <QuizLayout
       title={quiz.title}
       description={quiz.description}
-
       leftContent={
         <>
-          {currentSection.questions.map((question: any) => {
-            if (question.question_type == "choice") {
-              return (
-                <QuizCard
-                  key={question.id}
-                  question={question}
-                  isCheckbox={false}
-                  selectedAnswers={selectedAnswers}
-                  selectedCheckboxes={selectedCheckboxes}
-                  onRadioChange={handleChoiceChange}
-                  onCheckboxChange={handleCheckboxChange}
-                />
-              )
-            } else {
-              return (
-                <QuizCard
-                  key={question.id}
-                  question={question}
-                  isCheckbox={true}
-                  selectedAnswers={selectedAnswers}
-                  selectedCheckboxes={selectedCheckboxes}
-                  onRadioChange={handleChoiceChange}
-                  onCheckboxChange={handleCheckboxChange}
-                />
-              )
-            }
-          })}
+          {currentQuestion.question_type === "choice" ? (
+            <QuizCard
+              key={currentQuestion.id}
+              question={currentQuestion}
+              isCheckbox={false}
+              selectedAnswers={selectedAnswers}
+              selectedCheckboxes={selectedCheckboxes}
+              onRadioChange={handleChoiceChange}
+              onCheckboxChange={handleCheckboxChange}
+            />
+          ) : (
+            <QuizCard
+              key={currentQuestion.id}
+              question={currentQuestion}
+              isCheckbox={true}
+              selectedAnswers={selectedAnswers}
+              selectedCheckboxes={selectedCheckboxes}
+              onRadioChange={handleChoiceChange}
+              onCheckboxChange={handleCheckboxChange}
+            />
+          )}
         </>
       }
-
       rightContent={
         <div className="flex justify-between mt-6">
           <button
             type="button"
             className="btn btn-outline"
             onClick={handlePrevious}
-            disabled={currentStep === 0}
+            disabled={currentStep === 0 && currentQuestionIndex === 0}
           >
             Previous
           </button>
-
-          {!isLastStep ? (
+          {!isLastStep || !isLastQuestionInSection ? (
             <button
               type="button"
               className="btn btn-outline"
               onClick={handleNext}
-              disabled={!isComplete}
+              disabled={!isCurrentQuestionAnswered}
             >
               Next
             </button>
@@ -88,17 +87,13 @@ export default function TakeQuizPage() {
               type="button"
               className="btn btn-outline"
               onClick={() => submitQuiz()}
-              disabled={!isComplete}
+              disabled={!isSectionComplete}
             >
               Submit
             </button>
           )}
         </div>
       }
-
-
     />
   );
 }
-
-
