@@ -32,6 +32,18 @@ const QuizLayout: React.FC<QuizLayoutProps> = ({
   if (!quiz) return null;
 
   const totalSections = quiz.sections.length;
+  let totalQuestions = 0;
+  let completedQuestions = 0;
+  let questionsInCurrentSection = quiz.sections[currentStep].questions.length;
+
+  quiz.sections.map((section: any, index: any) => {
+    section.questions.map((question: any) => {
+      totalQuestions++
+    })
+  })
+
+  console.log(`totoal questions is ${totalQuestions}`);
+  console.log(`current questions amount is ${questionsInCurrentSection}`)
 
   const completedSections: number[] = quiz.sections.map((section: any, index: number) => {
     const questions = Array.isArray(section.questions) ? section.questions : [];
@@ -40,9 +52,19 @@ const QuizLayout: React.FC<QuizLayoutProps> = ({
       const MultiAnswers = (selectedCheckboxes?.[questions.id]?.length ?? 0) > 0;
       return SingleAnswers || MultiAnswers;
     });
+
+    questions.map((question: any) => {
+      if (selectedAnswers?.[question.id] !== undefined || (selectedCheckboxes?.[question.id]?.length ?? 0) > 0) {
+        completedQuestions++;
+      }
+    })
+
+    console.log(completedQuestions)
+
     return isComplete ? index + 1 : null;
   })
     .filter((v: number | null): v is number => v !== null)
+
 
   return (
     <div className="bg-primary-slate px-6 md:px-20 py-10">
@@ -60,8 +82,9 @@ const QuizLayout: React.FC<QuizLayoutProps> = ({
           <div className="card bg-base-100 rounded-xl shadow-sm p-6 space-y-4">
             <h2 className="card-title text-lg font-semibold">{title}</h2>
             <div className="flex flex-col text-sm text-base-content space-y-2">
+
               <ProgressBar
-                value={(completedSections.length / totalSections) * 100}
+                value={(completedQuestions / totalQuestions) * 100}
                 label={`Section ${completedSections.length} of ${totalSections}`}
               />
 
@@ -71,9 +94,9 @@ const QuizLayout: React.FC<QuizLayoutProps> = ({
 
           <div>
             <Pagination
-              totalSections={totalSections}
-              currentSection={currentStep + 1}
-              completedSections={completedSections}
+              totalQuestions={questionsInCurrentSection}
+              currentQuestion={currentStep + 1}
+              completedSections={completedQuestions}
               onSectionChange={handleSectionChange}
             />
           </div>
