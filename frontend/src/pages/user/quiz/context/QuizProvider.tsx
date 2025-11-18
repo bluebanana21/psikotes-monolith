@@ -33,10 +33,12 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   const [selectedAnswers, setSelectedAnswers] = useState<SingleAnswers>({});
   const [selectedCheckboxes, setSelectedCheckboxes] = useState<MultiAnswers>({});
   const [currentStep, setCurrentStep] = useState<number>(0);
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState<number>(0); // NEW
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState<number>(0);
   const [time, setTime] = useState<number>(() => engine.loadTime());
 
-  const instructionSections = [1, 3, 5, 7];
+  const instructionSections = [0, 2, 4, 6]; //section mulainya dari 0
+
+  console.log(currentStep)
 
   useEffect(() => {
     if (!quizId) return;
@@ -143,8 +145,22 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     if (hasSubmitted.current) return;
     hasSubmitted.current = true;
 
-    const answers = engine.formatAnswers(selectedAnswers, selectedCheckboxes);
-    console.log(answers);
+    const radioAnswers = Object.entries(selectedAnswers).map(
+      ([_, choiceId]) => ({
+        questionChoiceId: choiceId,
+      }),
+    );
+
+    const checkboxAnswers = Object.entries(selectedCheckboxes).flatMap(
+      ([_, choiceIds]) =>
+        choiceIds.map((choiceId) => ({ questionChoiceId: choiceId })),
+    );
+
+    const combinedAnswers = [...radioAnswers, ...checkboxAnswers];
+
+    for (const [key, value] of Object.entries(combinedAnswers)) {
+      console.log(`${key}: ${value}`);
+    }
 
     try {
       const response = await fetch(
@@ -156,24 +172,25 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
           body: JSON.stringify({
-            answerData: { answers },
+            answerData: {
+              answers: combinedAnswers,
+            },
           }),
-        }
+        },
       );
 
-      console.log(response.body);
-
       if (response.ok) {
-        engine.clearTime();
         localStorage.setItem(`modul${quizId}Done`, "true");
         navigate("/user/modul");
       } else {
-        console.warn("Failed to send quiz");
+        console.log("Failed to send survey");
       }
-    } catch (err) {
-      console.error("Survey sending error:", err);
+    } catch (error) {
+      console.error("Survey sending error:", error);
     }
   };
+
+
 
   return (
     <QuizContext.Provider
