@@ -9,11 +9,11 @@ export default function useSection() {
   };
 
   const handlePrevious = () => {
-    setCurrentStep(prev  => (prev > 0 ? prev - 1 : prev));
+    setCurrentStep((prev) => (prev > 0 ? prev - 1 : prev));
   };
 
   const handleSectionChange = (section: number) => {
-    setCurrentStep(section - 1);
+    setCurrentStep(section - 0);
   };
 
   return {

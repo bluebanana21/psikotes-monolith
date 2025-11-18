@@ -72,6 +72,10 @@ export function useQuizEngine(quizId: string) {
       return Math.max(0, section - 1);
     },
 
+    jumpToQuestion(question: number): number {
+      return Math.max(0, question - 1);
+    },
+
     formatAnswers(
       selectedAnswers: SingleAnswers,
       selectedCheckboxes: MultiAnswers,

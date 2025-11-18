@@ -108,7 +108,7 @@ export class surveyController {
                 choices: [] as any[],
               };
 
-              if (question.questionType === "choice") {
+              if (question.questionType !== "essay") {
                 const choiceQuery = `select * from questionchoices where questionId = ?`;
                 const choiceResults: any = await queryAsync(choiceQuery, [
                   question.id,
