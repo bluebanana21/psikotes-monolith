@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 
 export default function useTimer(
   surveyId: string | undefined,
-  onExpire: () => void
+  onExpire: () => void,
 ) {
   const [time, setTime] = useState(0);
 
