@@ -48,10 +48,13 @@ const QuizLayout: React.FC<QuizLayoutProps> = ({
   // ngitung section yang selsai
   const completedSections = quiz.sections
     .map((section: any, index: number) => {
-      const questions = Array.isArray(section.questions) ? section.questions : [];
+      const questions = Array.isArray(section.questions)
+        ? section.questions
+        : [];
       const isComplete = questions.every((question: any) => {
         const singleAnswers = selectedAnswers?.[question.id] !== undefined;
-        const multiAnswers = (selectedCheckboxes?.[question.id]?.length ?? 0) > 0;
+        const multiAnswers =
+          (selectedCheckboxes?.[question.id]?.length ?? 0) > 0;
         return singleAnswers || multiAnswers;
       });
       return isComplete ? index + 1 : null;
@@ -59,18 +62,17 @@ const QuizLayout: React.FC<QuizLayoutProps> = ({
     .filter((v: number | null): v is number => v !== null);
 
   return (
-    <div className="bg-primary-slate px-6 md:px-20 py-10">
-      <div id="header" className="text-center mb-4">
-        <h1 className="text-3xl font-bold text-base-content">{title}</h1>
-        {description && (
-          <p className="text-sm text-base-content/70">{description}</p>
-        )}
-      </div>
+    <div className="bg-primary-slate px-6 md:px-20 py-5">
+      <div id="header" className="text-center mb-4"></div>
       <div className="flex flex-col w-full md:flex-row gap-6 mt-6">
+
         <div className="flex-1 flex flex-col gap-6">{leftContent}</div>
         <div className="flex flex-col gap-6 w-full md:w-1/3">
-          <div className="card bg-base-100 rounded-xl shadow-sm p-6 space-y-4">
-            <h2 className="card-title text-lg font-semibold">{title}</h2>
+          <div className="card rounded-xlp-6 space-y-4">
+            <h1 className="text-2xl font-bold text-base-content">{title}</h1>
+            {description && (
+              <p className="text-xs text-base-content/60">{description}</p>
+            )}
             <div className="flex flex-col text-sm text-base-content space-y-2">
               <ProgressBar
                 value={(completedSections.length / totalSections) * 100}
