@@ -1,6 +1,7 @@
 import QuizCard from "../components/Quizcard";
 import QuizLayout from "@/pages/user/quiz/components/QuizLayout";
 import { useQuiz } from "../context/QuizProvider";
+import Pagination from "../hooks/pagination";
 
 export default function TakeQuizPage() {
   const {
@@ -58,7 +59,7 @@ export default function TakeQuizPage() {
               progressValue={progressValue}
               progressLabel={progressLabel}
               navigation={
-                <div className="flex justify-end mt-10">
+                <div className="flex justify-end gap-4 mt-10">
                   <button
                     type="button"
                     className="btn btn-outline"
@@ -103,7 +104,7 @@ export default function TakeQuizPage() {
               progressValue={progressValue}
               progressLabel={progressLabel}
               navigation={
-                <div className="flex justify-end">
+                <div className="flex justify-end gap-4 mt-10">
                   <button
                     type="button"
                     className="btn btn-outline"
@@ -137,7 +138,14 @@ export default function TakeQuizPage() {
           )}
         </>
       }
-      rightContent={null}
+      rightContent={
+       null 
+      //  <Pagination
+      //  current={current}
+      //  totalQuestions={total}
+      //  onQuestionChange={handlepage}}
+      //  />
+      }
     />
   );
 }

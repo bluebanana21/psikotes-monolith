@@ -63,8 +63,8 @@ const QuizCard: React.FC<QuizCardProps> = ({
             )}
             <div className="flex flex-col text-sm text-base-content space-y-2">
               <ProgressBar
-                value={(completedSections.length / totalSections) * 100}
-                label={`Section ${currentStep + 1} of ${totalSections}`}
+                value={Number(progressValue) * 100}
+                label={`Section ${progressLabel}`}
               />
               {rightContent && <div className="mt-2">{rightContent}</div>}
             </div>
