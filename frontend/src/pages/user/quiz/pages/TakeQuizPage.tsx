@@ -11,6 +11,8 @@ export default function TakeQuizPage() {
     handleNext,
     handlePrevious,
     submitQuiz,
+    handleQuestionChange,
+    handleSectionChange,
     selectedAnswers,
     selectedCheckboxes,
     handleChoiceChange,
@@ -38,6 +40,18 @@ export default function TakeQuizPage() {
       selectedAnswers[question.id] !== undefined ||
       (selectedCheckboxes[question.id]?.length ?? 0) > 0
   );
+
+  const questionsInCurrentSection = currentSection.questions.length;
+
+  // ngitung soal selsai dalam section current
+  const completedQuestionsInSection = currentSection.questions
+    .map((question: any, index: number) => {
+      const hasAnswer =
+        selectedAnswers?.[question.id] !== undefined ||
+        (selectedCheckboxes?.[question.id]?.length ?? 0) > 0;
+      return hasAnswer ? index + 1 : null; // ngitung no soal - 1
+    })
+    .filter((v: number | null): v is number => v !== null);
 
   return (
     <QuizLayout
@@ -139,12 +153,19 @@ export default function TakeQuizPage() {
         </>
       }
       rightContent={
-       null 
-      //  <Pagination
-      //  current={current}
-      //  totalQuestions={total}
-      //  onQuestionChange={handlepage}}
-      //  />
+        <Pagination
+          totalQuestions={questionsInCurrentSection}
+          currentQuestion={currentQuestionIndex + 1}
+          completedQuestions={completedQuestionsInSection}
+          onQuestionChange={handleQuestionChange}
+          onSectionChange={handleSectionChange}
+        />
+        //null 
+        //  <Pagination
+        //  current={current}
+        //  totalQuestions={total}
+        //  onQuestionChange={handlepage}}
+        //  />
       }
     />
   );

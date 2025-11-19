@@ -41,10 +41,10 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   const instructionSections = [0, 2, 4, 6]; //section mulainya dari 0
 
   //progress bar value
-  
+
   const currentSectionData = quiz ? quiz.sections[currentStep] : null;
-  const currentQuestion = 
-        currentSectionData ? currentSectionData.questions : [];
+  const currentQuestion =
+    currentSectionData ? currentSectionData.questions : [];
 
   const isCurrentQuestionAnswered = (() => {
     if (!currentQuestion.length) return false;
@@ -58,27 +58,27 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   const isSectionComplete = currentQuestion.every(
     (question: any) => {
       return (
-      selectedAnswers[question.id] !== undefined ||
-      (selectedCheckboxes[question.id]?.length ?? 0) > 0
-    );
-  });
+        selectedAnswers[question.id] !== undefined ||
+        (selectedCheckboxes[question.id]?.length ?? 0) > 0
+      );
+    });
 
-  const completedSections = quiz ? quiz.sections.filter((section: any) => 
-  section.questions.every((question: any) => {
-    return (
-      selectedAnswers[question.id] !== undefined ||
-      (selectedCheckboxes[question.id]?.length ?? 0) > 0
-    );
-  })
-).length
-: 0;
+  const completedSections = quiz ? quiz.sections.filter((section: any) =>
+    section.questions.every((question: any) => {
+      return (
+        selectedAnswers[question.id] !== undefined ||
+        (selectedCheckboxes[question.id]?.length ?? 0) > 0
+      );
+    })
+  ).length
+    : 0;
 
   const totalSections = quiz ? quiz.sections.length : 0;
 
-  const progressValue = 
+  const progressValue =
     totalSections > 0 ? (completedSections / totalSections) * 100 : 0;
 
-console.log(currentStep)
+  console.log(currentStep)
 
   useEffect(() => {
     if (!quizId) return;
@@ -229,8 +229,6 @@ console.log(currentStep)
       console.error("Survey sending error:", error);
     }
   };
-
-
 
   return (
     <QuizContext.Provider
