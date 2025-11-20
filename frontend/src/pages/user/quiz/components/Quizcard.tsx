@@ -1,4 +1,6 @@
 import React from "react";
+import { Navigate } from "react-router-dom";
+import ProgressBar from "../hooks/progresbar";
 
 type Choice = {
   id: number;
@@ -24,6 +26,13 @@ type QuizCardProps = {
     choiceId: number,
     isChecked: boolean
   ) => void;
+
+  navigation?: React.ReactNode;
+  title: string;
+  description?: string;
+  progressValue: Number;
+  progressLabel: string;
+  rightContent?: React.ReactNode;
 };
 
 const QuizCard: React.FC<QuizCardProps> = ({
@@ -33,6 +42,13 @@ const QuizCard: React.FC<QuizCardProps> = ({
   selectedCheckboxes,
   onRadioChange,
   onCheckboxChange,
+  navigation,
+  title,
+  description,
+  progressLabel,
+  progressValue,
+  rightContent,
+
 }) => {
   const selectedCount = selectedCheckboxes[question.id]?.length || 0;
 
@@ -40,6 +56,19 @@ const QuizCard: React.FC<QuizCardProps> = ({
     <div className="card bg-base-100 shadow-sm mb-5">
       <div className="card-body p-4">
         <h3 className="font-medium mb-2">{question.noSoal}</h3>
+        <div className="card rounded-xl p-6 space-y-4">
+          <h1 className="text-2xl font-bold text-base-content">{title}</h1>
+          {description && (
+            <p className="text-xs text-base-content/60">{description}</p>
+          )}
+          <div className="flex flex-col text-sm text-base-content space-y-2">
+            <ProgressBar
+              value={Number(progressValue) * 100}
+              label={`${progressLabel}`}
+            />
+            {rightContent && <div className="mt-2">{rightContent}</div>}
+          </div>
+        </div>
         {isCheckbox && (
           <p className="text-sm text-base-content mb-2">
             Pilih tepat 2 opsi ({selectedCount}/2)
@@ -49,10 +78,10 @@ const QuizCard: React.FC<QuizCardProps> = ({
           <img
             src={question.image}
             alt="question"
-            className="h-32 w-auto object-contain mx-auto mb-4 rounded-md"
+            className="h-42 w-auto object-contain mx-auto mb-4 rounded-md"
           />
         )}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 mt-5 gap-3">
           {question.choices.map((choice) => {
             if (isCheckbox) {
               const isChecked =
@@ -125,6 +154,7 @@ const QuizCard: React.FC<QuizCardProps> = ({
             }
           })}
         </div>
+        {navigation && <div className="">{navigation}</div>}
       </div>
     </div>
   );

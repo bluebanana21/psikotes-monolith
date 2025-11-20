@@ -27,7 +27,7 @@ const Pagination: React.FC<PaginationProps> = ({
 
   return (
     <div className="flex justify-start mt-4">
-      <div className="flex items-center gap-1 space-x-2">
+      <div className="flex flex-col items-center gap-1 space-x-2">
         {Array.from({ length: totalQuestions }, (_, i) => i + 1).map((question) => (
           <button
             key={question}

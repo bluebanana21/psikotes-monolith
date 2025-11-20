@@ -16,6 +16,8 @@
   --color-option-base: #F5F9FF;
   --color-option-hover: #DBEAFF;
   --color-option-selected: #85B9FA;
+  --color-range: #FBDAE2;
+  --color-range-hover: #AF9AD5;
   --color-my-gradient: linear-gradient(to right bottom, #fde68a, #f59e0b);
   --color-card-gradient: linear-gradient(to right, #FCF0FA, #FFFF,#FFFF,#FFFF, #E6FAFA);
   
@@ -54,7 +56,20 @@
   height: 1px;
 }
 
+.range::-webkit-slider-thumb {
+  width:16px;
+  height:16px;
+  background-color: var(--color-range);
+  border-radius: 50%;
+  border: 1px solid white;
+  z-index: 50;
+}
 
-
+.range::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 6px;
+  background-color: var(--color-range);
+  
+}
 
 
