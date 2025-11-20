@@ -56,7 +56,7 @@ const QuizCard: React.FC<QuizCardProps> = ({
     <div className="card bg-base-100 shadow-sm mb-5">
       <div className="card-body p-4">
         <h3 className="font-medium mb-2">{question.noSoal}</h3>
-        <div className="card rounded-xl p-6 space-y-4">
+        <div className="card rounded-xl p-2 space-y-4">
           <h1 className="text-2xl font-bold text-base-content">{title}</h1>
           {description && (
             <p className="text-xs text-base-content/60">{description}</p>
@@ -78,10 +78,10 @@ const QuizCard: React.FC<QuizCardProps> = ({
           <img
             src={question.image}
             alt="question"
-            className="h-42 w-auto object-contain mx-auto mb-4 rounded-md"
+            className="h-40 w-auto object-contain mx-auto mb-4 rounded-md"
           />
         )}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 mt-5 gap-3">
+        <div className="grid grid-flow-col grid-rows-1 w-full mt-15 gap-3">
           {question.choices.map((choice) => {
             if (isCheckbox) {
               const isChecked =
@@ -91,7 +91,7 @@ const QuizCard: React.FC<QuizCardProps> = ({
                 <label
                   key={choice.id}
                   htmlFor={`choice-${choice.id}`}
-                  className={`flex flex-col cursor-pointer items-center justify-center text-center transition border rounded-md p-2 
+                  className={`flex flex-col cursor-pointer items-center justify-center text-center transition border rounded-md p-6
                                     ${isChecked
                       ? "quiz-option-selected text-primary-content"
                       : "bg-base-200 hover:bg-base-300"

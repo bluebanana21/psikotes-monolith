@@ -26,13 +26,13 @@ const Pagination: React.FC<PaginationProps> = ({
 
 
   return (
-    <div className="flex justify-start mt-4">
-      <div className="flex flex-col items-center gap-1 space-x-2">
+    <div className="flex flex-col justify-start">
+      <div className="grid grid-cols-1 grid-flow-row items-center gap-1 space-x-2">
         {Array.from({ length: totalQuestions }, (_, i) => i + 1).map((question) => (
           <button
             key={question}
             onClick={() => onQuestionChange(question)}
-            className={`btn btn-md btn-outline rounded-md transition-all duration-200 ${getButtonClass(question)}`}
+            className={`btn btn-md btn-outline rounded-md w-full transition-all duration-200 ${getButtonClass(question)}`}
           >
             {question}
           </button>

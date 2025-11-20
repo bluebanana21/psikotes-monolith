@@ -33,10 +33,10 @@ const QuizLayout: React.FC<QuizLayoutProps> = ({
   return (
     <div className="bg-primary-slate px-6 md:px-20 py-5">
       
-      <div className="flex w-full gap-6">
+      <div className="flex w-full gap-15">
         <div className="flex-1">{leftContent}</div>
 
-        <div className="flex flex-col w-1/4 gap-4">{rightContent}</div>
+        <div className="flex flex-col w-1/5">{rightContent}</div>
       </div>
     </div>
   );

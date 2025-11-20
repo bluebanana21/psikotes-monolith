@@ -160,12 +160,6 @@ export default function TakeQuizPage() {
           onQuestionChange={handleQuestionChange}
           onSectionChange={handleSectionChange}
         />
-        //null 
-        //  <Pagination
-        //  current={current}
-        //  totalQuestions={total}
-        //  onQuestionChange={handlepage}}
-        //  />
       }
     />
   );
