@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
 export default function useQuizSubmit(
-  surveyId: string | undefined,
+  quizId: string | undefined,
   selectedAnswers: Record<number, number>,
   selectedCheckboxes: Record<number, number[]>,
 ) {
@@ -27,9 +27,13 @@ export default function useQuizSubmit(
 
     const combinedAnswers = [...radioAnswers, ...checkboxAnswers];
 
+    for (const [key, value] of Object.entries(combinedAnswers)) {
+      console.log(`${key}: ${value}`);
+    }
+
     try {
       const response = await fetch(
-        `http://localhost:3005/api/send-quiz/${surveyId}`,
+        `http://localhost:3005/api/send-quiz/${quizId}`,
         {
           method: "POST",
           headers: {
@@ -38,7 +42,6 @@ export default function useQuizSubmit(
           },
           body: JSON.stringify({
             answerData: {
-              surveyId,
               answers: combinedAnswers,
             },
           }),
@@ -46,7 +49,7 @@ export default function useQuizSubmit(
       );
 
       if (response.ok) {
-        localStorage.setItem(`modul${surveyId}Done`, "true");
+        localStorage.setItem(`modul${quizId}Done`, "true");
         navigate("/user/modul");
       } else {
         console.log("Failed to send survey");

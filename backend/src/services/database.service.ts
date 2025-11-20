@@ -167,6 +167,7 @@ export class databaseService {
   }
 
   static async createResults(
+    quizId: number,
     takerId: number,
     resultData: results,
   ): Promise<number> {
@@ -175,7 +176,7 @@ export class databaseService {
 
       db.query(
         query,
-        [takerId, resultData.surveyId, JSON.stringify(resultData.answers)],
+        [takerId, quizId, JSON.stringify(resultData.answers)],
         (err: any, result: any) => {
           if (err) {
             reject(err);
@@ -1608,6 +1609,7 @@ export class databaseService {
   static async createPosition(positionData: PositionRules) {
     return new Promise((resolve, reject) => {
       const query = `insert into positionrules(positionName ,
+                                               clientId,
   KUStandard,
       DTStandard,
   GStandard ,
@@ -1630,12 +1632,13 @@ export class databaseService {
   KStandard , 
   FStandard , 
   WStandard 
-) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
+) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?, ?)`;
 
       db.query(
         query,
         [
           positionData.position,
+          positionData.clientId,
           positionData.KU,
           positionData.DT,
           positionData.GS,
@@ -1763,6 +1766,48 @@ export class databaseService {
           reject(err);
         } else if (!results || results.length === 0) {
           reject(new Error(`results not found`));
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
+  static async createClient(clientName: string) {
+    return new Promise((resolve, reject) => {
+      const query = `insert into clientpersada(clientName) values (?)`;
+
+      db.query(query, [clientName], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getAllClients() {
+    return new Promise((resolve, reject) => {
+      const query = `select * from clientpersada`;
+
+      db.query(query, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getClientById(clientId: number) {
+    return new Promise((resolve, reject) => {
+      const query = `select * from clientpersada where id = ?`;
+
+      db.query(query, [clientId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
         } else {
           resolve(results[0]);
         }

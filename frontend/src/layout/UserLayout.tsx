@@ -8,7 +8,7 @@ import Footer from "@/components/footer";
 
 const UserLayout = () => {
   const [open, setOpen] = useState(true);
-  const {showAlert} = useAlert();
+  const { showAlert } = useAlert();
   const location = useLocation();
 
   const getStepFromPath = () => {
@@ -24,13 +24,13 @@ const UserLayout = () => {
   return (
     <div className="flex flex-col min-h-screen relative z-0">
       {/* Sidebar */}
-     <Navbar open={open} setOpen={setOpen} />
-        <main className="flex flex-col flex-1 p-6 mt-16 bg-primary-slate text-base-content min-h-screen">
-            <Outlet/>
-            {currentStep > 0 && <StepsProgress currentStep={currentStep}/>}
-            
-        </main>
-        <Footer/>
+      <Navbar open={open} setOpen={setOpen} />
+      <main className="flex flex-col flex-1 p-6 mt-16 bg-primary-slate text-base-content min-h-screen">
+        <Outlet />
+        {currentStep > 0 && <StepsProgress currentStep={currentStep} />}
+
+      </main>
+      <Footer />
 
     </div>
   );
