@@ -13,9 +13,8 @@ export default function QuizChoiceList({
       {question.choices.map((choice) => (
         <label
           key={choice.id}
-          className={`quiz-option flex flex-col items-center justify-center text-center transition cursor-pointer rounded-md p-2 w-full ${
-            selectedAnswers[question.id] === choice.id && "quiz-option-selected"
-          }`}
+          className={`quiz-option flex flex-col items-center justify-center text-center transition cursor-pointer rounded-md p-2 w-full ${selectedAnswers[question.id] === choice.id && "quiz-option-selected"
+            }`}
         >
           <input
             type="radio"
@@ -23,9 +22,8 @@ export default function QuizChoiceList({
             onChange={() => onRadioChange(question.id, choice.id)}
             className="hidden"
           />
-          {choice.answers_choice}
+          {choice.answer_choice}
           {choice.image && <img src={choice.image} className="h-16 object-contain mb-1" />}
-          <span>{choice.answers_choice}</span>
         </label>
       ))}
     </div>
