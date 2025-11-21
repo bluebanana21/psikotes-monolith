@@ -3,6 +3,7 @@ import { useAlert } from "./alert";
 import { IoMail } from "react-icons/io5";
 import { LiaUserPlusSolid } from "react-icons/lia";
 import KostickStandardInput from "./Kostick-standard-input";
+import ConditionInput from "./conditionInput";
 
 interface responseType {
   success: string;
@@ -66,7 +67,7 @@ const Modal = () => {
       aspekValues: "",
       operator: "",
       value: "",
-      media: " && ",
+      media: "",
       aspekValues2: "",
       operator2: "",
       value2: "",
@@ -75,7 +76,7 @@ const Modal = () => {
       aspekValues: "",
       operator: "",
       value: "",
-      media: " && ",
+      media: "",
 
       aspekValues2: "",
       operator2: "",
@@ -85,7 +86,7 @@ const Modal = () => {
       aspekValues: "",
       operator: "",
       value: "",
-      media: " && ",
+      media: "",
 
       aspekValues2: "",
       operator2: "",
@@ -95,7 +96,7 @@ const Modal = () => {
       aspekValues: "",
       operator: "",
       value: "",
-      media: " && ",
+      media: "",
 
       aspekValues2: "",
       operator2: "",
@@ -105,7 +106,7 @@ const Modal = () => {
       aspekValues: "",
       operator: "",
       value: "",
-      media: " && ",
+      media: "",
 
       aspekValues2: "",
       operator2: "",
@@ -115,7 +116,7 @@ const Modal = () => {
       aspekValues: "",
       operator: "",
       value: "",
-      media: " && ",
+      media: "",
 
       aspekValues2: "",
       operator2: "",
@@ -140,15 +141,27 @@ const Modal = () => {
   };
 
   const combineConditionParts = (condition: any) => {
-    const parts = [
-      condition.aspekValues,
-      condition.operator,
-      condition.value,
-      condition.media,
-      condition.aspekValues2,
-      condition.operator2,
-      condition.value2,
-    ];
+    let parts = []
+
+    if (condition.media !== "") {
+      parts = [
+        condition.aspekValues,
+        condition.operator,
+        condition.value,
+        condition.media,
+        condition.aspekValues2,
+        condition.operator2,
+        condition.value2,
+      ];
+    }
+    else {
+      parts = [
+        condition.aspekValues,
+        condition.operator,
+        condition.value,
+      ];
+    }
+
     return parts.filter((part) => part !== "").join("");
   };
 
@@ -616,593 +629,18 @@ const Modal = () => {
             </div>
 
             <div className="flex flex-col p-4 space-y-6">
-              <div className="p-4 bg-green-50 border border-green-200 rounded-xl space-y-2">
-                <h3>Kondisi 1 (Disarankan)</h3>
-                <div className="flex item-center gap-2">
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "firstCond",
-                        "aspekValues"
-                      )
-                    }
-                  >
-                    <option value="">Pilih aspek</option>
-                    <option value={"userScores.kecerdasanUmum"}>
-                      Kecerdasan Umum
-                    </option>
-                    <option value={"userScores.dayaTangkap"}>
-                      Daya Tangkap
-                    </option>
-                    <option value={"userScores.G"}>Aspek G</option>
-                  </select>
+              <ConditionInput title="Kondisi 1" condition="disarankan" numCond="firstCond" handleOnChange={handleOnChange} />
 
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "firstCond",
-                        "operator"
-                      )
-                    }
-                  >
-                    <option value="">Pilih operator</option>
-                    <option value={">"}>lebih dari</option>
-                    <option value={">="}>lebih dari atau sama dengan</option>
-                    <option value={"<"}>kurang dari</option>
-                    <option value={"<="}>kurang dari atau sama dengan</option>
-                    <option value={"=="}>sama dengan</option>
-                  </select>
+              <ConditionInput title="Kondisi 2" condition="disarankan" numCond="secondCond" handleOnChange={handleOnChange} />
 
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(event.target.value, "firstCond", "value")
-                    }
-                  >
-                    <option value="">Pilih nilai</option>
-                    <option value={"2"}>2</option>
-                    <option value={"3"}>3</option>
-                    <option value={"4"}>4</option>
-                    <option value={"KU"}>angka standar kecerdasan umum</option>
-                  </select>
-                </div>
-                &
-                <div className="flex item-center gap-2">
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "firstCond",
-                        "aspekValues2"
-                      )
-                    }
-                  >
-                    <option value="">Pilih aspek</option>
-                    <option value={"userScores.kecerdasanUmum"}>
-                      Kecerdasan Umum
-                    </option>
-                    <option value={"userScores.dayaTangkap"}>
-                      Daya Tangkap
-                    </option>
-                    <option value={"userScores.G"}>Aspek G</option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "firstCond",
-                        "operator2"
-                      )
-                    }
-                  >
-                    <option value="">Pilih operator</option>
-                    <option value={">"}>lebih dari</option>
-                    <option value={">="}>lebih dari atau sama dengan</option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(event.target.value, "firstCond", "value2")
-                    }
-                  >
-                    <option value="">Pilih nilai</option>
-                    <option value={"2"}>2</option>
-                    <option value={"3"}>3</option>
-                    <option value={"4"}>4</option>
-                    <option value={"DTStandard"}>
-                      angka standar daya tangkap
-                    </option>
-                  </select>{" "}
-                </div>
-              </div>
+              <ConditionInput title="Kondisi 3" condition="dipertimbangkan" numCond="thirdCond" handleOnChange={handleOnChange} />
 
-              <div className="p-4 bg-green-50 border border-green-200 rounded-xl space-y-2">
-                Kondisi 2 (Disarankankan)
-                <div className="flex item-center gap-2">
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "secondCond",
-                        "aspekValues"
-                      )
-                    }
-                  >
-                    <option value={"unmetStandards"}>
-                      angka di luar kecerdasan umum atau daya tangkap
-                    </option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "secondCond",
-                        "operator"
-                      )
-                    }
-                  >
-                    <option value={" > "}>lebih dari</option>
-                    <option value={" >= "}>lebih dari atau sama dengan</option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(event.target.value, "secondCond", "value")
-                    }
-                  >
-                    <option value={"3"}>3</option>
-                    <option value={"4"}>4</option>
-                    <option value={"5"}>5</option>
-                  </select>
-                </div>
-                &
-                <div className="flex item-center gap-2">
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "secondCond",
-                        "aspekValues2"
-                      )
-                    }
-                  >
-                    <option value={"unmetStandards"}>
-                      angka di luar kecerdasan umum atau daya tangkap
-                    </option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "secondCond",
-                        "operator2"
-                      )
-                    }
-                  >
-                    <option value={" > "}>kurang dari</option>
-                    <option value={" >= "}>kurang dari atau sama dengan</option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(event.target.value, "secondCond", "value2")
-                    }
-                  >
-                    <option value={"3"}>3</option>
-                    <option value={"4"}>4</option>
-                    <option value={"5"}>5</option>
-                  </select>
-                </div>
-              </div>
 
-              <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-xl space-y-2">
-                Kondisi 3 (Diperimbangkan)
-                <div className="flex item-center gap-2">
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "thirdCond",
-                        "aspekValues"
-                      )
-                    }
-                  >
-                    <option value={"unmetStandards"}>
-                      angka di luar kecerdasan umum atau daya tangkap
-                    </option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "thirdCond",
-                        "operator"
-                      )
-                    }
-                  >
-                    <option value={" > "}>lebih dari</option>
-                    <option value={" >= "}>lebih dari atau sama dengan</option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(event.target.value, "thirdCond", "value")
-                    }
-                  >
-                    <option value={"3"}>3</option>
-                    <option value={"4"}>4</option>
-                    <option value={"5"}>5</option>
-                  </select>
-                </div>
-                &
-                <div className="flex item-center gap-2">
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "thirdCond",
-                        "aspekValues2"
-                      )
-                    }
-                  >
-                    <option value={"unmetStandards"}>
-                      angka di luar kecerdasan umum atau daya tangkap
-                    </option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "thirdCond",
-                        "operator2"
-                      )
-                    }
-                  >
-                    <option value={" > "}>kurang dari</option>
-                    <option value={" >= "}>kurang dari atau sama dengan</option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(event.target.value, "thirdCond", "value2")
-                    }
-                  >
-                    <option value={"3"}>3</option>
-                    <option value={"4"}>4</option>
-                    <option value={"5"}>5</option>
-                  </select>
-                </div>
-              </div>
+              <ConditionInput title="Kondisi 4" condition="dipertimbangkan" numCond="fourthCond" handleOnChange={handleOnChange} />
 
-              <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-xl space-y-2">
-                Kondisi 4 (Diperimbangkan)
-                <div className="flex item-center gap-2">
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "fourthCond",
-                        "aspekValues"
-                      )
-                    }
-                  >
-                    <option value={"userScores.kecerdasanUmum"}>
-                      Kecerdasan Umum
-                    </option>
-                    <option value={"userScores.dayaTangkap"}>
-                      Daya Tangkap
-                    </option>
-                    <option value={"userScores.G"}>Aspek G</option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "fourthCond",
-                        "operator"
-                      )
-                    }
-                  >
-                    <option value={"=="}>sama dengan</option>
-                    <option value={"<"}>kurang dari</option>
-                    <option value={"<="}>kurang dari atau sama dengan</option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(event.target.value, "fourthCond", "value")
-                    }
-                  >
-                    <option value={"0"}>0</option>
-                    <option value={"1"}>1</option>
-                    <option value={"2"}>2</option>
+              <ConditionInput title="Kondisi 5" condition="tidakDisarankan" numCond="fifthCond" handleOnChange={handleOnChange} />
 
-                    <option value={"3"}>3</option>
-                  </select>
-                </div>
-                &
-                <div className="flex item-center gap-2">
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "fourthCond",
-                        "aspekValues2"
-                      )
-                    }
-                  >
-                    <option value={"userScores.kecerdasanUmum"}>
-                      Kecerdasan Umum
-                    </option>
-                    <option value={"userScores.dayaTangkap"}>
-                      Daya Tangkap
-                    </option>
-                    <option value={"userScores.G"}>Aspek G</option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "fourthCond",
-                        "operator2"
-                      )
-                    }
-                  >
-                    <option value={"<"}>kurang dari</option>
-                    <option value={"<="}>kurang dari atau sama dengan</option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(event.target.value, "fourthCond", "value2")
-                    }
-                  >
-                    <option value={"0"}>0</option>
-                    <option value={"1"}>1</option>
-                    <option value={"2"}>2</option>
-
-                    <option value={"3"}>3</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="p-4 bg-red-50 border border-red-200 rounded-xl space-y-2">
-                Kondisi 5 (Tidak disarankan)
-                <div className="flex item-center gap-2">
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "fifthCond",
-                        "aspekValues"
-                      )
-                    }
-                  >
-                    <option value={"userScores.kecerdasanUmum"}>
-                      Kecerdasan Umum
-                    </option>
-                    <option value={"userScores.dayaTangkap"}>
-                      Daya Tangkap
-                    </option>
-                    <option value={"userScores.G"}>Aspek G</option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "fifthCond",
-                        "operator"
-                      )
-                    }
-                  >
-                    <option value={"=="}>sama dengan</option>
-                    <option value={"<"}>kurang dari</option>
-                    <option value={"<="}>kurang dari atau sama dengan</option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(event.target.value, "fifthCond", "value")
-                    }
-                  >
-                    <option value={"0"}>0</option>
-                    <option value={"1"}>1</option>
-                    <option value={"2"}>2</option>
-
-                    <option value={"3"}>3</option>
-                  </select>
-                </div>
-                &
-                <div className="flex item-center gap-2">
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "fifthCond",
-                        "aspekValues2"
-                      )
-                    }
-                  >
-                    <option value={"userScores.kecerdasanUmum"}>
-                      Kecerdasan Umum
-                    </option>
-                    <option value={"userScores.dayaTangkap"}>
-                      Daya Tangkap
-                    </option>
-                    <option value={"userScores.G"}>Aspek G</option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "fifthCond",
-                        "operator2"
-                      )
-                    }
-                  >
-                    <option value={"=="}>sama dengan</option>
-                    <option value={"<"}>kurang dari</option>
-                    <option value={"<="}>kurang dari atau sama dengan</option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(event.target.value, "fifthCond", "value2")
-                    }
-                  >
-                    <option value={"0"}>0</option>
-                    <option value={"1"}>1</option>
-                    <option value={"2"}>2</option>
-
-                    <option value={"3"}>3</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="p-4 bg-red-50 border border-red-200 rounded-xl space-y-2">
-                Kondisi 6 (Tidak disarankan)
-                <div className="flex item-center gap-2">
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "sixthCond",
-                        "aspekValues"
-                      )
-                    }
-                  >
-                    <option value={"unmetStandards"}>
-                      angka di luar kecerdasan umum atau daya tangkap (yang bawa
-                      standar)
-                    </option>
-                    <option value={"unmetStandards"}>
-                      angka di luar daya tangkap (yang bawa standar)
-                    </option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "sixthCond",
-                        "operator"
-                      )
-                    }
-                  >
-                    <option value={">"}>lebih dari</option>
-                    <option value={">="}>lebih dari atau sama dengan</option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(event.target.value, "sixthCond", "value")
-                    }
-                  >
-                    <option value={"4"}>4</option>
-                    <option value={"5"}>5</option>
-                    <option value={"6"}>6</option>
-                  </select>
-                </div>
-                &
-                <div className="flex item-center gap-2">
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "sixthCond",
-                        "aspekValues2"
-                      )
-                    }
-                  >
-                    <option value={"G"}>Aspek G</option>
-                    <option value={"A"}>Aspek A</option>
-
-                    <option value={"S"}>Aspek S</option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(
-                        event.target.value,
-                        "sixthCond",
-                        "operator2"
-                      )
-                    }
-                  >
-                    <option value={"<"}>kurang dari</option>
-                    <option value={"<="}>kurang dari atau sama dengan</option>
-                  </select>
-                  <select
-                    defaultValue={"test1"}
-                    className="select appearance-none"
-                    onChange={(event) =>
-                      handleOnChange(event.target.value, "sixthCond", "value2")
-                    }
-                  >
-                    <option value={"1"}>1</option>
-                    <option value={"2"}>2</option>
-                  </select>
-                </div>
-              </div>
+              <ConditionInput title="Kondisi 6" condition="tidakDisarankan" numCond="sixthCond" handleOnChange={handleOnChange} />
 
               <div className="modal-action">
                 <button className="btn-primary" type="submit">

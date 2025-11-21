@@ -4,7 +4,7 @@ import { title } from "framer-motion/client";
 
 export interface ChoiceType {
   id: number | string;
-  answers_choice: string;
+  answer_choice: string;
   image?: string;
 }
 
@@ -58,3 +58,4 @@ export interface QuizCardProps {
   leftContent?: React.ReactNode;
   navigation?: React.ReactNode;
 }
+
