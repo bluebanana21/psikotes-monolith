@@ -1,5 +1,3 @@
-import { response } from "express";
-import type { PositionRules } from "../interfaces/user.interface";
 import { databaseService } from "../services/database.service";
 import bcrypt from "bcrypt";
 
@@ -28,6 +26,31 @@ export class userController {
       return res.status(500).json({
         success: false,
         message: `error occured: ${error}`,
+      });
+    }
+  }
+
+  static async getUserByEmail(req: any, res: any) {
+    try {
+      const email = req.body;
+      if (!email) {
+        return res.status(400).json({
+          success: false,
+          message: `bad request`,
+        });
+      }
+
+      const results = await databaseService.getUserByEmail(email);
+
+      return res.status(200).json({
+        success: true,
+        message: `got user`,
+        data: results,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `internal server error`,
       });
     }
   }
@@ -259,7 +282,6 @@ I wish I could, but it's too late
 
       const requiredFields = [
         "position",
-        "clientId",
         "KU",
         "DT",
         "GS",

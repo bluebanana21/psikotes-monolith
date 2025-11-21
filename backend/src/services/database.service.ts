@@ -16,6 +16,26 @@ import type { PositionRules } from "../interfaces/user.interface.ts";
 import { resolve } from "path";
 
 export class databaseService {
+  static async getUserByEmail(email: string) {
+    return new Promise((resolve, reject) => {
+      const query = `select * from users where email = ?`;
+
+      if (!email) {
+        throw new Error(`email required`);
+      }
+
+      db.query(query, [email], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error(`results not found`));
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
   static async createSurvey(
     surveyData: Omit<Survey, "sections">,
   ): Promise<number> {
@@ -1609,7 +1629,6 @@ export class databaseService {
   static async createPosition(positionData: PositionRules) {
     return new Promise((resolve, reject) => {
       const query = `insert into positionrules(positionName ,
-                                               clientId,
   KUStandard,
       DTStandard,
   GStandard ,
@@ -1632,13 +1651,12 @@ export class databaseService {
   KStandard , 
   FStandard , 
   WStandard 
-) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?, ?)`;
+) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
 
       db.query(
         query,
         [
           positionData.position,
-          positionData.clientId,
           positionData.KU,
           positionData.DT,
           positionData.GS,

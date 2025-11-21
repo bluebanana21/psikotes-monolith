@@ -13,7 +13,6 @@ create table if not exists clientpersada(
 create table if not exists positionrules (
   id int PRIMARY KEY AUTO_INCREMENT,
   positionName varchar(255),
-  clientId int,
   KUStandard int,
   DTStandard int,
   GStandard int,
@@ -35,23 +34,24 @@ create table if not exists positionrules (
   ZStandard int, 
   KStandard int, 
   FStandard int, 
-  WStandard int,
-  CONSTRAINT FK_positionClient FOREIGN KEY (clientId) REFERENCES clientpersada(id)
+  WStandard int
 );
 
 create table if not exists users (
-    id int PRIMARY KEY AUTO_INCREMENT,
+  id int PRIMARY KEY AUTO_INCREMENT,
     name varchar(255),
     email varchar(255) UNIQUE,
     password varchar(255),
     jenisKelamin ENUM('Laki-laki','Perempuan'),
     education varchar(255),
+    clientId int,
     positionId int,
     DoB date,
     PoB varchar(255),
     role ENUM('admin', 'super_admin', 'user'),
     status ENUM('unverified','verified'),
-    CONSTRAINT FK_userPosition FOREIGN KEY (positionId) REFERENCES positionrules(id)
+    CONSTRAINT FK_userPosition FOREIGN KEY (positionId) REFERENCES positionrules(id),
+    CONSTRAINT FK_positionClient FOREIGN KEY (clientId) REFERENCES clientpersada(id)
 );
 
 create table if not exists surveys (

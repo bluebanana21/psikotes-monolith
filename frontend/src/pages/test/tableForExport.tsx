@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import html2canvas from "html2canvas"
+import { useParams } from "react-router-dom";
 
 interface kostcikType {
   id: number;
@@ -32,6 +33,17 @@ interface responseType {
   data: [any];
 }
 
+interface userType {
+  id: number
+  name: string;
+  email: string;
+  jenisKelamin: string;
+  education: string;
+  clientId: number;
+  positionId: number
+
+}
+
 function TableExport() {
 
   // kostcik results
@@ -51,27 +63,32 @@ function TableExport() {
 
   var hasil: string = ""
 
-  //variables for testing
-  const targetRef = useRef();
-  const userId = 1;
-  const positionId = 1;
+  const targetRef = useRef(); // mo ngubah ke PDF harus make ref kayanya
+  const { userId } = useParams();
 
   useEffect(() => {
     fetch(`http://localhost:3005/api/kostick-user-results/${userId}`).then((res) => res.json()).then((data) => { setKostcikR(data); }).catch(error => console.error(`error fetching results: ${error}`))
 
     fetch(`http://localhost:3005/api/get-users/${userId}`).then((res) => res.json()).then((data) => { setUserR(data); }).catch(error => console.error(`error fetching results: ${error}`))
 
-    fetch(`http://localhost:3005/api/get-positions/${positionId}`).then((res) => res.json()).then((data) => { setPosition(data) }).catch(error => console.error(`error fetching positions ${error}`))
-
-    fetch(`http://localhost:3005/api/get-position-condition/${positionId}`).then((res) => res.json()).then((data) => { setConditionsR(data) }).catch(error => console.error(`error fetching conditions: ${error}`))
-
-    fetch(`http://localhost:3005/api/CIFT-user-reviews/${userId}`).then((res) => res.json()).then((data) => { setCiftR(data) }).catch(error => console.error(`error fetching conditions: ${error}`))
 
   }, [])
 
   if (!kostickR || !userR || !position || !conditionsR || !ciftR) {
     return <div>Kostick results belonging to user {userId} not found</div>
   }
+
+  const userData: any = userR.data
+  const positionId = userData.positionId;
+
+  useEffect(() => {
+
+    fetch(`http://localhost:3005/api/get-positions/${positionId}`).then((res) => res.json()).then((data) => { setPosition(data) }).catch(error => console.error(`error fetching positions ${error}`))
+
+    fetch(`http://localhost:3005/api/get-position-condition/${positionId}`).then((res) => res.json()).then((data) => { setConditionsR(data) }).catch(error => console.error(`error fetching conditions: ${error}`))
+
+    fetch(`http://localhost:3005/api/CIFT-user-reviews/${userId}`).then((res) => res.json()).then((data) => { setCiftR(data) }).catch(error => console.error(`error fetching conditions: ${error}`))
+  }, [])
 
   var userScores: any = { ...ciftR.data, ...kostickR.data }
   var scoreStandards: any = position.data
@@ -101,8 +118,8 @@ function TableExport() {
   console.log();
   console.log(`daya tangkap ${scale}`)
 
-  const kostickData = kostickR.data
-  const userData = userR.data
+  const CFITData: any = ciftR.data
+  const kostickData: any = kostickR.data
   const conditionsData: any = conditionsR.data
 
   const firstCond = conditionsData.DS1;
@@ -138,39 +155,12 @@ function TableExport() {
   }
 
   return (
-    <div ref={targetRef} className="p-6 bg-gray-50 min-h-screen flex justify-center items-start">
+    <div className="p-6 bg-gray-50 min-h-screen flex justify-center items-start">
       <div className="w-full max-w-5xl bg-white shadow-xl rounded-2xl p-6 overflow-x-auto">
         <h2 className="text-2xl font-semibold mb-4 text-gray-800">
           Aspek Psikologis
         </h2>
         <button
-          onClick={async () => {
-            const element = targetRef.current;
-            if (!element) return;
-
-            try {
-              const canvas = await html2canvas(element, {
-                scale: 2,
-                useCORS: true,
-                logging: false
-              });
-
-              const imgData = canvas.toDataURL('image/png');
-              const pdf = new jsPDF('p', 'mm', 'a4');
-              const pdfWidth = pdf.internal.pageSize.getWidth();
-              const pdfHeight = pdf.internal.pageSize.getHeight();
-              const imgWidth = canvas.width;
-              const imgHeight = canvas.height;
-              const ratio = Math.min(pdfWidth / imgWidth, pdfHeight / imgHeight);
-              const imgX = (pdfWidth - imgWidth * ratio) / 2;
-              const imgY = 0;
-
-              pdf.addImage(imgData, 'PNG', imgX, imgY, imgWidth * ratio, imgHeight * ratio);
-              pdf.save('kostick-results.pdf');
-            } catch (error) {
-              console.error('Error generating PDF:', error);
-            }
-          }}
         >
           Export to PDF
         </button>
@@ -222,7 +212,7 @@ function TableExport() {
               </td>
               <td className="py-3 px-4 border-b border-gray-200">CFIT</td>
               <td className="py-3 px-4 border-b border-gray-200">IQ CIFT</td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
+              <td className="py-3 px-4 border-b border-gray-200">{CFITData.scale}</td>
               <td className="py-3 px-4 border-b border-gray-200">
                 {scoreStandards.KUStandard}              </td>
             </tr>
@@ -233,7 +223,7 @@ function TableExport() {
               </td>
               <td className="py-3 px-4 border-b border-gray-200">CFIT</td>
               <td className="py-3 px-4 border-b border-gray-200">Skala CIFT</td>
-              <td className="py-3 px-4 border-b border-gray-200">Skor user 4</td>
+              <td className="py-3 px-4 border-b border-gray-200">{CFITData.scale}</td>
               <td className="py-3 px-4 border-b border-gray-200">
                 {scoreStandards.DTStandard}
               </td>
@@ -255,7 +245,7 @@ function TableExport() {
               </td>
               <td className="py-3 px-4 border-b border-gray-200"></td>
               <td className="py-3 px-4 border-b border-gray-200">PAPI C</td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickR.data.C}</td>
+              <td className="py-3 px-4 border-b border-gray-200">{kostickData.C}</td>
               <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.CStandard}</td>
             </tr>
 
@@ -274,7 +264,7 @@ function TableExport() {
               </td>
               <td className="py-3 px-4 border-b border-gray-200"></td>
               <td className="py-3 px-4 border-b border-gray-200">PAPI Z</td>
-              <td className="py-3 px-4 border-b border-gray-200">3</td>
+              <td className="py-3 px-4 border-b border-gray-200">{kostickData.Z}</td>
               <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.ZStandard}</td>
             </tr>
             <tr className="hover:bg-gray-50 bg-gray-50/40">
@@ -283,7 +273,7 @@ function TableExport() {
               </td>
               <td className="py-3 px-4 border-b border-gray-200"></td>
               <td className="py-3 px-4 border-b border-gray-200">PAPI X</td>
-              <td className="py-3 px-4 border-b border-gray-200">3</td>
+              <td className="py-3 px-4 border-b border-gray-200">{kostickData.X}</td>
               <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.XStandard}</td>
             </tr>
             <tr className="hover:bg-gray-50 bg-gray-50/40">
@@ -292,7 +282,7 @@ function TableExport() {
               </td>
               <td className="py-3 px-4 border-b border-gray-200"></td>
               <td className="py-3 px-4 border-b border-gray-200">PAPI D</td>
-              <td className="py-3 px-4 border-b border-gray-200">3</td>
+              <td className="py-3 px-4 border-b border-gray-200">{kostickData.D}</td>
               <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.DStandard}</td>
             </tr>
             <tr className="hover:bg-gray-50 bg-gray-50/40">
@@ -301,7 +291,7 @@ function TableExport() {
               </td>
               <td className="py-3 px-4 border-b border-gray-200"></td>
               <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">3</td>
+              <td className="py-3 px-4 border-b border-gray-200">{kostickData.D}</td>
               <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.DStandard}</td>
             </tr>
           </tbody>

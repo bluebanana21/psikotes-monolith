@@ -55,6 +55,7 @@ app.get("/verify/:token/:email", (req, res) => {
         if (err) throw err;
       });
 
+      localStorage.setItem("token", token);
       return res.send("Email verified succesfully");
     }
   });

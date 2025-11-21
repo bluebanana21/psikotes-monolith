@@ -8,6 +8,22 @@ import {
 } from "react-icons/lia";
 import StepsProgress from "@/components/stepproggress";
 
+// Define the user data type
+interface UserData {
+  id: number;
+  name: string;
+  email: string;
+  password: string;
+  jenisKelamin: string;
+  education: string;
+  clientId: number | null;
+  positionId: number | null;
+  DoB: string;
+  PoB: string;
+  role: string;
+  status: string;
+}
+
 function UserRegister() {
   const [name, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -15,9 +31,24 @@ function UserRegister() {
   const [DoB, setDoB] = useState("");
   const [pendidikan, setPendidikan] = useState("");
   const [currentStep, setCurrentStep] = useState(1);
+  const [userData, setUserData] = useState<UserData | null>(null);
   const { token, email } = useParams()
   const { showAlert } = useAlert();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    fetch(`http://localhost:3005/verify/${token}/${email}`);
+    fetch(`http://localhost:3005/get-user-email/${email}`)
+      .then((res) => res.json())
+      .then((data) => {
+        setUserData(data.data)
+      })
+      .catch(error => console.error(`error fetching users ${error}`));
+  }, [token, email]);
+
+  if (!userData) {
+    return (<div>Loading user data...</div>)
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,12 +62,19 @@ function UserRegister() {
       });
 
       if (response.ok) {
-        console.log("user registration finished")
+        const data = await response.json();
+        console.log("user registration finished");
+
+        // The backend should return the JWT token
+        if (data.token) {
+          localStorage.setItem('token', data.token);
+        }
+
         navigate("/user/modul");
         setCurrentStep(currentStep + 1)
       } else {
         console.log("user failed to register");
-        showAlert("Failed to finish registraion", "error")
+        showAlert("Failed to finish registration", "error")
       }
 
       console.log(response)
@@ -48,15 +86,10 @@ function UserRegister() {
       console.log(`email is ${email}`)
     }
     catch (error) {
-      console.error("Login error:", error);
+      console.error("Registration error:", error);
       showAlert("Something went wrong. Please try again.", "error");
     }
-
   }
-
-  useEffect(() => {
-    fetch(`http://localhost:3005/verify/${token}/${email}`)
-  })
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-primary-slate">
@@ -106,7 +139,6 @@ function UserRegister() {
               className="input input-bordered w-1/2"
               onChange={(e) => setDoB(e.target.value)}
             />
-            {/*input date emang eror kalo value belum diganti*/}
 
             <label className="select ">
               <LiaGraduationCapSolid className="w-1/7" />
@@ -126,7 +158,7 @@ function UserRegister() {
             type="submit"
             className="btn btn-primary w-full"
           >
-            Login
+            Register
           </button>
         </form>
       </div>
