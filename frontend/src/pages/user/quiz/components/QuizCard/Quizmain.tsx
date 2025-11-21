@@ -35,7 +35,7 @@ export default function QuizCard ({
 }: QuizCardProps) {
   return(
     <QuizCardBase {...baseProps}>
-      <h3 className="font-medium mb-2">{question.noSoal}</h3>
+      <h3 className="font-medium mb-2">{question.noSoal || question.noSoal}</h3>
 
       {info && (
         <p className="text-xs text-base-content/60 mb-2">{info}</p>

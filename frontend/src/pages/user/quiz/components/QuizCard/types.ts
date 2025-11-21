@@ -11,6 +11,7 @@ export interface ChoiceType {
 export interface QuestionType {
   id: number | string;
   noSoal: number;
+  question_text: string;
   question_type?: string;
   info: string;
   image?: string;

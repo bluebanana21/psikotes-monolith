@@ -23,6 +23,7 @@ export default function QuizChoiceList({
             onChange={() => onRadioChange(question.id, choice.id)}
             className="hidden"
           />
+          {choice.answers_choice}
           {choice.image && <img src={choice.image} className="h-16 object-contain mb-1" />}
           <span>{choice.answers_choice}</span>
         </label>
