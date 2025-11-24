@@ -1,33 +1,57 @@
-import { response } from "express";
-import type { PositionRules } from "../interfaces/user.interface";
 import { databaseService } from "../services/database.service";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 
 export class userController {
   static async getUser(req: any, res: any) {
     const { userId } = req.params;
     try {
       if (userId) {
-        const results = await databaseService.getUserById(userId);
+        const data = await databaseService.getUserById(userId);
 
         return res.status(200).json({
           success: true,
           message: "got users",
-          data: results,
+          data: data,
         });
       } else {
-        const results = await databaseService.getAllUsers();
+        const data = await databaseService.getAllUsers();
 
         return res.status(200).json({
           success: true,
           message: "got users",
-          data: results,
+          data: data,
         });
       }
     } catch (error) {
       return res.status(500).json({
         success: false,
         message: `error occured: ${error}`,
+      });
+    }
+  }
+
+  static async getUserByEmail(req: any, res: any) {
+    try {
+      const email = req.body;
+      if (!email) {
+        return res.status(400).json({
+          success: false,
+          message: `bad request`,
+        });
+      }
+
+      const results = await databaseService.getUserByEmail(email);
+
+      return res.status(200).json({
+        success: true,
+        message: `got user`,
+        data: results,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `internal server error`,
       });
     }
   }
@@ -43,10 +67,12 @@ export class userController {
         });
       }
 
+      const userData: any = await databaseService.getUserByEmail(email);
+
       const saltRounds = 10;
       const hashedPassword = await bcrypt.hash(password, saltRounds);
 
-      const response = await databaseService.userRegister(
+      const response: any = await databaseService.userRegister(
         name,
         hashedPassword,
         gender,
@@ -55,9 +81,20 @@ export class userController {
         email,
       );
 
+      const token = jwt.sign(
+        {
+          userId: userData.id,
+          email: email,
+          role: userData.role,
+        },
+        process.env.JWT_SECRET || "ourSecretKey",
+        { expiresIn: "24h" },
+      );
+
       return res.status(200).json({
         success: true,
         message: `user successfully update`,
+        token: token,
         data: response,
       });
     } catch (error) {
@@ -259,7 +296,6 @@ I wish I could, but it's too late
 
       const requiredFields = [
         "position",
-        "clientId",
         "KU",
         "DT",
         "GS",
@@ -305,7 +341,7 @@ I wish I could, but it's too late
 
       for (const [key, value] of Object.entries(positionData)) {
         i++;
-        if (i < 25) {
+        if (i < 24) {
           Object.assign(positionFields, { [key]: value });
         } else {
           Object.assign(conditionsFields, { [key]: value });

@@ -163,7 +163,7 @@ function AppRouter() {
             <Route path="getKostick" element={<Kostick />} />
             <Route path="getUsers" element={<User />} />
             <Route path="getCIFT" element={<CIFT />} />
-            <Route path="TableForExp" element={<TableExport />} />
+            <Route path="/TableForExp/:userId" element={<TableExport />} />
 
           </Routes>
         </Router>

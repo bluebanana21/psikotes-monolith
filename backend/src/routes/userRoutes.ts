@@ -20,5 +20,7 @@ userRouter.post("/create-P-C", userController.createPositionWConditions);
 
 userRouter.get("/get-users/:userId?", userController.getUser);
 
+userRouter.get("/get-user-email/:email", userController.getUserByEmail);
+
 userRouter.post("/user-register", userController.userRegister);
 export default userRouter;

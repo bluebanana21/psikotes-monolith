@@ -5,7 +5,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 export class tokenSender {
-  static async sendEmail(email: string): Promise<void> {
+  static async sendEmail(email: string, role: string): Promise<void> {
     console.info("sending email to:", email);
 
     const transporter = nodemailer.createTransport({
@@ -17,7 +17,7 @@ export class tokenSender {
     });
 
     const token = jwt.sign(
-      { email: email },
+      { email: email, role: role },
       process.env.JWT_SECRET || "ourSecretKey",
       { expiresIn: "10m" },
     );

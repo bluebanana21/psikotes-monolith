@@ -37,7 +37,7 @@ const Modal = () => {
   const [userPosition, setUserPosition] = useState<any | null>(null);
   const [clientName, setClientname] = useState("");
   const [client, setClient] = useState<responseType>();
-  const [clientPersada, setClientPersada] = useState(0);
+  const [clientPersada, setClientPersada] = useState(0); // yang dikirim ke API clientPersada
   const [positionName, setPositionName] = useState("");
   const [kecerdasanUmum, setKecerdasanUmum] = useState(0);
   const [dayaTangkap, setDayaTangkap] = useState(0);
@@ -204,7 +204,6 @@ const Modal = () => {
 
       let allPositionData = {
         position: positionName,
-        clientId: clientPersada,
         KU: kecerdasanUmum,
         DT: dayaTangkap,
         GS,
@@ -315,7 +314,7 @@ const Modal = () => {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ name, email, role, position: userPosition }),
+        body: JSON.stringify({ name, email, role, clientId: clientPersada, position: userPosition }),
       });
 
       console.log(response);
@@ -345,7 +344,7 @@ const Modal = () => {
       .then((data) => {
         setPosition(data);
       })
-      .catch((error) => console.error(`error fetching positions ${error}`));
+
 
     fetch(`http://localhost:3005/api/get-clients`)
       .then((res) => res.json())
@@ -494,26 +493,6 @@ const Modal = () => {
                     onChange={(e) => setPositionName(e.target.value)}
                     className="input input-bordered w-full"
                   />
-                </div>
-                <div className="flex flex-col w-full">
-                  <h3>Client persada :</h3>
-                  <select
-                    defaultValue={1}
-                    onChange={(e) => setClientPersada(Number(e.target.value))}
-                    value={clientPersada}
-                    className="select appearance-none w-full"
-                  >
-                    <div>
-                      <option hidden={true}> select client</option>
-                      {client.data.map((client: clientType) => {
-                        return (
-                          <option key={client.id} value={client.id}>
-                            {client.clientName}
-                          </option>
-                        );
-                      })}
-                    </div>
-                  </select>
                 </div>
               </div>
               <KostickStandardInput
@@ -696,6 +675,24 @@ const Modal = () => {
               <option value="super_admin">Super Admin</option>
             </select>
             <select
+              defaultValue={1}
+              onChange={(e) => setClientPersada(Number(e.target.value))}
+              value={clientPersada}
+              className="select appearance-none "
+            >
+              <div>
+                <option hidden={true}> select client</option>
+                {client.data.map((client: clientType) => {
+                  return (
+                    <option key={client.id} value={client.id}>
+                      {client.clientName}
+                    </option>
+                  );
+                })}
+              </div>
+            </select>
+
+            <select
               defaultValue={"HR"}
               className="select appearance-none"
               onChange={(event) => setUserPosition(event.target.value)}
@@ -703,13 +700,14 @@ const Modal = () => {
             >
               <div>
                 <option hidden={true}>Select Position</option>
-                {position.data.map((position: positionType) => {
-                  return (
-                    <option key={position.id} value={position.id}>
-                      {position.positionName}
-                    </option>
-                  );
-                })}
+                {
+                  position.data?.map((position: positionType) => {
+                    return (
+                      <option key={position.id} value={position.id}>
+                        {position.positionName}
+                      </option>
+                    );
+                  })}
               </div>
             </select>
 
