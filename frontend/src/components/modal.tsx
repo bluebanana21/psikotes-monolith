@@ -344,7 +344,7 @@ const Modal = () => {
       .then((data) => {
         setPosition(data);
       })
-      .catch((error) => console.error(`error fetching positions ${error}`));
+
 
     fetch(`http://localhost:3005/api/get-clients`)
       .then((res) => res.json())
@@ -701,7 +701,7 @@ const Modal = () => {
               <div>
                 <option hidden={true}>Select Position</option>
                 {
-                  position.data.map((position: positionType) => {
+                  position.data?.map((position: positionType) => {
                     return (
                       <option key={position.id} value={position.id}>
                         {position.positionName}

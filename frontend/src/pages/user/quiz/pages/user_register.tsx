@@ -31,24 +31,15 @@ function UserRegister() {
   const [DoB, setDoB] = useState("");
   const [pendidikan, setPendidikan] = useState("");
   const [currentStep, setCurrentStep] = useState(1);
-  const [userData, setUserData] = useState<UserData | null>(null);
   const { token, email } = useParams()
   const { showAlert } = useAlert();
   const navigate = useNavigate();
 
   useEffect(() => {
+    localStorage.clear();
     fetch(`http://localhost:3005/verify/${token}/${email}`);
-    fetch(`http://localhost:3005/get-user-email/${email}`)
-      .then((res) => res.json())
-      .then((data) => {
-        setUserData(data.data)
-      })
-      .catch(error => console.error(`error fetching users ${error}`));
-  }, [token, email]);
+  }, [token]);
 
-  if (!userData) {
-    return (<div>Loading user data...</div>)
-  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

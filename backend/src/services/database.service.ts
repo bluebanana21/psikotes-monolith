@@ -1469,7 +1469,7 @@ export class databaseService {
         } else if (!results || results.length === 0) {
           reject(new Error("no users found"));
         } else {
-          resolve(results[0]);
+          resolve(results);
         }
       });
     });

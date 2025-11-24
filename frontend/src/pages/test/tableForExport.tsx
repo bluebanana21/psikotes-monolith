@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import html2canvas from "html2canvas"
 import { useParams } from "react-router-dom";
 
 interface kostcikType {
@@ -67,28 +66,54 @@ function TableExport() {
   const { userId } = useParams();
 
   useEffect(() => {
-    fetch(`http://localhost:3005/api/kostick-user-results/${userId}`).then((res) => res.json()).then((data) => { setKostcikR(data); }).catch(error => console.error(`error fetching results: ${error}`))
 
-    fetch(`http://localhost:3005/api/get-users/${userId}`).then((res) => res.json()).then((data) => { setUserR(data); }).catch(error => console.error(`error fetching results: ${error}`))
+    fetch(`http://localhost:3005/api/get-users/${userId}`).then((res) => res.json()).then((data) => { setUserR(data); })
+    fetch(`http://localhost:3005/api/kostick-user-results/${userId}`).then((res) => res.json()).then((data) => { setKostcikR(data) }).catch(error => console.error(`error fetching results:`, error))
+    fetch(`http://localhost:3005/api/CIFT-user-reviews/${userId}`).then((res) => res.json()).then((data) => { setCiftR(data) }).catch(error => console.error(`error fetching conditions:`, error))
+
+    console.log(userR)
+    if (!userR) {
+      return console.log('UserR not found')
+    }
 
 
-  }, [])
+  }, [userId])
 
-  if (!kostickR || !userR || !position || !conditionsR || !ciftR) {
+
+  useEffect(() => {
+    if (!userR || !userR.data) {
+      return console.log('UserR not found')
+    };
+
+    const userData: any = userR.data[0]
+    const positionId: any = userData.positionId;
+
+    console.log(`UserId is `, userId);
+    console.log(`PositionId is `, positionId)
+
+    fetch(`http://localhost:3005/api/get-positions/${positionId}`).then((res) => res.json()).then((data) => { setPosition(data) }).catch(error => console.error(`error fetching positions`, error))
+
+    fetch(`http://localhost:3005/api/get-position-condition/${positionId}`).then((res) => res.json()).then((data) => { setConditionsR(data) }).catch(error => console.error(`error fetching conditions:`, error))
+
+
+  }, [userR, userId])
+  if (!kostickR) {
     return <div>Kostick results belonging to user {userId} not found</div>
   }
 
-  const userData: any = userR.data
-  const positionId = userData.positionId;
+  if (!ciftR) {
+    return <div>CIFT results belonging to user {userId} not found</div>
 
-  useEffect(() => {
+  }
 
-    fetch(`http://localhost:3005/api/get-positions/${positionId}`).then((res) => res.json()).then((data) => { setPosition(data) }).catch(error => console.error(`error fetching positions ${error}`))
+  if (!position) {
+    return <div>position results belonging to user {userId} not found</div>
+  }
 
-    fetch(`http://localhost:3005/api/get-position-condition/${positionId}`).then((res) => res.json()).then((data) => { setConditionsR(data) }).catch(error => console.error(`error fetching conditions: ${error}`))
+  if (!conditionsR) {
+    return <div>conditions results belonging to user {userId} not found</div>
 
-    fetch(`http://localhost:3005/api/CIFT-user-reviews/${userId}`).then((res) => res.json()).then((data) => { setCiftR(data) }).catch(error => console.error(`error fetching conditions: ${error}`))
-  }, [])
+  }
 
   var userScores: any = { ...ciftR.data, ...kostickR.data }
   var scoreStandards: any = position.data
