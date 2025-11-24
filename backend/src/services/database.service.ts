@@ -16,6 +16,38 @@ import type { PositionRules } from "../interfaces/user.interface.ts";
 import { resolve } from "path";
 
 export class databaseService {
+  static async getAllUsers(): Promise<User> {
+    return new Promise((resolve, reject) => {
+      const query = `select * from users`;
+
+      db.query(query, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no users found"));
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getUserById(userId: number): Promise<User> {
+    return new Promise((resolve, reject) => {
+      const query = `select * from users where id = ?`;
+
+      db.query(query, userId, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no users found"));
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
   static async getUserByEmail(email: string) {
     return new Promise((resolve, reject) => {
       const query = `select * from users where email = ?`;
@@ -25,6 +57,26 @@ export class databaseService {
       }
 
       db.query(query, [email], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error(`results not found`));
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
+  static async deleteUser(id: number) {
+    return new Promise((resolve, reject) => {
+      const query = `delete from users where id = ?`;
+
+      if (!id) {
+        throw new Error(`Id required`);
+      }
+
+      db.query(query, [id], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -1436,38 +1488,6 @@ export class databaseService {
           reject(err);
         } else if (!results || results.length === 0) {
           reject(new Error("no results found"));
-        } else {
-          resolve(results);
-        }
-      });
-    });
-  }
-
-  static async getAllUsers(): Promise<User> {
-    return new Promise((resolve, reject) => {
-      const query = `select * from users`;
-
-      db.query(query, (err: any, results: any) => {
-        if (err) {
-          reject(err);
-        } else if (!results || results.length === 0) {
-          reject(new Error("no users found"));
-        } else {
-          resolve(results);
-        }
-      });
-    });
-  }
-
-  static async getUserById(userId: number): Promise<User> {
-    return new Promise((resolve, reject) => {
-      const query = `select * from users where id = ?`;
-
-      db.query(query, userId, (err: any, results: any) => {
-        if (err) {
-          reject(err);
-        } else if (!results || results.length === 0) {
-          reject(new Error("no users found"));
         } else {
           resolve(results);
         }
