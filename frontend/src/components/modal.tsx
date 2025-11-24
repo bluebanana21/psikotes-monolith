@@ -22,10 +22,10 @@ interface clientType {
 }
 
 const Modal = () => {
-  const InviteRef = useRef<HTMLDialogElement>(null);
-  const AddUserRef = useRef<HTMLDialogElement>(null);
-  const PositionRef = useRef<HTMLDialogElement>(null);
-  const clientRef = useRef<HTMLDialogElement>(null);
+  const InviteRef = useRef<any>(null);
+  const AddUserRef = useRef<any>(null);
+  const PositionRef = useRef<any>(null);
+  const clientRef = useRef<any>(null);
 
   const { showAlert } = useAlert();
 
@@ -247,15 +247,15 @@ const Modal = () => {
 
       if (response.ok) {
         showAlert(
-          `Position berhasil dibuat kepada ${email}`,
+          `Jabatan ${allPositionData.position} berhasil diregistrasi`,
           "success",
-          InviteRef.current!
+          PositionRef.current.remove()
         );
       } else {
         showAlert(
           `Fail bro ${response.status} ${response.statusText}`,
           "error",
-          InviteRef.current!
+          PositionRef.current!
         );
       }
 
@@ -287,16 +287,15 @@ const Modal = () => {
 
       if (response.ok) {
         showAlert(
-          `Register berhasil dibuat kepada ${email}`,
+          `Client ${clientName} berhasil diregistarsi`,
           "success",
-          InviteRef.current!
+          clientRef.current.remove()
         );
       } else {
         showAlert(
           `Fail bro ${response.status} ${response.statusText}`,
           "error",
-          InviteRef.current!
-        );
+          clientRef.current!);
       }
     } catch (error) {
       console.error(`User registration error: ${error}`);
@@ -323,7 +322,7 @@ const Modal = () => {
         showAlert(
           `Register berhasil dibuat kepada ${email}`,
           "success",
-          InviteRef.current!
+          InviteRef.current.remove()
         );
       } else {
         showAlert(
