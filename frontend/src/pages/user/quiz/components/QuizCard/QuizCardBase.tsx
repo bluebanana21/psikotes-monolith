@@ -15,7 +15,7 @@ export default function QuizCardBase ({
 }: QuizCardBaseProps) {
     return (
         <div className="card bg-base-100 shadow-sm mb-5">
-            <div className="card-body p-4">
+            <div className="card-body p-4 min-h-160">
 
                 <div className="card rounded-xl p-6 space-y-4">
                     <h1 className="text-2xl font-bold">{title}</h1>
