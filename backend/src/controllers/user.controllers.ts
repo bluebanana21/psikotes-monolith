@@ -56,6 +56,30 @@ export class userController {
     }
   }
 
+  static async deleteUser(req: any, res: any) {
+    const { userId } = req.params;
+    try {
+      if (!userId) {
+        return res.status(400).json({
+          success: false,
+          message: `bad request`,
+        });
+      }
+
+      await databaseService.deleteUser(userId);
+
+      return res.status(204).json({
+        success: true,
+        message: `successfully deleted user`,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `error occured: ${error}`,
+      });
+    }
+  }
+
   static async userRegister(req: any, res: any) {
     try {
       const { name, password, gender, DoB, pendidikan, email } = req.body;
@@ -179,9 +203,130 @@ I wish I could, but it's too late
     } catch (error) {
       return res.status(500).json({
         success: false,
-        message: `Error `,
+        message: `internal server error`,
       });
     }
+  }
+
+  static async deletePosition(req: any, res: any) {
+    const { positionId } = req.params;
+    try {
+      if (!positionId) {
+        return res.status(400).json({
+          success: false,
+          message: `bad request`,
+        });
+      }
+
+      await databaseService.deletePositionCond(positionId);
+      await databaseService.deletePosition(positionId);
+
+      return res.status(204).json({
+        success: true,
+        message: `successfully deleted position`,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `internal server error`,
+      });
+    }
+  }
+
+  static async updatePosition(req: any, res: any) {
+    const { positionId } = req.params;
+    try {
+      if (!positionId) {
+        return res.status(400).json({
+          success: false,
+          message: `bad request`,
+        });
+      }
+      const positionData = req.body;
+      console.log(positionData);
+
+      const requiredFields = [
+        "position",
+        "KU",
+        "DT",
+        "GS",
+        "LS",
+        "IS",
+        "TS",
+        "VS",
+        "SS",
+        "RS",
+        "DS",
+        "CS",
+        "ES",
+        "NS",
+        "AS",
+        "PS",
+        "XS",
+        "BS",
+        "OS",
+        "ZS",
+        "KS",
+        "FS",
+        "WS",
+        "DS1",
+        "DS2",
+        "DI1",
+        "DI2",
+        "TD1",
+        "TD2",
+      ];
+
+      const isInvalid = requiredFields.some((field) => !positionData[field]);
+
+      if (isInvalid) {
+        return res.status(400).json({
+          success: false,
+          message: "bad request",
+        });
+      }
+
+      let positionFields: any = {};
+      let conditionsFields: any = {};
+      let i = 0;
+
+      for (const [key, value] of Object.entries(positionData)) {
+        i++;
+        if (i < 24) {
+          Object.assign(positionFields, { [key]: value });
+        } else {
+          Object.assign(conditionsFields, { [key]: value });
+        }
+      }
+
+      console.log(positionFields);
+      console.log(conditionsFields);
+
+      const position: any = await databaseService.updatePosition(
+        positionId,
+        positionFields,
+      );
+
+      console.log(position);
+      if (!position) {
+        return res.status(400).json({
+          success: false,
+          message: "bad request",
+        });
+      }
+
+      const conditions = await databaseService.updatePositionCond(
+        positionId,
+        conditionsFields,
+      );
+
+      return res.status(201).json({
+        success: true,
+        message: `successfully created position with conditions`,
+        position: position,
+        conditions: conditions,
+      });
+    } catch (error) {}
   }
 
   static async createClient(req: any, res: any) {
@@ -202,6 +347,30 @@ I wish I could, but it's too late
         success: true,
         message: `client successfully created`,
         data: response,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `internal server error`,
+      });
+    }
+  }
+
+  static async deleteClient(req: any, res: any) {
+    const { clientId } = req.params;
+    try {
+      if (!clientId) {
+        return res.status(400).json({
+          success: false,
+          message: `bad request`,
+        });
+      }
+
+      await databaseService.deleteClient(clientId);
+
+      return res.status(204).json({
+        success: true,
+        message: `successfully deleted client`,
       });
     } catch (error) {
       return res.status(500).json({
