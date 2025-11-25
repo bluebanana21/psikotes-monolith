@@ -5,7 +5,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 export class tokenSender {
-  static async sendEmail(email: string): Promise<void> {
+  static async sendEmail(email: string, role: string): Promise<void> {
     console.info("sending email to:", email);
 
     const transporter = nodemailer.createTransport({
@@ -17,7 +17,7 @@ export class tokenSender {
     });
 
     const token = jwt.sign(
-      { email: email },
+      { email: email, role: role },
       process.env.JWT_SECRET || "ourSecretKey",
       { expiresIn: "10m" },
     );
@@ -29,16 +29,73 @@ export class tokenSender {
       to: email,
       subject: "Email verification",
       html: `
-      <div>
-        <h2>Email Verification</h2>
-        <h3>Hello! Please click the link below to verify your email address:</h3>
-        <button type="button" style="padding: 5px; background-color: #0082ce; border:none; color: white; border-radius: 4px;">
-        <a href="http://localhost:5173/user/register/${token}/${email}" style="text-decoration: none; color: white;">
-          <h3>Verify E-mail</h3>
-          </a>
-        </button>
-        <h3>This link will expire in 10 minutes.</h3>
-        </div>
+      <table style="background-color:#f1f5f9; width:100%;" cellpadding="0" cellspacing="0" role="none">
+  <tr>
+    <td>&zwj;</td>
+
+    <td style="background-color:#ffffff; max-width:600px; width:100%;">
+      <table style="width:100%;" cellpadding="0" cellspacing="0" role="none">
+        <tr>
+          <td style="padding:0 24px; text-align:center;">
+
+            <!-- Spacer -->
+            <div style="line-height:44px;">&zwj;</div>
+
+            <div>
+              <h2 style="
+                margin:0;
+                font-size:30px;
+                line-height:36px;
+                font-weight:500;
+                color:#030712;
+              ">
+                Confirm your email
+              </h2>
+            </div>
+
+            <!-- Spacer -->
+            <div style="line-height:24px;">&zwj;</div>
+
+            <p style="
+              margin:0;
+              font-size:16px;
+              line-height:24px;
+              font-weight:300;
+              color:#4b5563;
+            ">
+              We created a personal account for you. Please confirm your e-mail address and use our service to the maximum
+            </p>
+
+            <!-- Spacer -->
+            <div style="line-height:36px;">&zwj;</div>
+
+            <div>
+              <a href="http://localhost:5173/user/register/${token}/${email}"
+                style="
+                  display:inline-block;
+                  text-align:center;
+                  text-decoration:none;
+                  font-size:16px;
+                  font-weight:500;
+                  border-radius:8px;
+                  color:#f8fafc;
+                  background-color:#4f46e5;
+                  padding:10px 22px;
+                  line-height:24px;
+                "
+              >
+                Activate account
+              </a>
+            </div>
+
+          </td>
+        </tr>
+      </table>
+    </td>
+
+    <td>&zwj;</td>
+  </tr>
+</table>
       `,
     };
 

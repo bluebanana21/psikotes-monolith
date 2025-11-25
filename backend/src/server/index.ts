@@ -11,6 +11,8 @@ import kostickRouter from "../routes/kostickRoutes.ts";
 import path from "path";
 import CIFTRouter from "../routes/CIFTRoutes.ts";
 import userRouter from "../routes/userRoutes.ts";
+import { userController } from "../controllers/user.controllers.ts";
+import { databaseService } from "../services/database.service.ts";
 
 const app = express();
 const PORT = process.env.PORT || 3005;
@@ -43,7 +45,17 @@ app.get("/api/health", (req: Request, res: Response) => {
 
 app.get("/verify/:token/:email", (req, res) => {
   const token = req.params.token;
-  const email = req.params.email;
+
+  const decoded: any = jwt.decode(token);
+
+  if (!decoded) {
+    return res.status(400).json({
+      success: false,
+      message: `invalid token`,
+    });
+  }
+
+  const email = decoded["email"];
 
   jwt.verify(token, "ourSecretKey", function (err, decoded) {
     if (err) {

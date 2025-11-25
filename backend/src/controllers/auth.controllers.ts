@@ -22,10 +22,10 @@ const validatePassword = (password: string) => {
 export class authController {
   static async register(req: any, res: any) {
     try {
-      const { name, email, role, position } = req.body;
+      const { name, email, role, position, clientId } = req.body;
 
       // input validation
-      if (!name || !email || !role || !position) {
+      if (!name || !email || !role || !position || !clientId) {
         return res.status(400).json({
           success: false,
           message: "Name, Email and Role are required.",
@@ -51,16 +51,23 @@ export class authController {
 
       // send email
       try {
-        await tokenSender.sendEmail(trimmedEmail);
+        await tokenSender.sendEmail(trimmedEmail, role);
 
-        const insertQuery = `insert into users (name, email, role, status, positionId) values (?, ?, ?, ?, ?)`;
+        const insertQuery = `insert into users (name, email, role, status, positionId, clientId) values (?, ?, ?, ?, ?, ?)`;
 
         // promise database insert
         const insertResults = await new Promise<ResultSetHeader>(
           (resolve, reject) => {
             db.query<ResultSetHeader>(
               insertQuery,
-              [trimmedName, trimmedEmail, role, "unverified", position],
+              [
+                trimmedName,
+                trimmedEmail,
+                role,
+                "unverified",
+                position,
+                clientId,
+              ],
               (err, results) => {
                 if (err) reject(err);
                 else resolve(results);
@@ -156,7 +163,7 @@ export class authController {
       }
 
       try {
-        await tokenSender.sendEmail(user.email);
+        await tokenSender.sendEmail(user.email, user.role);
 
         return res.status(200).json({
           success: true,

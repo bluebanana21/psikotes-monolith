@@ -16,6 +16,110 @@ import type { PositionRules } from "../interfaces/user.interface.ts";
 import { resolve } from "path";
 
 export class databaseService {
+  static async getAllUsers(): Promise<User> {
+    return new Promise((resolve, reject) => {
+      const query = `select * from users`;
+
+      db.query(query, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no users found"));
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getUserById(userId: number): Promise<User> {
+    return new Promise((resolve, reject) => {
+      const query = `select * from users where id = ?`;
+
+      db.query(query, userId, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no users found"));
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getUsersByPosition(positionId: number) {
+    return new Promise((resolve, reject) => {
+      const query = `select * from users where positionId = ?`;
+
+      db.query(query, [positionId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no users found"));
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getUsersByClient(clientId: number) {
+    return new Promise((resolve, reject) => {
+      const query = `select * from users where clientId = ?`;
+
+      db.query(query, [clientId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error("no users found"));
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getUserByEmail(email: string) {
+    return new Promise((resolve, reject) => {
+      const query = `select * from users where email = ?`;
+
+      if (!email) {
+        throw new Error(`email required`);
+      }
+
+      db.query(query, [email], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results) {
+          reject(new Error(`results not found`));
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
+  static async deleteUser(id: number) {
+    return new Promise((resolve, reject) => {
+      const query = `delete from users where id = ?`;
+
+      if (!id) {
+        throw new Error(`Id required`);
+      }
+
+      db.query(query, [id], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error(`user not found`));
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
   static async createSurvey(
     surveyData: Omit<Survey, "sections">,
   ): Promise<number> {
@@ -1423,38 +1527,6 @@ export class databaseService {
     });
   }
 
-  static async getAllUsers(): Promise<User> {
-    return new Promise((resolve, reject) => {
-      const query = `select * from users`;
-
-      db.query(query, (err: any, results: any) => {
-        if (err) {
-          reject(err);
-        } else if (!results || results.length === 0) {
-          reject(new Error("no users found"));
-        } else {
-          resolve(results);
-        }
-      });
-    });
-  }
-
-  static async getUserById(userId: number): Promise<User> {
-    return new Promise((resolve, reject) => {
-      const query = `select * from users where id = ?`;
-
-      db.query(query, userId, (err: any, results: any) => {
-        if (err) {
-          reject(err);
-        } else if (!results || results.length === 0) {
-          reject(new Error("no users found"));
-        } else {
-          resolve(results[0]);
-        }
-      });
-    });
-  }
-
   static async getKostickByUserId(userId: number): Promise<kostickResults> {
     return new Promise((resolve, reject) => {
       const query = `select * from kostickresults where userId = ?`;
@@ -1609,7 +1681,6 @@ export class databaseService {
   static async createPosition(positionData: PositionRules) {
     return new Promise((resolve, reject) => {
       const query = `insert into positionrules(positionName ,
-                                               clientId,
   KUStandard,
       DTStandard,
   GStandard ,
@@ -1632,13 +1703,12 @@ export class databaseService {
   KStandard , 
   FStandard , 
   WStandard 
-) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?, ?)`;
+) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
 
       db.query(
         query,
         [
           positionData.position,
-          positionData.clientId,
           positionData.KU,
           positionData.DT,
           positionData.GS,
@@ -1705,6 +1775,51 @@ export class databaseService {
     });
   }
 
+  static async updatePosition(positionId: number, positionData: PositionRules) {
+    return new Promise((resolve, reject) => {
+      const query = `update positionrules set positionName = ?, KUStandard = ?, DTStandard = ? ,GStandard  = ?, LStandard = ?, IStandard = ?, TStandard = ?, VStandard = ?, SStandard = ?, RStandard = ?, DStandard = ?, CStandard = ?, EStandard = ?, NStandard = ?, AStandard = ?, PStandard = ?, XStandard = ?, BStandard = ?, OStandard = ?, ZStandard = ?, KStandard = ?, FStandard = ?, WStandard = ? where id = ?`;
+
+      db.query(query, [
+        positionData.position,
+        positionData.KU,
+        positionData.DT,
+        positionData.GS,
+        positionData.LS,
+        positionData.IS,
+        positionData.TS,
+        positionData.VS,
+        positionData.SS,
+        positionData.RS,
+        positionData.DS,
+        positionData.CS,
+        positionData.ES,
+        positionData.NS,
+        positionData.AS,
+        positionData.PS,
+        positionData.XS,
+        positionData.BS,
+        positionData.OS,
+        positionId,
+      ]);
+    });
+  }
+
+  static async deletePosition(positionId: number) {
+    return new Promise((resolve, reject) => {
+      const query = `delete from positionrules where id = ?`;
+
+      db.query(query, [positionId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results) {
+          reject(new Error(`position not found`));
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
   static async createConditions(
     positionId: any,
     conditions: positionConditions,
@@ -1716,7 +1831,6 @@ export class databaseService {
         query,
         [
           positionId,
-
           conditions.DS1,
           conditions.DS2,
           conditions.DI1,
@@ -1754,6 +1868,28 @@ export class databaseService {
   static async updatePositionCond(id: number, conditions: positionConditions) {
     return new Promise((resolve, reject) => {
       const query = `update positionconditions set DS1 = ?, DS2 = ?, DI1 = ?, DI2 = ?, TD1 = ? , TD2= ? where positionId = ?`;
+
+      db.query(
+        query,
+        [
+          conditions.DS1,
+          conditions.DS2,
+          conditions.DI1,
+          conditions.DI2,
+          conditions.TD1,
+          conditions.TD2,
+          id,
+        ],
+        (err: any, results: any) => {
+          if (err) {
+            reject(err);
+          } else if (!results) {
+            reject(new Error(`position conditions not found`));
+          } else {
+            resolve(results[0]);
+          }
+        },
+      );
     });
   }
 
@@ -1808,6 +1944,26 @@ export class databaseService {
       db.query(query, [clientId], (err: any, results: any) => {
         if (err) {
           reject(err);
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
+  static async deleteClient(clientId: number) {
+    return new Promise((resolve, reject) => {
+      const query = `delete from clientpersada where id = ?`;
+
+      if (!clientId) {
+        throw new Error(`Id required`);
+      }
+
+      db.query(query, [clientId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results) {
+          reject(new Error(`couldnt delete user`));
         } else {
           resolve(results[0]);
         }
