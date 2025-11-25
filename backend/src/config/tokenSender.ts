@@ -29,74 +29,100 @@ export class tokenSender {
       to: email,
       subject: "Email verification",
       html: `
-      <table style="background-color:#f1f5f9; width:100%;" cellpadding="0" cellspacing="0" role="none">
-  <tr>
-    <td>&zwj;</td>
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirm Account</title>
+</head>
+<body style="margin:0; padding:0; background:#ffffff; font-family:Arial, Helvetica, sans-serif;">
 
-    <td style="background-color:#ffffff; max-width:600px; width:100%;">
-      <table style="width:100%;" cellpadding="0" cellspacing="0" role="none">
-        <tr>
-          <td style="padding:0 24px; text-align:center;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;">
+    <tr>
+      <td align="center" style="padding:40px 0;">
 
-            <!-- Spacer -->
-            <div style="line-height:44px;">&zwj;</div>
+        <!-- Container -->
+        <table width="600" cellpadding="0" cellspacing="0" style="
+          width:100%;
+          max-width:600px;
+          background:#ffffff;
+          border:1px solid #ebebeb;
+          border-radius:20px;
+        ">
+          <tr>
+            <td style="padding:40px;">
 
-            <div>
-              <h2 style="
-                margin:0;
-                font-size:30px;
-                line-height:36px;
-                font-weight:500;
-                color:#030712;
+              <!-- Logo -->
+              <img src="https://00118f3c-09d6-4f2a-9739-31d8f66b4edc.b-cdn.net/e/5cee42a2-06eb-47da-8de4-9263ac7a8028/9ca747ff-9a9a-479e-b59c-c44afa43f490.png"
+                   width="160"
+                   style="display:block; margin-bottom:30px;" />
+
+              <!-- Title -->
+              <h1 style="
+                margin:0 0 20px 0;
+                font-size:24px;
+                font-weight:bold;
+                color:#141414;
               ">
-                Confirm your email
-              </h2>
-            </div>
+                Confirm your account
+              </h1>
 
-            <!-- Spacer -->
-            <div style="line-height:24px;">&zwj;</div>
+              <!-- Text -->
+              <p style="
+                margin:0 0 30px 0;
+                font-size:15px;
+                line-height:24px;
+                color:#141414;
+              ">
+                Please click the button below to confirm your email address and finish setting up your account. This link is valid for 10 minutes.
+              </p>
 
-            <p style="
-              margin:0;
-              font-size:16px;
-              line-height:24px;
-              font-weight:300;
-              color:#4b5563;
-            ">
-              We created a personal account for you. Please confirm your e-mail address and use our service to the maximum
-            </p>
-
-            <!-- Spacer -->
-            <div style="line-height:36px;">&zwj;</div>
-
-            <div>
-              <a href="http://localhost:5173/user/register/${token}/${email}"
-                style="
-                  display:inline-block;
-                  text-align:center;
-                  text-decoration:none;
-                  font-size:16px;
-                  font-weight:500;
-                  border-radius:8px;
-                  color:#f8fafc;
-                  background-color:#4f46e5;
-                  padding:10px 22px;
-                  line-height:24px;
-                "
-              >
-                Activate account
+              <!-- Button -->
+              <a href="{{VERIFY_URL}}" style="
+                display:inline-block;
+                background:#0666eb;
+                color:#ffffff;
+                text-decoration:none;
+                font-size:16px;
+                font-weight:bold;
+                padding:12px 32px;
+                border-radius:12px;
+              ">
+                Confirm
               </a>
-            </div>
 
-          </td>
-        </tr>
-      </table>
-    </td>
+              <!-- Divider -->
+              <hr style="border:none; border-top:1px solid #dfe1e4; margin:40px 0 20px 0;">
 
-    <td>&zwj;</td>
-  </tr>
-</table>
-      `,
+              <!-- Footer -->
+              <p style="
+                margin:0;
+                font-size:14px;
+                color:#222222;
+                font-weight:600;
+              ">
+                Pt.Persada
+              </p>
+              <p style="
+                margin:5px 0 0 0;
+                font-size:14px;
+                color:#b4becc;
+              ">
+                www.persada.id
+              </p>
+
+            </td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
+`,
     };
 
     try {

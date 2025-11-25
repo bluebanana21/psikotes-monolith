@@ -54,9 +54,15 @@ const Superuser = () => {
         { header: "Date of birth", accessor: "DoB" },
         { header: "Place of birth", accessor: "PoB" },
         { header: "Role", accessor: "role" },
-
-        { header: "waktu", accessor: "waktu" }
-      ]} />
+        { header: "waktu", accessor: "waktu" },
+      ]} 
+      
+      rowActions={(row) => (
+        <>
+          <button className="btn btn-outline btn-sm btn-info">Edit</button>
+          <button className="btn btn-outline btn-sm btn-error">Delete</button>
+        </>
+      )}/>
   );
 };
 
