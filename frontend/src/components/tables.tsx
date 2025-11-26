@@ -5,6 +5,7 @@ type Column<T> = {
     header: string;
     accessor?: keyof T;
     render?: (row: T, index: number) => React.ReactNode;
+    isAction?:boolean
 };
 
 type TableProps<T> = {
@@ -14,6 +15,7 @@ type TableProps<T> = {
     searchable?: boolean;
     onSearch: (value: string) => void;
     actions?: React.ReactNode;
+    rowActions?: (row: T,index: number) => React.ReactNode;
 };
 
 const TableData = <T extends Object>({
@@ -23,6 +25,7 @@ const TableData = <T extends Object>({
     searchable = false,
     onSearch,
     actions,
+    rowActions,
 }: TableProps<T>) => {
     return (
         <div className="h-full flex flex-col gap-2 p-2">
@@ -50,6 +53,7 @@ const TableData = <T extends Object>({
                     {columns.map((col, idx) => (
                         <th key={idx}>{col.header}</th>
                     ))}
+                    {rowActions && <th>Action</th>}
                 </tr>
               </thead>
               <tbody>
@@ -67,6 +71,12 @@ const TableData = <T extends Object>({
                                 {col.render ? col.render(row, idx) : (row[col.accessor!] as any)}
                             </td>
                         ))}
+
+                        {rowActions && (
+                          <td className="flex gap-2">
+                            {rowActions(row, idx)}
+                          </td>
+                        )}
                     </tr>
                   ))
                 )}
