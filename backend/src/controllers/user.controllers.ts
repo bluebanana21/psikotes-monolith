@@ -357,8 +357,8 @@ I wish I could, but it's too late
   }
 
   static async deleteClient(req: any, res: any) {
-    const { clientId } = req.params;
     try {
+      const { clientId } = req.params;
       if (!clientId) {
         return res.status(400).json({
           success: false,

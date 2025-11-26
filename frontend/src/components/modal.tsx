@@ -313,7 +313,7 @@ const Modal = () => {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ name, email, role, clientId: clientPersada, position: userPosition }),
+        body: JSON.stringify({ name, email, role, clientId: clientPersada, positionId: userPosition }),
       });
 
       console.log(response);

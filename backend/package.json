@@ -15,6 +15,11 @@
     "lint:fix": "eslint src/**/*.ts --fix",
     "clean": "rimraf dist"
   },
+  "browser":{
+    "child_process": false
+  },
+
+
   "dependencies": {
     "@types/bcrypt": "^6.0.0",
     "bcrypt": "^6.0.0",

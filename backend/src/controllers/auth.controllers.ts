@@ -22,13 +22,13 @@ const validatePassword = (password: string) => {
 export class authController {
   static async register(req: any, res: any) {
     try {
-      const { name, email, role, position, clientId } = req.body;
+      const { name, email, role, positionId, clientId } = req.body;
 
       // input validation
-      if (!name || !email || !role || !position || !clientId) {
+      if (!name || !email || !role || !positionId || !clientId) {
         return res.status(400).json({
           success: false,
-          message: "Name, Email and Role are required.",
+          message: "Name, Email, Role, PositionId, clientId are required.",
         });
       }
 
@@ -65,7 +65,7 @@ export class authController {
                 trimmedEmail,
                 role,
                 "unverified",
-                position,
+                positionId,
                 clientId,
               ],
               (err, results) => {
