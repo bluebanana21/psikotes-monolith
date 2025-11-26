@@ -89,7 +89,7 @@ export class tokenSender {
                 padding:12px 32px;
                 border-radius:12px;
               ">
-                Confirm
+                Verify email
               </a>
 
               <!-- Divider -->
