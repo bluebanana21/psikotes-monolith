@@ -56,6 +56,21 @@ export class userController {
     }
   }
 
+  static async updateUser(req: any, res: any) {
+    const { userId } = req.params;
+    const userData = req.body;
+    try {
+      if (!userId) {
+        return res.status(400).json({
+          success: false,
+          message: `bad request`,
+        });
+      }
+
+      const response = await databaseService.updateUser(userId, userData);
+    } catch (error) {}
+  }
+
   static async deleteUser(req: any, res: any) {
     const { userId } = req.params;
     try {

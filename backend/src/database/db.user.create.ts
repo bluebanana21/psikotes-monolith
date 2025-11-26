@@ -1,7 +1,7 @@
 import db from "../config/database.conf.ts";
 import bcrypt from "bcrypt";
 
-const plainPassword = "12341234";
+const plainPassword = "Abcd1234";
 const saltRounds = 10;
 
 bcrypt.hash(plainPassword, saltRounds, (error, hashedPassword) => {
