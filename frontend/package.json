@@ -9,6 +9,10 @@
     "preview": "bun run --port 5173 dist/index.html",
     "start": "bun run frontend-server.js"
   },
+  "browser":{
+    "child_process": false
+  },
+
   "dependencies": {
     "@hookform/resolvers": "^3.3.1",
     "axios": "^1.5.0",

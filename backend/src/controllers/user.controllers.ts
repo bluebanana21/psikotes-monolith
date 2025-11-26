@@ -56,6 +56,21 @@ export class userController {
     }
   }
 
+  static async updateUser(req: any, res: any) {
+    const { userId } = req.params;
+    const userData = req.body;
+    try {
+      if (!userId) {
+        return res.status(400).json({
+          success: false,
+          message: `bad request`,
+        });
+      }
+
+      const response = await databaseService.updateUser(userId, userData);
+    } catch (error) {}
+  }
+
   static async deleteUser(req: any, res: any) {
     const { userId } = req.params;
     try {
@@ -357,8 +372,8 @@ I wish I could, but it's too late
   }
 
   static async deleteClient(req: any, res: any) {
-    const { clientId } = req.params;
     try {
+      const { clientId } = req.params;
       if (!clientId) {
         return res.status(400).json({
           success: false,

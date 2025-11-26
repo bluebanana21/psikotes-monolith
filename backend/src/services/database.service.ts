@@ -120,6 +120,12 @@ export class databaseService {
     });
   }
 
+  static async updateUser(userId: number, userData: User) {
+    return new Promise((resolve, reject) => {
+      const query = `update users set name = ?, email = ?, clientId = ?, positionId = ?, DoB = ?, PoB = ? where id = ?`;
+    });
+  }
+
   static async createSurvey(
     surveyData: Omit<Survey, "sections">,
   ): Promise<number> {

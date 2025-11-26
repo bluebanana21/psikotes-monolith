@@ -24,6 +24,7 @@ import Modul2 from "@/pages/user/quiz/pages/modul2";
 import ModulDeskripsi from "@/pages/user/quiz/pages/modulDeskripsi";
 import TableExport from "@/pages/test/tableForExport";
 import { QuizProvider } from "@/pages/user/quiz/context/QuizProvider";
+import UploadExcelPage from "@/pages/test/uploadExcelPage";
 
 function AppRouter() {
   return (
@@ -164,7 +165,7 @@ function AppRouter() {
             <Route path="getUsers" element={<User />} />
             <Route path="getCIFT" element={<CIFT />} />
             <Route path="/TableForExp/:userId" element={<TableExport />} />
-
+            <Route path="/uploadExcel" element={<UploadExcelPage />} />
           </Routes>
         </Router>
       </BreadcrumbProvider>

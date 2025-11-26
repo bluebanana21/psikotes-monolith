@@ -8,7 +8,7 @@
     "dev:backend": "cd backend && npm run dev",
     "dev:frontend": "cd frontend && npm run dev",
     "build": "npm run build:backend && npm run build:frontend",
-    "build:backend": "cd backend && npm run build",
+    "build:backend": "cd backend && npm run build ",
     "build:frontend": "cd frontend && npm run build",
     "start": "cd backend && npm start",
     "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
@@ -16,7 +16,11 @@
     "test": "npm run test:backend && npm run test:frontend",
     "test:backend": "cd backend && npm test",
     "test:frontend": "cd frontend && npm test",
-    "db:fresh": "concurrently \" npx ts-node backend/src/server/index.ts\" \"cd backend/src/database && node db.delete.ts && node db.create.ts && node db.user.create.ts\" "
+    "db:fresh": "concurrently \" npx ts-node backend/src/server/index.ts\" \"cd backend/src/database && node db.delete.ts && node db.create.ts && node db.user.create.ts\" ",
+    "excel": "npx ts-node frontend/src/pages/test/uploadExcel.ts"
+  },
+  "browser": {
+    "child_process": false
   },
   "devDependencies": {
     "@types/jwt-decode": "^3.1.0",
@@ -30,16 +34,20 @@
     "backend"
   ],
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.940.0",
     "@types/bun": "^1.2.22",
     "@types/cors": "^2.8.19",
     "@types/multer": "^2.0.0",
     "@types/nodemailer": "^7.0.1",
     "bun-plugin-tailwind": "^0.0.15",
     "chartjs": "^0.3.24",
+    "child_process": "^1.0.2",
     "daisyui": "^5.1.12",
     "dotenv": "^17.2.2",
     "framer-motion": "^12.23.22",
+    "fs": "^0.0.1-security",
     "html2canvas": "^1.4.1",
+    "http2": "^3.3.6",
     "jsonwebtoken": "^9.0.2",
     "jspdf": "^3.0.3",
     "jwt-decode": "^4.0.0",
@@ -54,6 +62,7 @@
     "react-icons": "^5.5.0",
     "react-resize-detector": "^12.3.0",
     "react-router-dom": "^7.9.3",
+    "read-excel-file": "^6.0.1",
     "recharts": "^3.2.1",
     "semver": "^7.7.3",
     "tailwindcss": "^4.1.13",
