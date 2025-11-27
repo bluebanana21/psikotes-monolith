@@ -123,6 +123,28 @@ export class databaseService {
   static async updateUser(userId: number, userData: User) {
     return new Promise((resolve, reject) => {
       const query = `update users set name = ?, email = ?, clientId = ?, positionId = ?, DoB = ?, PoB = ? where id = ?`;
+
+      db.query(
+        query,
+        [
+          userData.name,
+          userData.email,
+          userData.clientId,
+          userData.positionId,
+          userData.DoB,
+          userData.PoB,
+          userId,
+        ],
+        (err: any, results: any) => {
+          if (err) {
+            reject(err);
+          } else if (!results || results.affectedRows === 0) {
+            reject(new Error(`client not found`));
+          } else {
+            resolve(results);
+          }
+        },
+      );
     });
   }
 
@@ -1646,6 +1668,8 @@ export class databaseService {
         (err: any, results: any) => {
           if (err) {
             reject(err);
+          } else if (!results || results.affectedRows === 0) {
+            reject(new Error(`client not found`));
           } else {
             resolve(results);
           }
@@ -1785,28 +1809,44 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `update positionrules set positionName = ?, KUStandard = ?, DTStandard = ? ,GStandard  = ?, LStandard = ?, IStandard = ?, TStandard = ?, VStandard = ?, SStandard = ?, RStandard = ?, DStandard = ?, CStandard = ?, EStandard = ?, NStandard = ?, AStandard = ?, PStandard = ?, XStandard = ?, BStandard = ?, OStandard = ?, ZStandard = ?, KStandard = ?, FStandard = ?, WStandard = ? where id = ?`;
 
-      db.query(query, [
-        positionData.position,
-        positionData.KU,
-        positionData.DT,
-        positionData.GS,
-        positionData.LS,
-        positionData.IS,
-        positionData.TS,
-        positionData.VS,
-        positionData.SS,
-        positionData.RS,
-        positionData.DS,
-        positionData.CS,
-        positionData.ES,
-        positionData.NS,
-        positionData.AS,
-        positionData.PS,
-        positionData.XS,
-        positionData.BS,
-        positionData.OS,
-        positionId,
-      ]);
+      db.query(
+        query,
+        [
+          positionData.position,
+          positionData.KU,
+          positionData.DT,
+          positionData.GS,
+          positionData.LS,
+          positionData.IS,
+          positionData.TS,
+          positionData.VS,
+          positionData.SS,
+          positionData.RS,
+          positionData.DS,
+          positionData.CS,
+          positionData.ES,
+          positionData.NS,
+          positionData.AS,
+          positionData.PS,
+          positionData.XS,
+          positionData.BS,
+          positionData.OS,
+          positionData.ZS,
+          positionData.KS,
+          positionData.FS,
+          positionData.WS,
+          positionId,
+        ],
+        (err: any, results: any) => {
+          if (err) {
+            reject(err);
+          } else if (!results || results.affectedRows === 0) {
+            reject(new Error(`client not found`));
+          } else {
+            resolve(results);
+          }
+        },
+      );
     });
   }
 
@@ -1889,7 +1929,7 @@ export class databaseService {
         (err: any, results: any) => {
           if (err) {
             reject(err);
-          } else if (!results) {
+          } else if (!results || results.affectedRows === 0) {
             reject(new Error(`position conditions not found`));
           } else {
             resolve(results[0]);
@@ -1926,6 +1966,26 @@ export class databaseService {
           resolve(results);
         }
       });
+    });
+  }
+
+  static async updateClient(clientId: number, clientData: any) {
+    return new Promise((resolve, reject) => {
+      const query = `update clientpersada set clientName = ? where id = ?`;
+
+      db.query(
+        query,
+        [clientData.clientName, clientId],
+        (err: any, results: any) => {
+          if (err) {
+            reject(err);
+          } else if (!results || results.affectedRows === 0) {
+            reject(new Error(`client not found`));
+          } else {
+            resolve(results);
+          }
+        },
+      );
     });
   }
 
