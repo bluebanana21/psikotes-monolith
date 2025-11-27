@@ -47,7 +47,7 @@ function Login() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen relative overflow-hidden bg-base-200">
+    <div className="flex items-center justify-center min-h-screen relative overflow-hidden bg-primary-slate">
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none blur-2xl z-10">
         <svg
           id="visual"
