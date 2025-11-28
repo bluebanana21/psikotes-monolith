@@ -26,7 +26,8 @@ userRouter.get("/get-users/:userId?", userController.getUser);
 
 userRouter.delete("/delete-user/:userId", userController.deleteUser);
 
-userRouter.patch("/update-user/:userId", userController.updateUser);
+userRouter.patch("/update-user/:userId", userController.updateUserAdminSide);
 
 userRouter.post("/user-register", userController.userRegister);
+
 export default userRouter;

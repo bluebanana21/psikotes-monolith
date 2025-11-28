@@ -50,8 +50,8 @@ create table if not exists users (
     PoB varchar(255),
     role ENUM('admin', 'super_admin', 'user'),
     status ENUM('unverified','verified'),
-    CONSTRAINT FK_userPosition FOREIGN KEY (positionId) REFERENCES positionrules(id) ON DELETE SET NULL ON UPDATE CASCADE,
-    CONSTRAINT FK_positionClient FOREIGN KEY (clientId) REFERENCES clientpersada(id) ON DELETE SET NULL ON UPDATE CASCADE
+    CONSTRAINT FK_userPosition FOREIGN KEY (positionId) REFERENCES positionrules(id) ON DELETE SET NULL ,
+    CONSTRAINT FK_positionClient FOREIGN KEY (clientId) REFERENCES clientpersada(id) ON DELETE SET NULL 
 );
 
 create table if not exists surveys (
@@ -64,8 +64,9 @@ create table if not exists surveys (
 
 create table if not exists sections(
     id int PRIMARY KEY AUTO_INCREMENT,
+    surveyInstructions TEXT,
     surveyId int,
-    CONSTRAINT FK_sectionSurvey FOREIGN KEY (surveyId) REFERENCES surveys(id) ON DELETE CASCADE ON UPDATE CASCADE
+    CONSTRAINT FK_sectionSurvey FOREIGN KEY (surveyId) REFERENCES surveys(id) ON DELETE CASCADE 
 );
 
 create table if not exists questions(
@@ -75,7 +76,7 @@ create table if not exists questions(
     questionType ENUM('choice', 'essay', 'multi-choice'),
     sectionId int ,
     imagePath LONGTEXT,
-    CONSTRAINT FK_questionSection FOREIGN KEY (sectionId) REFERENCES sections(id) ON DELETE CASCADE ON UPDATE CASCADE
+    CONSTRAINT FK_questionSection FOREIGN KEY (sectionId) REFERENCES sections(id) ON DELETE CASCADE 
    
 );
 
@@ -85,7 +86,7 @@ create table if not exists questionchoices(
     questionId int ,
     status int, 
     imagePath LONGTEXT,
-    CONSTRAINT FK_questionChoiceQuestion FOREIGN KEY (questionId) REFERENCES questions(id) ON DELETE CASCADE ON UPDATE CASCADE
+    CONSTRAINT FK_questionChoiceQuestion FOREIGN KEY (questionId) REFERENCES questions(id) ON DELETE CASCADE 
 
 );
 
@@ -95,7 +96,7 @@ create table if not exists answers(
     answerText varchar(255),
     questionId int NOT NULL,
     CONSTRAINT FK_answerUser FOREIGN KEY (takerId) REFERENCES users(id),
-    CONSTRAINT FK_answerQuestions FOREIGN KEY (questionId) REFERENCES questions(id) ON DELETE CASCADE ON UPDATE CASCADE
+    CONSTRAINT FK_answerQuestions FOREIGN KEY (questionId) REFERENCES questions(id) ON DELETE CASCADE 
 
 
 );
@@ -105,7 +106,7 @@ create table if not exists answerchoices(
     takerId int NOT NULL,
     questionChoiceId int NOT NULL,
     CONSTRAINT FK_answerChoiceUser FOREIGN KEY (takerId) REFERENCES users(id),
-    CONSTRAINT FK_ACQC FOREIGN KEY (questionChoiceId) REFERENCES questionchoices(id) ON DELETE CASCADE ON UPDATE CASCADE
+    CONSTRAINT FK_ACQC FOREIGN KEY (questionChoiceId) REFERENCES questionchoices(id) ON DELETE CASCADE 
 
 );
 
@@ -114,8 +115,8 @@ create table if not exists results(
     takerId int NOT NULL,
     surveyId int NOT NULL,
     results longtext NOT NULL,
-    CONSTRAINT FK_resultsUser FOREIGN KEY (takerId) REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT FK_resultsSurvey FOREIGN KEY (surveyId) REFERENCES surveys(id) ON DELETE CASCADE ON UPDATE CASCADE
+    CONSTRAINT FK_resultsUser FOREIGN KEY (takerId) REFERENCES users(id) ON DELETE CASCADE ,
+    CONSTRAINT FK_resultsSurvey FOREIGN KEY (surveyId) REFERENCES surveys(id) ON DELETE CASCADE 
 
 );
 
@@ -127,7 +128,7 @@ create table if not exists reviews(
     description varchar(255),
     IQscore int,
     scale int,
-    CONSTRAINT FK_reviewResult FOREIGN KEY (resultId) REFERENCES results(id) ON DELETE CASCADE ON UPDATE CASCADE
+    CONSTRAINT FK_reviewResult FOREIGN KEY (resultId) REFERENCES results(id) ON DELETE CASCADE 
 );
 
 create table if not exists kostickresults (
@@ -153,7 +154,7 @@ create table if not exists kostickresults (
   K int, 
   F int, 
   W int,
-  CONSTRAINT FK_papiKResultUser FOREIGN KEY (userId) REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE
+  CONSTRAINT FK_papiKResultUser FOREIGN KEY (userId) REFERENCES users(id) ON DELETE CASCADE 
 );
 
 create table if not exists positionconditions (
@@ -165,7 +166,7 @@ create table if not exists positionconditions (
   DI2 varchar(255),
   TD1 varchar(255),
   TD2 varchar(255),
-  CONSTRAINT FK_pcP FOREIGN KEY (positionId) REFERENCES positionrules(id) ON DELETE CASCADE ON UPDATE CASCADE
+  CONSTRAINT FK_pcP FOREIGN KEY (positionId) REFERENCES positionrules(id) ON DELETE CASCADE 
 )
 `;
 

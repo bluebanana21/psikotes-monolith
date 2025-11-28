@@ -13,7 +13,6 @@ import type {
 } from "../interfaces/answer.interface";
 import type { positionConditions, User } from "../interfaces/user.interface.ts";
 import type { PositionRules } from "../interfaces/user.interface.ts";
-import { resolve } from "path";
 
 export class databaseService {
   static async getAllUsers(): Promise<User> {
@@ -120,26 +119,23 @@ export class databaseService {
     });
   }
 
-  static async updateUser(userId: number, userData: User) {
+  static async updateUser(
+    userId: number,
+    email: string,
+    clientId: string,
+    positionId: string,
+  ) {
     return new Promise((resolve, reject) => {
-      const query = `update users set name = ?, email = ?, clientId = ?, positionId = ?, DoB = ?, PoB = ? where id = ?`;
+      const query = `update users set email = ?, clientId = ?, positionId = ?, status = ? where id = ?`;
 
       db.query(
         query,
-        [
-          userData.name,
-          userData.email,
-          userData.clientId,
-          userData.positionId,
-          userData.DoB,
-          userData.PoB,
-          userId,
-        ],
+        [email, clientId, positionId, "unverified", userId],
         (err: any, results: any) => {
           if (err) {
             reject(err);
           } else if (!results || results.affectedRows === 0) {
-            reject(new Error(`client not found`));
+            reject(new Error("user not found"));
           } else {
             resolve(results);
           }

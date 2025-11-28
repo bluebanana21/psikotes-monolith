@@ -56,10 +56,11 @@ export class userController {
     }
   }
 
-  static async updateUser(req: any, res: any) {
-    const { userId } = req.params;
-    const userData = req.body;
+  static async updateUserAdminSide(req: any, res: any) {
     try {
+      const { userId } = req.params;
+      const { email, clientId, positionId } = req.body;
+
       if (!userId) {
         return res.status(400).json({
           success: false,
@@ -67,7 +68,19 @@ export class userController {
         });
       }
 
-      const response = await databaseService.updateUser(userId, userData);
+      if (!email || !clientId || !positionId) {
+        return res.status(400).json({
+          success: false,
+          message: `bad request`,
+        });
+      }
+
+      const response = await databaseService.updateUser(
+        userId,
+        email,
+        clientId,
+        positionId,
+      );
 
       return res.status(200).json({
         success: true,
