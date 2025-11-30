@@ -5,6 +5,7 @@ import SuperAdminLayout from "@/layout/SuperAdminLayout";
 import Dashboard from "@/pages/admin/dashboard";
 import SuperDashboard from "@/pages/super-admin/Super-dashboard";
 import SuperUser from "@/pages/super-admin/Super-user";
+import SuperClient from "@/pages/super-admin/super-client";
 import Modul from "@/pages/super-admin/Modul";
 import Survey from "@/pages/super-admin/Survey";
 import SurveyDetail from "@/pages/super-admin/survey_detail";
@@ -15,7 +16,6 @@ import { BreadcrumbProvider } from "@/context/breadcrumbContext";
 import UserRegister from "@/pages/user/quiz/pages/user_register";
 import UserModul from "@/pages/user/quiz/pages/user_modul";
 import UserLayout from "@/layout/UserLayout";
-import kostick from "@/pages/test/kostick";
 import Kostick from "@/pages/test/kostick";
 import User from "@/pages/test/getUsers";
 import CIFT from "@/pages/test/getCIFT";
@@ -80,6 +80,16 @@ function AppRouter() {
                   </ProtectedRoute>
                 }
               />
+
+              <Route
+                path="super-client"
+                element={
+                  <ProtectedRoute allowedRoles={["super_admin"]}>
+                    <SuperClient />
+                  </ProtectedRoute>
+                }
+              />
+
               <Route
                 path="modul"
                 element={

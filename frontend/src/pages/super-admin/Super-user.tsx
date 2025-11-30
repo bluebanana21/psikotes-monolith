@@ -1,13 +1,8 @@
-import AdminLayout from "@/layout/AdminLayout";
-import Chart from "@/components/chart";
-import ChartWrapper from "@/components/chartwrapper";
-import Breadcrums from "@/components/breadcrumbs";
 import TableData from "@/components/tables";
-import { div, span, use } from "framer-motion/client";
 import { useBreadcrumb } from "@/context/breadcrumbContext";
 import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
-import { Email } from "read-excel-file";
+
 interface responseType {
   success: string;
   message: string;
