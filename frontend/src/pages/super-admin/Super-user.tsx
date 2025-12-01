@@ -1,11 +1,7 @@
-import AdminLayout from "@/layout/AdminLayout";
-import Chart from "@/components/chart";
-import ChartWrapper from "@/components/chartwrapper";
-import Breadcrums from "@/components/breadcrumbs";
 import TableData from "@/components/tables";
-import { div, span, use } from "framer-motion/client";
 import { useBreadcrumb } from "@/context/breadcrumbContext";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useAlert } from "../../components/alert";
 
 interface responseType {
   success: string;
@@ -22,10 +18,31 @@ interface userType {
   status: string
 }
 
+interface clientType {
+  id: number;
+  clientName: string;
+}
+
+interface positionType {
+  id: number;
+  positionName: string;
+}
+
 
 const Superuser = () => {
   const { setBreadcrumbs } = useBreadcrumb();
+  const updateUserRef = useRef<any>(null)
   const [userResponse, setUserResponse] = useState<responseType>()
+  const [position, setPosition] = useState<responseType>();
+  const [client, setClient] = useState<responseType>();
+  const [selectedUser, setSelectedUser] = useState(0)
+  const [newEmail, setNewEmail] = useState("");
+  const [newClient, setNewClient] = useState(0);
+  const [newPosition, setNewPosition] = useState(0);
+
+  const openUpdateUserModal = (userId: number) => { setSelectedUser(userId); updateUserRef.current?.showModal(); };
+  const { showAlert } = useAlert();
+
 
   const handleDelete = async (userId: number) => {
     try {
@@ -46,13 +63,45 @@ const Superuser = () => {
     }
   }
 
-  const handleUpdate = () => { }
+  const handleUpdate = async (userId: number) => {
+    try {
+      console.log(`update that shit`);
+      const response = await fetch(`http://localhost:3005/api/update-user/${userId}`, {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email: newEmail, clientId: newClient, positionId: newPosition })
+      });
+
+      if (response.ok) {
+        console.log(`updated User`);
+
+      }
+    } catch (error) {
+      console.error(`User registration error: ${error}`);
+      showAlert("Something went wrong please try again", "success",);
+
+    }
+  }
 
   useEffect(() => {
     setBreadcrumbs([
       { label: "User Data", path: "/super-admin/super-user" }
     ]);
-    fetch("http://localhost:3005/api/get-users/").then((res) => res.json()).then((data) => { setUserResponse(data); }).catch(error => console.error(`error fetching users ${error}`))
+    fetch("http://localhost:3005/api/get-users/").then((res) => res.json()).then((data) => { setUserResponse(data); }).catch(error => console.error(`error fetching users ${error}`));
+    fetch(`http://localhost:3005/api/get-positions`)
+      .then((res) => res.json())
+      .then((data) => {
+        setPosition(data);
+      })
+    fetch(`http://localhost:3005/api/get-clients`)
+      .then((res) => res.json())
+      .then((data) => {
+        setClient(data);
+      })
+      .catch((error) => console.error(`error fetching positions ${error}`));
   }, [setBreadcrumbs]);
 
   var userArray: any = userResponse?.data?.map((user: userType) => ({
@@ -63,27 +112,89 @@ const Superuser = () => {
 
   if (!userResponse) return <div>users not found</div>
   return (
-    <TableData
-      title="User Online"
-      searchable
-      onSearch={(v) => console.log("search:", v)}
-      data={userArray}
-      columns={[
-        { header: "Id", accessor: "id" },
-        { header: "Nama", accessor: "name" },
-        { header: "E-mail", accessor: "email" },
-        { header: "Date of birth", accessor: "DoB" },
-        { header: "Place of birth", accessor: "PoB" },
-        { header: "Role", accessor: "role" },
-        { header: "waktu", accessor: "waktu" },
-      ]}
+    <div>
+      <dialog
+        ref={updateUserRef}
+        id="Invite_Modal"
+        className="modal modal-bottom sm:modal-middle z-44"
+      >
+        <div className="modal-box relative">
+          <form method="dialog"
+            className="space-y-4 p-4"
+            onSubmit={() => handleUpdate(selectedUser)}
+          >
+            <input
+              type="email"
+              placeholder="user email"
+              value={newEmail}
+              onChange={(e) => setNewEmail(e.target.value)}
+            />
+            <select value={newClient}
+              onChange={(e) => setNewClient(Number(e.target.value))}
+              className="select appearance-none"
+            >
+              <div>
+                <option hidden={true}> select client</option>
+                {client?.data.map((client: clientType) => {
+                  return (
+                    <option key={client.id} value={client.id}>
+                      {client.clientName}
+                    </option>
+                  );
+                })}
+              </div>
+            </select >
+            <select
+              defaultValue={"HR"}
+              className="select appearance-none"
+              onChange={(event) => setNewPosition(Number(event.target.value))}
+              value={newPosition}
+            >
+              <div>
+                <option hidden={true}>Select Position</option>
+                {
+                  position?.data.map((position: positionType) => {
+                    return (
+                      <option key={position.id} value={position.id}>
+                        {position.positionName}
+                      </option>
+                    );
+                  })}
+              </div>
+            </select>
+            <button className="btn-primary" type="submit">
+              Update User
+            </button>
+          </form>
 
-      rowActions={(row) => (
-        <>
-          <button className="btn btn-outline btn-sm btn-info" >Edit</button>
-          <button className="btn btn-outline btn-sm btn-error" onClick={() => handleDelete(row.id)}>Delete</button>
-        </>
-      )} />
+        </div>
+      </dialog>
+
+
+      <TableData
+        title="User Online"
+        searchable
+        onSearch={(v) => console.log("search:", v)}
+        data={userArray}
+        columns={[
+          { header: "Id", accessor: "id" },
+          { header: "Nama", accessor: "name" },
+          { header: "E-mail", accessor: "email" },
+          { header: "Date of birth", accessor: "DoB" },
+          { header: "Place of birth", accessor: "PoB" },
+          { header: "Role", accessor: "role" },
+          { header: "waktu", accessor: "waktu" },
+        ]}
+
+        rowActions={(row) => (
+          <>
+
+            <button className="btn btn-outline btn-sm btn-info" onClick={() => openUpdateUserModal(row.id)}>Edit</button>
+            <button className="btn btn-outline btn-sm btn-error" onClick={() => handleDelete(row.id)}>Delete</button>
+          </>
+        )} />
+    </div>
+
   );
 };
 

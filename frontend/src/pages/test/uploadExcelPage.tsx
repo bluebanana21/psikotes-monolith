@@ -55,16 +55,13 @@ function UploadExcelPage() {
     const file = event.target.files[0];
     setFile(file);
 
-    //Make a request to server and send formData
   }
 
   return (
     <div>
       <form onSubmit={readExcel}>
-
         <input type="file" className="file-input" onChange={handleChangeFile} />
         <input type="submit" />
-
       </form>
     </div>
   )

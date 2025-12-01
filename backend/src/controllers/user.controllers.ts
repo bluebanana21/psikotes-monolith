@@ -56,10 +56,11 @@ export class userController {
     }
   }
 
-  static async updateUser(req: any, res: any) {
-    const { userId } = req.params;
-    const userData = req.body;
+  static async updateUserAdminSide(req: any, res: any) {
     try {
+      const { userId } = req.params;
+      const { email, clientId, positionId } = req.body;
+
       if (!userId) {
         return res.status(400).json({
           success: false,
@@ -67,8 +68,31 @@ export class userController {
         });
       }
 
-      const response = await databaseService.updateUser(userId, userData);
-    } catch (error) {}
+      if (!email || !clientId || !positionId) {
+        return res.status(400).json({
+          success: false,
+          message: `bad request`,
+        });
+      }
+
+      const response = await databaseService.updateUser(
+        userId,
+        email,
+        clientId,
+        positionId,
+      );
+
+      return res.status(200).json({
+        success: true,
+        message: `user updatetd successfully`,
+        data: response,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `internal server error`,
+      });
+    }
   }
 
   static async deleteUser(req: any, res: any) {
@@ -175,15 +199,7 @@ I can't see the things that make true happiness
 I must be blind
 
 [Guitar Solo]
-See upcoming rock shows
-Get tickets for your favorite artists
-You might also like
-Iron Man
-Black Sabbath
-War Pigs
-Black Sabbath
-THE HEART PART 6
-Drake
+
 [Verse 4]
 Make a joke and I will sigh
 And you will laugh and I will cry
@@ -317,7 +333,7 @@ I wish I could, but it's too late
       console.log(positionFields);
       console.log(conditionsFields);
 
-      const position: any = await databaseService.updatePosition(
+      const position = await databaseService.updatePosition(
         positionId,
         positionFields,
       );
@@ -341,7 +357,12 @@ I wish I could, but it's too late
         position: position,
         conditions: conditions,
       });
-    } catch (error) {}
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `couldnt update position condition`,
+      });
+    }
   }
 
   static async createClient(req: any, res: any) {
@@ -386,6 +407,32 @@ I wish I could, but it's too late
       return res.status(204).json({
         success: true,
         message: `successfully deleted client`,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `internal server error`,
+      });
+    }
+  }
+
+  static async updateClient(req: any, res: any) {
+    try {
+      const { clientId } = req.params;
+      const clientData = req.body;
+      if (!clientId || !clientData) {
+        return res.status(400).json({
+          success: false,
+          message: `bad request`,
+        });
+      }
+
+      const response = await databaseService.updateClient(clientId, clientData);
+
+      return res.status(200).json({
+        success: true,
+        message: `updated client`,
+        data: response,
       });
     } catch (error) {
       return res.status(500).json({
