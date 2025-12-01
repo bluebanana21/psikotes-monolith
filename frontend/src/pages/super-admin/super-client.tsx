@@ -75,7 +75,7 @@ const superClient = () => {
   }, [setBreadcrumbs])
 
   var clientsData: any = clientResponse?.data?.map((client: clientType) => ({
-    client
+    id: client.id, clientName: client.clientName
   }));
 
   console.log(clientsData)
