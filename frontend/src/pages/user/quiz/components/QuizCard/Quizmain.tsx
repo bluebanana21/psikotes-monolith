@@ -42,10 +42,10 @@ export default function QuizCard({
         <h3 className="font-medium mb-2">
           {question.noSoal || question.noSoal}
         </h3>
-
         {info && (
           <p className="text-xs text-base-content/60 mb-4">{info}</p>)}
 
+        {question.image && <QuizImage src={question.image} />}
         <Question question={question} />
       </div>
 
