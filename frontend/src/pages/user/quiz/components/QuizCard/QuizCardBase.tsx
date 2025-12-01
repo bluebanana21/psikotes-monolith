@@ -14,25 +14,23 @@ export default function QuizCardBase ({
     navigation
 }: QuizCardBaseProps) {
     return (
-        <div className="card bg-base-100 shadow-sm mb-5">
-            <div className="card-body p-4 min-h-160">
-
-                <div className="card rounded-xl p-6 space-y-4">
+        <div className="card flex flex-col bg-base-100 h-full shadow-sm ">
+            
+                <div className="p-6 space-y-3 shrink-0">
                     <h1 className="text-2xl font-bold">{title}</h1>
-
                     {description && (
                         <p className="text-xs text-base-content/60">{description}</p>
                     )}
-
                     <ProgressBar value={progressValue * 100} label={progressLabel} />
-
-                    {rightContent}
                 </div>
 
-                {children}
+                <div className="flex-1 px-6 py-4 space-y-4 overflow-y-auto ">
+                    {children}
+                </div>
 
-                {navigation}
-            </div>
+                <div className="p-4 shrink-0">
+                    {navigation}
+                </div>
         </div>
     )
 }

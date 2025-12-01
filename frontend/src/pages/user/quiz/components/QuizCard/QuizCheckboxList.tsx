@@ -43,7 +43,7 @@ export default function QuizCheckboxList ({
                         {choice.image && (
                             <img src={choice.image} className="h-16 object-contain mb-1"/>
                         )}
-                        <span>{choice.answers_choice}</span>
+                        <span>{choice.answer_choice}</span>
                         </label>
                     )
                 })}

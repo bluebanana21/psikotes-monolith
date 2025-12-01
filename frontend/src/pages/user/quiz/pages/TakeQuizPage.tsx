@@ -73,7 +73,7 @@ export default function TakeQuizPage() {
               progressValue={progressValue}
               progressLabel={progressLabel}
               navigation={
-                <div className="flex justify-end gap-4 mt-12">
+                <div className="flex absolute bottom-0 right-0 p-4 gap-4">
                   <button
                     type="button"
                     className="btn btn-outline"
