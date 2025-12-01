@@ -4,7 +4,7 @@ export default function QuizImage({ src }: { src: string }) {
   return (
     <img 
         src={src} 
-        className="h-40 object-contain mx-auto rounded-mb mb-4" 
+        className="max-h-40 min-h-40 object-contain mx-auto rounded-mb mb-4" 
     />
   );
 }

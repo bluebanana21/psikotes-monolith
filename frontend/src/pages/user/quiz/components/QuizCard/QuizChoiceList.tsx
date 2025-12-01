@@ -9,7 +9,8 @@ export default function QuizChoiceList({
 }: QuizChoiceListProps) {
   return (
     //mt masih belom semua bisa sama
-    <div className="grid auto-cols-fr grid-flow-col w-full gap-3 mt-6">
+    <div className="grid auto-cols-fr grid-flow-col w-full gap-3 p-10">
+
       {question.choices.map((choice) => (
         <label
           key={choice.id}

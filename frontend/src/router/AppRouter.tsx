@@ -5,6 +5,8 @@ import SuperAdminLayout from "@/layout/SuperAdminLayout";
 import Dashboard from "@/pages/admin/dashboard";
 import SuperDashboard from "@/pages/super-admin/Super-dashboard";
 import SuperUser from "@/pages/super-admin/Super-user";
+import SuperClient from "@/pages/super-admin/super-client";
+import SuperPosition from "@/pages/super-admin/super-position";
 import Modul from "@/pages/super-admin/Modul";
 import Survey from "@/pages/super-admin/Survey";
 import SurveyDetail from "@/pages/super-admin/survey_detail";
@@ -15,7 +17,6 @@ import { BreadcrumbProvider } from "@/context/breadcrumbContext";
 import UserRegister from "@/pages/user/quiz/pages/user_register";
 import UserModul from "@/pages/user/quiz/pages/user_modul";
 import UserLayout from "@/layout/UserLayout";
-import kostick from "@/pages/test/kostick";
 import Kostick from "@/pages/test/kostick";
 import User from "@/pages/test/getUsers";
 import CIFT from "@/pages/test/getCIFT";
@@ -24,6 +25,7 @@ import Modul2 from "@/pages/user/quiz/pages/modul2";
 import ModulDeskripsi from "@/pages/user/quiz/pages/modulDeskripsi";
 import TableExport from "@/pages/test/tableForExport";
 import { QuizProvider } from "@/pages/user/quiz/context/QuizProvider";
+import UploadExcelPage from "@/pages/test/uploadExcelPage";
 
 function AppRouter() {
   return (
@@ -79,6 +81,25 @@ function AppRouter() {
                   </ProtectedRoute>
                 }
               />
+
+              <Route
+                path="super-client"
+                element={
+                  <ProtectedRoute allowedRoles={["super_admin"]}>
+                    <SuperClient />
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route
+                path="super-position"
+                element={
+                  <ProtectedRoute allowedRoles={["super_admin"]}>
+                    <SuperPosition />
+                  </ProtectedRoute>
+                }
+              />
+
               <Route
                 path="modul"
                 element={
@@ -164,7 +185,7 @@ function AppRouter() {
             <Route path="getUsers" element={<User />} />
             <Route path="getCIFT" element={<CIFT />} />
             <Route path="/TableForExp/:userId" element={<TableExport />} />
-
+            <Route path="/uploadExcel" element={<UploadExcelPage />} />
           </Routes>
         </Router>
       </BreadcrumbProvider>

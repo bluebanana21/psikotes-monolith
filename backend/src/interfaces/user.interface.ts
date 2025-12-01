@@ -3,6 +3,10 @@ export interface User {
   name: string;
   email: string;
   password: string;
+  jenisKelamin: string;
+  education: string;
+  clientId: number;
+  positionId: number;
   DoB: string;
   PoB: string;
   role: string;

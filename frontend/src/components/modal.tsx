@@ -4,6 +4,7 @@ import { IoMail } from "react-icons/io5";
 import { LiaUserPlusSolid } from "react-icons/lia";
 import KostickStandardInput from "./Kostick-standard-input";
 import ConditionInput from "./conditionInput";
+import readXlsxFile from "read-excel-file";
 
 interface responseType {
   success: string;
@@ -26,6 +27,7 @@ const Modal = () => {
   const AddUserRef = useRef<any>(null);
   const PositionRef = useRef<any>(null);
   const clientRef = useRef<any>(null);
+  const UploadExcelRef = useRef<any>(null);
 
   const { showAlert } = useAlert();
 
@@ -61,6 +63,7 @@ const Modal = () => {
   const [KS, setKS] = useState(0);
   const [FS, setFS] = useState(0);
   const [WS, setWS] = useState(0);
+  const [file, setFile] = useState<File | null>(null);
 
   const initConditions: any = {
     firstCond: {
@@ -124,6 +127,21 @@ const Modal = () => {
     },
   };
 
+  const excelSchema = {
+    id: {
+      column: "No.",
+      type: Number,
+    },
+    name: {
+      column: "Nama",
+      type: String,
+    },
+    email: {
+      column: "Alamat Email",
+      type: String,
+    },
+  };
+
   const [conditions, setConditions] = useState(initConditions);
 
   const handleOnChange = (
@@ -179,10 +197,55 @@ const Modal = () => {
   const openAddModal = () => AddUserRef.current?.showModal();
   const openPositionModal = () => PositionRef.current?.showModal();
   const openClientModal = () => clientRef.current?.showModal();
+  const openExcelModal = () => UploadExcelRef.current?.showModal();
 
   const changeRole = (newRole: string): void => {
     setRole(newRole);
   };
+
+  const readExcel = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!file) {
+      throw new Error(`error reading file`)
+    }
+
+    readXlsxFile(file, { schema: excelSchema }).then((rows) => {
+      console.log(rows.rows);
+
+      rows.rows.map(async (userData) => {
+        const name = userData.name
+        const email = userData.email
+
+        const response = await fetch("http://localhost:3005/api/register", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ name, email, role: "user", clientId: 1, positionId: 1 })
+        })
+
+        if (!response.ok) {
+          showAlert(
+            `Fail bro ${response.status} ${response.statusText}`,
+            "error",
+            InviteRef.current!
+          );
+        }
+      })
+      console.log(`successfully sent emails to all the different users`)
+      showAlert(`successfully snet emails to users`, "success", UploadExcelRef.current.remove())
+    }).then(
+
+    );
+  }
+
+  const handleChangeFile = (event: any) => {
+    const file = event.target.files[0];
+    setFile(file);
+
+  }
 
   const handlePositionSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -313,7 +376,7 @@ const Modal = () => {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ name, email, role, clientId: clientPersada, position: userPosition }),
+        body: JSON.stringify({ name, email, role, clientId: clientPersada, positionId: userPosition }),
       });
 
       console.log(response);
@@ -384,6 +447,12 @@ const Modal = () => {
         <div>
           Add New User{" "}
           <button className="btn btn-lg btn-circle" onClick={openAddModal}>
+            <LiaUserPlusSolid />
+          </button>
+        </div>
+        <div>
+          Upload excel file{" "}
+          <button className="btn btn-lg btn-circle" onClick={openExcelModal}>
             <LiaUserPlusSolid />
           </button>
         </div>
@@ -633,6 +702,15 @@ const Modal = () => {
         </form>
       </dialog>
       {/* ts */}
+
+      <dialog ref={UploadExcelRef} id="uploadExcel_Modal" className="modal modal-bottom s">
+        <div className="modal-box relative sm:modal-middle z-44">
+          <form onSubmit={readExcel}>
+            <input type="file" className="file-input" onChange={handleChangeFile} />
+            <input type="submit" />
+          </form>
+        </div>
+      </dialog>
 
       <dialog
         ref={AddUserRef}

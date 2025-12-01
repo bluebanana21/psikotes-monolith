@@ -10,6 +10,8 @@ import { LiaUserCogSolid } from "react-icons/lia";
 import { TbReportSearch } from "react-icons/tb";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
+import { FaBuildingUser } from "react-icons/fa6";
+import { FaUserTie } from "react-icons/fa6";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { path } from "framer-motion/client";
 import { useAlert } from "@/components/alert";
@@ -25,18 +27,18 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
   const navigate = useNavigate();
 
   const [navHeight, setNavHeight] = useState(0);
-  
-    useLayoutEffect(()=>{
-      const navbar = document.querySelector("nav");
-      if (navbar) {
-        const updateHeight = () => setNavHeight(navbar.offsetHeight);
-        updateHeight();
-  
-        const observer = new ResizeObserver(updateHeight);
-        observer.observe(navbar);
-        return () => observer.disconnect();
-      }
-    })
+
+  useLayoutEffect(() => {
+    const navbar = document.querySelector("nav");
+    if (navbar) {
+      const updateHeight = () => setNavHeight(navbar.offsetHeight);
+      updateHeight();
+
+      const observer = new ResizeObserver(updateHeight);
+      observer.observe(navbar);
+      return () => observer.disconnect();
+    }
+  })
 
   const handleLogout = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,7 +54,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
 
       if (response.ok) {
         await response.json();
-  
+
         showAlert("successfully logged out", "success");
         localStorage.removeItem("token");
         localStorage.removeItem("role");
@@ -107,6 +109,20 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       path: "/super-admin/survey",
       roles: ["admin", "super_admin"],
     },
+    {
+      id: "Clients",
+      icons: <FaBuildingUser className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      title: "Clients",
+      path: "/super-admin/super-client",
+      roles: ["admin", "super_admin"],
+    },
+    {
+      id: "Positions",
+      icons: <FaUserTie className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      title: "Positions",
+      path: "/super-admin/super-position",
+      roles: ["admin", "super_admin"],
+    },
   ];
 
   return (
@@ -115,7 +131,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       <motion.div
         initial={false}
         animate={{ width: open ? "16rem" : "4rem" }}
-        transition={{ duration: 0.35, ease: "easeInOut" }}  
+        transition={{ duration: 0.35, ease: "easeInOut" }}
         className="sticky left-0 flex flex-col justify-between p-2 overflow-visible bg-base-100 text-base-content shadow-md"
         style={{
           height: `calc(100vh - ${navHeight}px)`,
@@ -147,11 +163,10 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
                 <motion.button
                   key={item.id}
                   onClick={() => setActiveItem(item.id)}
-                  className={`w-full flex items-center gap-3 p-3 rounded-md transition-colors ${
-                    activeItem === item.id
-                      ? "bg-primary text-primary-foreground"
-                      : "hover:bg-hover text-foreground"
-                  }`}
+                  className={`w-full flex items-center gap-3 p-3 rounded-md transition-colors ${activeItem === item.id
+                    ? "bg-primary text-primary-foreground"
+                    : "hover:bg-hover text-foreground"
+                    }`}
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                 >

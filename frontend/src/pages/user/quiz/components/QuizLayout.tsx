@@ -17,26 +17,33 @@ const QuizLayout: React.FC<QuizLayoutProps> = ({
   leftContent,
   rightContent,
 }) => {
-  const context = useQuiz();
-  const {
-    time,
-    currentStep,
-    currentQuestionIndex,
-    handleQuestionChange,
-    handleSectionChange,
-    quiz,
-    selectedAnswers,
-    selectedCheckboxes,
-  } = context;
 
-  
   return (
-    <div className="bg-primary-slate px-6 md:px-20 py-5">
+    <div className="bg-primary-slate min-h-screen px-4 md:px-12 py-6">
       
-      <div className="flex w-full gap-15">
-        <div className="flex-1">{leftContent}</div>
+      <div 
+        className="
+        grid grid-cols-1
+        lg:grid-cols-[1fr_280px]
+        w-full 
+        gap-8">
 
-        <div className="flex flex-col w-1/5">{rightContent}</div>
+          <div className="w-full min-h-[75vh]">
+            {leftContent}
+          </div>
+
+        {rightContent && (
+          <aside 
+            className="
+              hidden lg:flex
+              flex-col
+              w-[280px]
+              shrink-0
+              space-y-4
+              ">
+                {rightContent}
+              </aside>
+        )}
       </div>
     </div>
   );

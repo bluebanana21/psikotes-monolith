@@ -1,10 +1,11 @@
-import React from "react"
-import QuizCheckboxList from "./QuizCheckboxList"
-import QuizChoiceList from "./QuizChoiceList"
-import QuizCardBase from "./QuizCardBase"
-import QuizImage from "./QuizImage"
-import { defaultValueTypes } from "framer-motion"
-import type { QuestionType } from "./types"
+import React from "react";
+import QuizCheckboxList from "./QuizCheckboxList";
+import QuizChoiceList from "./QuizChoiceList";
+import QuizCardBase from "./QuizCardBase";
+import QuizImage from "./QuestionsType/QuizImage";
+import { defaultValueTypes } from "framer-motion";
+import type { QuestionType } from "./types";
+import Question from "./QuestionsType/Questions";
 
 interface QuizCardProps {
   question: QuestionType;
@@ -13,7 +14,7 @@ interface QuizCardProps {
   selectedAnswers?: Record<string | number, any>;
   selectedChange?: Record<string | number, any[]>;
   onRadioChange?: (questionId: any, choiceId: any) => void;
-  onCheckboxChange?: (questionId: any, choiceId: any, checked: boolean) => void
+  onCheckboxChange?: (questionId: any, choiceId: any, checked: boolean) => void;
 
   title: string;
   description?: string;
@@ -24,39 +25,46 @@ interface QuizCardProps {
   navigation?: React.ReactNode;
 }
 
-export default function QuizCard ({
+export default function QuizCard({
   question,
   info,
   isCheckbox,
   selectedAnswers,
   onRadioChange,
   onCheckboxChange,
+  navigation,
   ...baseProps
 }: QuizCardProps) {
-  return(
-    <QuizCardBase {...baseProps}>
-      <h3 className="font-medium mb-2">{question.noSoal || question.noSoal}</h3>
+  return (
+    <QuizCardBase navigation={navigation} {...baseProps}>
 
-      {info && (
-        <p className="text-xs text-base-content/60 mb-2">{info}</p>
-      )}
+      <div className="">
+        <h3 className="font-medium mb-2">
+          {question.noSoal || question.noSoal}
+        </h3>
+        {info && (
+          <p className="text-xs text-base-content/60 mb-4">{info}</p>)}
 
-      {question.image && <QuizImage src={question.image}/>}
+        {question.image && <QuizImage src={question.image} />}
+        <Question question={question} />
+      </div>
 
-      {isCheckbox ? (
-        <QuizCheckboxList
-        question={question}
-        selectedAnswers={selectedAnswers ?? {}}
-        onCheckboxChange={onCheckboxChange!}
-        
-        />
-      ) : (
-        <QuizChoiceList
-        question={question}
-        selectedAnswers={selectedAnswers ?? {}}
-        onRadioChange={onRadioChange!}
-        />
-      )}
+      <div className="space-y-2 pt-4">
+        {isCheckbox ? (
+          <QuizCheckboxList
+            question={question}
+            selectedAnswers={selectedAnswers ?? {}}
+            onCheckboxChange={onCheckboxChange!}
+          />
+        ) : (
+          <QuizChoiceList
+            question={question}
+            selectedAnswers={selectedAnswers ?? {}}
+            onRadioChange={onRadioChange!}
+          />
+        )}
+      </div>
+
     </QuizCardBase>
-  )
+  );
 }
