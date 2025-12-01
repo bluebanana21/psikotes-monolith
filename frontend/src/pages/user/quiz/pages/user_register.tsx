@@ -118,8 +118,12 @@ function UserRegister() {
           </g>
         </svg>
       </div>
-      <div className="card w-1/3 bg-base-100 shadow-xl rounded-3xl p-10 z-20">
-        <h2 className="text-2xl font-bold text-center p-6">Register form</h2>
+      <div className="card w-1/3 bg-base-100 text-center shadow-xl rounded-3xl p-10 z-20">
+        <h2 className="text-2xl font-bold text-center p-4">Register form
+        <p className="text-sm font-light">
+          Welcome back! Access your dashboard below
+        </p>
+        </h2>
         <form className="space-y-2 " onSubmit={handleSubmit}>
           <fieldset className="fieldset">
             <legend className="fieldset-legend text-start">Email</legend>
@@ -155,11 +159,13 @@ function UserRegister() {
           </p>
 
           <fieldset className="fieldset">
-            <legend className="fieldset-legend text-start">Jenis kelamin</legend>
+            <legend className="fieldset-legend text-start">
+              Jenis kelamin
+            </legend>
             <label className="select flex items-center w-full relative">
-              <PiGenderIntersexLight className="absolute left pointer-events-none"/>
+              <PiGenderIntersexLight className="absolute left pointer-events-none" />
               <select
-              className="pl-10"
+                className="pl-10"
                 defaultValue="Laki-laki"
                 value={gender}
                 onChange={(e) => setGender(e.target.value)}
@@ -207,7 +213,10 @@ function UserRegister() {
             </fieldset>
           </div>
 
-          <button type="submit" className="btn btn-primary  rounded-3xl w-full mt-5">
+          <button
+            type="submit"
+            className="btn btn-primary  rounded-3xl w-full mt-5"
+          >
             Register
           </button>
         </form>
