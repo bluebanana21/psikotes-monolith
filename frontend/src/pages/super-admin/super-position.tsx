@@ -103,7 +103,7 @@ const superPosition = () => {
   console.log(positionsData)
 
   if (!positionResponse) {
-    return <div>Clients not found</div>
+    return <div>Positions not found</div>
   }
 
   return (
@@ -135,7 +135,7 @@ const superPosition = () => {
 
 
       <TableData
-        title="Clients"
+        title="Position"
         searchable
         onSearch={(e) => console.log(`search: ${e}`)}
         data={positionsData}
