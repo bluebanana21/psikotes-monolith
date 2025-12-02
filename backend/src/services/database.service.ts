@@ -179,21 +179,28 @@ export class databaseService {
     });
   }
 
-  static async createSection(surveyId: number): Promise<number> {
+  static async createSection(
+    surveyId: number,
+    surveyInstructions: string,
+  ): Promise<number> {
     return new Promise((resolve, reject) => {
-      const query = `insert into sections (surveyId) values (?)`;
+      const query = `insert into sections (surveyId, surveyInstructions) values (?, ?)`;
 
       if (!surveyId) {
         throw new Error(`All section fields are required`);
       }
 
-      db.query(query, [surveyId], (err: any, results: any) => {
-        if (err) {
-          reject(err);
-        } else {
-          resolve(results.insertId);
-        }
-      });
+      db.query(
+        query,
+        [surveyId, surveyInstructions],
+        (err: any, results: any) => {
+          if (err) {
+            reject(err);
+          } else {
+            resolve(results.insertId);
+          }
+        },
+      );
     });
   }
 

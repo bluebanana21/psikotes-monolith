@@ -75,7 +75,7 @@ export class scoringService {
 
             console.log(`noSoal is ${noSoal}`);
 
-            switch (noSoal) {
+            switch (noSoal - 1) {
               case 1:
                 if (answerStat == 1) {
                   G++;

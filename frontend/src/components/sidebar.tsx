@@ -1,7 +1,6 @@
 import React, { useState, useLayoutEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
-  IoAlbumsOutline,
   IoAppsOutline,
   IoLogoBuffer,
   IoPeopleOutline,
@@ -12,8 +11,6 @@ import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaBuildingUser } from "react-icons/fa6";
 import { FaUserTie } from "react-icons/fa6";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { path } from "framer-motion/client";
 import { useAlert } from "@/components/alert";
 
 interface SidebarProps {

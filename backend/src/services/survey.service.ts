@@ -11,7 +11,10 @@ export class surveyService {
 
       for (const section of surveyData.sections) {
         noSoal = 0; // resets the noSoal count
-        const sectionId = await databaseService.createSection(surveyId);
+        const sectionId = await databaseService.createSection(
+          surveyId,
+          section.surveyInstructions,
+        );
 
         console.info("checkpoint 2");
         for (const question of section.questions) {

@@ -237,9 +237,8 @@ function TableExport() {
               </td>
               <td className="py-3 px-4 border-b border-gray-200">CFIT</td>
               <td className="py-3 px-4 border-b border-gray-200">IQ CIFT</td>
-              <td className="py-3 px-4 border-b border-gray-200">{CFITData.scale}</td>
-              <td className="py-3 px-4 border-b border-gray-200">
-                {scoreStandards.KUStandard}              </td>
+              <td className="py-3 px-4 border-b border-gray-200">{CFITData.IQscore}</td>
+
             </tr>
 
             <tr className="hover:bg-gray-50">
