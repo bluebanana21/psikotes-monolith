@@ -661,8 +661,6 @@ export class databaseService {
       db.query(query, (err: any, results: any) => {
         if (err) {
           reject(err);
-        } else if (!results || results.length === 0) {
-          reject(new Error(`results not found`));
         } else {
           resolve(results);
         }

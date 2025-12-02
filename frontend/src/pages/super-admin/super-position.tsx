@@ -41,9 +41,9 @@ const superPosition = () => {
   const [positionResponse, setCLientResponse] = useState<responseType>()
   const [positionName, setClientName] = useState("");
   const [selectedClient, setSelectedClient] = useState(0)
-  const updateClientRef = useRef<any>(null)
+  const updatePositionRef = useRef<any>(null)
 
-  const openUpdateClientModal = (userId: number) => { setSelectedClient(userId); updateClientRef.current?.showModal(); };
+  const openUpdateClientModal = (userId: number) => { setSelectedClient(userId); updatePositionRef.current?.showModal(); };
   const { showAlert } = useAlert();
 
 
@@ -92,7 +92,7 @@ const superPosition = () => {
   useEffect(() => {
     setBreadcrumbs([{ label: "Position Data", path: "/super-admin/super-position" }]);
 
-    fetch("http://localhost:3005/api/get-positions/").then((res) => res.json()).then((data) => { setCLientResponse(data) }).catch(error => console.error(`error fetching users ${error}`));
+    fetch("http://localhost:3005/api/get-positions/").then((res) => res.json()).then((data) => { setCLientResponse(data) }).catch(error => console.error(`error fetching positions ${error}`));
 
   }, [setBreadcrumbs])
 
@@ -109,7 +109,7 @@ const superPosition = () => {
   return (
     <div>
       <dialog
-        ref={updateClientRef}
+        ref={updatePositionRef}
         id="Invite_Modal"
         className="modal modal-bottom sm:modal-middle z-44"
       >

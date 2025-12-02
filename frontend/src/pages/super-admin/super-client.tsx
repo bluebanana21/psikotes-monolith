@@ -70,7 +70,7 @@ const superClient = () => {
   useEffect(() => {
     setBreadcrumbs([{ label: "Client Data", path: "/super-admin/super-client" }]);
 
-    fetch("http://localhost:3005/api/get-clients/").then((res) => res.json()).then((data) => { setCLientResponse(data) }).catch(error => console.error(`error fetching users ${error}`));
+    fetch("http://localhost:3005/api/get-clients/").then((res) => res.json()).then((data) => { setCLientResponse(data) }).catch(error => console.error(`error fetching clients${error}`));
 
   }, [setBreadcrumbs])
 
