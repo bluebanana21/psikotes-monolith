@@ -1,8 +1,8 @@
 import React from "react";
 import Timer from "@/pages/user/quiz/components/Timer";
 import ProgressBar from "@/pages/user/quiz/hooks/progresbar";
-import Pagination from "@/pages/user/quiz/hooks/pagination";
-import { useQuiz } from "../context/QuizProvider";
+import Pagination from "../../Pagination";
+import { useQuiz } from "../../../context/QuizProvider";
 
 type QuizLayoutProps = {
   title: string;
@@ -24,9 +24,9 @@ const QuizLayout: React.FC<QuizLayoutProps> = ({
       <div 
         className="
         grid grid-cols-1
-        lg:grid-cols-[1fr_280px]
+        lg:grid-cols-[1fr_230px]
         w-full 
-        gap-8">
+        gap-20">
 
           <div className="w-full min-h-[75vh]">
             {leftContent}
@@ -37,7 +37,7 @@ const QuizLayout: React.FC<QuizLayoutProps> = ({
             className="
               hidden lg:flex
               flex-col
-              w-[280px]
+              w-[230px]
               shrink-0
               space-y-4
               ">

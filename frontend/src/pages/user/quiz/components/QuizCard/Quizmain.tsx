@@ -38,16 +38,23 @@ export default function QuizCard({
   return (
     <QuizCardBase navigation={navigation} {...baseProps}>
 
-      <div className="">
+      <div className=" flex items-start justify-start mb-2 gap-5 p-4">
         <h3 className="font-medium mb-2">
-          {question.noSoal || question.noSoal}
+          {question.noSoal || question.noSoal}.
         </h3>
         {info && (
           <p className="text-xs text-base-content/60 mb-4">{info}</p>)}
+        
+        {question.question_text && (
+          <p>
+            {question.question_text}
+          </p>
+        )}
 
+        </div>
         {question.image && <QuizImage src={question.image} />}
-        <Question question={question} />
-      </div>
+        
+      
 
       <div className="space-y-2 pt-4">
         {isCheckbox ? (
