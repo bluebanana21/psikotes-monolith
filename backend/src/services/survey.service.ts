@@ -5,20 +5,23 @@ export class surveyService {
   static async createCompleteSurvey(surveyData: Survey): Promise<number> {
     try {
       let noSoal: number = 0;
+      let noSoalOverall: number = 0;
       const surveyId = await databaseService.createSurvey(surveyData);
       console.info("checkpoint 1");
 
       for (const section of surveyData.sections) {
-        noSoal = 0;
+        noSoal = 0; // resets the noSoal count
         const sectionId = await databaseService.createSection(surveyId);
 
         console.info("checkpoint 2");
         for (const question of section.questions) {
           noSoal++;
+          noSoalOverall++; // dont reset noSoalOverAll count
           const questionId = await databaseService.createQuestions(
             question,
             sectionId,
             noSoal,
+            noSoalOverall,
           );
 
           console.info("checkpoint 3");

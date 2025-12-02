@@ -79,7 +79,7 @@ export class tokenSender {
               </p>
 
               <!-- Button -->
-              <a href="http://localhost:3005/user/register/${token}/${email}" style="
+              <a href="http://localhost:5173/user/register/${token}/${email}" style="
                 display:inline-block;
                 background:#0666eb;
                 color:#ffffff;
