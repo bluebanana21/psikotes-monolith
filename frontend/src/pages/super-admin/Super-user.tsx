@@ -153,7 +153,7 @@ const Superuser = () => {
               <div>
                 <option hidden={true}>Select Position</option>
                 {
-                  position?.data.map((position: positionType) => {
+                  position?.data?.map((position: positionType) => {
                     return (
                       <option key={position.id} value={position.id}>
                         {position.positionName}

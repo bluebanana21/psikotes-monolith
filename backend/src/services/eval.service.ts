@@ -1,5 +1,6 @@
 import type { results, resultsFromDb } from "../interfaces/answer.interface.ts";
 import { databaseService } from "./database.service.ts";
+import { scoringService } from "./scoring.service.ts";
 
 export class evalService {
   static async evaluateAnswer(
@@ -9,7 +10,7 @@ export class evalService {
     try {
       let reviewId;
       if (resultData.surveyId == 2) {
-        const kostickResultsId = await databaseService.createKostickResults(
+        const kostickResultsId = await scoringService.createKostickResults(
           resultData,
           userId,
         );
@@ -17,7 +18,7 @@ export class evalService {
         reviewId = kostickResultsId;
       } else {
         const CFITSurveyReviewId =
-          await databaseService.createReview(resultData);
+          await scoringService.createReview(resultData);
 
         reviewId = CFITSurveyReviewId;
       }

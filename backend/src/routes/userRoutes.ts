@@ -3,8 +3,6 @@ import { userController } from "../controllers/user.controllers";
 
 const userRouter = Router();
 
-userRouter.get("/get-positions/:pId?", userController.getPosition);
-
 userRouter.post("/create-client", userController.createClient);
 
 userRouter.get("/get-clients/:clientId?", userController.getClient);
@@ -14,6 +12,13 @@ userRouter.delete("/delete-client/:clientId", userController.deleteClient);
 userRouter.patch("/update-client/:clientId", userController.updateClient);
 
 userRouter.post("/create-P-C", userController.createPositionWConditions);
+
+userRouter.get("/get-positions/:pId?", userController.getPosition);
+
+userRouter.get(
+  "/get-position-detail/:positionId",
+  userController.getPositionWConditions,
+);
 
 userRouter.delete(
   "/delete-position/:positionId",
