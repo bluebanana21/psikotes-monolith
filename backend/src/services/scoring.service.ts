@@ -62,9 +62,10 @@ export class scoringService {
           if (answer.questionChoiceId) {
             // ini dua-duanya make await karnea functionnya make async
             // kalo kagak make await nanti undefined
-            const noSoal = await databaseService.getNosoalByChoiceQuestionId(
-              answer.questionChoiceId,
-            );
+            const noSoal =
+              await databaseService.getNosoalOverallByChoiceQuestionId(
+                answer.questionChoiceId,
+              );
 
             const questionChoice: any =
               await databaseService.getQuestionChoiceById(

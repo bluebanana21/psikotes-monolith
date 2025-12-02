@@ -391,7 +391,7 @@ export class databaseService {
     });
   }
 
-  static async getNosoalByChoiceQuestionId(
+  static async getNosoalOverallByChoiceQuestionId(
     questionChoiceId: number,
   ): Promise<number> {
     return new Promise((resolve, reject) => {
@@ -404,6 +404,24 @@ export class databaseService {
           reject(new Error(`results not found`));
         } else {
           resolve(results[0].noSoalOverall);
+        }
+      });
+    });
+  }
+
+  static async getNosoalByChoiceQuestionId(
+    questionChoiceId: number,
+  ): Promise<number> {
+    return new Promise((resolve, reject) => {
+      const query = `SELECT q.noSoal FROM questionchoices qc JOIN questions q ON qc.questionId = q.id WHERE qc.id = ?;`;
+
+      db.query(query, [questionChoiceId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error(`results not found`));
+        } else {
+          resolve(results[0].noSoal);
         }
       });
     });

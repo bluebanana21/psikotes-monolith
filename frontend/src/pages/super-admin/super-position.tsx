@@ -2,6 +2,8 @@ import TableData from "@/components/tables";
 import { useBreadcrumb } from "@/context/breadcrumbContext";
 import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
+import KostickStandardInput from "../../components/Kostick-standard-input";
+import ConditionInput from "../../components/conditionInput";
 
 interface responseType {
   success: string;
@@ -39,13 +41,110 @@ interface positionType {
 const superPosition = () => {
   const { setBreadcrumbs } = useBreadcrumb();
   const [positionResponse, setCLientResponse] = useState<responseType>()
-  const [positionName, setClientName] = useState("");
+  const [positionName, setPositionName] = useState("");
   const [selectedClient, setSelectedClient] = useState(0)
   const updatePositionRef = useRef<any>(null)
+  const [kecerdasanUmum, setKecerdasanUmum] = useState(0);
+  const [dayaTangkap, setDayaTangkap] = useState(0);
+  const [GS, setGS] = useState(0);
+  const [LS, setLS] = useState(0);
+  const [IS, setIS] = useState(0);
+  const [TS, setTS] = useState(0);
+  const [VS, setVS] = useState(0);
+  const [SS, setSS] = useState(0);
+  const [RS, setRS] = useState(0);
+  const [DS, setDS] = useState(0);
+  const [CS, setCS] = useState(0);
+  const [ES, setES] = useState(0);
+  const [NS, setNS] = useState(0);
+  const [AS, setAS] = useState(0);
+  const [PS, setPS] = useState(0);
+  const [XS, setXS] = useState(0);
+  const [BS, setBS] = useState(0);
+  const [OS, setOS] = useState(0);
+  const [ZS, setZS] = useState(0);
+  const [KS, setKS] = useState(0);
+  const [FS, setFS] = useState(0);
+  const [WS, setWS] = useState(0);
+
+  const initConditions: any = {
+    firstCond: {
+      aspekValues: "",
+      operator: "",
+      value: "",
+      media: "",
+      aspekValues2: "",
+      operator2: "",
+      value2: "",
+    },
+    secondCond: {
+      aspekValues: "",
+      operator: "",
+      value: "",
+      media: "",
+
+      aspekValues2: "",
+      operator2: "",
+      value2: "",
+    },
+    thirdCond: {
+      aspekValues: "",
+      operator: "",
+      value: "",
+      media: "",
+
+      aspekValues2: "",
+      operator2: "",
+      value2: "",
+    },
+    fourthCond: {
+      aspekValues: "",
+      operator: "",
+      value: "",
+      media: "",
+
+      aspekValues2: "",
+      operator2: "",
+      value2: "",
+    },
+    fifthCond: {
+      aspekValues: "",
+      operator: "",
+      value: "",
+      media: "",
+
+      aspekValues2: "",
+      operator2: "",
+      value2: "",
+    },
+    sixthCond: {
+      aspekValues: "",
+      operator: "",
+      value: "",
+      media: "",
+
+      aspekValues2: "",
+      operator2: "",
+      value2: "",
+    },
+  };
 
   const openUpdateClientModal = (userId: number) => { setSelectedClient(userId); updatePositionRef.current?.showModal(); };
   const { showAlert } = useAlert();
-
+  const [conditions, setConditions] = useState(initConditions);
+  const handleOnChange = (
+    text: string,
+    conditionName: string,
+    partName: string
+  ) => {
+    setConditions((prev: any) => ({
+      ...prev,
+      [conditionName]: {
+        ...prev[conditionName],
+        [partName]: text,
+      },
+    }));
+  };
 
   const handleDelete = async (positionId: number) => {
     try {
@@ -118,15 +217,151 @@ const superPosition = () => {
             className="space-y-4 p-4"
             onSubmit={() => handleUpdate(selectedClient)}
           >
-            <input
-              type="text"
-              placeholder="position Name"
-              value={positionName}
-              onChange={(e) => setClientName(e.target.value)}
-            />
-            <button className="btn-primary" type="submit">
-              Update position
-            </button>
+            <div className="flex flex-col items-center">
+              <div className="flex gap-5">
+                <div className="flex flex-col w-full">
+                  <h3>Jabatan name :</h3>
+                  <input
+                    type="text"
+                    placeholder="Name"
+                    value={positionName}
+                    onChange={(e) => setPositionName(e.target.value)}
+                    className="input input-bordered w-full"
+                  />
+                </div>
+              </div>
+              <KostickStandardInput
+                title="Kecerdasan Umum"
+                aspect={kecerdasanUmum}
+                setAspect={setKecerdasanUmum}
+              />
+              <KostickStandardInput
+                title="Daya tangkap"
+                aspect={dayaTangkap}
+                setAspect={setDayaTangkap}
+              />
+              <KostickStandardInput
+                title="Aspek G"
+                aspect={GS}
+                setAspect={setGS}
+              />
+              <KostickStandardInput
+                title="Aspek L"
+                aspect={LS}
+                setAspect={setLS}
+              />
+              <KostickStandardInput
+                title="Aspek I"
+                aspect={IS}
+                setAspect={setIS}
+              />
+              <KostickStandardInput
+                title="Aspek T"
+                aspect={TS}
+                setAspect={setTS}
+              />
+              <KostickStandardInput
+                title="Aspek V"
+                aspect={VS}
+                setAspect={setVS}
+              />
+              <KostickStandardInput
+                title="Aspek S"
+                aspect={SS}
+                setAspect={setSS}
+              />
+              <KostickStandardInput
+                title="Aspek R"
+                aspect={RS}
+                setAspect={setRS}
+              />
+              <KostickStandardInput
+                title="Aspek D"
+                aspect={DS}
+                setAspect={setDS}
+              />
+              <KostickStandardInput
+                title="Aspek C"
+                aspect={CS}
+                setAspect={setCS}
+              />
+              <KostickStandardInput
+                title="Aspek E"
+                aspect={ES}
+                setAspect={setES}
+              />
+              <KostickStandardInput
+                title="Aspek N"
+                aspect={NS}
+                setAspect={setNS}
+              />
+              <KostickStandardInput
+                title="Aspek A"
+                aspect={AS}
+                setAspect={setAS}
+              />
+              <KostickStandardInput
+                title="Aspek P"
+                aspect={PS}
+                setAspect={setPS}
+              />
+              <KostickStandardInput
+                title="Aspek X"
+                aspect={XS}
+                setAspect={setXS}
+              />
+              <KostickStandardInput
+                title="Aspek B"
+                aspect={BS}
+                setAspect={setBS}
+              />
+              <KostickStandardInput
+                title="Aspek O"
+                aspect={OS}
+                setAspect={setOS}
+              />
+              <KostickStandardInput
+                title="Aspek Z"
+                aspect={ZS}
+                setAspect={setZS}
+              />
+              <KostickStandardInput
+                title="Aspek K"
+                aspect={KS}
+                setAspect={setKS}
+              />
+              <KostickStandardInput
+                title="Aspek F"
+                aspect={FS}
+                setAspect={setFS}
+              />
+              <KostickStandardInput
+                title="Aspek W"
+                aspect={WS}
+                setAspect={setWS}
+              />
+            </div>
+
+            <div className="flex flex-col p-4 space-y-6">
+              <ConditionInput title="Kondisi 1" condition="disarankan" numCond="firstCond" handleOnChange={handleOnChange} />
+
+              <ConditionInput title="Kondisi 2" condition="disarankan" numCond="secondCond" handleOnChange={handleOnChange} />
+
+              <ConditionInput title="Kondisi 3" condition="dipertimbangkan" numCond="thirdCond" handleOnChange={handleOnChange} />
+
+
+              <ConditionInput title="Kondisi 4" condition="dipertimbangkan" numCond="fourthCond" handleOnChange={handleOnChange} />
+
+              <ConditionInput title="Kondisi 5" condition="tidakDisarankan" numCond="fifthCond" handleOnChange={handleOnChange} />
+
+              <ConditionInput title="Kondisi 6" condition="tidakDisarankan" numCond="sixthCond" handleOnChange={handleOnChange} />
+
+              <div className="modal-action">
+                <button className="btn-primary" type="submit">
+                  submit
+                </button>
+              </div>
+            </div>
           </form>
 
         </div>
