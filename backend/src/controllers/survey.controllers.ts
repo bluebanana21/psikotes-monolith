@@ -129,6 +129,7 @@ export class surveyController {
           return {
             id: section.id,
             surveyId: section.surveyId,
+            stage: section.stage,
             surveyInstructions: section.surveyInstructions,
             questions: questionsWithChoices,
           };
