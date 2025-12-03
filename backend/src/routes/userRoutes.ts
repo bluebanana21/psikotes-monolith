@@ -35,4 +35,8 @@ userRouter.patch("/update-user/:userId", userController.updateUserAdminSide);
 
 userRouter.post("/user-register", userController.userRegister);
 
+userRouter.get("/get-CIFT-count", userController.getCIFTCount);
+
+userRouter.get("/get-kostick-count", userController.getKostickCount);
+
 export default userRouter;

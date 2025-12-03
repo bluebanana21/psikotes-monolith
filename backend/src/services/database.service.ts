@@ -342,6 +342,34 @@ export class databaseService {
     });
   }
 
+  static async getFinishedCIFTCount() {
+    return new Promise((resolve, reject) => {
+      const query = `select COUNT(*) from reviews;`;
+
+      db.query(query, (err: any, result: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(result[0]);
+        }
+      });
+    });
+  }
+
+  static async getFinishedKostickCount() {
+    return new Promise((resolve, reject) => {
+      const query = `select COUNT(*) from kostickresults;`;
+
+      db.query(query, (err: any, result: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(result[0]);
+        }
+      });
+    });
+  }
+
   static async getQuestionByNumber(noSoal: number): Promise<Question> {
     return new Promise((resolve, reject) => {
       const query = `select * from questions where noSoal = ?`;

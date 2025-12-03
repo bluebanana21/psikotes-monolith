@@ -640,4 +640,38 @@ export class userController {
       }
     }
   }
+
+  static async getCIFTCount(req: any, res: any) {
+    try {
+      const count = await databaseService.getFinishedCIFTCount();
+
+      return res.status(200).json({
+        success: true,
+        message: `successfully got count`,
+        count: count,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `internal server error: ${error}`,
+      });
+    }
+  }
+
+  static async getKostickCount(req: any, res: any) {
+    try {
+      const count = await databaseService.getFinishedCIFTCount();
+
+      return res.status(200).json({
+        success: true,
+        message: `successfully got count`,
+        count: count,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `internal server error: ${error}`,
+      });
+    }
+  }
 }
