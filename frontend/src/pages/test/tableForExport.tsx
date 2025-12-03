@@ -93,7 +93,7 @@ function TableExport() {
 
     fetch(`http://localhost:3005/api/get-positions/${positionId}`).then((res) => res.json()).then((data) => { setPosition(data) }).catch(error => console.error(`error fetching positions`, error))
 
-    fetch(`http://localhost:3005/api/get-position-condition/${positionId}`).then((res) => res.json()).then((data) => { setConditionsR(data) }).catch(error => console.error(`error fetching conditions:`, error))
+    fetch(`http://localhost:3005/api/get-position-detail/${positionId}`).then((res) => res.json()).then((data) => { setConditionsR(data) }).catch(error => console.error(`error fetching conditions:`, error))
 
 
   }, [userR, userId])
@@ -148,11 +148,11 @@ function TableExport() {
   const conditionsData: any = conditionsR.data
 
   const firstCond = conditionsData.DS1;
-  const secondCond = eval(conditionsData.DS2)
-  const thirdCond = eval(conditionsData.DI1)
-  const fourthCond = eval(conditionsData.DI2)
-  const fifthCond = eval(conditionsData.TD1)
-  const sixthCond = eval(conditionsData.TD2)
+  const secondCond = conditionsData.DS2
+  const thirdCond = conditionsData.DI1
+  const fourthCond = conditionsData.DI2
+  const fifthCond = conditionsData.TD1
+  const sixthCond = conditionsData.TD2
 
   if (firstCond) {
     console.log("Calon pegawai disarankan, lesgoo");
@@ -284,7 +284,7 @@ function TableExport() {
             </tr>
             <tr className="hover:bg-gray-50 bg-gray-50/40">
               <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                KePekaan
+                Kepekaan
               </td>
               <td className="py-3 px-4 border-b border-gray-200"></td>
               <td className="py-3 px-4 border-b border-gray-200">PAPI Z</td>
@@ -317,6 +317,97 @@ function TableExport() {
               <td className="py-3 px-4 border-b border-gray-200"></td>
               <td className="py-3 px-4 border-b border-gray-200">{kostickData.D}</td>
               <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.DStandard}</td>
+            </tr>
+            <tr className="hover:bg-gray-50 bg-gray-50/40">
+              <td className="py-3 px-4 border-b border-gray-200 font-medium">
+                KEPRIBADIAN </td>
+            </tr>
+            <tr className="hover:bg-gray-50 bg-gray-50/40">
+              <td className="py-3 px-4 border-b border-gray-200 font-medium">
+                Stabilitas emosi
+              </td>
+              <td className="py-3 px-4 border-b border-gray-200"></td>
+              <td className="py-3 px-4 border-b border-gray-200">PAPI E</td>
+              <td className="py-3 px-4 border-b border-gray-200">{kostickData.E}</td>
+              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.EStandard}</td>
+            </tr>
+            <tr className="hover:bg-gray-50 bg-gray-50/40">
+              <td className="py-3 px-4 border-b border-gray-200 font-medium">
+                Komitmen pada tugas
+              </td>
+              <td className="py-3 px-4 border-b border-gray-200"></td>
+              <td className="py-3 px-4 border-b border-gray-200">PAPI N</td>
+              <td className="py-3 px-4 border-b border-gray-200">{kostickData.N}</td>
+              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.NStandard}</td>
+            </tr>
+            <tr className="hover:bg-gray-50 bg-gray-50/40">
+              <td className="py-3 px-4 border-b border-gray-200 font-medium">
+                Kerjasama
+              </td>
+              <td className="py-3 px-4 border-b border-gray-200"></td>
+              <td className="py-3 px-4 border-b border-gray-200">PAPI B</td>
+              <td className="py-3 px-4 border-b border-gray-200">{kostickData.B}</td>
+              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.BStandard}</td>
+            </tr>
+            <tr className="hover:bg-gray-50 bg-gray-50/40">
+              <td className="py-3 px-4 border-b border-gray-200 font-medium">
+                Hubungan Interpersonal
+              </td>
+              <td className="py-3 px-4 border-b border-gray-200"></td>
+              <td className="py-3 px-4 border-b border-gray-200">PAPI S</td>
+              <td className="py-3 px-4 border-b border-gray-200">{kostickData.S}</td>
+              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.SStandard}</td>
+            </tr>
+            <tr className="hover:bg-gray-50 bg-gray-50/40">
+              <td className="py-3 px-4 border-b border-gray-200 font-medium">
+                Agresifitas verbal
+              </td>
+              <td className="py-3 px-4 border-b border-gray-200"></td>
+              <td className="py-3 px-4 border-b border-gray-200">PAPI K</td>
+              <td className="py-3 px-4 border-b border-gray-200">{kostickData.K}</td>
+              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.KStandard}</td>
+            </tr>
+            <tr className="hover:bg-gray-50 bg-gray-50/40">
+              <td className="py-3 px-4 border-b border-gray-200 font-medium">
+                Leadership
+              </td>
+            </tr>
+            <tr className="hover:bg-gray-50 bg-gray-50/40">
+              <td className="py-3 px-4 border-b border-gray-200 font-medium">
+                Kepemimpinan
+              </td>
+              <td className="py-3 px-4 border-b border-gray-200"></td>
+              <td className="py-3 px-4 border-b border-gray-200">PAPI L</td>
+              <td className="py-3 px-4 border-b border-gray-200">{kostickData.L}</td>
+              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.LStandard}</td>
+            </tr>
+            <tr className="hover:bg-gray-50 bg-gray-50/40">
+              <td className="py-3 px-4 border-b border-gray-200 font-medium">
+                pengambilan keputusan
+              </td>
+              <td className="py-3 px-4 border-b border-gray-200"></td>
+              <td className="py-3 px-4 border-b border-gray-200">PAPI I</td>
+              <td className="py-3 px-4 border-b border-gray-200">{kostickData.I}</td>
+              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.IStandard}</td>
+            </tr>
+            <tr className="hover:bg-gray-50 bg-gray-50/40">
+              <td className="py-3 px-4 border-b border-gray-200 font-medium">
+                Perencanaan
+              </td>
+              <td className="py-3 px-4 border-b border-gray-200"></td>
+              <td className="py-3 px-4 border-b border-gray-200">PAPI I</td>
+              <td className="py-3 px-4 border-b border-gray-200">{(kostickData.R + kostickData.C) / 2}</td>
+              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.RStandard}</td>
+            </tr>
+
+            <tr className="hover:bg-gray-50 bg-gray-50/40">
+              <td className="py-3 px-4 border-b border-gray-200 font-medium">
+                Pengawasan dan Pengontrolan
+              </td>
+              <td className="py-3 px-4 border-b border-gray-200"></td>
+              <td className="py-3 px-4 border-b border-gray-200">PAPI P</td>
+              <td className="py-3 px-4 border-b border-gray-200">{kostickData.P}</td>
+              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.PStandard}</td>
             </tr>
           </tbody>
         </table>

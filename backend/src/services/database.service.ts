@@ -41,7 +41,7 @@ export class databaseService {
         } else if (!results || results.length === 0) {
           reject(new Error("no users found"));
         } else {
-          resolve(results);
+          resolve(results[0]);
         }
       });
     });
@@ -528,13 +528,11 @@ export class databaseService {
 
   static async getAllUserScores() {
     return new Promise((resolve, reject) => {
-      const query = `select users.*, kostickresults.*, reviews.* from users join kostickresults on users.id = kostickresults.userId join results on results.id = users.id join reviews on reviews.resultId = results.id `;
+      const query = `select users.*, kostickresults.*, reviews.* from users join kostickresults on users.id = kostickresults.userId join results on results.takerId = users.id join reviews on reviews.resultId = results.id `;
 
       db.query(query, (err: any, results: any) => {
         if (err) {
           reject(err);
-        } else if (!results || results.length === 0) {
-          reject(new Error("no results found"));
         } else {
           resolve(results);
         }
@@ -544,13 +542,11 @@ export class databaseService {
 
   static async getUserScores(userId: number) {
     return new Promise((resolve, reject) => {
-      const query = `select users.*, kostickresults.*, reviews.* from users join kostickresults on users.id = kostickresults.userId join results on results.id = users.id join reviews on reviews.resultId = results.id where users.id = ?;`;
+      const query = `select users.*, kostickresults.*, reviews.* from users join kostickresults on users.id = kostickresults.userId join results on results.takerId = users.id join reviews on reviews.resultId = results.id where users.id = ?;`;
 
       db.query(query, [userId], (err: any, results: any) => {
         if (err) {
           reject(err);
-        } else if (!results || results.length === 0) {
-          reject(new Error("no results found"));
         } else {
           resolve(results[0]);
         }

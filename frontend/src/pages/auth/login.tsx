@@ -4,7 +4,7 @@ import { useAlert } from "@/components/alert";
 import { motion } from "framer-motion";
 
 function Login() {
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const { showAlert } = useAlert();
   const navigate = useNavigate();
@@ -18,11 +18,12 @@ function Login() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email: username, password }),
+        body: JSON.stringify({ email: email, password }),
       });
 
       if (response.ok) {
         const data = await response.json();
+        localStorage.setItem("userId", data.user.id)
         localStorage.setItem("role", data.user.role);
         localStorage.setItem("token", data.token);
 
@@ -38,7 +39,7 @@ function Login() {
         }
       } else {
         const message = await response.text();
-        showAlert("Username or password invalid", "error");
+        showAlert("Email or password invalid", "error");
       }
     } catch (error) {
       console.error("Login error:", error);
@@ -90,7 +91,7 @@ function Login() {
 
         <form onSubmit={handleSubmit} className="space-y-2">
           <fieldset className="fieldset">
-            <legend className="fieldset-legend text-start">Username</legend>
+            <legend className="fieldset-legend text-start">Email</legend>
             <div className="input input-bordered flex item-center validator w-full">
               <svg
                 className="h-[1em] opacity-50"
@@ -111,8 +112,8 @@ function Login() {
               <input
                 type="text"
                 placeholder="Email"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 className="grow peer validator"
                 required
                 minLength={3}

@@ -1,10 +1,57 @@
 import AdminLayout from "@/layout/AdminLayout";
 import TableData from "@/components/tables";
 import { useBreadcrumb } from "@/context/breadcrumbContext";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+interface responseType {
+  success: string;
+  message: string;
+  data: [fuck];
+}
+
+interface fuck {
+  id: number;
+  name: string;
+  email: string;
+  password: string;
+  jenisKelamin: string;
+  education: string
+  DoB: Date,
+  PoB: string,
+  role: string,
+  status: string,
+  userId: number,
+  G: number,
+  L: number,
+  I: number,
+  T: number,
+  V: number,
+  S: number,
+  R: number,
+  D: number,
+  C: number,
+  E: number,
+  N: number,
+  A: number,
+  P: number,
+  X: number,
+  B: number,
+  O: number,
+  Z: number,
+  K: number,
+  F: number,
+  W: number,
+  resultId: number,
+  testDate: Date,
+  jumlahBenar: number,
+  description: string,
+  IQscore: number,
+  scale: number
+}
+
 const Survey = () => {
+  const [scoresResponse, setScoresResponse] = useState<responseType>()
   const navigate = useNavigate();
   const { setBreadcrumbs } = useBreadcrumb();
 
@@ -12,42 +59,58 @@ const Survey = () => {
     setBreadcrumbs([
       { label: "Survey", path: "/super-admin/super-survey" }
     ]);
+
+    fetch(`http://localhost:3005/api/get-user-scores`).then((res) => res.json()).then((data) => { setScoresResponse(data) }).catch(error => console.error(`error fetching clients ${error}`));
   }, [setBreadcrumbs]);
 
-  const UserData = [
-    { id: 1, name: "Yua", status: "Selesai", waktu: "10:30", modul1: 85, modul2: 90 },
-    { id: 2, name: "Raditya", status: "Proses", waktu: "09:00", modul1: 85, modul2: 94 },
-  ];
+  const UserDataTest: any = scoresResponse?.data?.map((scores: fuck) => ({
+    id: scores.id, userId: scores.userId, name: scores.name, modul1Status: (scores.G === null ? 'No Score' : 'Done'), modul2Status: (scores.resultId === null ? 'No Score' : 'Done')
+  }))
+
+  if (!scoresResponse) {
+    return <div>No test scores submitted yet</div>
+  }
 
   return (
     <TableData
       title="Survey Data"
       searchable
       onSearch={(v) => console.log("search:", v)}
-      data={UserData}
+      data={UserDataTest}
       columns={[
-        { header: "#", render: (_, i) => i + i },
+        { header: "Id", accessor: "id" },
+        { header: "user Id", accessor: "userId" },
+
+
         { header: "Nama", accessor: "name" },
         {
-          header: "Status",
+          header: "Modul 1 Status", accessor: "modul1Status",
           render: (row) => (
             <span
-              className={`badge ${row.status === "Selesai" ? "badge-success" : "badge-neutral"
+              className={`badge ${row.modul1Status === "Done" ? "badge-success" : "badge-neutral"
                 }`}
             >
-              {row.status}
+              {row.modul1Status}
             </span>
           ),
         },
-        { header: "Waktu selesai", accessor: "waktu" },
-        { header: "Modul 1 - Skor", accessor: "modul1" },
-        { header: "Modul 2 - Skor", accessor: "modul2" },
+        {
+          header: "Modul 1 Status", accessor: "modul2Status",
+          render: (row) => (
+            <span
+              className={`badge ${row.modul2Status === "Done" ? "badge-success" : "badge-neutral"
+                }`}
+            >
+              {row.modul2Status}
+            </span>
+          ),
+        },
         {
           header: "Aksi",
           render: (row) => (
             <button
               className="btn btn-sm btn-outline btn-info"
-              onClick={() => navigate(`/super-admin/survey/${row.id}`)}
+              onClick={() => navigate(`/TableForExp/${row.userId}`)}
             >
               Lihat Hasil
             </button>

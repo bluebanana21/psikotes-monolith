@@ -3,17 +3,27 @@ import Chart from "@/components/chart";
 import ChartWrapper from "@/components/chartwrapper";
 import { motion } from "framer-motion";
 import { useBreadcrumb } from "@/context/breadcrumbContext";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+
+interface responseType {
+  success: string;
+  message: string;
+  data: [any];
+}
 
 const SuperDashboard = () => {
   const { setBreadcrumbs } = useBreadcrumb();
+  const [scoresResponse, setScoresResponse] = useState<responseType>()
+
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Dashboard", path: "/super-admin/super-dashboard"}
+      { label: "Dashboard", path: "/super-admin/super-dashboard" }
     ]);
+
+    fetch(`http://localhost:3005/api/get-user-scores`).then((res) => res.json()).then((data) => { setScoresResponse(data) }).catch(error => console.error(`error fetching clients ${error}`));
   }, [setBreadcrumbs]);
-  
+
   return (
     <div className="h-full flex flex-col gap-5 z-30 p-1">
       <h1 className="text-2xl font-bold">Dashboard</h1>
@@ -57,7 +67,7 @@ const SuperDashboard = () => {
           layout
           className="card card-border bg-base-100 flex-[2] overflow-hidden"
           transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
-        > 
+        >
           <div className="card-body overflow-x-auto">
             <div className="overflow-x-auto">
               <table className="table">
@@ -71,27 +81,13 @@ const SuperDashboard = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {/* row 1 */}
-                  <tr>
-                    <th>1</th>
-                    <td>Cy Ganderton</td>
-                    <td>Quality Control Specialist</td>
-                    <td>Blue</td>
-                  </tr>
-                  {/* row 2 */}
-                  <tr className="hover:bg-base-300">
-                    <th>2</th>
-                    <td>Hart Hagerty</td>
-                    <td>Desktop Support Technician</td>
-                    <td>Purple</td>
-                  </tr>
-                  {/* row 3 */}
-                  <tr>
-                    <th>3</th>
-                    <td>Brice Swyre</td>
-                    <td>Tax Accountant</td>
-                    <td>Red</td>
-                  </tr>
+                  {scoresResponse?.data.map((scores: any) => (
+                    <tr>
+                      <td>{scores.id}</td>
+                      <td>{scores.name}</td>
+                      <td>{scores.G !== null && scores.resultId !== null ? 'Done' : 'in progress'}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
