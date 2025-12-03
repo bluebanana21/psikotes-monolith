@@ -181,10 +181,11 @@ export class databaseService {
 
   static async createSection(
     surveyId: number,
+    stage: string,
     surveyInstructions: string,
   ): Promise<number> {
     return new Promise((resolve, reject) => {
-      const query = `insert into sections (surveyId, surveyInstructions) values (?, ?)`;
+      const query = `insert into sections (surveyId, stage, surveyInstructions) values (?, ?, ?)`;
 
       if (!surveyId) {
         throw new Error(`All section fields are required`);
@@ -192,7 +193,7 @@ export class databaseService {
 
       db.query(
         query,
-        [surveyId, surveyInstructions],
+        [surveyId, stage, surveyInstructions],
         (err: any, results: any) => {
           if (err) {
             reject(err);

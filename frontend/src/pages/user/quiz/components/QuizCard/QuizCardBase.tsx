@@ -16,7 +16,7 @@ export default function QuizCardBase ({
     return (
         <div className="card flex flex-col bg-base-100 h-full shadow-sm ">
             
-                <div className="p-6 space-y-3 shrink-0">
+                <div className="p-6 space-y-1 shrink-0">
                     <h1 className="text-2xl font-bold">{title}</h1>
                     {description && (
                         <p className="text-xs text-base-content/60">{description}</p>

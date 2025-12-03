@@ -1,7 +1,7 @@
 import QuizCard from "../components/QuizCard/Quizmain";
-import QuizLayout from "@/pages/user/quiz/components/QuizLayout";
+import QuizLayout from "@/pages/user/quiz/components/QuizCard/Layout/QuizLayout";
 import { useQuiz } from "../context/QuizProvider";
-import Pagination from "../hooks/pagination";
+import Pagination from "../components/Pagination";
 
 export default function TakeQuizPage() {
   const {
