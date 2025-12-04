@@ -19,7 +19,7 @@ export class tokenSender {
     const token = jwt.sign(
       { email: email, role: role },
       process.env.JWT_SECRET || "ourSecretKey",
-      { expiresIn: "10m" },
+      { expiresIn: "24h" },
     );
 
     console.info("created JWT...");

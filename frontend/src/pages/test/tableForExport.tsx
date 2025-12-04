@@ -85,7 +85,7 @@ function TableExport() {
       return console.log('UserR not found')
     };
 
-    const userData: any = userR.data[0]
+    const userData: any = userR.data
     const positionId: any = userData.positionId;
 
     console.log(`UserId is `, userId);
