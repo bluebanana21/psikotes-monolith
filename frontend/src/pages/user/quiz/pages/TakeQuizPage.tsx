@@ -1,7 +1,10 @@
 import QuizCard from "../components/QuizCard/Quizmain";
 import QuizLayout from "@/pages/user/quiz/components/QuizCard/Layout/QuizLayout";
+import QuizLayoutController from "../components/QuizCard/Layout/QuizLayoutController";
+import QuizInstructionLayout from "../components/QuizCard/Layout/QuizInstructionLayout";
 import { useQuiz } from "../context/QuizProvider";
 import Pagination from "../components/Pagination";
+import { useState } from "react";
 
 export default function TakeQuizPage() {
   const {
@@ -19,6 +22,8 @@ export default function TakeQuizPage() {
     handleCheckboxChange,
     progressValue,
     progressLabel,
+    currentView,
+    isInstructionStep
   } = useQuiz();
 
   if (!quiz) return <div>Loading...</div>;
@@ -26,8 +31,11 @@ export default function TakeQuizPage() {
   const currentSection = quiz.sections[currentStep];
   const currentQuestions = currentSection.questions;
   const currentQuestion = currentQuestions[currentQuestionIndex];
+  const [stage, setstage] = useState<"instruction" | "quiz">("instruction")
 
+  //ambigu disini
   const isLastStep = currentStep === quiz.sections.length - 1;
+
   const isLastQuestionInSection =
     currentQuestionIndex === currentQuestions.length - 1;
 
@@ -54,112 +62,69 @@ export default function TakeQuizPage() {
     .filter((v: number | null): v is number => v !== null);
 
   return (
-    <QuizLayout
+    <QuizLayoutController
+      stage={isInstructionStep ? "instruction" : "quiz"}
       title={quiz.title}
       description={quiz.description}
+      progressValue={progressValue}
+      progressLabel={progressLabel}
+      
       leftContent={
         <>
-          {currentQuestion.question_type === "choice" ? (
-            <QuizCard
-              key={currentQuestion.id}
-              question={currentQuestion}
-              isCheckbox={false}
-              selectedAnswers={selectedAnswers}
-              selectedCheckboxes={selectedCheckboxes}
-              onRadioChange={handleChoiceChange}
-              onCheckboxChange={handleCheckboxChange}
-              title={quiz.title}
-              description={quiz.description}
-              progressValue={progressValue}
-              progressLabel={progressLabel}
-              navigation={
-                <div className="flex absolute bottom-0 right-0 p-4 gap-4">
-                  <button
-                    type="button"
-                    className="btn btn-outline"
-                    onClick={handlePrevious}
-                    disabled={currentStep === 0 && currentQuestionIndex === 0}
-                  >
-                    Previous
-                  </button>
-                  {!isLastStep || !isLastQuestionInSection ? (
-                    <button
-                      type="button"
-                      className="btn btn-outline"
-                      onClick={handleNext}
-                      disabled={!isCurrentQuestionAnswered}
-                    >
-                      Next
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      className="btn btn-outline"
-                      onClick={() => submitQuiz()}
-                      disabled={!isSectionComplete}
-                    >
-                      Submit
-                    </button>
-                  )}
-                </div>
-              }
-            />
-          ) : (
-            <QuizCard
-              key={currentQuestion.id}
-              question={currentQuestion}
-              isCheckbox={true}
-              selectedAnswers={selectedAnswers}
-              selectedCheckboxes={selectedCheckboxes}
-              onRadioChange={handleChoiceChange}
-              onCheckboxChange={handleCheckboxChange}
-              title={quiz.title}
-              description={quiz.description}
-              progressValue={progressValue}
-              progressLabel={progressLabel}
-              navigation={
-                <div className="flex justify-end gap-4 mt-10">
-                  <button
-                    type="button"
-                    className="btn btn-outline"
-                    onClick={handlePrevious}
-                    disabled={currentStep === 0 && currentQuestionIndex === 0}
-                  >
-                    Previous
-                  </button>
-                  {!isLastStep || !isLastQuestionInSection ? (
-                    <button
-                      type="button"
-                      className="btn btn-outline"
-                      onClick={handleNext}
-                      disabled={!isCurrentQuestionAnswered}
-                    >
-                      Next
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      className="btn btn-outline"
-                      onClick={() => submitQuiz()}
-                      disabled={!isSectionComplete}
-                    >
-                      Submit
-                    </button>
-                  )}
-                </div>
-              }
-            />
-          )}
+        {/* DISINI BERMASALAH */}
+          <QuizCard
+            key={currentQuestion.id}
+            question={currentQuestion}
+            isCheckbox={currentQuestion.question_type === "checkbox"}
+            selectedAnswers={selectedAnswers}
+            selectedCheckboxes={selectedCheckboxes}
+            onRadioChange={handleChoiceChange}
+            onCheckboxChange={handleCheckboxChange}
+          />
         </>
       }
+
       rightContent={
         <Pagination
           totalQuestions={questionsInCurrentSection}
           currentQuestion={currentQuestionIndex + 1}
-          completedQuestions={completedQuestionsInSection}
+          completedQuestions={completedQuestionsInSection as number[]}
           onQuestionChange={handleQuestionChange}
           onSectionChange={handleSectionChange}
         />
+      }
+
+      navigation={
+        <div className="flex justify-end gap-4">
+          <button
+            type="button"
+            className="btn btn-outline"
+            onClick={handlePrevious}
+            disabled={currentStep === 0 && currentQuestionIndex === 0}
+          >
+            Previous
+          </button>
+
+          {!isLastStep || !isLastQuestionInSection ? (
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={handleNext}
+              disabled={!isCurrentQuestionAnswered}
+            >
+              Next
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={() => submitQuiz()}
+              disabled={!isSectionComplete}
+            >
+              Submit
+            </button>
+          )}
+        </div>
       }
     />
   );

@@ -2,6 +2,7 @@ import React, { useEffect, useState, createContext, useContext, useRef } from "r
 import { useNavigate, useParams } from "react-router-dom";
 import { useQuizEngine, type MultiAnswers, type SingleAnswers } from "../types/QuizEngine";
 
+type QuizView = "instruction" | "question";
 type QuizContextType = {
   quiz: any | null;
   selectedAnswers: SingleAnswers;
@@ -10,6 +11,8 @@ type QuizContextType = {
   currentQuestionIndex: number; time: number;
   progressValue: number;
   progressLabel: string;
+  currentView: QuizView;
+  isInstructionStep: boolean;
 
   handleChoiceChange: (q: number, choice: number) => void;
   handleCheckboxChange: (q: number, choice: number, checked: boolean) => void;
@@ -30,7 +33,6 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
   const hasSubmitted = useRef(false);
   const timerRef = useRef<number | null>(null);
-
   const [quiz, setSurvey] = useState<any>(null);
   const [selectedAnswers, setSelectedAnswers] = useState<SingleAnswers>({});
   const [selectedCheckboxes, setSelectedCheckboxes] = useState<MultiAnswers>({});
@@ -230,6 +232,12 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const isInstructionStep = instructionSections.includes(currentStep);
+
+  const currentView: QuizView = isInstructionStep
+    ? "instruction"
+    : "question"
+
   return (
     <QuizContext.Provider
       value={{
@@ -241,7 +249,8 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
         time,
         progressValue,
         progressLabel: `Section ${currentStep + 1} of ${totalSections}`,
-
+        currentView,
+        isInstructionStep,
         handleChoiceChange,
         handleCheckboxChange,
         handleNext,
