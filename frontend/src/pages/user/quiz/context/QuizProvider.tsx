@@ -2,7 +2,7 @@ import React, { useEffect, useState, createContext, useContext, useRef } from "r
 import { useNavigate, useParams } from "react-router-dom";
 import { useQuizEngine, type MultiAnswers, type SingleAnswers } from "../types/QuizEngine";
 
-type QuizView = "instruction" | "question";
+type QuizView = "instruction" | "quiz";
 type QuizContextType = {
   quiz: any | null;
   selectedAnswers: SingleAnswers;
@@ -47,23 +47,6 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   const currentSectionData = quiz ? quiz.sections[currentStep] : null;
   const currentQuestion =
     currentSectionData ? currentSectionData.questions : [];
-
-  const isCurrentQuestionAnswered = (() => {
-    if (!currentQuestion.length) return false;
-    const question = currentQuestion[currentQuestionIndex];
-    return (
-      selectedAnswers[question.id] !== undefined ||
-      (selectedCheckboxes[question.id]?.length ?? 0) > 0
-    );
-  })();
-
-  const isSectionComplete = currentQuestion.every(
-    (question: any) => {
-      return (
-        selectedAnswers[question.id] !== undefined ||
-        (selectedCheckboxes[question.id]?.length ?? 0) > 0
-      );
-    });
 
   const completedSections = quiz ? quiz.sections.filter((section: any) =>
     section.questions.every((question: any) => {
@@ -236,7 +219,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
   const currentView: QuizView = isInstructionStep
     ? "instruction"
-    : "question"
+    : "quiz"
 
   return (
     <QuizContext.Provider

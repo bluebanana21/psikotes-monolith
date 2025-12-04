@@ -15,7 +15,7 @@ export default function QuizLayoutController({
   rightContent,
   navigation,
 }: QuizControllerProps) {
-    console.log("quizcontorller")
+  console.log("quizcontorller")
   if (stage === "instruction") {
     return (
       <QuizInstructionLayout
@@ -27,15 +27,15 @@ export default function QuizLayoutController({
       />
     );
   } {
-    
-  return (
-    <QuizLayout
-      title={title}
-      description={description}
-      leftContent={leftContent}
-      rightContent={rightContent}
-      navigation={navigation}
-    />
-  );
+
+    return (
+      <QuizLayout
+        title={title}
+        description={description}
+        leftContent={leftContent}
+        rightContent={rightContent}
+        navigation={navigation}
+      />
+    );
   }
 }

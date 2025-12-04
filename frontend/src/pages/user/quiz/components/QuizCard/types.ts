@@ -9,14 +9,14 @@ export interface ChoiceType {
 }
 
 export interface QuizLayoutProps {
- title: string;
+  title: string;
   description?: string;
   progressValue: number;
   progressLabel?: string;
   leftContent?: React.ReactNode;
   rightContent?: React.ReactNode;
   navigation?: React.ReactNode;
-};
+}
 export interface QuizinstructionLayoutProps {
   title: string;
   description?: string;
@@ -24,13 +24,14 @@ export interface QuizinstructionLayoutProps {
   leftContent: React.ReactNode;
   rightContent?: React.ReactNode;
   navigation?: React.ReactNode;
-};
+}
 export interface QuizControllerProps {
   stage: "instruction" | "quiz";
   title: string;
   description?: string;
   leftContent: React.ReactNode;
   rightContent?: React.ReactNode;
+  navigation: any;
 }
 export interface QuestionType {
   id: number | string;
@@ -64,7 +65,7 @@ export interface QuizCardBaseProps {
   description?: string;
   progressValue: number;
   progressLabel?: string;
-  Instructions?: React.ReactNode
+  Instructions?: React.ReactNode;
   rightContent?: React.ReactNode;
   leftContent?: React.ReactNode;
   children: React.ReactNode;
@@ -74,7 +75,7 @@ export interface QuizCardBaseProps {
 export interface QuizIntructionBaseProps {
   title: string;
   description?: string;
-  Instructions?: React.ReactNode
+  surveyInstructions?: React.ReactNode;
   rightContent?: React.ReactNode;
   leftContent?: React.ReactNode;
   children: React.ReactNode;
@@ -110,4 +111,3 @@ export interface QuizCardProps {
   leftContent?: React.ReactNode;
   navigation?: React.ReactNode;
 }
-

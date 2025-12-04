@@ -7,38 +7,38 @@ import type { QuizinstructionLayoutProps } from "../types";
 import QuizInstructionCardBase from "../QuizInstructionCardBase";
 
 
-export default function QuizInstructionLayout ({
+export default function QuizInstructionLayout({
   title,
   description,
   instructions,
   leftContent,
   rightContent,
   navigation
-}: QuizinstructionLayoutProps ) {
- console.log("instructionlayout")
+}: QuizinstructionLayoutProps) {
+  console.log("instructionlayout")
   return (
     <div className="bg-primary-slate min-h-screen px-4 md:px-12 py-6">
 
-      <div 
+      <div
         className="
         grid grid-cols-1
         lg:grid-cols-[1fr_230px]
         w-full 
         gap-20">
 
-          <div className="w-full min-h-[75vh]">
-            <QuizInstructionCardBase
-              title={title}
-              description={description}
-              Instructions={instructions}
-              navigation={navigation}
-            >
-              {leftContent} 
-            </QuizInstructionCardBase>
-          </div>
+        <div className="w-full min-h-[75vh]">
+          <QuizInstructionCardBase
+            title={title}
+            description={description}
+            surveyInstructions={instructions}
+            navigation={navigation}
+          >
+            {leftContent}
+          </QuizInstructionCardBase>
+        </div>
 
         {rightContent && (
-          <aside 
+          <aside
             className="
               hidden lg:flex
               flex-col

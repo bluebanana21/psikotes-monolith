@@ -30,6 +30,7 @@ export default function TakeQuizPage() {
 
   const currentSection = quiz.sections[currentStep];
   const currentQuestions = currentSection.questions;
+  const currentInstructions = currentSection.surveyInstructions;
   const currentQuestion = currentQuestions[currentQuestionIndex];
   const [stage, setstage] = useState<"instruction" | "quiz">("instruction")
 
@@ -68,10 +69,12 @@ export default function TakeQuizPage() {
       description={quiz.description}
       progressValue={progressValue}
       progressLabel={progressLabel}
-      
+
       leftContent={
         <>
-        {/* DISINI BERMASALAH */}
+
+          <h1>{currentInstructions}</h1>
+          {/* DISINI BERMASALAH */}
           <QuizCard
             key={currentQuestion.id}
             question={currentQuestion}
