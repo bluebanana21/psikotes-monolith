@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
 import KostickStandardInput from "../../components/Kostick-standard-input";
 import ConditionInput from "../../components/conditionInput";
+import * as XLSX from 'xlsx';
 
 interface responseType {
   success: string;
@@ -188,6 +189,16 @@ const superPosition = () => {
     }
   }
 
+  const handleExport = () => {
+    console.log(positionsData)
+    var wb = XLSX.utils.book_new(),
+      ws = XLSX.utils.json_to_sheet(positionsData)
+
+    XLSX.utils.book_append_sheet(wb, ws, "MySheet1");
+
+    XLSX.writeFile(wb, "MyExcel.xlsx")
+  }
+
   useEffect(() => {
     setBreadcrumbs([{ label: "Position Data", path: "/super-admin/super-position" }]);
 
@@ -196,7 +207,7 @@ const superPosition = () => {
   }, [setBreadcrumbs])
 
   var positionsData: any = positionResponse?.data?.map((position: positionType) => ({
-    id: position.id, positionName: position.positionName
+    id: position.id, 'position name': position.positionName, 'norma Kecerdasan Umum': position.KUStandard, 'norma daya tangkap': position.DTStandard, 'norma G': position.GStandard, 'norma L': position.LStandard, 'norma I': position.IStandard, 'norma T': position.TStandard, 'norma V': position.VStandard, 'norma S': position.SStandard, 'norma R': position.RStandard, 'norma D': position.DStandard, 'norma C': position.CStandard, 'norma E': position.EStandard, 'norma N': position.NStandard, 'norma A': position.AStandard, 'norma P': position.PStandard, 'norma X': position.XStandard, 'norma B': position.BStandard, 'norma O': position.OStandard, 'norma Z': position.ZStandard, 'norma K': position.KStandard, 'norma F': position.FStandard, 'norma W': position.WStandard
   }));
 
   console.log(positionsData)
@@ -369,6 +380,9 @@ const superPosition = () => {
 
 
 
+      <button className="btn btn-outline btn-sm btn-info" onClick={handleExport}>
+        Export to Excel
+      </button>
       <TableData
         title="Position"
         searchable
@@ -376,7 +390,7 @@ const superPosition = () => {
         data={positionsData}
         columns={[
           { header: "Id", accessor: "id" },
-          { header: "Position Name", accessor: "positionName" }
+          { header: "Position Name", accessor: "position name" }
         ]}
 
         rowActions={(row) => (

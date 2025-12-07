@@ -216,6 +216,7 @@ export class userController {
       const position: any = await databaseService.getPositionById(positionId);
       const conditions: any =
         await databaseService.getPositionConditionsById(positionId);
+
       const fullData = { ...position, ...conditions };
 
       return res.status(200).json({

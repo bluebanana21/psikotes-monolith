@@ -7,6 +7,7 @@ import type {
   resultsFromDb,
 } from "../interfaces/answer.interface";
 import { databaseService } from "./database.service.ts";
+import { evalService } from "./eval.service.ts";
 
 export class scoringService {
   static async createKostickResults(
@@ -837,6 +838,7 @@ export class scoringService {
             },
           );
         })
+        .then(async () => await evalService.getUserAssessment(userId))
         .catch(reject);
     });
   }

@@ -3,6 +3,7 @@ import type { Survey } from "../interfaces/survey.interface.ts";
 import { databaseService } from "../services/database.service.ts";
 import { FileService } from "../services/file.service.ts";
 import { surveyService } from "../services/survey.service.ts";
+import { userController } from "./user.controllers.ts";
 
 // Kolo mo upload image nanti namanya harus diganti dari sisi frontend
 // terus tambahin input hidden make nama image yang udah ke ganti.

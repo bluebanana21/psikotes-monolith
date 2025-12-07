@@ -3,6 +3,7 @@ import TableData from "@/components/tables";
 import { useBreadcrumb } from "@/context/breadcrumbContext";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import * as XLSX from 'xlsx';
 
 interface responseType {
   success: string;
@@ -42,6 +43,7 @@ interface fuck {
   K: number,
   F: number,
   W: number,
+  keterangan: string,
   resultId: number,
   testDate: Date,
   jumlahBenar: number,
@@ -64,59 +66,78 @@ const Survey = () => {
   }, [setBreadcrumbs]);
 
   const UserDataTest: any = scoresResponse?.data?.map((scores: fuck) => ({
-    id: scores.id, userId: scores.userId, name: scores.name, modul1Status: (scores.G === null ? 'No Score' : 'Done'), modul2Status: (scores.resultId === null ? 'No Score' : 'Done')
-  }))
+    id: scores.id, userId: scores.userId, name: scores.name, modul1Status: (scores.G === null ? 'No Score' : 'Done'), modul2Status: (scores.resultId === null ? 'No Score' : 'Done'), keterangan: scores.keterangan
+  }));
+
+  const handleExport = () => {
+    console.log(UserDataTest)
+    var wb = XLSX.utils.book_new(),
+      ws = XLSX.utils.json_to_sheet(UserDataTest)
+
+    XLSX.utils.book_append_sheet(wb, ws, "MySheet1");
+
+    XLSX.writeFile(wb, "MyExcel.xlsx")
+  }
 
   if (!scoresResponse) {
     return <div>No test scores submitted yet</div>
   }
 
   return (
-    <TableData
-      title="Survey Data"
-      searchable
-      onSearch={(v) => console.log("search:", v)}
-      data={UserDataTest}
-      columns={[
-        { header: "Id", accessor: "id" },
-        { header: "user Id", accessor: "userId" },
+    <div>
+      <button className="btn btn-outline btn-sm btn-info" onClick={handleExport}>
+        Export to Excel
+      </button>
+      <TableData
+        title="Survey Data"
+        searchable
+        onSearch={(v) => console.log("search:", v)}
+        data={UserDataTest}
+        columns={[
+          { header: "Id", accessor: "id" },
+          { header: "user Id", accessor: "userId" },
 
 
-        { header: "Nama", accessor: "name" },
-        {
-          header: "Modul 1 Status", accessor: "modul1Status",
-          render: (row) => (
-            <span
-              className={`badge ${row.modul1Status === "Done" ? "badge-success" : "badge-neutral"
-                }`}
-            >
-              {row.modul1Status}
-            </span>
-          ),
-        },
-        {
-          header: "Modul 1 Status", accessor: "modul2Status",
-          render: (row) => (
-            <span
-              className={`badge ${row.modul2Status === "Done" ? "badge-success" : "badge-neutral"
-                }`}
-            >
-              {row.modul2Status}
-            </span>
-          ),
-        },
-        {
-          header: "Aksi",
-          render: (row) => (
-            <button
-              className="btn btn-sm btn-outline btn-info"
-              onClick={() => navigate(`/TableForExp/${row.userId}`)}
-            >
-              Lihat Hasil
-            </button>
-          )
-        }
-      ]} />
+          { header: "Nama", accessor: "name" },
+          {
+            header: "Modul 1 Status", accessor: "modul1Status",
+            render: (row) => (
+              <span
+                className={`badge ${row.modul1Status === "Done" ? "badge-success" : "badge-neutral"
+                  }`}
+              >
+                {row.modul1Status}
+              </span>
+            ),
+          },
+          {
+            header: "Modul 1 Status", accessor: "modul2Status",
+            render: (row) => (
+              <span
+                className={`badge ${row.modul2Status === "Done" ? "badge-success" : "badge-neutral"
+                  }`}
+              >
+                {row.modul2Status}
+              </span>
+            ),
+          },
+          {
+            header: "Keterangan", accessor: 'keterangan'
+          },
+          {
+            header: "Aksi",
+            render: (row) => (
+              <button
+                className="btn btn-sm btn-outline btn-info"
+                onClick={() => navigate(`/TableForExp/${row.userId}`)}
+              >
+                Lihat Hasil
+              </button>
+            )
+          }
+        ]} />
+    </div>
+
   );
 }
 

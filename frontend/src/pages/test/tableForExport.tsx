@@ -1,3 +1,4 @@
+import type { a } from "framer-motion/client";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 
@@ -60,6 +61,8 @@ function TableExport() {
   // data of conditions for said position
   const [conditionsR, setConditionsR] = useState<responseType>()
 
+  const [sheetData, setSheetData] = useState(null)
+
   var hasil: string = ""
 
   const targetRef = useRef(); // mo ngubah ke PDF harus make ref kayanya
@@ -115,6 +118,10 @@ function TableExport() {
 
   }
 
+  const handleOnExport = () => {
+    console.log(sheetData)
+  }
+
   var userScores: any = { ...ciftR.data, ...kostickR.data }
   var scoreStandards: any = position.data
 
@@ -147,12 +154,12 @@ function TableExport() {
   const kostickData: any = kostickR.data
   const conditionsData: any = conditionsR.data
 
-  const firstCond = conditionsData.DS1;
-  const secondCond = conditionsData.DS2
-  const thirdCond = conditionsData.DI1
-  const fourthCond = conditionsData.DI2
-  const fifthCond = conditionsData.TD1
-  const sixthCond = conditionsData.TD2
+  const firstCond = eval(conditionsData.DS1);
+  const secondCond = eval(conditionsData.DS2);
+  const thirdCond = eval(conditionsData.DI1);
+  const fourthCond = eval(conditionsData.DI2);
+  const fifthCond = eval(conditionsData.TD1);
+  const sixthCond = eval(conditionsData.TD2);
 
   if (firstCond) {
     console.log("Calon pegawai disarankan, lesgoo");
@@ -185,9 +192,10 @@ function TableExport() {
         <h2 className="text-2xl font-semibold mb-4 text-gray-800">
           Aspek Psikologis
         </h2>
-        <button
+
+        <button onClick={handleOnExport}
         >
-          Export to PDF
+          Export to Excel
         </button>
 
         <table className="min-w-full border border-gray-200 rounded-lg overflow-hidden">

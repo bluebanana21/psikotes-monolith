@@ -2,6 +2,7 @@ import TableData from "@/components/tables";
 import { useBreadcrumb } from "@/context/breadcrumbContext";
 import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
+import * as XLSX from 'xlsx';
 
 interface responseType {
   success: string;
@@ -67,6 +68,16 @@ const superClient = () => {
     }
   }
 
+  const handleExport = () => {
+    console.log(clientsData)
+    var wb = XLSX.utils.book_new(),
+      ws = XLSX.utils.json_to_sheet(clientsData)
+
+    XLSX.utils.book_append_sheet(wb, ws, "MySheet1");
+
+    XLSX.writeFile(wb, "MyExcel.xlsx")
+  }
+
   useEffect(() => {
     setBreadcrumbs([{ label: "Client Data", path: "/super-admin/super-client" }]);
 
@@ -75,7 +86,7 @@ const superClient = () => {
   }, [setBreadcrumbs])
 
   var clientsData: any = clientResponse?.data?.map((client: clientType) => ({
-    id: client.id, clientName: client.clientName
+    id: client.id, 'client name': client.clientName
   }));
 
   console.log(clientsData)
@@ -111,7 +122,9 @@ const superClient = () => {
       </dialog>
 
 
-
+      <button className="btn btn-outline btn-sm btn-info" onClick={handleExport}>
+        Export to Excel
+      </button>
       <TableData
         title="Clients"
         searchable
@@ -119,7 +132,7 @@ const superClient = () => {
         data={clientsData}
         columns={[
           { header: "Id", accessor: "id" },
-          { header: "Client Name", accessor: "clientName" }
+          { header: "Client Name", accessor: "client name" }
         ]}
 
         rowActions={(row) => (

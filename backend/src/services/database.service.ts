@@ -965,4 +965,20 @@ export class databaseService {
       });
     });
   }
+
+  static async submitUserAssessment(clientId: number, assessment: string) {
+    return new Promise((resolve, reject) => {
+      const query = `update reviews join results on reviews.resultId = results.id set reviews.keterangan = ? where results.takerId = ?`;
+
+      db.query(query, [assessment, clientId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.affectedRows === 0) {
+          reject(new Error(`client not found`));
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
 }
