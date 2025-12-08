@@ -22,6 +22,13 @@ const SuperDashboard = () => {
       { label: "Dashboard", path: "/super-admin/super-dashboard" }
     ]);
 
+    fetch(`http://localhost:3005/api/get-user-scores`).then((res) => res.json()).then((data) => { setScoresResponse(data) }).catch(error => console.error(`error fetching clients ${error}`));
+
+
+    fetch("http://localhost:3005/api/get-CIFT-count").then((res) => res.json()).then((data) => { setCIFTCount(data) }).catch(error => console.error(`error fetching clients ${error}`));
+
+    fetch("http://localhost:3005/api/get-kostick-count").then((res) => res.json()).then((data) => { setKostickCount(data) }).catch(error => console.error(`error fetching clients ${error}`));
+
     const ws = new WebSocket("ws:localhost:3005");
     wsRef.current = ws
 

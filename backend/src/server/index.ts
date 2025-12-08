@@ -83,53 +83,6 @@ wss.on("connection", (ws: WebSocket) => {
   ws.on("message", async (message: string) => {
     try {
       const data = JSON.parse(message.toString());
-
-      if (data.type === "GET_INITIAL_DATA") {
-        // Fetch initial data from database
-        const userScoresQuery = `SELECT * FROM user_scores ORDER BY id DESC`;
-        const ciftCountQuery = `SELECT COUNT(*) FROM cift_results`;
-        const kostickCountQuery = `SELECT COUNT(*) FROM kostick_results`;
-
-        db.query(userScoresQuery, (err, userScoresResult) => {
-          if (err) {
-            console.error("Error fetching user scores:", err);
-            return;
-          }
-
-          db.query(ciftCountQuery, (err, ciftCountResult) => {
-            if (err) {
-              console.error("Error fetching CIFT count:", err);
-              return;
-            }
-
-            db.query(kostickCountQuery, (err, kostickCountResult) => {
-              if (err) {
-                console.error("Error fetching Kostick count:", err);
-                return;
-              }
-
-              ws.send(
-                JSON.stringify({
-                  type: "INITIAL_DATA",
-                  payload: {
-                    userScores: {
-                      success: "true",
-                      message: "success",
-                      data: userScoresResult,
-                    },
-                    ciftCount: {
-                      count: ciftCountResult[0],
-                    },
-                    kostickCount: {
-                      count: kostickCountResult[0],
-                    },
-                  },
-                }),
-              );
-            });
-          });
-        });
-      }
     } catch (error) {
       console.error("Error handling WebSocket message:", error);
     }
@@ -158,39 +111,39 @@ export function broadcastUpdate(type: string, payload: any) {
 }
 
 // Polling function to check for updates (optional)
-function pollForUpdates() {
-  setInterval(() => {
-    const userScoresQuery = `SELECT * FROM user_scores ORDER BY id DESC`;
-    const ciftCountQuery = `SELECT COUNT(*) FROM cift_results`;
-    const kostickCountQuery = `SELECT COUNT(*) FROM kostick_results`;
-
-    db.query(userScoresQuery, (err, userScoresResult) => {
-      if (!err) {
-        broadcastUpdate("USER_SCORES", {
-          success: "true",
-          message: "success",
-          data: userScoresResult,
-        });
-      }
-    });
-
-    db.query(ciftCountQuery, (err, ciftCountResult) => {
-      if (!err) {
-        broadcastUpdate("CIFT_COUNT", {
-          count: ciftCountResult[0],
-        });
-      }
-    });
-
-    db.query(kostickCountQuery, (err, kostickCountResult) => {
-      if (!err) {
-        broadcastUpdate("KOSTICK_COUNT", {
-          count: kostickCountResult[0],
-        });
-      }
-    });
-  }, 5000); // Poll every 5 seconds
-}
+//function pollForUpdates() {
+//  setInterval(() => {
+//    const userScoresQuery = `SELECT * FROM user_scores ORDER BY id DESC`;
+//    const ciftCountQuery = `SELECT COUNT(*) FROM cift_results`;
+//    const kostickCountQuery = `SELECT COUNT(*) FROM kostick_results`;
+//
+//    db.query(userScoresQuery, (err, userScoresResult) => {
+//r     if (!err) {
+//        broadcastUpdate("USER_SCORES", {
+//          success: "true",
+//          message: "success",
+//          data: userScoresResult,
+//        });
+//      }
+//    });
+//
+//    db.query(ciftCountQuery, (err, ciftCountResult) => {
+//      if (!err) {
+//        broadcastUpdate("CIFT_COUNT", {
+//          count: ciftCountResult[0],
+//        });
+//      }
+//    });
+//
+//    db.query(kostickCountQuery, (err, kostickCountResult) => {
+//      if (!err) {
+//        broadcastUpdate("KOSTICK_COUNT", {
+//          count: kostickCountResult[0],
+//        });
+//      }
+//    });
+//  }, 5000); // Poll every 5 seconds
+//}
 
 if (process.env.NODE_ENV === "production") {
   app.use(express.static(path.join(__dirname, "../build")));
@@ -212,7 +165,7 @@ async function startServer() {
       console.log(`WebSocket server is running`);
 
       // Start polling for updates
-      pollForUpdates();
+      //      pollForUpdates();
     });
   } catch (error) {
     console.error("Failed to start server:", error);
