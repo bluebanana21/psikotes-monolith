@@ -21,6 +21,7 @@ const superClient = () => {
   const [clientName, setClientName] = useState("");
   const [selectedClient, setSelectedClient] = useState(0)
   const updateClientRef = useRef<any>(null)
+  const wsRef = useRef<WebSocket | null>(null);
 
   const openUpdateClientModal = (userId: number) => { setSelectedClient(userId); updateClientRef.current?.showModal(); };
   const { showAlert } = useAlert();
@@ -82,6 +83,35 @@ const superClient = () => {
     setBreadcrumbs([{ label: "Client Data", path: "/super-admin/super-client" }]);
 
     fetch("http://localhost:3005/api/get-clients/").then((res) => res.json()).then((data) => { setCLientResponse(data) }).catch(error => console.error(`error fetching clients${error}`));
+
+    const ws = new WebSocket("ws://localhost:3005");
+    wsRef.current = ws
+
+    ws.onopen = () => {
+      console.log("websocket connected in modal");
+
+      ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
+    };
+
+    ws.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+
+        switch (data.type) {
+          case "CLIENTS_UPDATED":
+            console.log("clients updated", data.payload);
+            setCLientResponse(data.payload)
+            break;
+          case "INITIAL_DATA":
+            setCLientResponse(data.payload)
+            break;
+          default:
+            break;
+        }
+      } catch (error) {
+
+      }
+    }
 
   }, [setBreadcrumbs])
 

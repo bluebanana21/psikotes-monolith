@@ -5,6 +5,7 @@ import { useAlert } from "../../components/alert";
 import KostickStandardInput from "../../components/Kostick-standard-input";
 import ConditionInput from "../../components/conditionInput";
 import * as XLSX from 'xlsx';
+import { error } from "console";
 
 interface responseType {
   success: string;
@@ -41,7 +42,7 @@ interface positionType {
 
 const superPosition = () => {
   const { setBreadcrumbs } = useBreadcrumb();
-  const [positionResponse, setCLientResponse] = useState<responseType>()
+  const [positionResponse, setPositionResponse] = useState<responseType>()
   const [positionName, setPositionName] = useState("");
   const [selectedClient, setSelectedClient] = useState(0)
   const updatePositionRef = useRef<any>(null)
@@ -132,6 +133,7 @@ const superPosition = () => {
 
   const openUpdateClientModal = (userId: number) => { setSelectedClient(userId); updatePositionRef.current?.showModal(); };
   const { showAlert } = useAlert();
+  const wsRef = useRef<WebSocket | null>(null);
   const [conditions, setConditions] = useState(initConditions);
   const handleOnChange = (
     text: string,
@@ -202,8 +204,43 @@ const superPosition = () => {
   useEffect(() => {
     setBreadcrumbs([{ label: "Position Data", path: "/super-admin/super-position" }]);
 
-    fetch("http://localhost:3005/api/get-positions/").then((res) => res.json()).then((data) => { setCLientResponse(data) }).catch(error => console.error(`error fetching positions ${error}`));
+    fetch("http://localhost:3005/api/get-positions/").then((res) => res.json()).then((data) => { setPositionResponse(data) }).catch(error => console.error(`error fetching positions ${error}`));
 
+    const ws = new WebSocket("ws://localhost:3005");
+    wsRef.current = ws;
+
+    ws.onopen = () => {
+      console.log("WebSocket Connected in Modal");
+      // Request initial data
+      ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
+    };
+
+    ws.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+
+        // Handle different message types from server
+        switch (data.type) {
+          case "POSITIONS_UPDATED":
+            console.log("Positions updated:", data.payload);
+            setPositionResponse(data.payload);
+            break;
+          case "INITIAL_DATA":
+            // Handle initial data if needed
+            setPositionResponse(data.payload.positions);
+
+            break;
+          default:
+            console.log("Unknown message type:", data.type);
+        }
+      } catch (error) {
+        console.error("Error parsing WebSocket message:", error);
+      }
+    };
+
+    ws.onerror = (error) => {
+      console.error("WebSocket error: ", error)
+    }
   }, [setBreadcrumbs])
 
   var positionsData: any = positionResponse?.data?.map((position: positionType) => ({

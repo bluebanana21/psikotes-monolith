@@ -2,6 +2,8 @@ import TableData from "@/components/tables";
 import { useBreadcrumb } from "@/context/breadcrumbContext";
 import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
+import { stringify } from "querystring";
+import { type } from "os";
 
 interface responseType {
   success: string;
@@ -39,6 +41,8 @@ const Superuser = () => {
   const [newEmail, setNewEmail] = useState("");
   const [newClient, setNewClient] = useState(0);
   const [newPosition, setNewPosition] = useState(0);
+  const wsRef = useRef<WebSocket | null>(null);
+
 
   const openUpdateUserModal = (userId: number) => { setSelectedUser(userId); updateUserRef.current?.showModal(); };
   const { showAlert } = useAlert();
@@ -102,6 +106,34 @@ const Superuser = () => {
         setClient(data);
       })
       .catch((error) => console.error(`error fetching positions ${error}`));
+
+    const ws = new WebSocket("ws://localhost:3005");
+    wsRef.current = ws
+
+    ws.onopen = () => {
+      console.log("Websocket connecto to user table");
+      ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
+    }
+
+    ws.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+
+        switch (data.type) {
+          case "USERS_UPDATED":
+            console.log("useers updated");
+            setUserResponse(data.payload)
+            break;
+          case "INITIAL_DATA":
+            setUserResponse(data.payload);
+            break;
+          default:
+            break;
+        }
+      } catch (error) {
+
+      }
+    }
   }, [setBreadcrumbs]);
 
   var userArray: any = userResponse?.data?.map((user: userType) => ({
@@ -117,6 +149,7 @@ const Superuser = () => {
         ref={updateUserRef}
         id="Invite_Modal"
         className="modal modal-bottom sm:modal-middle z-44"
+
       >
         <div className="modal-box relative">
           <form method="dialog"

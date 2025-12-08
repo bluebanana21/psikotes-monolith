@@ -1,9 +1,7 @@
-import AdminLayout from "@/layout/AdminLayout";
-import Chart from "@/components/chart";
 import ChartWrapper from "@/components/chartwrapper";
 import { motion } from "framer-motion";
 import { useBreadcrumb } from "@/context/breadcrumbContext";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 interface responseType {
   success: string;
@@ -16,6 +14,7 @@ const SuperDashboard = () => {
   const [scoresResponse, setScoresResponse] = useState<responseType>();
   const [kostickCount, setKostickCount] = useState<any>();
   const [CIFTCount, setCIFTCount] = useState<any>();
+  const wsRef = useRef<WebSocket | null>(null)
 
 
   useEffect(() => {
@@ -23,12 +22,57 @@ const SuperDashboard = () => {
       { label: "Dashboard", path: "/super-admin/super-dashboard" }
     ]);
 
-    fetch(`http://localhost:3005/api/get-user-scores`).then((res) => res.json()).then((data) => { setScoresResponse(data) }).catch(error => console.error(`error fetching clients ${error}`));
+    const ws = new WebSocket("ws:localhost:3005");
+    wsRef.current = ws
 
-    fetch("http://localhost:3005/api/get-CIFT-count").then((res) => res.json()).then((data) => { setCIFTCount(data) }).catch(error => console.error(`error fetching clients ${error}`));
+    ws.onopen = () => {
+      console.log("WebSocket connected");
+      ws.send(JSON.stringify({ type: 'GET_INITIAL_DATA' }))
+    };
 
+    ws.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
 
-    fetch("http://localhost:3005/api/get-kostick-count").then((res) => res.json()).then((data) => { setKostickCount(data) }).catch(error => console.error(`error fetching clients ${error}`));
+        switch (data.type) {
+
+          case 'USER_SCORES':
+            setScoresResponse(data.payload)
+            break;
+          case 'CIFT_COUNT':
+            setCIFTCount(data.payload)
+            break;
+          case 'KOSTICK_COUNT':
+            setKostickCount(data.payload)
+            break;
+          case 'INITIAL_DATA':
+            setScoresResponse(data.payload.userScores);
+            setCIFTCount(data.payload.ciftCount);
+            setKostickCount(data.payload.kostickcount);
+            break;
+          default:
+            console.log(`Unkown message type: ${data.type}`)
+            break;
+        }
+      } catch (error) {
+        console.error(`error parsing websocket message: ${error}`)
+      }
+    };
+
+    ws.onerror = (error) => {
+      console.error(`WebSocket error: ${error}`);
+    }
+
+    ws.onclose = () => {
+      console.log('websocket disconnected')
+    }
+
+    return () => {
+      if (wsRef.current) {
+        wsRef.current.close()
+      }
+    }
+
   }, [setBreadcrumbs]);
 
   return (
