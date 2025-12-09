@@ -1,6 +1,8 @@
-import type { a } from "framer-motion/client";
+import { map, type a } from "framer-motion/client";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
+import CIFT from "./getCIFT";
+import CustomTableColumn from "../../components/custom_table_column";
 
 interface kostcikType {
   id: number;
@@ -27,10 +29,40 @@ interface kostcikType {
   W: number;
 }
 
+interface positionType {
+  id: string;
+  positionName: string;
+  positionDesc: string;
+  KUStandard: number;
+  DTStandard: number;
+  GStandard: number;
+  LStandard: number;
+  IStandard: number;
+  TStandard: number;
+  VStandard: number,
+  SStandard: number,
+  RStandard: number,
+  DStandard: number,
+  CStandard: number,
+  EStandard: number,
+  NStandard: number,
+  AStandard: number,
+  PStandard: number,
+  XStandard: number,
+  BStandard: number,
+  OStandard: number,
+  ZStandard: number,
+  KStandard: number,
+  FStandard: number,
+  WStandard: number
+}
+
+
+
 interface responseType {
   success: string;
   message: string;
-  data: [any];
+  data: any;
 }
 
 interface userType {
@@ -151,7 +183,7 @@ function TableExport() {
   console.log(`daya tangkap ${scale}`)
 
   const CFITData: any = ciftR.data
-  const kostickData: any = kostickR.data
+  const kostickData: kostcikType = kostickR.data
   const conditionsData: any = conditionsR.data
 
   const firstCond = eval(conditionsData.DS1);
@@ -205,218 +237,107 @@ function TableExport() {
                 Aspek Psikologis
               </th>
               <th className="py-3 px-4 text-left text-sm font-semibold border-b border-gray-200">
-                Definisi
+                Skala
               </th>
               <th className="py-3 px-4 text-left text-sm font-semibold border-b border-gray-200">
-                Source
+
               </th>
               <th className="py-3 px-4 text-left text-sm font-semibold border-b border-gray-200">
-                Skor User
+
               </th>
               <th className="py-3 px-4 text-left text-sm font-semibold border-b border-gray-200">
-                Level {positionName}               </th>
+
+              </th>
+              <th className="py-3 px-4 text-left text-sm font-semibold border-b border-gray-200">
+
+              </th>
+              <th className="py-3 px-4 text-left text-sm font-semibold border-b border-gray-200">
+
+              </th>
+              <th className="py-3 px-4 text-left text-sm font-semibold border-b border-gray-200">
+
+              </th>
             </tr>
           </thead>
 
           <tbody className="text-gray-700">
-            <tr className="hover:bg-gray-50">
-              <td className="py-3 px-4 border-b border-gray-200">Blank</td>
-              <td className="py-3 px-4 border-b border-gray-200">Blank</td>
-              <td className="py-3 px-4 border-b border-gray-200">Blank</td>
-              <td className="py-3 px-4 border-b border-gray-200">Blank</td>
-              <td className="py-3 px-4 border-b border-gray-200">
-                Angka standar
-              </td>
-            </tr>
 
             <tr className="hover:bg-gray-50 bg-gray-50/40">
               <td className="py-3 px-4 border-b border-gray-200 font-medium">
                 Kecerdasan
               </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-            </tr>
-
-            <tr className="hover:bg-gray-50">
-              <td className="py-3 px-4 border-b border-gray-200">
-                Kecerdasan umum
+              <td className="py-3 px-4 border-b border-gray-200 font-medium">
+                1
               </td>
-              <td className="py-3 px-4 border-b border-gray-200">CFIT</td>
-              <td className="py-3 px-4 border-b border-gray-200">IQ CIFT</td>
-              <td className="py-3 px-4 border-b border-gray-200">{CFITData.IQscore}</td>
-
-            </tr>
-
-            <tr className="hover:bg-gray-50">
-              <td className="py-3 px-4 border-b border-gray-200">
-                Daya tangkap
+              <td className="py-3 px-4 border-b border-gray-200 font-medium">
+                2
               </td>
-              <td className="py-3 px-4 border-b border-gray-200">CFIT</td>
-              <td className="py-3 px-4 border-b border-gray-200">Skala CIFT</td>
-              <td className="py-3 px-4 border-b border-gray-200">{CFITData.scale}</td>
-              <td className="py-3 px-4 border-b border-gray-200">
-                {scoreStandards.DTStandard}
+              <td className="py-3 px-4 border-b border-gray-200 font-medium">
+                3
+              </td>
+              <td className="py-3 px-4 border-b bg-gray-200 border-gray-200 font-medium">
+                4
+              </td>
+              <td className="py-3 px-4 border-b border-gray-200 font-medium">
+                5
+              </td>
+              <td className="py-3 px-4 border-b border-gray-200 font-medium">
+                6
+              </td>
+              <td className="py-3 px-4 border-b border-gray-200 font-medium">
+                7
               </td>
             </tr>
 
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Siap Kerja
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-            </tr>
+            <CustomTableColumn title="Kecerdasan umum" minScore={scoreStandards.KUStandard} userScore={userScores.scale} />
+
+            <CustomTableColumn title="Daya Tangkap" minScore={scoreStandards.KUStandard} userScore={userScores.scale} />
+
 
             <tr className="hover:bg-gray-50 bg-gray-50/40">
               <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Sistematika Kerja
+                Sikap Kerja
               </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI C</td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.C}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.CStandard}</td>
             </tr>
 
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Motivasi berprestasi
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI A</td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.A}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.AStandard}</td>
-            </tr>
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Kepekaan
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI Z</td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.Z}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.ZStandard}</td>
-            </tr>
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Mobilitas
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI X</td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.X}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.XStandard}</td>
-            </tr>
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Kepercayaan diri
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI D</td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.D}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.DStandard}</td>
-            </tr>
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Ketelitiaan dan detail
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.D}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.DStandard}</td>
-            </tr>
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                KEPRIBADIAN </td>
-            </tr>
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Stabilitas emosi
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI E</td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.E}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.EStandard}</td>
-            </tr>
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Komitmen pada tugas
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI N</td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.N}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.NStandard}</td>
-            </tr>
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Kerjasama
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI B</td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.B}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.BStandard}</td>
-            </tr>
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Hubungan Interpersonal
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI S</td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.S}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.SStandard}</td>
-            </tr>
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Agresifitas verbal
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI K</td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.K}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.KStandard}</td>
-            </tr>
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Leadership
-              </td>
-            </tr>
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Kepemimpinan
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI L</td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.L}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.LStandard}</td>
-            </tr>
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                pengambilan keputusan
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI I</td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.I}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.IStandard}</td>
-            </tr>
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Perencanaan
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI I</td>
-              <td className="py-3 px-4 border-b border-gray-200">{(kostickData.R + kostickData.C) / 2}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.RStandard}</td>
+            <CustomTableColumn title="Sistematika kerja" minScore={scoreStandards.CStandard} userScore={userScores.C} />
+
+            <CustomTableColumn title="Motivasi Berprestasi" minScore={scoreStandards.AStandard} userScore={userScores.A} />
+            <CustomTableColumn title="Kepekaan" minScore={scoreStandards.ZStandard} userScore={userScores.Z} />
+
+            <CustomTableColumn title="Mobilitas" minScore={scoreStandards.Xtandard} userScore={userScores.X} />
+
+            <CustomTableColumn title="Kepercayaan diri" minScore={scoreStandards.DStandard} userScore={userScores.D} />
+
+            <CustomTableColumn title="Ketelitiian dan detail" minScore={scoreStandards.DStandard} userScore={userScores.D} />
+
+            <tr>
+              <td>KEPRIBADIAN</td>
             </tr>
 
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Pengawasan dan Pengontrolan
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI P</td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.P}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.PStandard}</td>
+            <CustomTableColumn title="Stabilitas emosi" minScore={scoreStandards.EStandard} userScore={userScores.E} />
+
+            <CustomTableColumn title="Komitmen pada tugas" minScore={scoreStandards.NStandard} userScore={userScores.N} />
+
+            <CustomTableColumn title="Kerjasama" minScore={scoreStandards.BStandard} userScore={userScores.B} />
+
+            <CustomTableColumn title="Hubungan Interpersonal" minScore={scoreStandards.SStandard} userScore={userScores.S} />
+
+            <CustomTableColumn title="Agresifitas Verbal" minScore={scoreStandards.KStandard} userScore={userScores.K}
+            />
+
+            <tr>
+              <td>Leadership</td>
             </tr>
+
+            <CustomTableColumn title="Kepemimpinan" minScore={scoreStandards.LStandard} userScore={userScores.L} />
+
+            <CustomTableColumn title="Pengambilan keputusan" minScore={scoreStandards.IStandard} userScore={userScores.I} />
+
+            <CustomTableColumn title="Hubungan Interpersonal" minScore={scoreStandards.RStandard} userScore={((userScores.R + userScores.C) / 2)} />
+
+            <CustomTableColumn title="Pengawasan dan Pengontrolan" minScore={scoreStandards.PStandard} userScore={userScores.P} />
+
           </tbody>
         </table>
 

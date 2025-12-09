@@ -402,6 +402,7 @@ const Modal = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    console.log("amonguuuuuuuuuuuuuuuu")
 
     try {
       const response = await fetch("http://localhost:3005/api/register", {
