@@ -501,67 +501,6 @@ export class userController {
     }
   }
 
-  static async createPosition(req: any, res: any) {
-    try {
-      const positionData = req.body;
-      console.log(positionData);
-      const requiredFields = [
-        "GS",
-        "LS",
-        "IS",
-        "TS",
-        "VS",
-        "SS",
-        "RS",
-        "DS",
-        "CS",
-        "ES",
-        "NS",
-        "AS",
-        "PS",
-        "XS",
-        "BS",
-        "OS",
-        "ZS",
-        "KS",
-        "FS",
-        "WS",
-      ];
-
-      const isInvalid = requiredFields.some(
-        (field) => !positionData[field] || isNaN(positionData[field]),
-      );
-
-      if (isInvalid || !positionData.position) {
-        return res.status(400).json({
-          success: false,
-          message: "Bad request lol",
-        });
-      }
-
-      const position = await databaseService.createPosition(positionData);
-
-      // Broadcast position creation
-      const allPositions = await databaseService.getPosition();
-      broadcastUpdate("POSITIONS_UPDATED", {
-        success: true,
-        message: "new position created",
-        data: allPositions,
-      });
-
-      return res.status(201).json({
-        success: true,
-        message: `position successfully created`,
-        data: position,
-      });
-    } catch (error) {
-      return res.status(500).json({
-        success: false,
-        message: `error: ${error}`,
-      });
-    }
-  }
-
   static async getPositionCondition(req: any, res: any) {
     try {
       const { id } = req.params;
@@ -594,6 +533,7 @@ export class userController {
 
       const requiredFields = [
         "position",
+        "desc",
         "KU",
         "DT",
         "GS",
@@ -639,7 +579,7 @@ export class userController {
 
       for (const [key, value] of Object.entries(positionData)) {
         i++;
-        if (i < 24) {
+        if (i < 25) {
           Object.assign(positionFields, { [key]: value });
         } else {
           Object.assign(conditionsFields, { [key]: value });

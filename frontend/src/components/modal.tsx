@@ -41,7 +41,9 @@ const Modal = () => {
   const [clientName, setClientname] = useState("");
   const [client, setClient] = useState<responseType>();
   const [clientPersada, setClientPersada] = useState(0);
+
   const [positionName, setPositionName] = useState("");
+  const [positionDesc, setPositionDesc] = useState("");
   const [kecerdasanUmum, setKecerdasanUmum] = useState(0);
   const [dayaTangkap, setDayaTangkap] = useState(0);
   const [GS, setGS] = useState(0);
@@ -297,6 +299,7 @@ const Modal = () => {
 
       let allPositionData = {
         position: positionName,
+        desc: positionDesc,
         KU: kecerdasanUmum,
         DT: dayaTangkap,
         GS,
@@ -656,6 +659,12 @@ const Modal = () => {
                   />
                 </div>
               </div>
+
+              <fieldset className="fieldset">
+                <legend className="fieldset-legend">Deskripsi Jabatan</legend>
+                <textarea className="textarea h-24" placeholder="Bio" value={positionDesc} onChange={(e) => { setPositionDesc(e.target.value) }}></textarea>
+              </fieldset>
+
               <KostickStandardInput
                 title="Kecerdasan Umum"
                 aspect={kecerdasanUmum}
