@@ -128,7 +128,7 @@ function UserRegister() {
         </h2>
         <form className="space-y-2 " onSubmit={handleSubmit}>
           <fieldset className="fieldset">
-            <legend className="fieldset-legend text-start">Email</legend>
+            <legend className="fieldset-legend text-start">Name</legend>
             <label className="input input-bordered w-full">
               <LiaUser />
               <input

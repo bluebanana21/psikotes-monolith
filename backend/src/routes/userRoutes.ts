@@ -40,4 +40,9 @@ userRouter.get("/get-CIFT-count", userController.getCIFTCount);
 
 userRouter.get("/get-kostick-count", userController.getKostickCount);
 
+userRouter.get(
+  "/get-total-keterangan/:keterangan",
+  userController.getKeteranganCount,
+);
+
 export default userRouter;

@@ -642,6 +642,7 @@ export class databaseService {
   static async createPosition(positionData: PositionRules) {
     return new Promise((resolve, reject) => {
       const query = `insert into positionrules(positionName ,
+                                               PositionDesc,
   KUStandard,
       DTStandard,
   GStandard ,
@@ -664,12 +665,13 @@ export class databaseService {
   KStandard , 
   FStandard , 
   WStandard 
-) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
+) values (?,?,?,?,?,?, ?, ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
 
       db.query(
         query,
         [
           positionData.position,
+          positionData.desc,
           positionData.KU,
           positionData.DT,
           positionData.GS,
@@ -736,7 +738,7 @@ export class databaseService {
 
   static async updatePosition(positionId: number, positionData: PositionRules) {
     return new Promise((resolve, reject) => {
-      const query = `update positionrules set positionName = ?, KUStandard = ?, DTStandard = ? ,GStandard  = ?, LStandard = ?, IStandard = ?, TStandard = ?, VStandard = ?, SStandard = ?, RStandard = ?, DStandard = ?, CStandard = ?, EStandard = ?, NStandard = ?, AStandard = ?, PStandard = ?, XStandard = ?, BStandard = ?, OStandard = ?, ZStandard = ?, KStandard = ?, FStandard = ?, WStandard = ? where id = ?`;
+      const query = `update positionrules set positionName = ?, positionDesc = ?, KUStandard = ?, DTStandard = ? ,GStandard  = ?, LStandard = ?, IStandard = ?, TStandard = ?, VStandard = ?, SStandard = ?, RStandard = ?, DStandard = ?, CStandard = ?, EStandard = ?, NStandard = ?, AStandard = ?, PStandard = ?, XStandard = ?, BStandard = ?, OStandard = ?, ZStandard = ?, KStandard = ?, FStandard = ?, WStandard = ? where id = ?`;
 
       db.query(
         query,
@@ -977,6 +979,20 @@ export class databaseService {
           reject(new Error(`client not found`));
         } else {
           resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getKeteranganUsersCount(keterangan: string) {
+    return new Promise((resolve, reject) => {
+      const query = `select COUNT(*) from reviews where keterangan = ?`;
+
+      db.query(query, [keterangan], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(results[0]);
         }
       });
     });

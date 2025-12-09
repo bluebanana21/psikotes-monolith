@@ -2,6 +2,7 @@ import { databaseService } from "../services/database.service";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { broadcastUpdate } from "../server/index";
+import { isString } from "util";
 
 export class userController {
   static async getUser(req: any, res: any) {
@@ -753,6 +754,45 @@ export class userController {
       return res.status(500).json({
         success: false,
         message: `internal server error: ${error}`,
+      });
+    }
+  }
+
+  static async getKeteranganCount(req: any, res: any) {
+    const { keterangan } = req.params;
+    let DI,
+      DS,
+      TD = null;
+    try {
+      if (!keterangan || !isString(keterangan)) {
+        return res.status(400).json({
+          success: false,
+          message: "bad request",
+        });
+      }
+
+      if (keterangan == "Disarankan") {
+        DS = await databaseService.getKeteranganUsersCount(keterangan);
+      } else if (keterangan == "Dipertimbangkan") {
+        DI = await databaseService.getKeteranganUsersCount(keterangan);
+      } else if (keterangan == "Tidak disarankan") {
+        TD = await databaseService.getKeteranganUsersCount(keterangan);
+      } else {
+        return res.status(400).json({
+          success: false,
+          message: "bad request thing",
+        });
+      }
+
+      return res.status(200).json({
+        success: true,
+        message: "got keterangan users count",
+        count: DI || DS || TD,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: "Failed to get count",
       });
     }
   }

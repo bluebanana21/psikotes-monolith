@@ -14,6 +14,9 @@ const SuperDashboard = () => {
   const [scoresResponse, setScoresResponse] = useState<responseType>();
   const [kostickCount, setKostickCount] = useState<any>();
   const [CIFTCount, setCIFTCount] = useState<any>();
+  const [DSCount, setDSCOunt] = useState<any>();
+  const [DICount, setDICount] = useState<any>();
+  const [TDCount, setTDCount] = useState<any>();
   const wsRef = useRef<WebSocket | null>(null)
 
 
@@ -29,6 +32,12 @@ const SuperDashboard = () => {
 
     fetch("http://localhost:3005/api/get-kostick-count").then((res) => res.json()).then((data) => { setKostickCount(data) }).catch(error => console.error(`error fetching clients ${error}`));
 
+    fetch("http://localhost:3005/api/get-total-keterangan/Disarankan").then((res) => res.json()).then((data) => { setDSCOunt(data) }).catch(error => console.error(`error fetching clients ${error}`));
+
+    fetch("http://localhost:3005/api/get-total-keterangan/Dipertimbangkan").then((res) => res.json()).then((data) => { setDICount(data) }).catch(error => console.error(`error fetching clients ${error}`));
+
+    fetch("http://localhost:3005/api/get-total-keterangan/Tidak disarankan").then((res) => res.json()).then((data) => { setTDCount(data) }).catch(error => console.error(`error fetching clients ${error}`));
+
     const ws = new WebSocket("ws:localhost:3005");
     wsRef.current = ws
 
@@ -42,7 +51,15 @@ const SuperDashboard = () => {
         const data = JSON.parse(event.data);
 
         switch (data.type) {
-
+          case 'KET_COUNT':
+            if (data.payload.DI) {
+              setDICount(data.payload.DI)
+            } else if (data.payload.DS) {
+              setDSCOunt(data.payload.DS)
+            } else if (data.payload.TD) {
+              setTDCount(data.payload.TD)
+            }
+            break
           case 'USER_SCORES':
             setScoresResponse(data.payload)
             break;
@@ -56,6 +73,9 @@ const SuperDashboard = () => {
             setScoresResponse(data.payload.userScores);
             setCIFTCount(data.payload.ciftCount);
             setKostickCount(data.payload.kostickcount);
+            setDSCOunt(data.payload.DSCount);
+            setDICount(data.payload.DICount);
+            setTDCount(data.payload.TDCount);
             break;
           default:
             console.log(`Unkown message type: ${data.type}`)
@@ -91,19 +111,48 @@ const SuperDashboard = () => {
         className="flex gap-6"
         transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
       >
-        {[...Array(3)].map((_, i) => (
+        {
           <motion.div
             layout
-            key={i}
+            key={1}
             className="card card-border flex-1 bg-base-100 h-32"
             transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
           >
             <div className="card-body">
-              <h2 className="card-title">card {i + 1}</h2>
-              <p>A Card</p>
+              <h2 className="card-title">Total User Disarankan</h2>
+              <p>{DSCount?.count["COUNT(*)"]}</p>
             </div>
           </motion.div>
-        ))}
+        }
+        {
+          <motion.div
+            layout
+            key={2}
+            className="card card-border flex-1 bg-base-100 h-32"
+            transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
+          >
+            <div className="card-body">
+              <h2 className="card-title">Total User Dipertimbangkan</h2>
+              <p>{DICount?.count["COUNT(*)"]}</p>
+            </div>
+          </motion.div>
+        }
+
+        {
+          <motion.div
+            layout
+            key={3}
+            className="card card-border flex-1 bg-base-100 h-32"
+            transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
+          >
+            <div className="card-body">
+              <h2 className="card-title">Total User Tidak disarankan</h2>
+              <p>{TDCount?.count["COUNT(*)"]}</p>
+            </div>
+          </motion.div>
+        }
+
+
         {
           <motion.div
             layout

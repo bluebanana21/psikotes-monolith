@@ -13,6 +13,7 @@ create table if not exists clientpersada(
 create table if not exists positionrules (
   id int PRIMARY KEY AUTO_INCREMENT,
   positionName varchar(255),
+  positionDesc TEXT,
   KUStandard int,
   DTStandard int,
   GStandard int,
@@ -33,7 +34,7 @@ create table if not exists positionrules (
   OStandard int, 
   ZStandard int, 
   KStandard int, 
-  FStandard int, 
+  FStandard int,
   WStandard int
 );
 
