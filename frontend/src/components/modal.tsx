@@ -44,6 +44,7 @@ const Modal = () => {
 
   const [positionName, setPositionName] = useState("");
   const [positionDesc, setPositionDesc] = useState("");
+  const [positionRole, setPositionRole] = useState("");
   const [kecerdasanUmum, setKecerdasanUmum] = useState(0);
   const [dayaTangkap, setDayaTangkap] = useState(0);
   const [GS, setGS] = useState(0);
@@ -299,6 +300,7 @@ const Modal = () => {
 
       let allPositionData = {
         position: positionName,
+        role: positionRole,
         desc: positionDesc,
         KU: kecerdasanUmum,
         DT: dayaTangkap,
@@ -660,6 +662,23 @@ const Modal = () => {
                   />
                 </div>
               </div>
+
+              <select
+                defaultValue={"Staff"}
+                onChange={(event) => setPositionRole(event.target.value)}
+                value={positionRole}
+                className="select appearance-none"
+              >
+                <div>
+                  <option hidden={true}>Select Position role</option>
+                  {["Staff", "Leader", "Other"].map(role => (
+                    <option id={role} value={role}>
+                      {role}
+                    </option>
+                  ))
+                  }
+                </div>
+              </select>
 
               <fieldset className="fieldset">
                 <legend className="fieldset-legend">Deskripsi Jabatan</legend>

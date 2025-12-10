@@ -1,8 +1,10 @@
-import { map, type a } from "framer-motion/client";
+import { data, map, type a } from "framer-motion/client";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import CIFT from "./getCIFT";
 import CustomTableColumn from "../../components/custom_table_column";
+import KemampuanNSikap from "../../components/KU_SK_table";
+import ManajerialNPribadian from "../../components/AS_K_table";
 
 interface kostcikType {
   id: number;
@@ -29,51 +31,10 @@ interface kostcikType {
   W: number;
 }
 
-interface positionType {
-  id: string;
-  positionName: string;
-  positionDesc: string;
-  KUStandard: number;
-  DTStandard: number;
-  GStandard: number;
-  LStandard: number;
-  IStandard: number;
-  TStandard: number;
-  VStandard: number,
-  SStandard: number,
-  RStandard: number,
-  DStandard: number,
-  CStandard: number,
-  EStandard: number,
-  NStandard: number,
-  AStandard: number,
-  PStandard: number,
-  XStandard: number,
-  BStandard: number,
-  OStandard: number,
-  ZStandard: number,
-  KStandard: number,
-  FStandard: number,
-  WStandard: number
-}
-
-
-
 interface responseType {
   success: string;
   message: string;
   data: any;
-}
-
-interface userType {
-  id: number
-  name: string;
-  email: string;
-  jenisKelamin: string;
-  education: string;
-  clientId: number;
-  positionId: number
-
 }
 
 function TableExport() {
@@ -89,6 +50,8 @@ function TableExport() {
 
   // data of position and position standards
   const [position, setPosition] = useState<responseType>()
+
+  const [client, setClient] = useState<responseType>();
 
   // data of conditions for said position
   const [conditionsR, setConditionsR] = useState<responseType>()
@@ -130,6 +93,7 @@ function TableExport() {
 
     fetch(`http://localhost:3005/api/get-position-detail/${positionId}`).then((res) => res.json()).then((data) => { setConditionsR(data) }).catch(error => console.error(`error fetching conditions:`, error))
 
+    fetch(`http://localhost:3005/api/get-clients/${userData.clientId}`).then((res) => res.json()).then((data) => { setClient(data) }).catch(error => console.error(`error fetching clients`, error))
 
   }, [userR, userId])
   if (!kostickR) {
@@ -170,16 +134,17 @@ function TableExport() {
   let unmetStandards = 0
 
   // check to see how many aspects dont meet standards
-  for (const [key, value] of Object.entries(rest)) {
+  for (let [key, value] of Object.entries(rest)) {
     console.log(key)
+
     if (value < restOfStandards[`${key}Standard`]) {
-      console.log(`user score of ${key} dit not meet the ${key} standard which is ${restOfStandards[`${key}Standard`]}`)
+
+      console.log(`user score of ${value} did not meet the ${key} standard which is ${restOfStandards[`${key}Standard`]}`)
       unmetStandards++;
     }
   }
 
   console.log(`unmetStandards is ${unmetStandards}`);
-  console.log();
   console.log(`daya tangkap ${scale}`)
 
   const CFITData: any = ciftR.data
@@ -218,8 +183,14 @@ function TableExport() {
     hasil = "Tidak Disarankan"
   }
 
+  const conditionStyles: Record<string, string> = {
+    "Disarankan": "bg-green-400 border-color",
+    "Dipertimbangkan": "bg-yellow-400 ",
+    "Tidak Disarankan": "bg-red-400"
+  }
+
   return (
-    <div className="p-6 bg-gray-50 min-h-screen flex justify-center items-start">
+    <div className="p-6 bg-gray-50 min-h-screen flex flex-col justify-center items-start">
       <div className="w-full max-w-5xl bg-white shadow-xl rounded-2xl p-6 overflow-x-auto">
         <h2 className="text-2xl font-semibold mb-4 text-gray-800">
           Aspek Psikologis
@@ -261,90 +232,35 @@ function TableExport() {
           </thead>
 
           <tbody className="text-gray-700">
-
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Kecerdasan
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                1
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                2
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                3
-              </td>
-              <td className="py-3 px-4 border-b bg-gray-200 border-gray-200 font-medium">
-                4
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                5
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                6
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                7
-              </td>
-            </tr>
-
-            <CustomTableColumn title="Kecerdasan umum" minScore={scoreStandards.KUStandard} userScore={userScores.scale} />
-
-            <CustomTableColumn title="Daya Tangkap" minScore={scoreStandards.KUStandard} userScore={userScores.scale} />
-
-
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Sikap Kerja
-              </td>
-            </tr>
-
-            <CustomTableColumn title="Sistematika kerja" minScore={scoreStandards.CStandard} userScore={userScores.C} />
-
-            <CustomTableColumn title="Motivasi Berprestasi" minScore={scoreStandards.AStandard} userScore={userScores.A} />
-            <CustomTableColumn title="Kepekaan" minScore={scoreStandards.ZStandard} userScore={userScores.Z} />
-
-            <CustomTableColumn title="Mobilitas" minScore={scoreStandards.Xtandard} userScore={userScores.X} />
-
-            <CustomTableColumn title="Kepercayaan diri" minScore={scoreStandards.DStandard} userScore={userScores.D} />
-
-            <CustomTableColumn title="Ketelitiian dan detail" minScore={scoreStandards.DStandard} userScore={userScores.D} />
-
-            <tr>
-              <td>KEPRIBADIAN</td>
-            </tr>
-
-            <CustomTableColumn title="Stabilitas emosi" minScore={scoreStandards.EStandard} userScore={userScores.E} />
-
-            <CustomTableColumn title="Komitmen pada tugas" minScore={scoreStandards.NStandard} userScore={userScores.N} />
-
-            <CustomTableColumn title="Kerjasama" minScore={scoreStandards.BStandard} userScore={userScores.B} />
-
-            <CustomTableColumn title="Hubungan Interpersonal" minScore={scoreStandards.SStandard} userScore={userScores.S} />
-
-            <CustomTableColumn title="Agresifitas Verbal" minScore={scoreStandards.KStandard} userScore={userScores.K}
-            />
-
-            <tr>
-              <td>Leadership</td>
-            </tr>
-
-            <CustomTableColumn title="Kepemimpinan" minScore={scoreStandards.LStandard} userScore={userScores.L} />
-
-            <CustomTableColumn title="Pengambilan keputusan" minScore={scoreStandards.IStandard} userScore={userScores.I} />
-
-            <CustomTableColumn title="Hubungan Interpersonal" minScore={scoreStandards.RStandard} userScore={((userScores.R + userScores.C) / 2)} />
-
-            <CustomTableColumn title="Pengawasan dan Pengontrolan" minScore={scoreStandards.PStandard} userScore={userScores.P} />
-
+            {
+              position.data.positionRole === "Staff" ?
+                (<>
+                  <KemampuanNSikap userScores={userScores} scoreStandards={scoreStandards} />
+                  <ManajerialNPribadian userScores={userScores} scoreStandards={scoreStandards} isLeader={false} />
+                </>
+                )
+                :
+                (<>
+                  <KemampuanNSikap userScores={userScores} scoreStandards={scoreStandards} />
+                  <ManajerialNPribadian userScores={userScores} scoreStandards={scoreStandards} isLeader={true} />
+                </>)
+            }
           </tbody>
         </table>
-
+        <p>(1 = Jauh dibawah rata-rata; 2 = Dibawah rata-rata; 3 = Rata-rata batas bawah; 4 = Rata-rata; 5 = Rata-rata batas atas; 6 = Diatas rata-rata; 7 = Jauh diatas rata-rata)</p>
       </div>
 
-      <div className="p-4 m-2 bg-blue-400 border-b border-gray-200">
-        {hasil}
+      <div className="flex flex-row">
+
+        <div className={`border ${conditionStyles[hasil]} text-white font-bold rounded-md p-4 m-2 `}>
+          {hasil}
+        </div>
+        <div>
+        </div>
+        <p>
+          Berdasarkan hasil tes yang dilakukan, {userR?.data.name} {hasil} untuk menempati posisi sebagai {positionName} di {client?.data.clientName}.
+        </p>
+
       </div>
     </div>
   );

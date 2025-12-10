@@ -14,6 +14,7 @@ create table if not exists positionrules (
   id int PRIMARY KEY AUTO_INCREMENT,
   positionName varchar(255),
   positionDesc TEXT,
+  positionRole ENUM('Leader', 'Staff', 'Other'),
   KUStandard int,
   DTStandard int,
   GStandard int,

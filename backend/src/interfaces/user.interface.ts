@@ -15,6 +15,7 @@ export interface User {
 
 export interface PositionRules {
   position: string;
+  role: string;
   desc: string;
   KU: number;
   DT: number;

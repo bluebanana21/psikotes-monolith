@@ -579,7 +579,7 @@ export class userController {
 
       for (const [key, value] of Object.entries(positionData)) {
         i++;
-        if (i < 25) {
+        if (i < 26) {
           Object.assign(positionFields, { [key]: value });
         } else {
           Object.assign(conditionsFields, { [key]: value });

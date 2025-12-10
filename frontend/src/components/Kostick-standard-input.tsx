@@ -21,7 +21,6 @@ export default function KostickStandardInput({
         ))}
       </div>
 
-
       <input
         type="range"
         min={0}
@@ -29,7 +28,7 @@ export default function KostickStandardInput({
         value={aspect}
         onChange={(e) => setAspect(Number(e.target.value))}
         className="range w-full   [--range-bg:#D5AFC7]  [--range-thumb:#D5AFC7] [--range-thumb-size:16px]  [--range-fill:0]"
-        
+
       />
     </div>
   );
