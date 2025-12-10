@@ -1,6 +1,6 @@
 import React from "react";
 import Timer from "@/pages/user/quiz/components/Timer";
-import ProgressBar from "@/pages/user/quiz/hooks/progresbar";
+import ProgressBar from "../../progresbar";
 import Pagination from "../../Pagination";
 import { useQuiz } from "../../../context/QuizProvider";
 import type { QuizLayoutProps } from "../types";

@@ -1,4 +1,5 @@
 import QuizCard from "../components/QuizCard/Quizmain";
+import QuizInstructionCard from "../components/QuizCard/QuizInstructionMain";
 import QuizLayout from "@/pages/user/quiz/components/QuizCard/Layout/QuizLayout";
 import QuizLayoutController from "../components/QuizCard/Layout/QuizLayoutController";
 import QuizInstructionLayout from "../components/QuizCard/Layout/QuizInstructionLayout";
@@ -62,6 +63,21 @@ export default function TakeQuizPage() {
     })
     .filter((v: number | null): v is number => v !== null);
 
+  const instructionNode = currentInstructions ? (
+    currentInstructions
+  ) : null;
+
+  const questionNode = (
+    <QuizInstructionCard
+      key={currentQuestion.id}
+      question={currentQuestion}
+      isCheckbox={currentQuestion.question_type === "checkbox"}
+      selectedAnswers={selectedAnswers}
+      selectedCheckboxes={selectedCheckboxes}
+      onRadioChange={handleChoiceChange}
+      onCheckboxChange={handleCheckboxChange}/>
+  )
+
   return (
     <QuizLayoutController
       stage={isInstructionStep ? "instruction" : "quiz"}
@@ -70,22 +86,9 @@ export default function TakeQuizPage() {
       progressValue={progressValue}
       progressLabel={progressLabel}
 
-      leftContent={
-        <>
+      instruction={instructionNode}
 
-          <h1>{currentInstructions}</h1>
-          {/* DISINI BERMASALAH */}
-          <QuizCard
-            key={currentQuestion.id}
-            question={currentQuestion}
-            isCheckbox={currentQuestion.question_type === "checkbox"}
-            selectedAnswers={selectedAnswers}
-            selectedCheckboxes={selectedCheckboxes}
-            onRadioChange={handleChoiceChange}
-            onCheckboxChange={handleCheckboxChange}
-          />
-        </>
-      }
+      leftContent={questionNode}
 
       rightContent={
         <Pagination

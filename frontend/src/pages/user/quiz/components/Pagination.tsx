@@ -48,7 +48,7 @@ const Pagination: React.FC<PaginationProps> = ({
   };
 
   return (
-    <div className="flex flex-col gap-2 w-full">
+    <div className="flex flex-col gap-[6px] w-full">
       {Array.from({ length: totalQuestions }, (_, i) => i + 1).map((num) => {
         const status = getStatus(num);
         const previous = prevStatus.current[num];
