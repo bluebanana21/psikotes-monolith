@@ -32,7 +32,7 @@ const Pagination: React.FC<PaginationProps> = ({
       case "current":
         return "border border-blue-300 bg-white/90 font-medium text-blue-600 shadow-md backdrop-blur-[2px]";
       default:
-        return "bg-gray-200/50 font-medium text-gray-500 shadow-sm";
+        return "bg-gray-50/50 font-medium text-gray-500 shadow-sm";
     }
   };
 
