@@ -13,6 +13,8 @@ create table if not exists clientpersada(
 create table if not exists positionrules (
   id int PRIMARY KEY AUTO_INCREMENT,
   positionName varchar(255),
+  positionDesc TEXT,
+  positionRole ENUM('Leader', 'Staff', 'Other'),
   KUStandard int,
   DTStandard int,
   GStandard int,
@@ -33,7 +35,7 @@ create table if not exists positionrules (
   OStandard int, 
   ZStandard int, 
   KStandard int, 
-  FStandard int, 
+  FStandard int,
   WStandard int
 );
 
@@ -97,17 +99,15 @@ create table if not exists answers(
     takerId int NOT NULL,
     answerText varchar(255),
     questionId int NOT NULL,
-    CONSTRAINT FK_answerUser FOREIGN KEY (takerId) REFERENCES users(id),
+    CONSTRAINT FK_answerUser FOREIGN KEY (takerId) REFERENCES users(id) ON DELETE CASCADE,
     CONSTRAINT FK_answerQuestions FOREIGN KEY (questionId) REFERENCES questions(id) ON DELETE CASCADE 
-
-
 );
 
 create table if not exists answerchoices(
     id int PRIMARY KEY AUTO_INCREMENT,
     takerId int NOT NULL,
     questionChoiceId int NOT NULL,
-    CONSTRAINT FK_answerChoiceUser FOREIGN KEY (takerId) REFERENCES users(id),
+    CONSTRAINT FK_answerChoiceUser FOREIGN KEY (takerId) REFERENCES users(id) ON DELETE CASCADE,
     CONSTRAINT FK_ACQC FOREIGN KEY (questionChoiceId) REFERENCES questionchoices(id) ON DELETE CASCADE 
 
 );
@@ -130,6 +130,7 @@ create table if not exists reviews(
     description varchar(255),
     IQscore int,
     scale int,
+    keterangan enum('Disarankan', 'Dipertimbangkan', 'Tidak disarankan'),
     CONSTRAINT FK_reviewResult FOREIGN KEY (resultId) REFERENCES results(id) ON DELETE CASCADE 
 );
 
@@ -156,6 +157,7 @@ create table if not exists kostickresults (
   K int, 
   F int, 
   W int,
+  keterangan varchar(255),
   CONSTRAINT FK_papiKResultUser FOREIGN KEY (userId) REFERENCES users(id) ON DELETE CASCADE 
 );
 
@@ -169,7 +171,7 @@ create table if not exists positionconditions (
   TD1 varchar(255),
   TD2 varchar(255),
   CONSTRAINT FK_pcP FOREIGN KEY (positionId) REFERENCES positionrules(id) ON DELETE CASCADE 
-)
+);
 `;
 
 db.query(initializeTables, function (err: any) {

@@ -10,6 +10,7 @@ interface responseType {
 interface positionType {
   id: string;
   positionName: string;
+  positionDesc: string;
   KUStandard: number;
   DTStandard: number;
   GStandard: number;
@@ -55,6 +56,7 @@ const positionDetail = () => {
   return (
     <div>
       <h3>position Name: {positionData.positionName}</h3>
+      <p>position desc: {positionData.positionDesc}</p>
       <table className="table">
         {/* head */}
         <thead>

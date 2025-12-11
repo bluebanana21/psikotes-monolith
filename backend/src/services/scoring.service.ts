@@ -6,7 +6,9 @@ import type {
   results,
   resultsFromDb,
 } from "../interfaces/answer.interface";
+import { broadcastUpdate } from "../server/index.ts";
 import { databaseService } from "./database.service.ts";
+import { evalService } from "./eval.service.ts";
 
 export class scoringService {
   static async createKostickResults(
@@ -837,6 +839,23 @@ export class scoringService {
             },
           );
         })
+        .then(async () => {
+          await evalService.getUserAssessment(userId);
+
+          const kostickCount = await databaseService.getFinishedKostickCount();
+          broadcastUpdate("KOSTCIK_COUNT", {
+            success: true,
+            message: "got kostick count",
+            data: kostickCount,
+          });
+
+          const userScores = await databaseService.getAllUserScores();
+          broadcastUpdate("USER_SCORES", {
+            success: true,
+            message: "got user scores",
+            data: userScores,
+          });
+        })
         .catch(reject);
     });
   }
@@ -1127,6 +1146,14 @@ export class scoringService {
               }
             },
           );
+        })
+        .then(async () => {
+          const ciftCount = await databaseService.getFinishedCIFTCount();
+          broadcastUpdate("CIFT_COUNT", {
+            success: true,
+            message: "fetched cift count",
+            data: ciftCount,
+          });
         })
         .catch(reject);
     });

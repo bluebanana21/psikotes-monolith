@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
 import KostickStandardInput from "../../components/Kostick-standard-input";
 import ConditionInput from "../../components/conditionInput";
+import * as XLSX from 'xlsx';
+import { error } from "console";
 
 interface responseType {
   success: string;
@@ -40,7 +42,7 @@ interface positionType {
 
 const superPosition = () => {
   const { setBreadcrumbs } = useBreadcrumb();
-  const [positionResponse, setCLientResponse] = useState<responseType>()
+  const [positionResponse, setPositionResponse] = useState<responseType>()
   const [positionName, setPositionName] = useState("");
   const [selectedClient, setSelectedClient] = useState(0)
   const updatePositionRef = useRef<any>(null)
@@ -131,6 +133,7 @@ const superPosition = () => {
 
   const openUpdateClientModal = (userId: number) => { setSelectedClient(userId); updatePositionRef.current?.showModal(); };
   const { showAlert } = useAlert();
+  const wsRef = useRef<WebSocket | null>(null);
   const [conditions, setConditions] = useState(initConditions);
   const handleOnChange = (
     text: string,
@@ -188,15 +191,60 @@ const superPosition = () => {
     }
   }
 
+  const handleExport = () => {
+    console.log(positionsData)
+    var wb = XLSX.utils.book_new(),
+      ws = XLSX.utils.json_to_sheet(positionsData)
+
+    XLSX.utils.book_append_sheet(wb, ws, "MySheet1");
+
+    XLSX.writeFile(wb, "MyExcel.xlsx")
+  }
+
   useEffect(() => {
     setBreadcrumbs([{ label: "Position Data", path: "/super-admin/super-position" }]);
 
-    fetch("http://localhost:3005/api/get-positions/").then((res) => res.json()).then((data) => { setCLientResponse(data) }).catch(error => console.error(`error fetching positions ${error}`));
+    fetch("http://localhost:3005/api/get-positions/").then((res) => res.json()).then((data) => { setPositionResponse(data) }).catch(error => console.error(`error fetching positions ${error}`));
 
+    const ws = new WebSocket("ws://localhost:3005");
+    wsRef.current = ws;
+
+    ws.onopen = () => {
+      console.log("WebSocket Connected in Modal");
+      // Request initial data
+      ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
+    };
+
+    ws.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+
+        // Handle different message types from server
+        switch (data.type) {
+          case "POSITIONS_UPDATED":
+            console.log("Positions updated:", data.payload);
+            setPositionResponse(data.payload);
+            break;
+          case "INITIAL_DATA":
+            // Handle initial data if needed
+            setPositionResponse(data.payload.positions);
+
+            break;
+          default:
+            console.log("Unknown message type:", data.type);
+        }
+      } catch (error) {
+        console.error("Error parsing WebSocket message:", error);
+      }
+    };
+
+    ws.onerror = (error) => {
+      console.error("WebSocket error: ", error)
+    }
   }, [setBreadcrumbs])
 
   var positionsData: any = positionResponse?.data?.map((position: positionType) => ({
-    id: position.id, positionName: position.positionName
+    id: position.id, 'position name': position.positionName, 'norma Kecerdasan Umum': position.KUStandard, 'norma daya tangkap': position.DTStandard, 'norma G': position.GStandard, 'norma L': position.LStandard, 'norma I': position.IStandard, 'norma T': position.TStandard, 'norma V': position.VStandard, 'norma S': position.SStandard, 'norma R': position.RStandard, 'norma D': position.DStandard, 'norma C': position.CStandard, 'norma E': position.EStandard, 'norma N': position.NStandard, 'norma A': position.AStandard, 'norma P': position.PStandard, 'norma X': position.XStandard, 'norma B': position.BStandard, 'norma O': position.OStandard, 'norma Z': position.ZStandard, 'norma K': position.KStandard, 'norma F': position.FStandard, 'norma W': position.WStandard
   }));
 
   console.log(positionsData)
@@ -369,6 +417,9 @@ const superPosition = () => {
 
 
 
+      <button className="btn btn-outline btn-sm btn-info" onClick={handleExport}>
+        Export to Excel
+      </button>
       <TableData
         title="Position"
         searchable
@@ -376,7 +427,7 @@ const superPosition = () => {
         data={positionsData}
         columns={[
           { header: "Id", accessor: "id" },
-          { header: "Position Name", accessor: "positionName" }
+          { header: "Position Name", accessor: "position name" }
         ]}
 
         rowActions={(row) => (

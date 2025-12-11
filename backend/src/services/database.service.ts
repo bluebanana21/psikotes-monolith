@@ -41,7 +41,7 @@ export class databaseService {
         } else if (!results || results.length === 0) {
           reject(new Error("no users found"));
         } else {
-          resolve(results);
+          resolve(results[0]);
         }
       });
     });
@@ -342,6 +342,34 @@ export class databaseService {
     });
   }
 
+  static async getFinishedCIFTCount() {
+    return new Promise((resolve, reject) => {
+      const query = `select COUNT(*) from reviews;`;
+
+      db.query(query, (err: any, result: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(result[0]);
+        }
+      });
+    });
+  }
+
+  static async getFinishedKostickCount() {
+    return new Promise((resolve, reject) => {
+      const query = `select COUNT(*) from kostickresults;`;
+
+      db.query(query, (err: any, result: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(result[0]);
+        }
+      });
+    });
+  }
+
   static async getQuestionByNumber(noSoal: number): Promise<Question> {
     return new Promise((resolve, reject) => {
       const query = `select * from questions where noSoal = ?`;
@@ -528,13 +556,11 @@ export class databaseService {
 
   static async getAllUserScores() {
     return new Promise((resolve, reject) => {
-      const query = `select users.*, kostickresults.*, reviews.* from users join kostickresults on users.id = kostickresults.userId join results on results.id = users.id join reviews on reviews.resultId = results.id `;
+      const query = `select users.*, kostickresults.*, reviews.* from users join kostickresults on users.id = kostickresults.userId join results on results.takerId = users.id join reviews on reviews.resultId = results.id `;
 
       db.query(query, (err: any, results: any) => {
         if (err) {
           reject(err);
-        } else if (!results || results.length === 0) {
-          reject(new Error("no results found"));
         } else {
           resolve(results);
         }
@@ -544,13 +570,11 @@ export class databaseService {
 
   static async getUserScores(userId: number) {
     return new Promise((resolve, reject) => {
-      const query = `select users.*, kostickresults.*, reviews.* from users join kostickresults on users.id = kostickresults.userId join results on results.id = users.id join reviews on reviews.resultId = results.id where users.id = ?;`;
+      const query = `select users.*, kostickresults.*, reviews.* from users join kostickresults on users.id = kostickresults.userId join results on results.takerId = users.id join reviews on reviews.resultId = results.id where users.id = ?;`;
 
       db.query(query, [userId], (err: any, results: any) => {
         if (err) {
           reject(err);
-        } else if (!results || results.length === 0) {
-          reject(new Error("no results found"));
         } else {
           resolve(results[0]);
         }
@@ -617,35 +641,40 @@ export class databaseService {
 
   static async createPosition(positionData: PositionRules) {
     return new Promise((resolve, reject) => {
-      const query = `insert into positionrules(positionName ,
-  KUStandard,
-      DTStandard,
-  GStandard ,
-  LStandard ,
-  IStandard ,
-  TStandard ,
-  VStandard , 
-  SStandard ,
-  RStandard , 
-  DStandard ,
-  CStandard , 
-  EStandard ,
-  NStandard , 
-  AStandard , 
-  PStandard , 
-  XStandard , 
-  BStandard , 
-  OStandard , 
-  ZStandard , 
-  KStandard , 
-  FStandard , 
-  WStandard 
-) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
+      const query = `insert into positionrules(
+        positionName ,
+        positionRole,
+        PositionDesc,
+        KUStandard,
+       DTStandard,
+       GStandard ,
+      LStandard ,
+      IStandard ,
+      TStandard ,
+      VStandard , 
+      SStandard ,
+      RStandard , 
+      DStandard ,
+      CStandard , 
+      EStandard ,
+      NStandard , 
+      AStandard , 
+      PStandard , 
+      XStandard , 
+      BStandard , 
+      OStandard , 
+      ZStandard , 
+      KStandard , 
+      FStandard , 
+      WStandard 
+    ) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
 
       db.query(
         query,
         [
           positionData.position,
+          positionData.role,
+          positionData.desc,
           positionData.KU,
           positionData.DT,
           positionData.GS,
@@ -712,7 +741,7 @@ export class databaseService {
 
   static async updatePosition(positionId: number, positionData: PositionRules) {
     return new Promise((resolve, reject) => {
-      const query = `update positionrules set positionName = ?, KUStandard = ?, DTStandard = ? ,GStandard  = ?, LStandard = ?, IStandard = ?, TStandard = ?, VStandard = ?, SStandard = ?, RStandard = ?, DStandard = ?, CStandard = ?, EStandard = ?, NStandard = ?, AStandard = ?, PStandard = ?, XStandard = ?, BStandard = ?, OStandard = ?, ZStandard = ?, KStandard = ?, FStandard = ?, WStandard = ? where id = ?`;
+      const query = `update positionrules set positionName = ?, positionDesc = ?, KUStandard = ?, DTStandard = ? ,GStandard  = ?, LStandard = ?, IStandard = ?, TStandard = ?, VStandard = ?, SStandard = ?, RStandard = ?, DStandard = ?, CStandard = ?, EStandard = ?, NStandard = ?, AStandard = ?, PStandard = ?, XStandard = ?, BStandard = ?, OStandard = ?, ZStandard = ?, KStandard = ?, FStandard = ?, WStandard = ? where id = ?`;
 
       db.query(
         query,
@@ -935,6 +964,36 @@ export class databaseService {
           reject(err);
         } else if (!results) {
           reject(new Error(`couldnt delete user`));
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
+  static async submitUserAssessment(clientId: number, assessment: string) {
+    return new Promise((resolve, reject) => {
+      const query = `update reviews join results on reviews.resultId = results.id set reviews.keterangan = ? where results.takerId = ?`;
+
+      db.query(query, [assessment, clientId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.affectedRows === 0) {
+          reject(new Error(`client not found`));
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getKeteranganUsersCount(keterangan: string) {
+    return new Promise((resolve, reject) => {
+      const query = `select COUNT(*) from reviews where keterangan = ?`;
+
+      db.query(query, [keterangan], (err: any, results: any) => {
+        if (err) {
+          reject(err);
         } else {
           resolve(results[0]);
         }

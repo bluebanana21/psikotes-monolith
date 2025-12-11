@@ -28,6 +28,7 @@ const Modal = () => {
   const PositionRef = useRef<any>(null);
   const clientRef = useRef<any>(null);
   const UploadExcelRef = useRef<any>(null);
+  const wsRef = useRef<WebSocket | null>(null);
 
   const { showAlert } = useAlert();
 
@@ -39,8 +40,11 @@ const Modal = () => {
   const [userPosition, setUserPosition] = useState<any | null>(null);
   const [clientName, setClientname] = useState("");
   const [client, setClient] = useState<responseType>();
-  const [clientPersada, setClientPersada] = useState(0); // yang dikirim ke API clientPersada
+  const [clientPersada, setClientPersada] = useState(0);
+
   const [positionName, setPositionName] = useState("");
+  const [positionDesc, setPositionDesc] = useState("");
+  const [positionRole, setPositionRole] = useState("");
   const [kecerdasanUmum, setKecerdasanUmum] = useState(0);
   const [dayaTangkap, setDayaTangkap] = useState(0);
   const [GS, setGS] = useState(0);
@@ -80,7 +84,6 @@ const Modal = () => {
       operator: "",
       value: "",
       media: "",
-
       aspekValues2: "",
       operator2: "",
       value2: "",
@@ -90,7 +93,6 @@ const Modal = () => {
       operator: "",
       value: "",
       media: "",
-
       aspekValues2: "",
       operator2: "",
       value2: "",
@@ -100,7 +102,6 @@ const Modal = () => {
       operator: "",
       value: "",
       media: "",
-
       aspekValues2: "",
       operator2: "",
       value2: "",
@@ -110,7 +111,6 @@ const Modal = () => {
       operator: "",
       value: "",
       media: "",
-
       aspekValues2: "",
       operator2: "",
       value2: "",
@@ -120,7 +120,6 @@ const Modal = () => {
       operator: "",
       value: "",
       media: "",
-
       aspekValues2: "",
       operator2: "",
       value2: "",
@@ -159,7 +158,7 @@ const Modal = () => {
   };
 
   const combineConditionParts = (condition: any) => {
-    let parts = []
+    let parts = [];
 
     if (condition.media !== "") {
       parts = [
@@ -171,8 +170,7 @@ const Modal = () => {
         condition.operator2,
         condition.value2,
       ];
-    }
-    else {
+    } else {
       parts = [
         condition.aspekValues,
         condition.operator,
@@ -183,7 +181,6 @@ const Modal = () => {
     return parts.filter((part) => part !== "").join("");
   };
 
-  // get all conditions
   const getAllCombinedConditions = () => {
     return Object.entries(conditions)
       .map(([key, value]) => ({
@@ -193,11 +190,40 @@ const Modal = () => {
       .filter((cond) => cond.value !== "");
   };
 
-  const Modal = () => InviteRef.current?.showModal();
-  const openAddModal = () => AddUserRef.current?.showModal();
-  const openPositionModal = () => PositionRef.current?.showModal();
-  const openClientModal = () => clientRef.current?.showModal();
-  const openExcelModal = () => UploadExcelRef.current?.showModal();
+  const openInviteModal = () => {
+    if (InviteRef.current) {
+      InviteRef.current.close();
+      setTimeout(() => InviteRef.current?.showModal(), 0);
+    }
+  };
+
+  const openAddModal = () => {
+    if (AddUserRef.current) {
+      AddUserRef.current.close();
+      setTimeout(() => AddUserRef.current?.showModal(), 0);
+    }
+  };
+
+  const openPositionModal = () => {
+    if (PositionRef.current) {
+      PositionRef.current.close();
+      setTimeout(() => PositionRef.current?.showModal(), 0);
+    }
+  };
+
+  const openClientModal = () => {
+    if (clientRef.current) {
+      clientRef.current.close();
+      setTimeout(() => clientRef.current?.showModal(), 0);
+    }
+  };
+
+  const openExcelModal = () => {
+    if (UploadExcelRef.current) {
+      UploadExcelRef.current.close();
+      setTimeout(() => UploadExcelRef.current?.showModal(), 0);
+    }
+  };
 
   const changeRole = (newRole: string): void => {
     setRole(newRole);
@@ -207,15 +233,15 @@ const Modal = () => {
     e.preventDefault();
 
     if (!file) {
-      throw new Error(`error reading file`)
+      throw new Error(`error reading file`);
     }
 
     readXlsxFile(file, { schema: excelSchema }).then((rows) => {
       console.log(rows.rows);
 
       rows.rows.map(async (userData) => {
-        const name = userData.name
-        const email = userData.email
+        const name = userData.name;
+        const email = userData.email;
 
         const response = await fetch("http://localhost:3005/api/register", {
           method: "POST",
@@ -223,8 +249,14 @@ const Modal = () => {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ name, email, role: "user", clientId: 1, positionId: 1 })
-        })
+          body: JSON.stringify({
+            name,
+            email,
+            role: "user",
+            clientId: 1,
+            positionId: 1,
+          }),
+        });
 
         if (!response.ok) {
           showAlert(
@@ -233,19 +265,20 @@ const Modal = () => {
             InviteRef.current!
           );
         }
-      })
-      console.log(`successfully sent emails to all the different users`)
-      showAlert(`successfully snet emails to users`, "success", UploadExcelRef.current.remove())
-    }).then(
-
-    );
-  }
+      });
+      console.log(`successfully sent emails to all the different users`);
+      showAlert(
+        `successfully sent emails to users`,
+        "success",
+        UploadExcelRef.current.remove()
+      );
+    });
+  };
 
   const handleChangeFile = (event: any) => {
     const file = event.target.files[0];
     setFile(file);
-
-  }
+  };
 
   const handlePositionSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -267,6 +300,8 @@ const Modal = () => {
 
       let allPositionData = {
         position: positionName,
+        role: positionRole,
+        desc: positionDesc,
         KU: kecerdasanUmum,
         DT: dayaTangkap,
         GS,
@@ -358,7 +393,8 @@ const Modal = () => {
         showAlert(
           `Fail bro ${response.status} ${response.statusText}`,
           "error",
-          clientRef.current!);
+          clientRef.current!
+        );
       }
     } catch (error) {
       console.error(`User registration error: ${error}`);
@@ -368,6 +404,7 @@ const Modal = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    console.log("amonguuuuuuuuuuuuuuuu")
 
     try {
       const response = await fetch("http://localhost:3005/api/register", {
@@ -376,7 +413,13 @@ const Modal = () => {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ name, email, role, clientId: clientPersada, positionId: userPosition }),
+        body: JSON.stringify({
+          name,
+          email,
+          role,
+          clientId: clientPersada,
+          positionId: userPosition,
+        }),
       });
 
       console.log(response);
@@ -401,19 +444,76 @@ const Modal = () => {
   };
 
   useEffect(() => {
+    // Initial fetch for positions and clients
     fetch(`http://localhost:3005/api/get-positions`)
       .then((res) => res.json())
       .then((data) => {
         setPosition(data);
       })
-
+      .catch((error) => console.error(`error fetching positions ${error}`));
 
     fetch(`http://localhost:3005/api/get-clients`)
       .then((res) => res.json())
       .then((data) => {
         setClient(data);
       })
-      .catch((error) => console.error(`error fetching positions ${error}`));
+      .catch((error) => console.error(`error fetching clients ${error}`));
+
+    // Initialize WebSocket connection
+    const ws = new WebSocket("ws://localhost:3005");
+    wsRef.current = ws;
+
+    ws.onopen = () => {
+      console.log("WebSocket Connected in Modal");
+      // Request initial data
+      ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
+    };
+
+    ws.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+
+        // Handle different message types from server
+        switch (data.type) {
+          case "POSITIONS_UPDATED":
+            console.log("Positions updated:", data.payload);
+            setPosition(data.payload);
+            break;
+          case "CLIENTS_UPDATED":
+            console.log("Clients updated:", data.payload);
+            setClient(data.payload);
+            break;
+          case "INITIAL_DATA":
+            // Handle initial data if needed
+            if (data.payload.positions) {
+              setPosition(data.payload.positions);
+            }
+            if (data.payload.clients) {
+              setClient(data.payload.clients);
+            }
+            break;
+          default:
+            console.log("Unknown message type:", data.type);
+        }
+      } catch (error) {
+        console.error("Error parsing WebSocket message:", error);
+      }
+    };
+
+    ws.onerror = (error) => {
+      console.error("WebSocket error:", error);
+    };
+
+    ws.onclose = () => {
+      console.log("WebSocket disconnected");
+    };
+
+    // Cleanup on unmount
+    return () => {
+      if (wsRef.current) {
+        wsRef.current.close();
+      }
+    };
   }, []);
 
   if (!position) return <div>Position not found</div>;
@@ -434,7 +534,7 @@ const Modal = () => {
         </div>
         <div>
           Invite user{" "}
-          <button className="btn btn-lg btn-circle" onClick={Modal}>
+          <button className="btn btn-lg btn-circle" onClick={openInviteModal}>
             <IoMail />
           </button>
         </div>
@@ -536,7 +636,6 @@ const Modal = () => {
         </form>
       </dialog>
 
-      {/* TS IS UNREAL */}
       <dialog
         ref={PositionRef}
         id="Invite_Modal"
@@ -563,6 +662,29 @@ const Modal = () => {
                   />
                 </div>
               </div>
+
+              <select
+                defaultValue={"Staff"}
+                onChange={(event) => setPositionRole(event.target.value)}
+                value={positionRole}
+                className="select appearance-none"
+              >
+                <div>
+                  <option hidden={true}>Select Position role</option>
+                  {["Staff", "Leader", "Other"].map(role => (
+                    <option id={role} value={role}>
+                      {role}
+                    </option>
+                  ))
+                  }
+                </div>
+              </select>
+
+              <fieldset className="fieldset">
+                <legend className="fieldset-legend">Deskripsi Jabatan</legend>
+                <textarea className="textarea h-24" placeholder="Bio" value={positionDesc} onChange={(e) => { setPositionDesc(e.target.value) }}></textarea>
+              </fieldset>
+
               <KostickStandardInput
                 title="Kecerdasan Umum"
                 aspect={kecerdasanUmum}
@@ -676,18 +798,47 @@ const Modal = () => {
             </div>
 
             <div className="flex flex-col p-4 space-y-6">
-              <ConditionInput title="Kondisi 1" condition="disarankan" numCond="firstCond" handleOnChange={handleOnChange} />
+              <ConditionInput
+                title="Kondisi 1"
+                condition="disarankan"
+                numCond="firstCond"
+                handleOnChange={handleOnChange}
+              />
 
-              <ConditionInput title="Kondisi 2" condition="disarankan" numCond="secondCond" handleOnChange={handleOnChange} />
+              <ConditionInput
+                title="Kondisi 2"
+                condition="disarankan"
+                numCond="secondCond"
+                handleOnChange={handleOnChange}
+              />
 
-              <ConditionInput title="Kondisi 3" condition="dipertimbangkan" numCond="thirdCond" handleOnChange={handleOnChange} />
+              <ConditionInput
+                title="Kondisi 3"
+                condition="dipertimbangkan"
+                numCond="thirdCond"
+                handleOnChange={handleOnChange}
+              />
 
+              <ConditionInput
+                title="Kondisi 4"
+                condition="dipertimbangkan"
+                numCond="fourthCond"
+                handleOnChange={handleOnChange}
+              />
 
-              <ConditionInput title="Kondisi 4" condition="dipertimbangkan" numCond="fourthCond" handleOnChange={handleOnChange} />
+              <ConditionInput
+                title="Kondisi 5"
+                condition="tidakDisarankan"
+                numCond="fifthCond"
+                handleOnChange={handleOnChange}
+              />
 
-              <ConditionInput title="Kondisi 5" condition="tidakDisarankan" numCond="fifthCond" handleOnChange={handleOnChange} />
-
-              <ConditionInput title="Kondisi 6" condition="tidakDisarankan" numCond="sixthCond" handleOnChange={handleOnChange} />
+              <ConditionInput
+                title="Kondisi 6"
+                condition="tidakDisarankan"
+                numCond="sixthCond"
+                handleOnChange={handleOnChange}
+              />
 
               <div className="modal-action">
                 <button className="btn-primary" type="submit">
@@ -701,12 +852,19 @@ const Modal = () => {
           <button>close</button>
         </form>
       </dialog>
-      {/* ts */}
 
-      <dialog ref={UploadExcelRef} id="uploadExcel_Modal" className="modal modal-bottom s">
+      <dialog
+        ref={UploadExcelRef}
+        id="uploadExcel_Modal"
+        className="modal modal-bottom s"
+      >
         <div className="modal-box relative sm:modal-middle z-44">
           <form onSubmit={readExcel}>
-            <input type="file" className="file-input" onChange={handleChangeFile} />
+            <input
+              type="file"
+              className="file-input"
+              onChange={handleChangeFile}
+            />
             <input type="submit" />
           </form>
         </div>
@@ -777,14 +935,13 @@ const Modal = () => {
             >
               <div>
                 <option hidden={true}>Select Position</option>
-                {
-                  position.data?.map((position: positionType) => {
-                    return (
-                      <option key={position.id} value={position.id}>
-                        {position.positionName}
-                      </option>
-                    );
-                  })}
+                {position.data?.map((position: positionType) => {
+                  return (
+                    <option key={position.id} value={position.id}>
+                      {position.positionName}
+                    </option>
+                  );
+                })}
               </div>
             </select>
 

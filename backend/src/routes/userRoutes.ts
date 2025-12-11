@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { userController } from "../controllers/user.controllers";
+import { surveyController } from "../controllers/survey.controllers";
 
 const userRouter = Router();
 
@@ -34,5 +35,14 @@ userRouter.delete("/delete-user/:userId", userController.deleteUser);
 userRouter.patch("/update-user/:userId", userController.updateUserAdminSide);
 
 userRouter.post("/user-register", userController.userRegister);
+
+userRouter.get("/get-CIFT-count", userController.getCIFTCount);
+
+userRouter.get("/get-kostick-count", userController.getKostickCount);
+
+userRouter.get(
+  "/get-total-keterangan/:keterangan",
+  userController.getKeteranganCount,
+);
 
 export default userRouter;

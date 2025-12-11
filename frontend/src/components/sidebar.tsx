@@ -1,4 +1,4 @@
-import React, { useState, useLayoutEffect } from "react";
+import React, { useState, useLayoutEffect, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
   IoAppsOutline,
@@ -18,12 +18,22 @@ interface SidebarProps {
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
+interface responseType {
+  success: string;
+  message: string;
+  data: [any];
+}
 
 const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
   const { showAlert } = useAlert();
   const navigate = useNavigate();
-
+  const [userResponse, setUserResponse] = useState<responseType>()
   const [navHeight, setNavHeight] = useState(0);
+
+  useEffect(() => {
+    fetch(`http://localhost:3005/api/get-users/${localStorage.getItem("userId")}`).then((res) => res.json()).then((data) => { setUserResponse(data) }).catch(error => console.error(`error fetching data: `, error))
+  }, [])
+
 
   useLayoutEffect(() => {
     const navbar = document.querySelector("nav");
@@ -51,10 +61,8 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
 
       if (response.ok) {
         await response.json();
-
+        localStorage.clear()
         showAlert("successfully logged out", "success");
-        localStorage.removeItem("token");
-        localStorage.removeItem("role");
         setTimeout(() => navigate("/"), 2000);
       } else {
         showAlert(`unable to logout ${response}`, "error");
@@ -64,7 +72,6 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       showAlert(`error ${error}`, "error");
     }
   };
-
   const [activeItem, setActiveItem] = useState<string>("Home");
 
   const storedRole = localStorage.getItem("role") || "admin";
@@ -202,10 +209,10 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
                 </div>
                 <div>
                   <p className="text-base-content font-semibold text-nowrap">
-                    Erin Lindford
+                    {userResponse?.data.name}
                   </p>
                   <p className="text-slate-500 text-sm text-nowrap">
-                    Product Engineer
+                    {localStorage.getItem("role")?.split('_').join(' ')}
                   </p>
                 </div>
               </div>

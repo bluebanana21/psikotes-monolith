@@ -1,6 +1,8 @@
 import { databaseService } from "../services/database.service";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import { broadcastUpdate } from "../server/index";
+import { isString } from "util";
 
 export class userController {
   static async getUser(req: any, res: any) {
@@ -82,6 +84,14 @@ export class userController {
         positionId,
       );
 
+      // Broadcast user update to all connected clients
+      const allUsers = await databaseService.getAllUsers();
+      broadcastUpdate("USERS_UPDATED", {
+        success: true,
+        message: "users updated",
+        data: allUsers,
+      });
+
       return res.status(200).json({
         success: true,
         message: `user updatetd successfully`,
@@ -106,6 +116,14 @@ export class userController {
       }
 
       await databaseService.deleteUser(userId);
+
+      // Broadcast user deletion to all connected clients
+      const allUsers = await databaseService.getAllUsers();
+      broadcastUpdate("USERS_UPDATED", {
+        success: true,
+        message: "user deleted",
+        data: allUsers,
+      });
 
       return res.status(204).json({
         success: true,
@@ -153,6 +171,14 @@ export class userController {
         process.env.JWT_SECRET || "ourSecretKey",
         { expiresIn: "24h" },
       );
+
+      // Broadcast new user registration to all connected clients
+      const allUsers = await databaseService.getAllUsers();
+      broadcastUpdate("USERS_UPDATED", {
+        success: true,
+        message: "new user registered",
+        data: allUsers,
+      });
 
       return res.status(200).json({
         success: true,
@@ -216,6 +242,7 @@ export class userController {
       const position: any = await databaseService.getPositionById(positionId);
       const conditions: any =
         await databaseService.getPositionConditionsById(positionId);
+
       const fullData = { ...position, ...conditions };
 
       return res.status(200).json({
@@ -243,6 +270,14 @@ export class userController {
 
       await databaseService.deletePositionCond(positionId);
       await databaseService.deletePosition(positionId);
+
+      // Broadcast position deletion
+      const allPositions = await databaseService.getPosition();
+      broadcastUpdate("POSITIONS_UPDATED", {
+        success: true,
+        message: "position deleted",
+        data: allPositions,
+      });
 
       return res.status(204).json({
         success: true,
@@ -343,6 +378,14 @@ export class userController {
         conditionsFields,
       );
 
+      // Broadcast position update
+      const allPositions = await databaseService.getPosition();
+      broadcastUpdate("POSITIONS_UPDATED", {
+        success: true,
+        message: "position updated",
+        data: allPositions,
+      });
+
       return res.status(201).json({
         success: true,
         message: `successfully created position with conditions`,
@@ -371,6 +414,14 @@ export class userController {
         clientData.clientName,
       );
 
+      // Broadcast client creation
+      const allClients = await databaseService.getAllClients();
+      broadcastUpdate("CLIENTS_UPDATED", {
+        success: true,
+        message: "new client created",
+        data: allClients,
+      });
+
       return res.status(201).json({
         success: true,
         message: `client successfully created`,
@@ -395,6 +446,14 @@ export class userController {
       }
 
       await databaseService.deleteClient(clientId);
+
+      // Broadcast client deletion
+      const allClients = await databaseService.getAllClients();
+      broadcastUpdate("CLIENTS_UPDATED", {
+        success: true,
+        message: "client deleted",
+        data: allClients,
+      });
 
       return res.status(204).json({
         success: true,
@@ -421,6 +480,14 @@ export class userController {
 
       const response = await databaseService.updateClient(clientId, clientData);
 
+      // Broadcast client update
+      const allClients = await databaseService.getAllClients();
+      broadcastUpdate("CLIENTS_UPDATED", {
+        success: true,
+        message: "client updated",
+        data: allClients,
+      });
+
       return res.status(200).json({
         success: true,
         message: `updated client`,
@@ -430,59 +497,6 @@ export class userController {
       return res.status(500).json({
         success: false,
         message: `internal server error`,
-      });
-    }
-  }
-
-  static async createPosition(req: any, res: any) {
-    try {
-      const positionData = req.body;
-      console.log(positionData);
-      const requiredFields = [
-        "GS",
-        "LS",
-        "IS",
-        "TS",
-        "VS",
-        "SS",
-        "RS",
-        "DS",
-        "CS",
-        "ES",
-        "NS",
-        "AS",
-        "PS",
-        "XS",
-        "BS",
-        "OS",
-        "ZS",
-        "KS",
-        "FS",
-        "WS",
-      ];
-
-      const isInvalid = requiredFields.some(
-        (field) => !positionData[field] || isNaN(positionData[field]),
-      );
-
-      if (isInvalid || !positionData.position) {
-        return res.status(400).json({
-          success: false,
-          message: "Bad request lol",
-        });
-      }
-
-      const position = await databaseService.createPosition(positionData);
-
-      return res.status(201).json({
-        success: true,
-        message: `position successfully created`,
-        data: position,
-      });
-    } catch (error) {
-      return res.status(500).json({
-        success: false,
-        message: `error: ${error}`,
       });
     }
   }
@@ -519,6 +533,7 @@ export class userController {
 
       const requiredFields = [
         "position",
+        "desc",
         "KU",
         "DT",
         "GS",
@@ -564,7 +579,7 @@ export class userController {
 
       for (const [key, value] of Object.entries(positionData)) {
         i++;
-        if (i < 24) {
+        if (i < 26) {
           Object.assign(positionFields, { [key]: value });
         } else {
           Object.assign(conditionsFields, { [key]: value });
@@ -589,6 +604,14 @@ export class userController {
         position,
         conditionsFields,
       );
+
+      // Broadcast position creation
+      const allPositions = await databaseService.getPosition();
+      broadcastUpdate("POSITIONS_UPDATED", {
+        success: true,
+        message: "new position with conditions created",
+        data: allPositions,
+      });
 
       return res.status(201).json({
         success: true,
@@ -638,6 +661,79 @@ export class userController {
           message: `Internal server error`,
         });
       }
+    }
+  }
+
+  static async getCIFTCount(req: any, res: any) {
+    try {
+      const count = await databaseService.getFinishedCIFTCount();
+
+      return res.status(200).json({
+        success: true,
+        message: `successfully got count`,
+        count: count,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `internal server error: ${error}`,
+      });
+    }
+  }
+
+  static async getKostickCount(req: any, res: any) {
+    try {
+      const count = await databaseService.getFinishedKostickCount();
+
+      return res.status(200).json({
+        success: true,
+        message: `successfully got count`,
+        count: count,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `internal server error: ${error}`,
+      });
+    }
+  }
+
+  static async getKeteranganCount(req: any, res: any) {
+    const { keterangan } = req.params;
+    let DI,
+      DS,
+      TD = null;
+    try {
+      if (!keterangan || !isString(keterangan)) {
+        return res.status(400).json({
+          success: false,
+          message: "bad request",
+        });
+      }
+
+      if (keterangan == "Disarankan") {
+        DS = await databaseService.getKeteranganUsersCount(keterangan);
+      } else if (keterangan == "Dipertimbangkan") {
+        DI = await databaseService.getKeteranganUsersCount(keterangan);
+      } else if (keterangan == "Tidak disarankan") {
+        TD = await databaseService.getKeteranganUsersCount(keterangan);
+      } else {
+        return res.status(400).json({
+          success: false,
+          message: "bad request thing",
+        });
+      }
+
+      return res.status(200).json({
+        success: true,
+        message: "got keterangan users count",
+        count: DI || DS || TD,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: "Failed to get count",
+      });
     }
   }
 }

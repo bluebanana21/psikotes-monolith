@@ -2,6 +2,7 @@ import TableData from "@/components/tables";
 import { useBreadcrumb } from "@/context/breadcrumbContext";
 import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
+import * as XLSX from 'xlsx';
 
 interface responseType {
   success: string;
@@ -20,6 +21,7 @@ const superClient = () => {
   const [clientName, setClientName] = useState("");
   const [selectedClient, setSelectedClient] = useState(0)
   const updateClientRef = useRef<any>(null)
+  const wsRef = useRef<WebSocket | null>(null);
 
   const openUpdateClientModal = (userId: number) => { setSelectedClient(userId); updateClientRef.current?.showModal(); };
   const { showAlert } = useAlert();
@@ -67,15 +69,54 @@ const superClient = () => {
     }
   }
 
+  const handleExport = () => {
+    console.log(clientsData)
+    var wb = XLSX.utils.book_new(),
+      ws = XLSX.utils.json_to_sheet(clientsData)
+
+    XLSX.utils.book_append_sheet(wb, ws, "MySheet1");
+
+    XLSX.writeFile(wb, "MyExcel.xlsx")
+  }
+
   useEffect(() => {
     setBreadcrumbs([{ label: "Client Data", path: "/super-admin/super-client" }]);
 
     fetch("http://localhost:3005/api/get-clients/").then((res) => res.json()).then((data) => { setCLientResponse(data) }).catch(error => console.error(`error fetching clients${error}`));
 
+    const ws = new WebSocket("ws://localhost:3005");
+    wsRef.current = ws
+
+    ws.onopen = () => {
+      console.log("websocket connected in modal");
+
+      ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
+    };
+
+    ws.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+
+        switch (data.type) {
+          case "CLIENTS_UPDATED":
+            console.log("clients updated", data.payload);
+            setCLientResponse(data.payload)
+            break;
+          case "INITIAL_DATA":
+            setCLientResponse(data.payload)
+            break;
+          default:
+            break;
+        }
+      } catch (error) {
+
+      }
+    }
+
   }, [setBreadcrumbs])
 
   var clientsData: any = clientResponse?.data?.map((client: clientType) => ({
-    id: client.id, clientName: client.clientName
+    id: client.id, 'client name': client.clientName
   }));
 
   console.log(clientsData)
@@ -111,7 +152,9 @@ const superClient = () => {
       </dialog>
 
 
-
+      <button className="btn btn-outline btn-sm btn-info" onClick={handleExport}>
+        Export to Excel
+      </button>
       <TableData
         title="Clients"
         searchable
@@ -119,7 +162,7 @@ const superClient = () => {
         data={clientsData}
         columns={[
           { header: "Id", accessor: "id" },
-          { header: "Client Name", accessor: "clientName" }
+          { header: "Client Name", accessor: "client name" }
         ]}
 
         rowActions={(row) => (
