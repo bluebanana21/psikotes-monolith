@@ -21,7 +21,7 @@ console.log("quizinstructionbasebisa")
         <div className="px-2 text-sm leading-relaxed">
           {surveyInstructions && typeof surveyInstructions === "string" ? (
             <div 
-              className="prose border-1 bg-red-200/50 opacity-90 rounded-2xl max-w-none mt-5 p-2" 
+              className="prose border-1 border-red-700 bg-red-200/50 opacity-90 rounded-2xl max-w-none mt-5 p-2" 
               dangerouslySetInnerHTML={{__html: surveyInstructions}}>
             </div>
           ) : (
