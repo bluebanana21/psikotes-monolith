@@ -12,6 +12,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FaBuildingUser } from "react-icons/fa6";
 import { FaUserTie } from "react-icons/fa6";
 import { useAlert } from "@/components/alert";
+import { LuFileUser } from "react-icons/lu";
+import { HiOutlineUserGroup } from "react-icons/hi2";
+import { PiFolderUserDuotone, PiFolderUserLight, PiUserListDuotone } from "react-icons/pi";
 
 interface SidebarProps {
   open: boolean;
@@ -100,29 +103,22 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       roles: ["super_admin"],
     },
     {
-      id: "Modul",
-      icons: <IoLogoBuffer className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
-      title: "Modul Soal",
-      path: "/super-admin/modul",
-      roles: ["", "super_admin"],
-    },
-    {
       id: "Reports",
-      icons: <TbReportSearch className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
-      title: "Survey",
+      icons: <PiFolderUserDuotone  className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      title: "Report",
       path: "/super-admin/survey",
       roles: ["admin", "super_admin"],
     },
     {
       id: "Clients",
-      icons: <FaBuildingUser className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      icons: <HiOutlineUserGroup className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
       title: "Clients",
       path: "/super-admin/super-client",
       roles: ["admin", "super_admin"],
     },
     {
       id: "Positions",
-      icons: <FaUserTie className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      icons: <PiUserListDuotone className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
       title: "Positions",
       path: "/super-admin/super-position",
       roles: ["admin", "super_admin"],
