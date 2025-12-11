@@ -34,9 +34,11 @@ function UserRegister() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    localStorage.clear();
     fetch(`http://localhost:3005/verify/${token}/${email}`);
-  }, [token]);
+    console.log(token);
+    localStorage.clear();
+    localStorage.setItem("token", token!)
+  }, [token, email]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -120,13 +122,13 @@ function UserRegister() {
       </div>
       <div className="card w-1/3 bg-base-100 text-center shadow-xl rounded-3xl p-10 z-20">
         <h2 className="text-2xl font-bold text-center p-4">Register form
-        <p className="text-sm font-light">
-          Welcome back! Access your dashboard below
-        </p>
+          <p className="text-sm font-light">
+            Welcome back! Access your dashboard below
+          </p>
         </h2>
         <form className="space-y-2 " onSubmit={handleSubmit}>
           <fieldset className="fieldset">
-            <legend className="fieldset-legend text-start">Email</legend>
+            <legend className="fieldset-legend text-start">Name</legend>
             <label className="input input-bordered w-full">
               <LiaUser />
               <input

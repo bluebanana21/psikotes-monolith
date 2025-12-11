@@ -8,6 +8,31 @@ export interface ChoiceType {
   image?: string;
 }
 
+export interface QuizLayoutProps {
+  title: string;
+  description?: string;
+  progressValue: number;
+  progressLabel?: string;
+  leftContent?: React.ReactNode;
+  rightContent?: React.ReactNode;
+  navigation?: React.ReactNode;
+}
+export interface QuizinstructionLayoutProps {
+  title: string;
+  description?: string;
+  instructions?: React.ReactNode;
+  leftContent: React.ReactNode;
+  rightContent?: React.ReactNode;
+  navigation?: React.ReactNode;
+}
+export interface QuizControllerProps {
+  stage: "instruction" | "quiz";
+  title: string;
+  description?: string;
+  leftContent: React.ReactNode;
+  rightContent?: React.ReactNode;
+  navigation: any;
+}
 export interface QuestionType {
   id: number | string;
   noSoal: number;
@@ -18,11 +43,58 @@ export interface QuestionType {
   choices: ChoiceType[];
 }
 
+export interface QuizMainProps {
+  question: QuestionType;
+  info?: string;
+  isCheckbox: boolean;
+  selectedAnswers?: Record<string | number, any>;
+  selectedChange?: Record<string | number, any[]>;
+  onRadioChange?: (questionId: any, choiceId: any) => void;
+  onCheckboxChange?: (questionId: any, choiceId: any, checked: boolean) => void;
+
+  title: string;
+  description?: string;
+  progressValue: number;
+  progressLabel?: string;
+  rightContent?: React.ReactNode;
+  leftContent?: React.ReactNode;
+  navigation?: React.ReactNode;
+}
+
+export interface QuizInstructionMainProps {
+  question: QuestionType;
+  info?: string;
+  survey_instruction?: string;
+  isCheckbox: boolean;
+  selectedAnswers?: Record<string | number, any>;
+  selectedChange?: Record<string | number, any[]>;
+  onRadioChange?: (questionId: any, choiceId: any) => void;
+  onCheckboxChange?: (questionId: any, choiceId: any, checked: boolean) => void;
+
+  title: string;
+  description?: string;
+  progressValue: number;
+  progressLabel?: string;
+  rightContent?: React.ReactNode;
+  leftContent?: React.ReactNode;
+  navigation?: React.ReactNode;
+}
 export interface QuizCardBaseProps {
   title: string;
   description?: string;
   progressValue: number;
   progressLabel?: string;
+  Instructions?: React.ReactNode;
+  rightContent?: React.ReactNode;
+  leftContent?: React.ReactNode;
+  children: React.ReactNode;
+  navigation?: React.ReactNode;
+}
+
+export interface QuizIntructionBaseProps {
+  title: string;
+  description?: string;
+  surveyInstructions?: React.ReactNode;
   rightContent?: React.ReactNode;
   leftContent?: React.ReactNode;
   children: React.ReactNode;
@@ -58,4 +130,3 @@ export interface QuizCardProps {
   leftContent?: React.ReactNode;
   navigation?: React.ReactNode;
 }
-

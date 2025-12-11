@@ -6,6 +6,7 @@ import Dashboard from "@/pages/admin/dashboard";
 import SuperDashboard from "@/pages/super-admin/Super-dashboard";
 import SuperUser from "@/pages/super-admin/Super-user";
 import SuperClient from "@/pages/super-admin/super-client";
+import PositionDetail from "@/pages/super-admin/position-detail";
 import SuperPosition from "@/pages/super-admin/super-position";
 import Modul from "@/pages/super-admin/Modul";
 import Survey from "@/pages/super-admin/Survey";
@@ -180,6 +181,7 @@ function AppRouter() {
 
             {/* Route buat testing */}
             <Route path="/user/register/:token?/:email?" element={<UserRegister />} />
+            <Route path="position-detail/:positionId" element={<PositionDetail />} />
             <Route path="/modul2" element={<Modul2 />} />
             <Route path="getKostick" element={<Kostick />} />
             <Route path="getUsers" element={<User />} />

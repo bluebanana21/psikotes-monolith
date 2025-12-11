@@ -1,5 +1,10 @@
+import { data, map, type a } from "framer-motion/client";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
+import CIFT from "./getCIFT";
+import CustomTableColumn from "../../components/custom_table_column";
+import KemampuanNSikap from "../../components/KU_SK_table";
+import ManajerialNPribadian from "../../components/AS_K_table";
 
 interface kostcikType {
   id: number;
@@ -29,18 +34,7 @@ interface kostcikType {
 interface responseType {
   success: string;
   message: string;
-  data: [any];
-}
-
-interface userType {
-  id: number
-  name: string;
-  email: string;
-  jenisKelamin: string;
-  education: string;
-  clientId: number;
-  positionId: number
-
+  data: any;
 }
 
 function TableExport() {
@@ -57,8 +51,12 @@ function TableExport() {
   // data of position and position standards
   const [position, setPosition] = useState<responseType>()
 
+  const [client, setClient] = useState<responseType>();
+
   // data of conditions for said position
   const [conditionsR, setConditionsR] = useState<responseType>()
+
+  const [sheetData, setSheetData] = useState(null)
 
   var hasil: string = ""
 
@@ -85,7 +83,7 @@ function TableExport() {
       return console.log('UserR not found')
     };
 
-    const userData: any = userR.data[0]
+    const userData: any = userR.data
     const positionId: any = userData.positionId;
 
     console.log(`UserId is `, userId);
@@ -93,8 +91,9 @@ function TableExport() {
 
     fetch(`http://localhost:3005/api/get-positions/${positionId}`).then((res) => res.json()).then((data) => { setPosition(data) }).catch(error => console.error(`error fetching positions`, error))
 
-    fetch(`http://localhost:3005/api/get-position-condition/${positionId}`).then((res) => res.json()).then((data) => { setConditionsR(data) }).catch(error => console.error(`error fetching conditions:`, error))
+    fetch(`http://localhost:3005/api/get-position-detail/${positionId}`).then((res) => res.json()).then((data) => { setConditionsR(data) }).catch(error => console.error(`error fetching conditions:`, error))
 
+    fetch(`http://localhost:3005/api/get-clients/${userData.clientId}`).then((res) => res.json()).then((data) => { setClient(data) }).catch(error => console.error(`error fetching clients`, error))
 
   }, [userR, userId])
   if (!kostickR) {
@@ -115,6 +114,10 @@ function TableExport() {
 
   }
 
+  const handleOnExport = () => {
+    console.log(sheetData)
+  }
+
   var userScores: any = { ...ciftR.data, ...kostickR.data }
   var scoreStandards: any = position.data
 
@@ -131,28 +134,29 @@ function TableExport() {
   let unmetStandards = 0
 
   // check to see how many aspects dont meet standards
-  for (const [key, value] of Object.entries(rest)) {
+  for (let [key, value] of Object.entries(rest)) {
     console.log(key)
+
     if (value < restOfStandards[`${key}Standard`]) {
-      console.log(`user score of ${key} dit not meet the ${key} standard which is ${restOfStandards[`${key}Standard`]}`)
+
+      console.log(`user score of ${value} did not meet the ${key} standard which is ${restOfStandards[`${key}Standard`]}`)
       unmetStandards++;
     }
   }
 
   console.log(`unmetStandards is ${unmetStandards}`);
-  console.log();
   console.log(`daya tangkap ${scale}`)
 
   const CFITData: any = ciftR.data
-  const kostickData: any = kostickR.data
+  const kostickData: kostcikType = kostickR.data
   const conditionsData: any = conditionsR.data
 
-  const firstCond = conditionsData.DS1;
-  const secondCond = eval(conditionsData.DS2)
-  const thirdCond = eval(conditionsData.DI1)
-  const fourthCond = eval(conditionsData.DI2)
-  const fifthCond = eval(conditionsData.TD1)
-  const sixthCond = eval(conditionsData.TD2)
+  const firstCond = eval(conditionsData.DS1);
+  const secondCond = eval(conditionsData.DS2);
+  const thirdCond = eval(conditionsData.DI1);
+  const fourthCond = eval(conditionsData.DI2);
+  const fifthCond = eval(conditionsData.TD1);
+  const sixthCond = eval(conditionsData.TD2);
 
   if (firstCond) {
     console.log("Calon pegawai disarankan, lesgoo");
@@ -179,15 +183,22 @@ function TableExport() {
     hasil = "Tidak Disarankan"
   }
 
+  const conditionStyles: Record<string, string> = {
+    "Disarankan": "bg-green-400 border-color",
+    "Dipertimbangkan": "bg-yellow-400 ",
+    "Tidak Disarankan": "bg-red-400"
+  }
+
   return (
-    <div className="p-6 bg-gray-50 min-h-screen flex justify-center items-start">
+    <div className="p-6 bg-gray-50 min-h-screen flex flex-col justify-center items-start">
       <div className="w-full max-w-5xl bg-white shadow-xl rounded-2xl p-6 overflow-x-auto">
         <h2 className="text-2xl font-semibold mb-4 text-gray-800">
           Aspek Psikologis
         </h2>
-        <button
+
+        <button onClick={handleOnExport}
         >
-          Export to PDF
+          Export to Excel
         </button>
 
         <table className="min-w-full border border-gray-200 rounded-lg overflow-hidden">
@@ -197,135 +208,59 @@ function TableExport() {
                 Aspek Psikologis
               </th>
               <th className="py-3 px-4 text-left text-sm font-semibold border-b border-gray-200">
-                Definisi
+                Skala
               </th>
               <th className="py-3 px-4 text-left text-sm font-semibold border-b border-gray-200">
-                Source
+
               </th>
               <th className="py-3 px-4 text-left text-sm font-semibold border-b border-gray-200">
-                Skor User
+
               </th>
               <th className="py-3 px-4 text-left text-sm font-semibold border-b border-gray-200">
-                Level {positionName}               </th>
+
+              </th>
+              <th className="py-3 px-4 text-left text-sm font-semibold border-b border-gray-200">
+
+              </th>
+              <th className="py-3 px-4 text-left text-sm font-semibold border-b border-gray-200">
+
+              </th>
+              <th className="py-3 px-4 text-left text-sm font-semibold border-b border-gray-200">
+
+              </th>
             </tr>
           </thead>
 
           <tbody className="text-gray-700">
-            <tr className="hover:bg-gray-50">
-              <td className="py-3 px-4 border-b border-gray-200">Blank</td>
-              <td className="py-3 px-4 border-b border-gray-200">Blank</td>
-              <td className="py-3 px-4 border-b border-gray-200">Blank</td>
-              <td className="py-3 px-4 border-b border-gray-200">Blank</td>
-              <td className="py-3 px-4 border-b border-gray-200">
-                Angka standar
-              </td>
-            </tr>
-
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Kecerdasan
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-            </tr>
-
-            <tr className="hover:bg-gray-50">
-              <td className="py-3 px-4 border-b border-gray-200">
-                Kecerdasan umum
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200">CFIT</td>
-              <td className="py-3 px-4 border-b border-gray-200">IQ CIFT</td>
-              <td className="py-3 px-4 border-b border-gray-200">{CFITData.scale}</td>
-              <td className="py-3 px-4 border-b border-gray-200">
-                {scoreStandards.KUStandard}              </td>
-            </tr>
-
-            <tr className="hover:bg-gray-50">
-              <td className="py-3 px-4 border-b border-gray-200">
-                Daya tangkap
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200">CFIT</td>
-              <td className="py-3 px-4 border-b border-gray-200">Skala CIFT</td>
-              <td className="py-3 px-4 border-b border-gray-200">{CFITData.scale}</td>
-              <td className="py-3 px-4 border-b border-gray-200">
-                {scoreStandards.DTStandard}
-              </td>
-            </tr>
-
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Siap Kerja
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-            </tr>
-
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Sistematika Kerja
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI C</td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.C}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.CStandard}</td>
-            </tr>
-
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Motivasi berprestasi
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI A</td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.A}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.AStandard}</td>
-            </tr>
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                KePekaan
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI Z</td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.Z}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.ZStandard}</td>
-            </tr>
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Mobilitas
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI X</td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.X}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.XStandard}</td>
-            </tr>
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Kepercayaan diri
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">PAPI D</td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.D}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.DStandard}</td>
-            </tr>
-            <tr className="hover:bg-gray-50 bg-gray-50/40">
-              <td className="py-3 px-4 border-b border-gray-200 font-medium">
-                Ketelitiaan dan detail
-              </td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200"></td>
-              <td className="py-3 px-4 border-b border-gray-200">{kostickData.D}</td>
-              <td className="py-3 px-4 border-b border-gray-200">{scoreStandards.DStandard}</td>
-            </tr>
+            {
+              position.data.positionRole === "Staff" ?
+                (<>
+                  <KemampuanNSikap userScores={userScores} scoreStandards={scoreStandards} />
+                  <ManajerialNPribadian userScores={userScores} scoreStandards={scoreStandards} isLeader={false} />
+                </>
+                )
+                :
+                (<>
+                  <KemampuanNSikap userScores={userScores} scoreStandards={scoreStandards} />
+                  <ManajerialNPribadian userScores={userScores} scoreStandards={scoreStandards} isLeader={true} />
+                </>)
+            }
           </tbody>
         </table>
-
+        <p>(1 = Jauh dibawah rata-rata; 2 = Dibawah rata-rata; 3 = Rata-rata batas bawah; 4 = Rata-rata; 5 = Rata-rata batas atas; 6 = Diatas rata-rata; 7 = Jauh diatas rata-rata)</p>
       </div>
 
-      <div className="p-4 m-2 bg-blue-400 border-b border-gray-200">
-        {hasil}
+      <div className="flex flex-row">
+
+        <div className={`border ${conditionStyles[hasil]} text-white font-bold rounded-md p-4 m-2 `}>
+          {hasil}
+        </div>
+        <div>
+        </div>
+        <p>
+          Berdasarkan hasil tes yang dilakukan, {userR?.data.name} {hasil} untuk menempati posisi sebagai {positionName} di {client?.data.clientName}.
+        </p>
+
       </div>
     </div>
   );

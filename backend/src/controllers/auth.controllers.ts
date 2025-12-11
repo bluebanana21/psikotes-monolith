@@ -215,6 +215,7 @@ export class authController {
 
       const user = results[0] as RowDataPacket & {
         password: string;
+        name: string;
         email: string;
         status: string;
         role: string;
@@ -252,6 +253,7 @@ export class authController {
       const token = jwt.sign(
         {
           userId: user.id,
+          name: user.name,
           email: user.email,
           role: user.role,
         },
@@ -268,6 +270,7 @@ export class authController {
         message: "login successful",
         token: token,
         user: {
+          id: user.id,
           email: user.email,
           status: user.status,
           role: user.role,

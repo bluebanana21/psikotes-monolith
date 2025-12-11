@@ -14,8 +14,9 @@
   --color-primary-slate: #f8fafc;
   --color-hover: #F0F0F0;
   --color-option-base: #F5F9FF;
-  --color-option-hover: #DBEAFF;
-  --color-option-selected: #85B9FA;
+  --color-option-hover: #FFF57E;
+  --color-option-selected: #FFF57E;
+  --color-option-selected-border: #FACE68;
   --color-range: #FBDAE2;
   --color-range-hover: #AF9AD5;
   --color-my-gradient: linear-gradient(to right bottom, #fde68a, #f59e0b);
@@ -48,8 +49,8 @@
 }
 
 .quiz-option-selected{
-  background: var(--color-option-base);
-  border: 2px solid var(--color-option-selected);
+  background: var(--color-option-selected);
+  border: 2px solid var(--color-option-selected-border);
 }
 
 .steps-thin .step::after{

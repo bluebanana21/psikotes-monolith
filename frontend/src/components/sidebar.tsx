@@ -1,7 +1,6 @@
-import React, { useState, useLayoutEffect } from "react";
+import React, { useState, useLayoutEffect, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
-  IoAlbumsOutline,
   IoAppsOutline,
   IoLogoBuffer,
   IoPeopleOutline,
@@ -12,21 +11,32 @@ import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaBuildingUser } from "react-icons/fa6";
 import { FaUserTie } from "react-icons/fa6";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { path } from "framer-motion/client";
 import { useAlert } from "@/components/alert";
+import { LuFileUser } from "react-icons/lu";
+import { HiOutlineUserGroup } from "react-icons/hi2";
+import { PiFolderUserDuotone, PiFolderUserLight, PiUserListDuotone } from "react-icons/pi";
 
 interface SidebarProps {
   open: boolean;
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
+interface responseType {
+  success: string;
+  message: string;
+  data: [any];
+}
 
 const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
   const { showAlert } = useAlert();
   const navigate = useNavigate();
-
+  const [userResponse, setUserResponse] = useState<responseType>()
   const [navHeight, setNavHeight] = useState(0);
+
+  useEffect(() => {
+    fetch(`http://localhost:3005/api/get-users/${localStorage.getItem("userId")}`).then((res) => res.json()).then((data) => { setUserResponse(data) }).catch(error => console.error(`error fetching data: `, error))
+  }, [])
+
 
   useLayoutEffect(() => {
     const navbar = document.querySelector("nav");
@@ -54,10 +64,8 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
 
       if (response.ok) {
         await response.json();
-
+        localStorage.clear()
         showAlert("successfully logged out", "success");
-        localStorage.removeItem("token");
-        localStorage.removeItem("role");
         setTimeout(() => navigate("/"), 2000);
       } else {
         showAlert(`unable to logout ${response}`, "error");
@@ -67,7 +75,6 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       showAlert(`error ${error}`, "error");
     }
   };
-
   const [activeItem, setActiveItem] = useState<string>("Home");
 
   const storedRole = localStorage.getItem("role") || "admin";
@@ -96,29 +103,22 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       roles: ["super_admin"],
     },
     {
-      id: "Modul",
-      icons: <IoLogoBuffer className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
-      title: "Modul Soal",
-      path: "/super-admin/modul",
-      roles: ["", "super_admin"],
-    },
-    {
       id: "Reports",
-      icons: <TbReportSearch className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
-      title: "Survey",
+      icons: <PiFolderUserDuotone  className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      title: "Report",
       path: "/super-admin/survey",
       roles: ["admin", "super_admin"],
     },
     {
       id: "Clients",
-      icons: <FaBuildingUser className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      icons: <HiOutlineUserGroup className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
       title: "Clients",
       path: "/super-admin/super-client",
       roles: ["admin", "super_admin"],
     },
     {
       id: "Positions",
-      icons: <FaUserTie className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      icons: <PiUserListDuotone className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
       title: "Positions",
       path: "/super-admin/super-position",
       roles: ["admin", "super_admin"],
@@ -205,10 +205,10 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
                 </div>
                 <div>
                   <p className="text-base-content font-semibold text-nowrap">
-                    Erin Lindford
+                    {userResponse?.data.name}
                   </p>
                   <p className="text-slate-500 text-sm text-nowrap">
-                    Product Engineer
+                    {localStorage.getItem("role")?.split('_').join(' ')}
                   </p>
                 </div>
               </div>
