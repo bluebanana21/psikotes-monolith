@@ -60,6 +60,25 @@ export interface QuizMainProps {
   leftContent?: React.ReactNode;
   navigation?: React.ReactNode;
 }
+
+export interface QuizInstructionMainProps {
+  question: QuestionType;
+  info?: string;
+  survey_instruction?: string;
+  isCheckbox: boolean;
+  selectedAnswers?: Record<string | number, any>;
+  selectedChange?: Record<string | number, any[]>;
+  onRadioChange?: (questionId: any, choiceId: any) => void;
+  onCheckboxChange?: (questionId: any, choiceId: any, checked: boolean) => void;
+
+  title: string;
+  description?: string;
+  progressValue: number;
+  progressLabel?: string;
+  rightContent?: React.ReactNode;
+  leftContent?: React.ReactNode;
+  navigation?: React.ReactNode;
+}
 export interface QuizCardBaseProps {
   title: string;
   description?: string;

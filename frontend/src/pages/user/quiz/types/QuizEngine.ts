@@ -1,39 +1,51 @@
+import { pre } from "framer-motion/client";
+import { ScatterChart } from "recharts";
+
 export type SingleAnswers = Record<number, number>;
 export type MultiAnswers = Record<number, number[]>;
 
-export function useQuizEngine(quizId: string) {
-  const storageKey = `timer_modul_${quizId}`;
+export function useQuizEngine(
+  quizId: string,
+  quiz: any | null,
+) {
+  const baseKey = `timer_modul_${quizId}_section_`;
+
+  const getSectionTime = (sectionIndex: number): number => {
+    if (!quiz) return 0;
+    return quiz.sections[sectionIndex]?.time ?? 0; 
+  };
 
   return {
-    initState(): {
-      selectedAnswers: SingleAnswers;
-      selectedCheckboxes: MultiAnswers;
-      currentStep: number;
-      time: number;
-    } {
+    initState() {
+      const initialSection = 0;
+      const initialTime = getSectionTime(initialSection);
+
       return {
         selectedAnswers: {},
         selectedCheckboxes: {},
         currentStep: 0,
-        time: Number(quizId) === 1 ? 12 * 60 : 30 * 60,
+        currentSection: initialSection,
+        time: initialTime,
       };
     },
 
-    initTime(): number {
-      return Number(quizId) === 1 ? 12 * 60 : 30 * 60;
+    loadTime(section: number): number {
+      const key = baseKey + section;
+      const saved = localStorage.getItem(key);
+      return saved 
+        ? Number(saved) 
+        : getSectionTime(section);
     },
 
-    loadTime() {
-      const t = localStorage.getItem(storageKey);
-      return t ? Number(t) : this.initTime();
-    },
-
-    saveTime(t: number) {
-      localStorage.setItem(storageKey, String(t));
+    saveTime(section: number, t: number) {
+      localStorage.setItem(baseKey + section, String(t));
     },
 
     clearTime() {
-      localStorage.removeItem(storageKey);
+      if (!quiz) return;
+      quiz.sections.forEach((_: any, index: number) => {
+        localStorage.removeItem(baseKey + index);
+      })
     },
 
     handleChoice(
@@ -76,14 +88,76 @@ export function useQuizEngine(quizId: string) {
       return Math.max(0, question - 1);
     },
 
+    changeSection(
+      prevState: any,
+      nextSection: number
+    ) {
+      this.saveTime(prevState.currentSection, prevState.time)
+
+      const Newtime = this.loadTime(nextSection);
+
+      return {
+        ...prevState,
+        currentSection: nextSection,
+        currentStep: 0,
+        time: Newtime,
+      }
+    },
+
+    tick(prevState: any, quiz: any) {
+      if (!quiz) return prevState;
+
+      const section = prevState.currentSection;
+      const duration = getSectionTime(section);
+
+      if (duration <= 0) {
+        return prevState
+      }
+
+      if (prevState.time <=0) {
+        return prevState;
+      }
+
+      const updateTime = prevState.time -1;
+      this.saveTime(section, updateTime);
+
+      return {
+        ...prevState,
+        time: updateTime,
+      }
+    },
+
+    autoAdvance(prevState: any, quiz: any) {
+      if (!quiz) return prevState;
+
+      const section = prevState.currentSection;
+      const duration = getSectionTime(section);
+
+      if(duration <= 0) return prevState;
+      if(prevState.time > 0) return prevState;
+
+      const next = section + 1;
+
+      if (!quiz || next >= quiz.section.length) {
+        return prevState
+      }
+      
+      return {
+        ...prevState,
+        currentSection: next,
+        currentStep: 0,
+        time: this.loadTime(next),
+      }
+    },
+
     formatAnswers(
       selectedAnswers: SingleAnswers,
       selectedCheckboxes: MultiAnswers,
     ) {
       const formatted: Array<{ questionChoiceId: number }> = [];
 
-      Object.entries(selectedAnswers).forEach(([q, a]) =>
-        formatted.push({ questionChoiceId: a }),
+      Object.values(selectedAnswers).forEach((choiceId) =>
+        formatted.push({ questionChoiceId: choiceId }),
       );
 
       Object.entries(selectedCheckboxes).forEach((q, a) => {

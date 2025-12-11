@@ -29,7 +29,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   const navigate = useNavigate();
   const { quizId } = useParams<{ quizId?: string }>();
 
-  const engine = useQuizEngine(quizId! ?? "0");
+  const engine = useQuizEngine(quizId! ?? "0",);
 
   const hasSubmitted = useRef(false);
   const timerRef = useRef<number | null>(null);
