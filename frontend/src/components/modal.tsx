@@ -532,12 +532,7 @@ const Modal = () => {
         <div className="fab-close">
           Close <span className="btn btn-circle btn-lg btn-error">✕</span>
         </div>
-        <div>
-          Invite user{" "}
-          <button className="btn btn-lg btn-circle" onClick={openInviteModal}>
-            <IoMail />
-          </button>
-        </div>
+
         <div>
           Add New Client{" "}
           <button className="btn btn-lg btn-circle" onClick={openClientModal}>
