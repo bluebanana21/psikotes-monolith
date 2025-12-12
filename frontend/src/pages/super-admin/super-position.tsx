@@ -6,39 +6,7 @@ import KostickStandardInput from "../../components/Kostick-standard-input";
 import ConditionInput from "../../components/conditionInput";
 import * as XLSX from 'xlsx';
 import { error } from "console";
-
-interface responseType {
-  success: string;
-  message: string;
-  data: [];
-}
-
-interface positionType {
-  id: string;
-  positionName: string;
-  KUStandard: number;
-  DTStandard: number;
-  GStandard: number;
-  LStandard: number;
-  IStandard: number;
-  TStandard: number;
-  VStandard: number,
-  SStandard: number,
-  RStandard: number,
-  DStandard: number,
-  CStandard: number,
-  EStandard: number,
-  NStandard: number,
-  AStandard: number,
-  PStandard: number,
-  XStandard: number,
-  BStandard: number,
-  OStandard: number,
-  ZStandard: number,
-  KStandard: number,
-  FStandard: number,
-  WStandard: number
-}
+import type { positionType, responseType } from "@/interfaces/interfaces";
 
 const superPosition = () => {
   const { setBreadcrumbs } = useBreadcrumb();

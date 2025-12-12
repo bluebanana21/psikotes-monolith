@@ -4,12 +4,8 @@ import { useBreadcrumb } from "@/context/breadcrumbContext";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import * as XLSX from 'xlsx';
+import type { responseType } from "@/interfaces/interfaces";
 
-interface responseType {
-  success: string;
-  message: string;
-  data: [fuck];
-}
 
 interface fuck {
   id: number;
@@ -22,6 +18,8 @@ interface fuck {
   PoB: string,
   role: string,
   status: string,
+  positionId: number,
+  clientId: number,
   userId: number,
   G: number,
   L: number,
@@ -53,7 +51,8 @@ interface fuck {
 }
 
 const Survey = () => {
-  const [scoresResponse, setScoresResponse] = useState<responseType>()
+  const [scoresResponse, setScoresResponse] = useState<responseType>();
+  const [clientResponse, setClientResponse] = useState<responseType>();
   const navigate = useNavigate();
   const { setBreadcrumbs } = useBreadcrumb();
 
@@ -63,10 +62,31 @@ const Survey = () => {
     ]);
 
     fetch(`http://localhost:3005/api/get-user-scores`).then((res) => res.json()).then((data) => { setScoresResponse(data) }).catch(error => console.error(`error fetching clients ${error}`));
+
+    fetch(`http://localhost:3005/api/get-clients`).then((res) => res.json()).then((data) => { setClientResponse(data) }).catch(error => console.error(`error fetching clients ${error}`));
   }, [setBreadcrumbs]);
 
+  const getClientName = (object: any, clientId: number) => {
+    const selectedClient = object.find((client: any) => client.id == clientId);
+    return selectedClient ? selectedClient.clientName : null;
+  }
+
+  //const getPositionName = 
+
   const UserDataTest: any = scoresResponse?.data?.map((scores: fuck) => ({
-    id: scores.id, userId: scores.userId, name: scores.name, modul1Status: (scores.G === null ? 'No Score' : 'Done'), modul2Status: (scores.resultId === null ? 'No Score' : 'Done'), keterangan: scores.keterangan
+    id: scores.id,
+    userId: scores.userId,
+    name: scores.name,
+    client: getClientName(clientResponse?.data, scores.clientId),
+    tgl_psikotes: new Date(scores.testDate).toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'numeric',
+      year: 'numeric'
+    }),
+    lokasi: "",
+    modul1Status: (scores.G === null ? 'No Score' : 'Finished'),
+    modul2Status: (scores.resultId === null ? 'No Score' : 'Finished'),
+    keterangan: scores.keterangan
   }));
 
   const handleExport = () => {
@@ -95,15 +115,14 @@ const Survey = () => {
         data={UserDataTest}
         columns={[
           { header: "Id", accessor: "id" },
-          { header: "user Id", accessor: "userId" },
-
-
           { header: "Nama", accessor: "name" },
+          { header: "Klien", accessor: "client" },
+          { header: "Tgl Psikotes", accessor: "tgl_psikotes" },
           {
             header: "Modul 1 Status", accessor: "modul1Status",
             render: (row) => (
               <span
-                className={`badge ${row.modul1Status === "Done" ? "badge-success" : "badge-neutral"
+                className={`badge ${row.modul1Status === "Finished" ? "badge-success" : "badge-neutral"
                   }`}
               >
                 {row.modul1Status}
@@ -111,10 +130,10 @@ const Survey = () => {
             ),
           },
           {
-            header: "Modul 1 Status", accessor: "modul2Status",
+            header: "Modul 2 Status", accessor: "modul2Status",
             render: (row) => (
               <span
-                className={`badge ${row.modul2Status === "Done" ? "badge-success" : "badge-neutral"
+                className={`badge ${row.modul2Status === "Finished" ? "badge-success" : "badge-neutral"
                   }`}
               >
                 {row.modul2Status}

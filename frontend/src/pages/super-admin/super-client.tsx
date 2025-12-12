@@ -3,17 +3,7 @@ import { useBreadcrumb } from "@/context/breadcrumbContext";
 import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
 import * as XLSX from 'xlsx';
-
-interface responseType {
-  success: string;
-  message: string;
-  data: [];
-}
-
-interface clientType {
-  id: string;
-  clientName: string
-}
+import type { clientType, responseType } from "@/interfaces/interfaces";
 
 const superClient = () => {
   const { setBreadcrumbs } = useBreadcrumb();
