@@ -9,30 +9,14 @@ export default function KemampuanNSikap({ scoreStandards, userScores }: tableCom
   return (<>
 
     <tr className="hover:bg-gray-50 bg-gray-50/40">
-      <td className="py-3 px-4 border-b border-gray-200 font-medium">
-        Kecerdasan
+      <td className="border border-black bg-gray-200 font-bold px-2 py-2">
+        KECERDASAN
       </td>
-      <td className="py-3 px-4 border-b border-gray-200 font-medium">
-        1
-      </td>
-      <td className="py-3 px-4 border-b border-gray-200 font-medium">
-        2
-      </td>
-      <td className="py-3 px-4 border-b border-gray-200 font-medium">
-        3
-      </td>
-      <td className="py-3 px-4 border-b border-gray-200 font-medium">
-        4
-      </td>
-      <td className="py-3 px-4 border-b border-gray-200 font-medium">
-        5
-      </td>
-      <td className="py-3 px-4 border-b border-gray-200 font-medium">
-        6
-      </td>
-      <td className="py-3 px-4 border-b border-gray-200 font-medium">
-        7
-      </td>
+      {[1, 2, 3, 4, 5, 6, 7].map(scale => (
+        <td className="px-2 py-2 text-center border border-black font-medium">
+          {scale}
+        </td>
+      ))}
     </tr>
 
     <CustomTableColumn title="Kecerdasan umum" desc={"Taraf kecerdasan yang dimiliki pelamar"} minScore={scoreStandards.KUStandard} userScore={userScores.scale} />
@@ -41,30 +25,14 @@ export default function KemampuanNSikap({ scoreStandards, userScores }: tableCom
 
 
     <tr className="hover:bg-gray-50 bg-gray-50/40">
-      <td className="py-3 px-4 border-b border-gray-200 font-medium">
-        Sikap Kerja
+      <td className="border border-black bg-gray-200 font-bold px-2 py-2">
+        SIKAP KERJA
       </td>
-      <td className="py-3 px-4 border-b border-gray-200 font-medium">
-        1
-      </td>
-      <td className="py-3 px-4 border-b border-gray-200 font-medium">
-        2
-      </td>
-      <td className="py-3 px-4 border-b border-gray-200 font-medium">
-        3
-      </td>
-      <td className="py-3 px-4 border-b border-gray-200 font-medium">
-        4
-      </td>
-      <td className="py-3 px-4 border-b border-gray-200 font-medium">
-        5
-      </td>
-      <td className="py-3 px-4 border-b border-gray-200 font-medium">
-        6
-      </td>
-      <td className="py-3 px-4 border-b border-gray-200 font-medium">
-        7
-      </td>
+      {[1, 2, 3, 4, 5, 6, 7].map(scale => (
+        <td className="px-2 py-2 text-center border border-black font-medium">
+          {scale}
+        </td>
+      ))}
     </tr>
 
     <CustomTableColumn title="Sistematika kerja" desc={"Menunjukkan cara bekerja yang metodis dan sistematis"} minScore={scoreStandards.CStandard} userScore={userScores.C} />
@@ -72,7 +40,7 @@ export default function KemampuanNSikap({ scoreStandards, userScores }: tableCom
     <CustomTableColumn title="Motivasi Berprestasi" desc={"Dorongan, kemauan dan kesanggupan  untuk melaksanakan tugas secara optimal"} minScore={scoreStandards.AStandard} userScore={userScores.A} />
     <CustomTableColumn title="Kepekaan" desc={"Kemampuan untuk menghayati perasaan, kebutuhan dan keadaan orang lain"} minScore={scoreStandards.ZStandard} userScore={userScores.Z} />
 
-    <CustomTableColumn title="Mobilitas" desc={"Kesanggupan untuk bekerja secara mobile, outdoors, moving area"} minScore={scoreStandards.Xtandard} userScore={userScores.X} />
+    <CustomTableColumn title="Mobilitas" desc={"Kesanggupan untuk bekerja secara mobile, outdoors, moving area"} minScore={scoreStandards.XStandard} userScore={userScores.X} />
 
     <CustomTableColumn title="Kepercayaan diri" desc={"Kesanggupan untuk tampil di muka umum dengan percaya diri, bersikap terbuka dan representatif"} minScore={scoreStandards.DStandard} userScore={userScores.D} />
 

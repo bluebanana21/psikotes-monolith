@@ -1,39 +1,6 @@
+import type { responseType } from "@/interfaces/interfaces";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-
-interface responseType {
-  success: string;
-  message: string;
-  data: [positionType];
-}
-
-interface positionType {
-  id: string;
-  positionName: string;
-  positionDesc: string;
-  KUStandard: number;
-  DTStandard: number;
-  GStandard: number;
-  LStandard: number;
-  IStandard: number;
-  TStandard: number;
-  VStandard: number,
-  SStandard: number,
-  RStandard: number,
-  DStandard: number,
-  CStandard: number,
-  EStandard: number,
-  NStandard: number,
-  AStandard: number,
-  PStandard: number,
-  XStandard: number,
-  BStandard: number,
-  OStandard: number,
-  ZStandard: number,
-  KStandard: number,
-  FStandard: number,
-  WStandard: number
-}
 
 const positionDetail = () => {
 

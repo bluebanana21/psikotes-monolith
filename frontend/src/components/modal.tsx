@@ -5,22 +5,9 @@ import { LiaUserPlusSolid } from "react-icons/lia";
 import KostickStandardInput from "./Kostick-standard-input";
 import ConditionInput from "./conditionInput";
 import readXlsxFile from "read-excel-file";
+import type { clientType, positionType, responseType } from "@/interfaces/interfaces";
 
-interface responseType {
-  success: string;
-  message: string;
-  data: [];
-}
 
-interface positionType {
-  id: number;
-  positionName: string;
-}
-
-interface clientType {
-  id: number;
-  clientName: string;
-}
 
 const Modal = () => {
   const InviteRef = useRef<any>(null);

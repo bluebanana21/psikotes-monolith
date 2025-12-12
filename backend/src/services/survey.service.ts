@@ -13,6 +13,7 @@ export class surveyService {
         noSoal = 0; // resets the noSoal count
         const sectionId = await databaseService.createSection(
           surveyId,
+          section.time,
           section.stage,
           section.surveyInstructions,
         );
