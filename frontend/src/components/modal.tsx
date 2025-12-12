@@ -1,10 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useAlert } from "./alert";
-import { IoMail } from "react-icons/io5";
+import { IoMail, IoMailOpenOutline } from "react-icons/io5";
 import { LiaUserPlusSolid } from "react-icons/lia";
 import KostickStandardInput from "./Kostick-standard-input";
 import ConditionInput from "./conditionInput";
 import readXlsxFile from "read-excel-file";
+import { HiOutlineUserPlus } from "react-icons/hi2";
+import { PiUploadDuotone, PiUserPlusDuotone } from "react-icons/pi";
+import { SlPlus } from "react-icons/sl";
 import type { clientType, positionType, responseType } from "@/interfaces/interfaces";
 
 
@@ -158,11 +161,7 @@ const Modal = () => {
         condition.value2,
       ];
     } else {
-      parts = [
-        condition.aspekValues,
-        condition.operator,
-        condition.value,
-      ];
+      parts = [condition.aspekValues, condition.operator, condition.value];
     }
 
     return parts.filter((part) => part !== "").join("");
@@ -391,7 +390,7 @@ const Modal = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("amonguuuuuuuuuuuuuuuu")
+    console.log("amonguuuuuuuuuuuuuuuu");
 
     try {
       const response = await fetch("http://localhost:3005/api/register", {
@@ -512,41 +511,51 @@ const Modal = () => {
         <div
           tabIndex={0}
           role="button"
-          className="btn btn-lg btn-circle btn-info"
+          className="btn btn-lg btn-circle bg-purple-500/70"
         >
-          0
+          <SlPlus />
         </div>
         <div className="fab-close">
-          Close <span className="btn btn-circle btn-lg btn-error">✕</span>
+          Close{" "}
+          <span className="btn btn-circle btn-lg btn-error bg-red-700/70">
+            ✕
+          </span>
         </div>
+
         <div>
-          Invite user{" "}
-          <button className="btn btn-lg btn-circle" onClick={openInviteModal}>
-            <IoMail />
+          Invite User{" "}
+          <button
+            className="btn btn-lg btn-circle bg-blue-400/50"
+            onClick={openAddModal}
+          >
+            <IoMailOpenOutline />
           </button>
         </div>
         <div>
           Add New Client{" "}
-          <button className="btn btn-lg btn-circle" onClick={openClientModal}>
-            <LiaUserPlusSolid />
-          </button>
-        </div>
-        <div>
-          Add New User{" "}
-          <button className="btn btn-lg btn-circle" onClick={openAddModal}>
-            <LiaUserPlusSolid />
-          </button>
-        </div>
-        <div>
-          Upload excel file{" "}
-          <button className="btn btn-lg btn-circle" onClick={openExcelModal}>
-            <LiaUserPlusSolid />
+          <button
+            className="btn btn-lg btn-circle bg-yellow-300/50"
+            onClick={openClientModal}
+          >
+            <HiOutlineUserPlus />
           </button>
         </div>
         <div>
           Add New Position{" "}
-          <button className="btn btn-lg btn-circle" onClick={openPositionModal}>
-            <LiaUserPlusSolid />
+          <button
+            className="btn btn-lg btn-circle bg-yellow-300/50"
+            onClick={openPositionModal}
+          >
+            <PiUserPlusDuotone />
+          </button>
+        </div>
+        <div>
+          Upload excel file{" "}
+          <button
+            className="btn btn-lg btn-circle bg-green-300/50"
+            onClick={openExcelModal}
+          >
+            <PiUploadDuotone />
           </button>
         </div>
       </div>
@@ -648,29 +657,39 @@ const Modal = () => {
                     className="input input-bordered w-full"
                   />
                 </div>
-              </div>
-
-              <select
-                defaultValue={"Staff"}
-                onChange={(event) => setPositionRole(event.target.value)}
-                value={positionRole}
-                className="select appearance-none"
-              >
-                <div>
-                  <option hidden={true}>Select Position role</option>
-                  {["Staff", "Leader", "Other"].map(role => (
-                    <option id={role} value={role}>
-                      {role}
-                    </option>
-                  ))
-                  }
+                <div className="flex flex-col w-full">
+                <h3>Jabatan name :</h3>
+                <select
+                  defaultValue={"Staff"}
+                  onChange={(event) => setPositionRole(event.target.value)}
+                  value={positionRole}
+                  className="select appearance-none"
+                >
+                  <div>
+                    <option hidden={true}>Select Position role</option>
+                    {["Staff", "Leader", "Other"].map((role) => (
+                      <option id={role} value={role}>
+                        {role}
+                      </option>
+                    ))}
+                  </div>
+                </select>
                 </div>
-              </select>
-
+              </div>
+              
+              <div className="">
               <fieldset className="fieldset">
                 <legend className="fieldset-legend">Deskripsi Jabatan</legend>
-                <textarea className="textarea h-24" placeholder="Bio" value={positionDesc} onChange={(e) => { setPositionDesc(e.target.value) }}></textarea>
+                <textarea
+                  className="textarea w-full h-12"
+                  placeholder="Bio"
+                  value={positionDesc}
+                  onChange={(e) => {
+                    setPositionDesc(e.target.value);
+                  }}
+                ></textarea>
               </fieldset>
+              </div>
 
               <KostickStandardInput
                 title="Kecerdasan Umum"

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAlert } from "@/components/alert";
 import { motion } from "framer-motion";
+import bgImage from "@/pic/persada.jpg";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -23,7 +24,7 @@ function Login() {
 
       if (response.ok) {
         const data = await response.json();
-        localStorage.setItem("userId", data.user.id)
+        localStorage.setItem("userId", data.user.id);
         localStorage.setItem("role", data.user.role);
         localStorage.setItem("token", data.token);
 
@@ -48,7 +49,12 @@ function Login() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen relative overflow-hidden bg-primary-slate">
+    <div
+      className="flex items-center justify-center min-h-screen relative overflow-hidden bg-cover bg-center bg-no-repeat"
+      style={{
+        backgroundImage: `url(${bgImage})`,
+      }}
+    >
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none blur-2xl z-10">
         <svg
           id="visual"
@@ -89,6 +95,13 @@ function Login() {
           </p>
         </h2>
 
+        <div className="flex justify-center">
+          <img
+            src="https://persada.id/assets/img/logo_persada.png"
+            alt="Logo"
+            className="justify-center w-40"
+          />
+        </div>
         <form onSubmit={handleSubmit} className="space-y-2">
           <fieldset className="fieldset">
             <legend className="fieldset-legend text-start">Email</legend>
