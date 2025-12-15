@@ -75,7 +75,7 @@ export class tokenSender {
                 line-height:24px;
                 color:#141414;
               ">
-                Please click the button below to confirm your email address and finish setting up your account. This link is valid for 10 minutes.
+                Please click the button below to confirm your email address and finish setting up your account. This link is valid for 24 hours.
               </p>
 
               <!-- Button -->

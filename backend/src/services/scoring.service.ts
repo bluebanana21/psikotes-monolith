@@ -64,7 +64,11 @@ export class scoringService {
         return;
       }
 
+      // Staff shouldnt get L, P, and I.
+      // those 3 only used for leadership roles
+
       const query = `insert into kostickresults(userId, G, L, I, T, V, S, R, D, C, E, N, A, P, X, B, O, Z, K, F, W) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`;
+      const staffQuery = `insert into kostickresults(userId, G, T, V, S, R, D, C, E, N, A, X, B, O, Z, K, F, W) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`;
 
       Promise.all(
         answerData.map(async (answer: Answer) => {
@@ -888,42 +892,59 @@ export class scoringService {
         }),
       )
         .then(() => {
-          db.query(
-            query,
-            [
-              userId,
-              G,
-              L,
-              I,
-              T,
-              V,
-              S,
-              R,
-              D,
-              C,
-              E,
-              N,
-              A,
-              P,
-              X,
-              B,
-              O,
-              Z,
-              K,
-              F,
-              W,
-            ],
-            (err: any, results: any) => {
-              if (err) {
-                reject(err);
-              } else {
-                resolve(results);
-              }
-            },
-          );
+          if (positionRole == "Staff") {
+            console.log("evaluating for Staff role");
+            db.query(
+              staffQuery,
+              [userId, G, T, V, S, R, D, C, E, N, A, X, B, O, Z, K, F, W],
+              (err: any, results: any) => {
+                if (err) {
+                  reject(err);
+                } else {
+                  resolve(results);
+                }
+              },
+            );
+          } else {
+            console.log("evaluating for Leadership role");
+            db.query(
+              query,
+              [
+                userId,
+                G,
+                L,
+                I,
+                T,
+                V,
+                S,
+                R,
+                D,
+                C,
+                E,
+                N,
+                A,
+                P,
+                X,
+                B,
+                O,
+                Z,
+                K,
+                F,
+                W,
+              ],
+              (err: any, results: any) => {
+                if (err) {
+                  reject(err);
+                } else {
+                  resolve(results);
+                }
+              },
+            );
+          }
         })
         .then(async () => {
           await evalService.getUserAssessment(userId);
+          console.info("GOT USER ASSESSMENT");
 
           const kostickCount = await databaseService.getFinishedKostickCount();
           broadcastUpdate("KOSTCIK_COUNT", {

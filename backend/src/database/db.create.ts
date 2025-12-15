@@ -92,7 +92,6 @@ create table if not exists questionchoices(
     status int, 
     imagePath LONGTEXT,
     CONSTRAINT FK_questionChoiceQuestion FOREIGN KEY (questionId) REFERENCES questions(id) ON DELETE CASCADE 
-
 );
 
 create table if not exists answers(
@@ -118,6 +117,7 @@ create table if not exists results(
     takerId int NOT NULL,
     surveyId int NOT NULL,
     results longtext NOT NULL,
+    timeToFinish int,
     CONSTRAINT FK_resultsUser FOREIGN KEY (takerId) REFERENCES users(id) ON DELETE CASCADE ,
     CONSTRAINT FK_resultsSurvey FOREIGN KEY (surveyId) REFERENCES surveys(id) ON DELETE CASCADE 
 
@@ -132,6 +132,7 @@ create table if not exists reviews(
     IQscore int,
     scale int,
     keterangan enum('Disarankan', 'Dipertimbangkan', 'Tidak disarankan'),
+    timeToFinish int,
     CONSTRAINT FK_reviewResult FOREIGN KEY (resultId) REFERENCES results(id) ON DELETE CASCADE 
 );
 
@@ -158,7 +159,6 @@ create table if not exists kostickresults (
   K int, 
   F int, 
   W int,
-  keterangan varchar(255),
   CONSTRAINT FK_papiKResultUser FOREIGN KEY (userId) REFERENCES users(id) ON DELETE CASCADE 
 );
 

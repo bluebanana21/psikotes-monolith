@@ -29,34 +29,34 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   const navigate = useNavigate();
   const { quizId } = useParams<{ quizId?: string }>();
 
-  const engine = useQuizEngine(quizId! ?? "0",);
-
   const hasSubmitted = useRef(false);
   const timerRef = useRef<number | null>(null);
   const [quiz, setSurvey] = useState<any>(null);
+
+  const engine = useQuizEngine(quizId! ?? "0", quiz);
   const [selectedAnswers, setSelectedAnswers] = useState<SingleAnswers>({});
   const [selectedCheckboxes, setSelectedCheckboxes] = useState<MultiAnswers>({});
   const [currentStep, setCurrentStep] = useState<number>(0);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState<number>(0);
-  const [time, setTime] = useState<number>(() => engine.loadTime());
 
+  const [time, setTime] = useState<any>(null);
+
+  let timeToFinish = useRef(0);
   const instructionSections = [0, 2, 4, 6]; //section mulainya dari 0
 
   //progress bar value
+  const completedSections = quiz ? quiz.sections.filter((section: any, index: number) => {
+    if (instructionSections.includes(index)) {
+      return index < currentStep;
+    }
 
-  const currentSectionData = quiz ? quiz.sections[currentStep] : null;
-  const currentQuestion =
-    currentSectionData ? currentSectionData.questions : [];
-
-  const completedSections = quiz ? quiz.sections.filter((section: any) =>
-    section.questions.every((question: any) => {
+    return section.questions.every((question: any) => {
       return (
         selectedAnswers[question.id] !== undefined ||
         (selectedCheckboxes[question.id]?.length ?? 0) > 0
-      );
+      )
     })
-  ).length
-    : 0;
+  }).length : 0;
 
   const totalSections = quiz ? quiz.sections.length : 0;
 
@@ -66,6 +66,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   console.log(currentStep)
 
   useEffect(() => {
+
     if (!quizId) return;
     fetch(`http://localhost:3005/api/quiz/${quizId}`, {
       headers: {
@@ -78,26 +79,47 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   }, [quizId]);
 
   useEffect(() => {
-    engine.saveTime(time);
-  }, [time, quizId]);
+    if (!quiz) {
+      return;
+    }
+    setTime(engine.loadTime(currentStep))
+  }, [currentStep, quiz])
+
 
   const startTimer = () => {
-    if (timerRef.current != null) return;
+    if (timerRef.current != null) {
+      return;
+    }
 
     timerRef.current = window.setInterval(() => {
-      setTime((prev) => {
-        if (prev <= 1) {
-          if (timerRef.current != null) {
-            clearInterval(timerRef.current!);
-            timerRef.current = null;
+      timeToFinish.current = timeToFinish.current + 1;
+      console.log(timeToFinish.current);
+      setTime((prev: any) => {
+        const newTime = prev - 1;
+        engine.saveTime(currentStep, newTime);
+
+        if (newTime <= 0) {
+
+          const isLastSection = quiz && currentStep >= quiz.sections.length - 1;
+
+          if (isLastSection) {
+            if (timerRef.current != null) {
+              clearInterval(timerRef.current);
+              timerRef.current = null;
+            }
+
+            void submitQuiz()
+          } else {
+            setCurrentStep(prev => prev + 1);
+            setCurrentQuestionIndex(0);
           }
-          void submitQuiz();
           return 0;
         }
-        return prev - 1;
+        return newTime;
       });
     }, 1000);
   };
+
 
   const pauseTimer = () => {
     if (timerRef.current != null) {
@@ -107,8 +129,10 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
-    if (instructionSections.includes(currentStep)) {
+    if (instructionSections.includes(currentStep) && Number(quizId) == 1) {
       pauseTimer();
+    } else if (currentStep == 0 && Number(quizId) == 2) {
+      pauseTimer()
     } else {
       startTimer();
     }
@@ -197,6 +221,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
           body: JSON.stringify({
+            time: timeToFinish.current,
             answerData: {
               answers: combinedAnswers,
             },
