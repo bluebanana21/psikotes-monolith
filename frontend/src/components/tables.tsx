@@ -6,7 +6,7 @@ type Column<T> = {
   header: string;
   accessor?: keyof T;
   render?: (row: T, index: number) => React.ReactNode;
-  isAction?: boolean
+  isAction?: boolean;
 };
 
 type TableProps<T> = {
@@ -44,7 +44,7 @@ const TableData = <T extends Object>({
         {actions}
       </div>
 
-      <div className="card card-border h-auto bg-base-100 shadow-md w-full">
+      <div className="card card-border h-auto bg-base-100 rounded-2xl shadow-md w-full">
         <div className="card-body p-0">
           <div className="overflow-x-auto">
             <table className="table">
@@ -54,14 +54,17 @@ const TableData = <T extends Object>({
                   {columns.map((col, idx) => (
                     <th key={idx}>{col.header}</th>
                   ))}
-                  {rowActions && <th>Action</th>}
+                  {rowActions && <th></th>}
                 </tr>
               </thead>
               <tbody>
                 {data.length === 0 ? (
                   <tr>
-                    <td colSpan={columns.length} className="text-center py-4 text-sm opacity-70">
-                      No Data Found
+                    <td
+                      colSpan={columns.length}
+                      className="text-center py-4 text-sm opacity-70"
+                    >
+                      No data found
                     </td>
                   </tr>
                 ) : (
@@ -69,12 +72,14 @@ const TableData = <T extends Object>({
                     <tr key={idx} className="hover:bg-base-100">
                       {columns.map((col, i) => (
                         <td key={i}>
-                          {col.render ? col.render(row, idx) : (row[col.accessor!] as any)}
+                          {col.render
+                            ? col.render(row, idx)
+                            : (row[col.accessor!] as any)}
                         </td>
                       ))}
 
                       {rowActions && (
-                        <td className="flex gap-2">
+                        <td className="flex justify-end gap-2">
                           {rowActions(row, idx)}
                         </td>
                       )}

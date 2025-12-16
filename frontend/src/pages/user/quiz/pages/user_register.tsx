@@ -58,6 +58,7 @@ function UserRegister() {
         }),
       });
 
+
       if (response.ok) {
         const data = await response.json();
         console.log("user registration finished");
@@ -81,7 +82,7 @@ function UserRegister() {
     }
   };
 
-  return (
+   return (
     <div className="flex flex-col items-center justify-center min-h-screen relative overflow-hidden bg-primary-slate">
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none blur-2xl z-10">
         <svg

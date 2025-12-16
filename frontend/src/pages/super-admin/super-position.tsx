@@ -413,7 +413,7 @@ const superPosition = () => {
 
         rowActions={(row) => (
           <>
-            <button className="btn btn-outline btn-sm btn-warning" ><a href={`http://localhost:5173/position-detail/${row.id}`}>View</a></button>
+            <button className="btn btn-outline btn-sm btn-warning" ><a href={`http://localhost:3000/super-admin/position-detail/${row.id}`}>View</a></button>
 
             <button className="btn btn-outline btn-sm btn-info" onClick={() => openUpdateClientModal(row.id)}>Edit</button>
             <button className="btn btn-outline btn-sm btn-error" onClick={() => handleDelete(row.id)}>Delete</button>

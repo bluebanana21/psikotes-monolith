@@ -99,13 +99,13 @@ function AppRouter() {
               />
 
               <Route
-                path="modul"
+                path="position-detail/:positionId"
                 element={
                   <ProtectedRoute allowedRoles={["super_admin"]}>
-                    <Modul />
-                  </ProtectedRoute>
-                }
+                    <PositionDetail />
+                  </ProtectedRoute>}
               />
+
               <Route
                 path="survey"
                 element={
@@ -134,58 +134,81 @@ function AppRouter() {
                 </ProtectedRoute>
               }
             >
-              <Route path="/user/modul"
+              <Route
+                path="/user/modul"
                 element={
-                  <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <ProtectedRoute
+                    allowedRoles={["user", "super_admin", "admin"]}
+                  >
                     <UserModul />
                   </ProtectedRoute>
                 }
               />
 
-              <Route path="/user/modul-deskripsi/:id"
+              <Route
+                path="/user/modul-deskripsi/:id"
                 element={
-                  <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <ProtectedRoute
+                    allowedRoles={["user", "super_admin", "admin"]}
+                  >
                     <ModulDeskripsi />
                   </ProtectedRoute>
                 }
               />
 
-              <Route path="/user/modul1"
+              <Route
+                path="/user/modul1"
                 element={
-                  <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <ProtectedRoute
+                    allowedRoles={["user", "super_admin", "admin"]}
+                  >
                     <Modul1 />
                   </ProtectedRoute>
                 }
               />
 
-              <Route path="/user/modul2"
+              <Route
+                path="/user/modul2"
                 element={
-                  <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <ProtectedRoute
+                    allowedRoles={["user", "super_admin", "admin"]}
+                  >
                     <Modul2 />
                   </ProtectedRoute>
                 }
               />
 
+              
             </Route>
 
-            <Route path="Quiz/:quizId"
+            <Route
+              path="Quiz/:quizId"
               element={
                 <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
                   <QuizProvider>
                     <TakeQuizPage />
                   </QuizProvider>
-                </ProtectedRoute>} />
+                </ProtectedRoute>
+              }
+            />
 
             {/* Route buat testing */}
-            <Route path="/user/register/:token?/:email?" element={<UserRegister />} />
-            <Route path="position-detail/:positionId" element={<PositionDetail />} />
+            <Route
+              path="/user/register/:token?/:email?"
+              element={<UserRegister />}
+            />
+            <Route
+              path="position-detail/:positionId"
+              element={<PositionDetail />}
+            />
             <Route path="/modul2" element={<Modul2 />} />
+
             <Route path="/TableForExp/:userId" element={<TableExport />} />
             <Route path="/uploadExcel" element={<UploadExcelPage />} />
           </Routes>
         </Router>
       </BreadcrumbProvider>
-    </AlertProvider >
+    </AlertProvider>
   );
 }
 
