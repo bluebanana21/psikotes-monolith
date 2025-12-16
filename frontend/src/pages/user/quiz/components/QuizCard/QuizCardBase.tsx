@@ -3,32 +3,32 @@ import React from "react";
 import ProgressBar from "../progresbar";
 import type { QuizCardBaseProps } from "./types";
 
-export default function QuizCardBase ({
-    title,
-    description,
-    progressValue,
-    progressLabel,
-    rightContent,
-    leftContent,
-    children,
-    navigation
+export default function QuizCardBase({
+  title,
+  description,
+  progressValue,
+  progressLabel,
+  rightContent,
+  leftContent,
+  children,
+  navigation
 }: QuizCardBaseProps) {
-    return (
-        <div className="card flex flex-col bg-base-100 h-full shadow-sm ">
-            
-                <div className="px-8 mt-6 space-y-1 shrink-0">
-                    <h1 className="text-2xl font-bold">{title} {description ? `${description}` : ""}</h1>
-                    
-                    <ProgressBar value={progressValue * 100} label={progressLabel} />
-                </div>
+  return (
+    <div className="card flex flex-col bg-base-100 h-full shadow-sm ">
 
-                <div className="flex-1 px-6 py-4 space-y-4">
-                    {children}
-                </div>
+      <div className="px-8 mt-6 space-y-1 shrink-0">
+        <h1 className="text-2xl font-bold">{title} {description ? `${description}` : ""}</h1>
 
-                <div className="p-4 shrink-0">
-                    {navigation}
-                </div>
-        </div>
-    )
+        <ProgressBar value={progressValue} label={progressLabel} />
+      </div>
+
+      <div className="flex-1 px-6 py-4 space-y-4">
+        {children}
+      </div>
+
+      <div className="p-4 shrink-0">
+        {navigation}
+      </div>
+    </div>
+  )
 }
