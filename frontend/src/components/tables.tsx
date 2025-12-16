@@ -1,5 +1,6 @@
-import { div, h2 } from "framer-motion/client";
-import React from "react";
+import React, { useState } from "react";
+
+
 
 type Column<T> = {
   header: string;
@@ -63,7 +64,7 @@ const TableData = <T extends Object>({
                       colSpan={columns.length}
                       className="text-center py-4 text-sm opacity-70"
                     >
-                      Tidak
+                      No data found
                     </td>
                   </tr>
                 ) : (

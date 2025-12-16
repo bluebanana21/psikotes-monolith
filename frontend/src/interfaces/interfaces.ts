@@ -47,7 +47,7 @@ export interface positionType {
   WStandard: number;
 }
 
-export interface kostcikType {
+export interface kostickType {
   id: number;
   userId: number;
   G: number;

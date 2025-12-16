@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import KemampuanNSikap from "../../components/KU_SK_table";
 import ManajerialNPribadian from "../../components/AS_K_table";
-import type { kostcikType, responseType } from "@/interfaces/interfaces";
+import type { kostickType, responseType } from "@/interfaces/interfaces";
 
 function TableExport() {
-  const [kostickR, setKostcikR] = useState<responseType>()
+  const [kostickR, setKostickR] = useState<responseType>()
   const [ciftR, setCiftR] = useState<responseType>()
   const [userR, setUserR] = useState<responseType>()
   const [position, setPosition] = useState<responseType>()
@@ -21,7 +21,7 @@ function TableExport() {
   useEffect(() => {
     fetch(`http://localhost:3005/api/get-users/${userId}`).then((res) => res.json()).then((data) => { setUserR(data); })
 
-    fetch(`http://localhost:3005/api/kostick-user-results/${userId}`).then((res) => res.json()).then((data) => { setKostcikR(data) }).catch(error => console.error(`error fetching results:`, error))
+    fetch(`http://localhost:3005/api/kostick-user-results/${userId}`).then((res) => res.json()).then((data) => { setKostickR(data) }).catch(error => console.error(`error fetching results:`, error))
 
     fetch(`http://localhost:3005/api/CIFT-user-reviews/${userId}`).then((res) => res.json()).then((data) => { setCiftR(data) }).catch(error => console.error(`error fetching conditions:`, error))
 
@@ -75,34 +75,22 @@ function TableExport() {
 
   let unmetStandards = 0
 
-  //  for (let [key, value] of Object.entries(rest)) {
-  //    if (key !== "L" || key !== "P" || key !== "I") { // Aspect L, P, and I are only used for leader roles
-  //      staffScores.push({ key: value })
-  //    }
-  //    if (position.data.positionRole == "Staff") {
-  //      for (let [key, value] of Object.entries(staffScores)) {
-  //        if (value < restOfStandards[`${key}Standard`] && value) {
-  //          unmetStandards++
-  //        }
-  //      }
-  //    } else {
-  //      if (value < restOfStandards[`${key}Standard`] && value) {
-  //        unmetStandards++;
-  //      }
-  //    }
-  //  }
-
   // check to see how many aspects dont meet standards
+  // only checks scores that arent null i.e L, P, and I
+  // If evaluating for Staff position
   for (let [key, value] of Object.entries(rest)) {
     console.log(key)
-    if (value < restOfStandards[`${key}Standard`]) {
-      console.log(`user score of ${value} did not meet the ${key} standard which is ${restOfStandards[`${key}Standard`]}`)
-      unmetStandards++;
+    if (value !== null) {
+      if (value < restOfStandards[`${key}Standard`]) {
+        console.log(`user score of ${value} did not meet the ${key} standard which is ${restOfStandards[`${key}Standard`]}`)
+        unmetStandards++;
+      }
+
     }
   }
 
   const CFITData: any = ciftR.data
-  const kostickData: kostcikType = kostickR.data
+  const kostickData: kostickType = kostickR.data
   const conditionsData: any = conditionsR.data
 
   const firstCond = eval(conditionsData.DS1);

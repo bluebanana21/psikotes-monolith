@@ -11,6 +11,7 @@ const superClient = () => {
   const [clientName, setClientName] = useState("");
   const [selectedClient, setSelectedClient] = useState(0)
   const updateClientRef = useRef<any>(null)
+  const [searchQuery, setSearchQuery] = useState("")
   const wsRef = useRef<WebSocket | null>(null);
 
   const openUpdateClientModal = (userId: number) => { setSelectedClient(userId); updateClientRef.current?.showModal(); };
@@ -109,6 +110,17 @@ const superClient = () => {
     id: client.id, 'client name': client.clientName
   }));
 
+  const filteredClientsData = clientsData?.filter((client: clientType) => {
+    if (!searchQuery) {
+      return true;
+    }
+
+    const query = searchQuery.toLowerCase()
+    return (
+      client.id?.toString().includes(query) || client.clientName?.toLowerCase().includes(query)
+    )
+  })
+
   console.log(clientsData)
 
   if (!clientResponse) {
@@ -148,8 +160,8 @@ const superClient = () => {
       <TableData
         title="Clients"
         searchable
-        onSearch={(e) => console.log(`search: ${e}`)}
-        data={clientsData}
+        onSearch={(query) => setSearchQuery(query)}
+        data={filteredClientsData}
         columns={[
           { header: "Id", accessor: "id" },
           { header: "Client Name", accessor: "client name" }

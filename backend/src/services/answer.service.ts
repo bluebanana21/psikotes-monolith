@@ -4,6 +4,7 @@ import { databaseService } from "./database.service.ts";
 export class AnswerService {
   static async createCompleteResults(
     quizId: number,
+    time: number,
     resultData: results,
     userId: number,
   ): Promise<number> {
@@ -34,9 +35,11 @@ export class AnswerService {
 
       const resultsId = await databaseService.createResults(
         quizId,
+        time,
         userId,
         resultData,
       );
+
       console.log("checkpoint 1 for r");
 
       return resultsId;

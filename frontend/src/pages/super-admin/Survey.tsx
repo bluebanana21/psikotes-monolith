@@ -47,7 +47,8 @@ interface fuck {
   jumlahBenar: number,
   description: string,
   IQscore: number,
-  scale: number
+  scale: number,
+  timeToFinish: number
 }
 
 const Survey = () => {
@@ -71,8 +72,16 @@ const Survey = () => {
     return selectedClient ? selectedClient.clientName : null;
   }
 
-  //const getPositionName = 
+  const secondsToTime = (e) => {
+    const
+      m = Math.floor(e % 3600 / 60).toString().padStart(2, '0'),
+      s = Math.floor(e % 60).toString().padStart(2, '0');
 
+    return m + ':' + s;
+    //return `${h}:${m}:${s}`;
+  }
+
+  //const getPositionName = 
   const UserDataTest: any = scoresResponse?.data?.map((scores: fuck) => ({
     id: scores.id,
     userId: scores.userId,
@@ -86,6 +95,7 @@ const Survey = () => {
     lokasi: "",
     modul1Status: (scores.G === null ? 'No Score' : 'Finished'),
     modul2Status: (scores.resultId === null ? 'No Score' : 'Finished'),
+    duration: secondsToTime(scores.timeToFinish),
     keterangan: scores.keterangan
   }));
 
@@ -95,7 +105,6 @@ const Survey = () => {
       ws = XLSX.utils.json_to_sheet(UserDataTest)
 
     XLSX.utils.book_append_sheet(wb, ws, "MySheet1");
-
     XLSX.writeFile(wb, "MyExcel.xlsx")
   }
 
@@ -139,6 +148,9 @@ const Survey = () => {
                 {row.modul2Status}
               </span>
             ),
+          },
+          {
+            header: "Durasi Psikotes", accessor: 'duration'
           },
           {
             header: "Keterangan", accessor: 'keterangan'

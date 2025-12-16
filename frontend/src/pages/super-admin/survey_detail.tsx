@@ -4,7 +4,6 @@ import { useBreadcrumb } from "@/context/breadcrumbContext";
 import AdminLayout from "@/layout/AdminLayout";
 import TableData from "@/components/tables";
 import DetailList from "@/components/detail_list";
-import KostickChart from "@/components/kostick_chart";
 import { span } from "framer-motion/client";
 import type { responseType } from "@/interfaces/interfaces";
 

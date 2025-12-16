@@ -33,7 +33,7 @@ function UserRegister() {
   const { showAlert } = useAlert();
   const navigate = useNavigate();
 
- useEffect(() => {
+  useEffect(() => {
     fetch("http://localhost:3005/verify/" + token + "/" + email);
     console.log(token);
     localStorage.clear();
@@ -76,12 +76,6 @@ function UserRegister() {
       }
 
       console.log(response);
-      console.log(`name is ${name}`);
-      console.log(`password is ${password}`);
-      console.log(`gender is ${gender}`);
-      console.log(`DoB is ${DoB}`);
-      console.log(`pendidikan is ${pendidikan}`);
-      console.log(`email is ${email}`);
     } catch (error) {
       console.error("Registration error:", error);
       showAlert("Something went wrong. Please try again.", "error");
