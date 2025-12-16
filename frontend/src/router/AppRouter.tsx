@@ -18,9 +18,6 @@ import { BreadcrumbProvider } from "@/context/breadcrumbContext";
 import UserRegister from "@/pages/user/quiz/pages/user_register";
 import UserModul from "@/pages/user/quiz/pages/user_modul";
 import UserLayout from "@/layout/UserLayout";
-import Kostick from "@/pages/test/kostick";
-import User from "@/pages/test/getUsers";
-import CIFT from "@/pages/test/getCIFT";
 import Modul1 from "@/pages/user/quiz/pages/modul1";
 import Modul2 from "@/pages/user/quiz/pages/modul2";
 import ModulDeskripsi from "@/pages/user/quiz/pages/modulDeskripsi";
@@ -205,9 +202,7 @@ function AppRouter() {
               element={<PositionDetail />}
             />
             <Route path="/modul2" element={<Modul2 />} />
-            <Route path="getKostick" element={<Kostick />} />
-            <Route path="getUsers" element={<User />} />
-            <Route path="getCIFT" element={<CIFT />} />
+
             <Route path="/TableForExp/:userId" element={<TableExport />} />
             <Route path="/uploadExcel" element={<UploadExcelPage />} />
           </Routes>

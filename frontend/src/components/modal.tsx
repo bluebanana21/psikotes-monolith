@@ -8,22 +8,9 @@ import readXlsxFile from "read-excel-file";
 import { HiOutlineUserPlus } from "react-icons/hi2";
 import { PiUploadDuotone, PiUserPlusDuotone } from "react-icons/pi";
 import { SlPlus } from "react-icons/sl";
+import type { clientType, positionType, responseType } from "@/interfaces/interfaces";
 
-interface responseType {
-  success: string;
-  message: string;
-  data: [];
-}
 
-interface positionType {
-  id: number;
-  positionName: string;
-}
-
-interface clientType {
-  id: number;
-  clientName: string;
-}
 
 const Modal = () => {
   const InviteRef = useRef<any>(null);

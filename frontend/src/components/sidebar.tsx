@@ -1,30 +1,19 @@
 import React, { useState, useLayoutEffect, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { IoAppsOutline, IoLogoBuffer, IoPeopleOutline } from "react-icons/io5";
+
 import { LiaUserCogSolid } from "react-icons/lia";
-import { TbReportSearch } from "react-icons/tb";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaBuildingUser } from "react-icons/fa6";
-import { FaUserTie } from "react-icons/fa6";
 import { useAlert } from "@/components/alert";
-import { LuFileUser } from "react-icons/lu";
 import { HiOutlineUserGroup } from "react-icons/hi2";
-import {
-  PiFolderUserDuotone,
-  PiFolderUserLight,
-  PiUserListDuotone,
-} from "react-icons/pi";
+
+import { PiFolderUserDuotone, PiFolderUserLight, PiUserListDuotone } from "react-icons/pi";
+import type { responseType } from "@/interfaces/interfaces";
 
 interface SidebarProps {
   open: boolean;
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
-}
-
-interface responseType {
-  success: string;
-  message: string;
-  data: [any];
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
@@ -100,6 +89,14 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       ),
       title: "User",
       path: "/super-admin/super-user",
+      roles: ["admin", "super_admin"],
+    },
+
+    {
+      id: "Reports",
+      icons: <PiFolderUserDuotone className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      title: "Report",
+      path: "/super-admin/survey",
       roles: ["admin", "super_admin"],
     },
     {

@@ -17,6 +17,7 @@ export interface Question {
 
 export interface Section {
   questions: Question[];
+  time: number;
   stage: string;
   surveyInstructions: string;
 }

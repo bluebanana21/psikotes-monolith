@@ -4,31 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
 import { stringify } from "querystring";
 import { type } from "os";
-
-interface responseType {
-  success: string;
-  message: string;
-  data: [];
-}
-interface userType {
-  id: number;
-  name: string;
-  email: string;
-  DoB: string;
-  PoB: string;
-  role: string;
-  status: string
-}
-
-interface clientType {
-  id: number;
-  clientName: string;
-}
-
-interface positionType {
-  id: number;
-  positionName: string;
-}
+import type { clientType, positionType, responseType, userType } from "@/interfaces/interfaces";
 
 
 const Superuser = () => {
