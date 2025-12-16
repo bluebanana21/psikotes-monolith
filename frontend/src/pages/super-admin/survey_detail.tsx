@@ -63,11 +63,6 @@ const SurveyDetail = () => {
                 <DetailList title="Detail Peserta" items={items} />
               </div>
 
-              <div className="card card-border h-full w-full bg-base-100 overflow-hidden">
-                <div className="overflow-x-auto">
-                  <KostickChart userId={userInfo.userId} />
-                </div>
-              </div>
 
             </div>
           </div>
