@@ -33,8 +33,8 @@ function UserRegister() {
   const { showAlert } = useAlert();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    fetch(`http://localhost:3005/verify/${token}/${email}`);
+ useEffect(() => {
+    fetch("http://localhost:3005/verify/" + token + "/" + email);
     console.log(token);
     localStorage.clear();
     localStorage.setItem("token", token!)
@@ -43,7 +43,7 @@ function UserRegister() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const response = await fetch(`http://localhost:3005/api/user-register`, {
+      const response = await fetch("http://localhost:3005/api/user-register", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -57,6 +57,7 @@ function UserRegister() {
           email,
         }),
       });
+
 
       if (response.ok) {
         const data = await response.json();
@@ -87,7 +88,7 @@ function UserRegister() {
     }
   };
 
-  return (
+   return (
     <div className="flex flex-col items-center justify-center min-h-screen relative overflow-hidden bg-primary-slate">
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none blur-2xl z-10">
         <svg
