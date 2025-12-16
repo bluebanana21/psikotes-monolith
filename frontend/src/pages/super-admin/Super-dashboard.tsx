@@ -46,12 +46,10 @@ const SuperDashboard = () => {
     });
   };
 
-  // Function to count items by keterangan
   const countByKeterangan = (data: any[], keterangan: string) => {
     return data.filter((item: any) => item.keterangan === keterangan).length;
   };
 
-  // Function to count completed tests
   const countCompletedTests = (data: any[], testType: 'CIFT' | 'kostick') => {
     if (testType === 'CIFT') {
       return data.filter((item: any) => item.resultId !== null).length;
@@ -147,7 +145,7 @@ const SuperDashboard = () => {
       <div className="flex justify-between items-center">
         <h1 className="text-2xl font-bold">Dashboard</h1>
 
-        {/* Date Filter Buttons */}
+        {/* Date Filter */}
         <div className="flex gap-2">
           <button
             onClick={() => setDateFilter('all')}

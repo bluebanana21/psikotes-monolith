@@ -6,6 +6,7 @@ import { stringify } from "querystring";
 import { type } from "os";
 import type { clientType, positionType, responseType, userType } from "@/interfaces/interfaces";
 
+type DateFilter = 'all' | 'week' | 'month' | '3months' | '6months';
 
 const Superuser = () => {
   const { setBreadcrumbs } = useBreadcrumb();
@@ -17,8 +18,36 @@ const Superuser = () => {
   const [newEmail, setNewEmail] = useState("");
   const [newClient, setNewClient] = useState(0);
   const [newPosition, setNewPosition] = useState(0);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [dateFilter, setDateFilter] = useState<DateFilter>('all');
   const wsRef = useRef<WebSocket | null>(null);
 
+  const filterDataByDate = (data: any[], filter: DateFilter) => {
+    if (filter === 'all') return data;
+
+    const now = new Date();
+    const filterDate = new Date();
+
+    switch (filter) {
+      case 'week':
+        filterDate.setDate(now.getDate() - 7);
+        break;
+      case 'month':
+        filterDate.setMonth(now.getMonth() - 1);
+        break;
+      case '3months':
+        filterDate.setMonth(now.getMonth() - 3);
+        break;
+      case '6months':
+        filterDate.setMonth(now.getMonth() - 6);
+        break;
+    }
+
+    return data.filter((item: any) => {
+      const itemDate = new Date(item.testDate);
+      return itemDate >= filterDate;
+    });
+  };
 
   const openUpdateUserModal = (userId: number) => { setSelectedUser(userId); updateUserRef.current?.showModal(); };
   const { showAlert } = useAlert();
@@ -116,6 +145,18 @@ const Superuser = () => {
     ...user, DoB: user.DoB ? new Date(user.DoB).toLocaleDateString('en-CA') : user.DoB,
   }));
 
+  const filteredUserArray = userArray?.filter((user: userType) => {
+    if (!searchQuery) {
+      return true;
+    }
+
+    const query = searchQuery.toLowerCase()
+
+    return (
+      user.name?.toLowerCase().includes(query) || user.email?.toLowerCase().includes(query) || user.role?.toLowerCase().includes(query) || user.DoB?.toLowerCase().includes(query)
+    )
+  })
+
   console.log(userArray)
 
   if (!userResponse) return <div>users not found</div>
@@ -179,12 +220,11 @@ const Superuser = () => {
         </div>
       </dialog>
 
-
       <TableData
         title="User Online"
         searchable
-        onSearch={(v) => console.log("search:", v)}
-        data={userArray}
+        onSearch={(query) => setSearchQuery(query)}
+        data={filteredUserArray}
         columns={[
           { header: "Id", accessor: "id" },
           { header: "Nama", accessor: "name" },
@@ -192,7 +232,6 @@ const Superuser = () => {
           { header: "Date of birth", accessor: "DoB" },
           { header: "Place of birth", accessor: "PoB" },
           { header: "Role", accessor: "role" },
-          { header: "waktu", accessor: "waktu" },
         ]}
 
         rowActions={(row) => (

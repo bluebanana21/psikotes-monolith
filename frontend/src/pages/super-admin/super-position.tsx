@@ -36,6 +36,7 @@ const superPosition = () => {
   const [KS, setKS] = useState(0);
   const [FS, setFS] = useState(0);
   const [WS, setWS] = useState(0);
+  const [searchQuery, setSearchQuery] = useState("")
 
   const initConditions: any = {
     firstCond: {
@@ -215,6 +216,18 @@ const superPosition = () => {
     id: position.id, 'position name': position.positionName, 'norma Kecerdasan Umum': position.KUStandard, 'norma daya tangkap': position.DTStandard, 'norma G': position.GStandard, 'norma L': position.LStandard, 'norma I': position.IStandard, 'norma T': position.TStandard, 'norma V': position.VStandard, 'norma S': position.SStandard, 'norma R': position.RStandard, 'norma D': position.DStandard, 'norma C': position.CStandard, 'norma E': position.EStandard, 'norma N': position.NStandard, 'norma A': position.AStandard, 'norma P': position.PStandard, 'norma X': position.XStandard, 'norma B': position.BStandard, 'norma O': position.OStandard, 'norma Z': position.ZStandard, 'norma K': position.KStandard, 'norma F': position.FStandard, 'norma W': position.WStandard
   }));
 
+  const filteredPositionData = positionsData?.filter((position: positionType) => {
+    if (!searchQuery) {
+      return true;
+    }
+
+    const query = searchQuery.toLowerCase()
+
+    return (
+      position.id?.toString().includes(query) || position.positionName?.toLowerCase().includes(query)
+    )
+  })
+
   console.log(positionsData)
 
   if (!positionResponse) {
@@ -391,8 +404,8 @@ const superPosition = () => {
       <TableData
         title="Position"
         searchable
-        onSearch={(e) => console.log(`search: ${e}`)}
-        data={positionsData}
+        onSearch={(query) => setSearchQuery(query)}
+        data={filteredPositionData}
         columns={[
           { header: "Id", accessor: "id" },
           { header: "Position Name", accessor: "position name" }
