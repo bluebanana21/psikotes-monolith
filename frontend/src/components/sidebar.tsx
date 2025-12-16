@@ -91,14 +91,6 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       path: "/super-admin/super-user",
       roles: ["admin", "super_admin"],
     },
-
-    {
-      id: "Reports",
-      icons: <PiFolderUserDuotone className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
-      title: "Report",
-      path: "/super-admin/survey",
-      roles: ["admin", "super_admin"],
-    },
     {
       id: "Clients",
       icons: (
@@ -179,11 +171,10 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
                     <motion.button
                       key={item.id}
                       className={`relative z-10 w-full flex items-center gap-3 p-3 rounded-md transition-colors 
-                    ${
-                      isActive
-                        ? "text-primary-foreground"
-                        : "hover:bg-hover rounded-lg text-foreground"
-                    }`}
+                    ${isActive
+                          ? "text-primary-foreground"
+                          : "hover:bg-hover rounded-lg text-foreground"
+                        }`}
                       whileHover={{ scale: 1.03 }}
                       whileTap={{ scale: 0.97 }}
                     >

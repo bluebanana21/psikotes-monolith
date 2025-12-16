@@ -10,9 +10,10 @@ export default function QuizLayoutController({
   description,
   leftContent,
   rightContent,
+  progressValue,
   navigation,
   instruction,
-}: QuizControllerProps & { instruction?: React.ReactNode}) {
+}: QuizControllerProps & { instruction?: React.ReactNode }) {
   console.log("quizcontroller")
   if (stage === "instruction") {
     return (
@@ -25,14 +26,16 @@ export default function QuizLayoutController({
         navigation={navigation}
       />
     );
-  } 
-    return (
-      <QuizLayout
-        title={title}
-        description={description}
-        leftContent={leftContent}
-        rightContent={rightContent}
-        navigation={navigation}
-      />
-    );
+  }
+  return (
+    <QuizLayout
+      title={title}
+      description={description}
+      leftContent={leftContent}
+      //progress bar lol
+      progressValue={progressValue}
+      rightContent={rightContent}
+      navigation={navigation}
+    />
+  );
 }
