@@ -1,6 +1,6 @@
+import { option } from "framer-motion/client";
 import React, { useEffect, useRef, useState } from "react";
-type ConditionType = 'disarankan' | 'dipertimbangkan' | 'tidakDisarankan';
-
+type ConditionType = 'Disarankan' | 'Dipertimbangkan' | 'Tidak disarankan';
 
 interface ConditionInputProps {
   title: string;
@@ -12,9 +12,9 @@ interface ConditionInputProps {
 export default function ConditionInput({ title, condition, numCond, handleOnChange }: ConditionInputProps) {
 
   const conditionStyles: Record<ConditionType, string> = {
-    disarankan: 'bg-green-50 border-green-200',
-    dipertimbangkan: 'bg-yellow-50 border-yellow-200',
-    tidakDisarankan: 'bg-red-50 border-red-200'
+    Disarankan: 'bg-green-50 border-green-200',
+    Dipertimbangkan: 'bg-yellow-50 border-yellow-200',
+    "Tidak disarankan": 'bg-red-50 border-red-200'
   };
 
   const [mediaValue, setMediaValue] = useState("")
@@ -41,7 +41,9 @@ export default function ConditionInput({ title, condition, numCond, handleOnChan
           <option value={"userScores.dayaTangkap"}>
             Daya Tangkap
           </option>
-          <option value={"userScores.G"}>Aspek G</option>
+          {['G', 'L', 'I', 'T', 'V', 'S', 'R', 'D', 'C', 'E', 'N', 'A', 'P', 'X', 'B', 'O', 'Z', 'K', 'F', 'W'].map(aspect => (
+            <option value={"userScores." + aspect}> Aspek {aspect}</option>
+          ))}
         </select>
 
         <select
@@ -71,9 +73,9 @@ export default function ConditionInput({ title, condition, numCond, handleOnChan
           }
         >
           <option hidden={true}>Pilih nilai</option>
-          <option value={"2"}>2</option>
-          <option value={"3"}>3</option>
-          <option value={"4"}>4</option>
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9].map(score => (
+            <option value={`${score}`}>{score}</option>
+          ))}
           <option value={"KU"}>angka standar kecerdasan umum</option>
         </select>
       </div>
@@ -124,7 +126,9 @@ export default function ConditionInput({ title, condition, numCond, handleOnChan
             <option value={"userScores.dayaTangkap"}>
               Daya Tangkap
             </option>
-            <option value={"userScores.G"}>Aspek G</option>
+            {['G', 'L', 'I', 'T', 'V', 'S', 'R', 'D', 'C', 'E', 'N', 'A', 'P', 'X', 'B', 'O', 'Z', 'K', 'F', 'W'].map(aspect => (
+              <option value={"userScores." + aspect}> Aspek {aspect}</option>
+            ))}
           </select>
           <select
             defaultValue={"test1"}
@@ -140,6 +144,9 @@ export default function ConditionInput({ title, condition, numCond, handleOnChan
             <option hidden={true}>Pilih operator</option>
             <option value={">"}>lebih dari</option>
             <option value={">="}>lebih dari atau sama dengan</option>
+            <option value={"<"}>kurang dari</option>
+            <option value={"<="}>kurang dari atau sama dengan</option>
+            <option value={"=="}>sama dengan</option>
           </select>
           <select
             defaultValue={""}
@@ -149,9 +156,9 @@ export default function ConditionInput({ title, condition, numCond, handleOnChan
             }
           >
             <option hidden={true}>Pilih nilai</option>
-            <option value={"2"}>2</option>
-            <option value={"3"}>3</option>
-            <option value={"4"}>4</option>
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map(score => (
+              <option value={`${score}`}>{score}</option>
+            ))}
             <option value={"DTStandard"}>
               angka standar daya tangkap
             </option>

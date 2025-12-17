@@ -18,6 +18,15 @@ const SuperDashboard = () => {
   const [dateFilter, setDateFilter] = useState<DateFilter>('all');
   const wsRef = useRef<WebSocket | null>(null);
 
+  const secondsToTime = (e: number) => {
+    const
+      m = Math.floor(e % 3600 / 60).toString().padStart(2, '0'),
+      s = Math.floor(e % 60).toString().padStart(2, '0');
+
+    return m + ':' + s;
+    //return `${h}:${m}:${s}`;
+  };
+
   // Function to filter data based on date range
   const filterDataByDate = (data: any[], filter: DateFilter) => {
     if (filter === 'all') return data;
@@ -283,7 +292,7 @@ const SuperDashboard = () => {
                       <td>{scores.id}</td>
                       <td>{scores.name}</td>
                       <td>{scores.G !== null && scores.resultId !== null ? 'Done' : 'in progress'}</td>
-                      <td>{scores.testDate ? formatDate(scores.testDate) : '-'}</td>
+                      <td>{scores.timeToFinish ? secondsToTime(scores.timeToFinish) : '-'}</td>
                     </tr>
                   ))}
                 </tbody>

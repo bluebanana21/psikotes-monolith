@@ -153,14 +153,14 @@ function TableExport() {
             </tr>
             <tr>
               <td className="py-1">Tempat/Tgl. Lahir</td>
-              <td className="py-1">: {userR?.data.PoB ? userR?.data.PoB : 'Kosong'}, {formattedBirthDay}</td>
+              <td className="py-1">: {userR?.data.PoB ? userR?.data.PoB : '-'}, {formattedBirthDay}</td>
               <td className="py-1"></td>
               <td className="py-1"></td>
             </tr>
             <tr>
               <td className="py-1">Tanggal Psikotes</td>
               <td className="py-1">: {formattedTestDate}</td>
-              <td className="py-1 text-right pr-4">Untuk Posisi</td>
+              <td className="py-1 text-right pr-4">Untuk Klien - Posisi</td>
               <td className="py-1">: {client?.data.clientName} - {positionName}</td>
             </tr>
           </tbody>
@@ -172,7 +172,7 @@ function TableExport() {
           onClick={handleOnExport}
           className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
         >
-          Export to Excel
+          Export to PDF
         </button>
 
       </div>

@@ -127,6 +127,7 @@ const Superuser = () => {
       || user.email?.toLowerCase().includes(query)
       || user.role?.toLowerCase().includes(query)
       || user.DoB?.toLowerCase().includes(query)
+      || user.status?.toLowerCase().includes(query)
     )
   })
 
@@ -205,6 +206,15 @@ const Superuser = () => {
           { header: "Date of birth", accessor: "DoB" },
           { header: "Place of birth", accessor: "PoB" },
           { header: "Role", accessor: "role" },
+          {
+            header: "Status", accessor: "status",
+            render: (row) => (
+              <span className={`badge ${row.status === "verified" ? "badge-success" : "badge-error"
+                }`}>
+                {row.status}
+              </span>
+            )
+          }
         ]}
 
         rowActions={(row) => (
