@@ -5,9 +5,18 @@ import { useParams } from "react-router-dom";
 import { useBreadcrumb } from "@/context/breadcrumbContext";
 
 const positionDetail = () => {
+    const { setBreadcrumbs } = useBreadcrumb();
   const [positionResponse, setPositionResponse] = useState<responseType>();
   const { positionId } = useParams();
 
+    useEffect(() => {
+    setBreadcrumbs([
+      { label:`Posision-detail/${positionId}` , path: "/super-admin/super-dashboard" }
+    ]);
+
+    
+  }, [setBreadcrumbs]);
+  
   useEffect(() => {
     console.log("bitches be crazy");
     fetch(`http://localhost:3005/api/get-position-detail/${positionId}`)
@@ -17,11 +26,31 @@ const positionDetail = () => {
       });
   }, [positionId]);
 
+  
   if (!positionResponse) {
     return <div>Position not found</div>;
   }
 
+
   console.log(positionResponse);
+
+  const ConditionStyle: Record< "DS" | "DI" | "TD", {bg: string; border: string; text: string }> ={
+    DS: {
+      bg: "bg-green-50",
+      border: "border-green-200",
+      text: "text-green-700",
+    },
+    DI: {
+      bg: "bg-yellow-50",
+      border: "border-yellow-200",
+      text: "text-yellow-700",
+    },
+    TD: {
+      bg: "bg-red-50",
+      border: "border-red-200",
+      text: "text-red-700",
+    },
+  }
 
   const positionData: any = { ...positionResponse?.data };
 
@@ -51,18 +80,18 @@ const positionDetail = () => {
   ];
 
   const conditions = [
-    { label: "DS 1", value: positionData.DS1 },
-    { label: "DS 2", value: positionData.DS2 },
-    { label: "DI 1", value: positionData.DI1 },
-    { label: "DI 1", value: positionData.DS2 },
-    { label: "TD 1", value: positionData.TD1 },
-    { label: "TD 1", value: positionData.TD2 },
+    { label: "DS 1", value: positionData.DS1, type: "DS" },
+    { label: "DS 2", value: positionData.DS2, type: "DS" },
+    { label: "DI 1", value: positionData.DI1, type: "DI" },
+    { label: "DI 2 ", value: positionData.DS2, type: "DI" },
+    { label: "TD 1", value: positionData.TD1, type: "TD" },
+    { label: "TD 2", value: positionData.TD2, type: "TD" },
   ];
   return (
     <div className="flex p-10 bg-primary-slate min-h-screen  justify-center">
-      <div className="max-w-6xl bg-base-100 rounded-2xl shadow-xl p-10">
-        <h3 className="text-2xl font-semibold text-base-content">
-          position Name: {positionData.positionName}
+      <div className="max-w-6xl bg-base-100 rounded-2xl shadow-xl p-10 gap-4">
+        <h3 className="text-2xl font-semibold text-base-content text-center">
+          Informasi Posisi {positionData.positionName}
         </h3>
         <p className="text-base-content">
           position desc: {positionData.positionDesc}
@@ -75,9 +104,9 @@ const positionDetail = () => {
                 {standards.map((item) => (
                   <th
                     key={item.key}
-                    className="px-3 py-2 text-sm font-semibold text-base-300 border-b "
+                    className="px-3 py-2 text-sm font-semibold text-base-content border-b "
                   >
-                    {item.key} S
+                    {item.key} 
                   </th>
                 ))}
               </tr>
@@ -97,20 +126,24 @@ const positionDetail = () => {
           </div>
         </div>
 
-        <div className="mt-8 grid-cols-2 grid-rows-3 space-y-4">
-          {conditions.map(conditions => (
+        <div className="mt-8 grid grid-cols-2 gap-5 space-y-4">
+          {conditions.map((item) => {
+          const style = ConditionStyle[item.type];
+
+            return(
             <div
-              key={conditions.label}
-              className="border rounded-2xl p-4 bg-base-200"
+              key={item.label}
+              className={`border rounded-2xl p-4 ${style.bg} ${style.border} `}
             >
               <p className="text-sm font-semibold text-base-content">
-                {conditions.label}
+                {item.label}
               </p>
               <p className="text-base-content break-words">
-                {conditions.value}
+                {item.value}
               </p>
               </div>
-          ))}
+          )
+})}
         </div>
       </div>
     </div>

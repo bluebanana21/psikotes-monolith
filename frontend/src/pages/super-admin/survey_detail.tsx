@@ -63,6 +63,7 @@ const SurveyDetail = () => {
                 <DetailList title="Detail Peserta" items={items} />
               </div>
 
+
             </div>
           </div>
         </div>
