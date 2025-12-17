@@ -9,7 +9,7 @@ type QuizContextType = {
   selectedCheckboxes: MultiAnswers;
   currentStep: number;
   currentQuestionIndex: number; time: number;
-  progressValue: number;
+  progressValue: any;
   progressLabel: string;
   currentView: QuizView;
   isInstructionStep: boolean;
@@ -45,24 +45,12 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   const instructionSections = [0, 2, 4, 6]; //section mulainya dari 0
 
   //progress bar value
-  const completedSections = quiz ? quiz.sections.filter((section: any, index: number) => {
-    if (instructionSections.includes(index)) {
-      return index < currentStep;
-    }
-
-    return section.questions.every((question: any) => {
-      return (
-        selectedAnswers[question.id] !== undefined ||
-        (selectedCheckboxes[question.id]?.length ?? 0) > 0
-      )
-    })
-  }).length : 0;
-
   const totalSections = quiz ? quiz.sections.length : 0;
 
   const progressValue =
-    totalSections > 0 ? (completedSections / totalSections) * 100 : 0;
+    totalSections > 0 ? (currentStep / totalSections) * 100 : 0;
 
+  console.log('progressssssss vals  ', progressValue)
   console.log(currentStep)
 
   useEffect(() => {
@@ -84,7 +72,6 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     }
     setTime(engine.loadTime(currentStep))
   }, [currentStep, quiz])
-
 
   const startTimer = () => {
     if (timerRef.current != null) {
@@ -129,10 +116,8 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
-    if (instructionSections.includes(currentStep) && Number(quizId) == 1) {
+    if (currentView == 'instruction') {
       pauseTimer();
-    } else if (currentStep == 0 && Number(quizId) == 2) {
-      pauseTimer()
     } else {
       startTimer();
     }
@@ -240,9 +225,9 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const isInstructionStep = instructionSections.includes(currentStep);
+  let isInstructionStep = instructionSections.includes(currentStep) && Number(quizId) == 1;
 
-  const currentView: QuizView = isInstructionStep
+  const currentView: QuizView = isInstructionStep || 0
     ? "instruction"
     : "quiz"
 
@@ -255,7 +240,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
         currentStep,
         currentQuestionIndex,
         time,
-        progressValue,
+        progressValue: progressValue,
         progressLabel: `Section ${currentStep + 1} of ${totalSections}`,
         currentView,
         isInstructionStep,

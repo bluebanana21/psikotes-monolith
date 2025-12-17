@@ -107,7 +107,7 @@ const superClient = () => {
   }, [setBreadcrumbs])
 
   var clientsData: any = clientResponse?.data?.map((client: clientType) => ({
-    id: client.id, 'client name': client.clientName
+    id: client.id, 'clientName': client.clientName
   }));
 
   const filteredClientsData = clientsData?.filter((client: clientType) => {
@@ -120,8 +120,6 @@ const superClient = () => {
       client.id?.toString().includes(query) || client.clientName?.toLowerCase().includes(query)
     )
   })
-
-  console.log(clientsData)
 
   if (!clientResponse) {
     return <div>Clients not found</div>
@@ -164,7 +162,7 @@ const superClient = () => {
         data={filteredClientsData}
         columns={[
           { header: "Id", accessor: "id" },
-          { header: "Client Name", accessor: "client name" }
+          { header: "Client Name", accessor: "clientName" }
         ]}
 
         rowActions={(row) => (

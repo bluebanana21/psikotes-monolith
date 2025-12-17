@@ -213,7 +213,7 @@ const superPosition = () => {
   }, [setBreadcrumbs])
 
   var positionsData: any = positionResponse?.data?.map((position: positionType) => ({
-    id: position.id, 'position name': position.positionName, 'norma Kecerdasan Umum': position.KUStandard, 'norma daya tangkap': position.DTStandard, 'norma G': position.GStandard, 'norma L': position.LStandard, 'norma I': position.IStandard, 'norma T': position.TStandard, 'norma V': position.VStandard, 'norma S': position.SStandard, 'norma R': position.RStandard, 'norma D': position.DStandard, 'norma C': position.CStandard, 'norma E': position.EStandard, 'norma N': position.NStandard, 'norma A': position.AStandard, 'norma P': position.PStandard, 'norma X': position.XStandard, 'norma B': position.BStandard, 'norma O': position.OStandard, 'norma Z': position.ZStandard, 'norma K': position.KStandard, 'norma F': position.FStandard, 'norma W': position.WStandard
+    id: position.id, 'positionName': position.positionName, 'norma Kecerdasan Umum': position.KUStandard, 'norma daya tangkap': position.DTStandard, 'norma G': position.GStandard, 'norma L': position.LStandard, 'norma I': position.IStandard, 'norma T': position.TStandard, 'norma V': position.VStandard, 'norma S': position.SStandard, 'norma R': position.RStandard, 'norma D': position.DStandard, 'norma C': position.CStandard, 'norma E': position.EStandard, 'norma N': position.NStandard, 'norma A': position.AStandard, 'norma P': position.PStandard, 'norma X': position.XStandard, 'norma B': position.BStandard, 'norma O': position.OStandard, 'norma Z': position.ZStandard, 'norma K': position.KStandard, 'norma F': position.FStandard, 'norma W': position.WStandard
   }));
 
   const filteredPositionData = positionsData?.filter((position: positionType) => {
@@ -408,7 +408,7 @@ const superPosition = () => {
         data={filteredPositionData}
         columns={[
           { header: "Id", accessor: "id" },
-          { header: "Position Name", accessor: "position name" }
+          { header: "Position Name", accessor: "positionName" }
         ]}
 
         rowActions={(row) => (
