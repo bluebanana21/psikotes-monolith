@@ -1,10 +1,10 @@
 @import "tailwindcss";
 @plugin "daisyui";
 @plugin "daisyui" {
-   themes: corporate --default, business --prefersdark;
- }
+  themes: corporate --default, business --prefersdark;
+}
 
-@theme{
+@theme {
   --color-primary-slate: slate;
   --color-hover: black;
 }
@@ -12,54 +12,128 @@
 @plugin "daisyui/theme" {
   name: "corporate";
   --color-primary-slate: #f8fafc;
-  --color-hover: #F0F0F0;
-  --color-option-base: #F5F9FF;
-  --color-option-hover: #FFF57E;
-  --color-option-selected: #FFF57E;
-  --color-option-selected-border: #FACE68;
-  --color-range: #FBDAE2;
-  --color-range-hover: #AF9AD5;
+
+  --color-recommended: #f2fdf5;
+  --color-recommended-border: #c2f6d2;
+  --color-consider: #fefcea;
+  --color-consider-border: #fdf093;
+  --color-nonconsider: #fdf3f2;
+  --color-nonconsider-border: #f9ccca;
+
+  --color-glass: #ffffff;
+  --color-glass-border: #ffffff;
+
+
+  --color-hover: #f0f0f0;
+  --color-option-base: #f5f9ff;
+  --color-option-hover: #fff57e;
+  --color-option-selected: #fff57e;
+  --color-option-selected-border: #face68;
+  --color-range: #fbdae2;
+  --color-range-hover: #af9ad5;
   --color-my-gradient: linear-gradient(to right bottom, #fde68a, #f59e0b);
-  --color-card-gradient: linear-gradient(to right, #FCF0FA, #FFFF,#FFFF,#FFFF, #E6FAFA);
-  
+  --color-card-gradient: linear-gradient(
+    to right,
+    #fcf0fa,
+    #ffff,
+    #ffff,
+    #ffff,
+    #e6fafa
+  );
 }
 
 @plugin "daisyui/theme" {
   name: "business";
-  --color-primary-slate: #1B1B1B;
+  --color-primary-slate: #1b1b1b;
+
+  --color-recommended: #123a24;
+  --color-recommended-border: #2fa36a;
+  --color-consider: #3a3312;
+  --color-consider-border: #c9b458;
+  --color-nonconsider: #3a1e1d;
+  --color-nonconsider-border: #c46a65;
+
+  --color-glass: #1A1A1A;
+  --color-glass-border: #1b1b1b;
+
+
   --color-hover: "#1D1D1D";
   --color-my-gradient: linear-gradient(to right, #1e3a8a, #1e1a78, #3730a3);
-  --color-card-gradient: linear-gradient(to right bottom, #ffd4f3, #FFFF,#FFFF, #C6F5D9);
+  --color-card-gradient: linear-gradient(
+    to right bottom,
+    #ffd4f3,
+    #ffff,
+    #ffff,
+    #c6f5d9
+  );
 }
 
-.bg-my-gradient{
+
+
+.bg-my-gradient {
   background: var(--color-my-gradient);
 }
 
-.bg-card-gradient{
-  background: var(--color-card-gradient)
+.bg-card-gradient {
+  background: var(--color-card-gradient);
 }
 
-.quiz-option{
+.bg-liquidglass {
+  background: color-mix(
+    in srgb,
+    var(--color-glass, white) 25%,
+    transparent
+  );
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16ppx) saturate(160%);
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--color-glass-border, white) 30%,
+    transparent
+  );
+  box-shadow:
+    0 8px 30px rgba(0,0,0,0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+
+
+}
+
+.card-ds {
+  background: var(--color-recommended);
+  border: 1px solid var(--color-recommended-border);
+}
+
+.card-di {
+  background: var(--color-consider);
+  border: 1px solid var(--color-consider-border);
+}
+
+.card-td {
+  background: var(--color-nonconsider);
+  border: 1px solid var(--color-nonconsider-border);
+}
+
+.quiz-option {
   background: var(--color-option-base);
 }
 
-.quiz-option:hover{
+.quiz-option:hover {
   background: var(--color-option-hover);
 }
 
-.quiz-option-selected{
+.quiz-option-selected {
   background: var(--color-option-selected);
   border: 2px solid var(--color-option-selected-border);
 }
 
-.steps-thin .step::after{
+.steps-thin .step::after {
   height: 1px;
 }
 
 .range::-webkit-slider-thumb {
-  width:16px;
-  height:16px;
+  width: 16px;
+  height: 16px;
   background-color: var(--color-range);
   border-radius: 50%;
   border: 1px solid white;
@@ -70,7 +144,4 @@
   height: 8px;
   border-radius: 6px;
   background-color: var(--color-range);
-  
 }
-
-

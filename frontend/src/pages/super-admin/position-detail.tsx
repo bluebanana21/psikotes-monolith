@@ -5,18 +5,17 @@ import { useParams } from "react-router-dom";
 import { useBreadcrumb } from "@/context/breadcrumbContext";
 
 const positionDetail = () => {
-    const { setBreadcrumbs } = useBreadcrumb();
+  const { setBreadcrumbs } = useBreadcrumb();
   const [positionResponse, setPositionResponse] = useState<responseType>();
-  const { positionId } = useParams();
+  const { positionId, positionName } = useParams();
 
-    useEffect(() => {
+  useEffect(() => {
     setBreadcrumbs([
-      { label:`Posision-detail/${positionId}` , path: "/super-admin/super-dashboard" }
+      { label: "Position Data", path: "/super-admin/super-position" },
+      { label: `Posision-detail/${positionId}`, path: "/super-admin/super-dashboard",},
     ]);
-
-    
   }, [setBreadcrumbs]);
-  
+
   useEffect(() => {
     console.log("bitches be crazy");
     fetch(`http://localhost:3005/api/get-position-detail/${positionId}`)
@@ -26,31 +25,23 @@ const positionDetail = () => {
       });
   }, [positionId]);
 
-  
   if (!positionResponse) {
     return <div>Position not found</div>;
   }
 
-
   console.log(positionResponse);
 
-  const ConditionStyle: Record< "DS" | "DI" | "TD", {bg: string; border: string; text: string }> ={
+  const ConditionStyle: Record<"DS" | "DI" | "TD", { className: string }> = {
     DS: {
-      bg: "bg-green-50",
-      border: "border-green-200",
-      text: "text-green-700",
+      className: "card-ds",
     },
     DI: {
-      bg: "bg-yellow-50",
-      border: "border-yellow-200",
-      text: "text-yellow-700",
+      className: "card-di",
     },
     TD: {
-      bg: "bg-red-50",
-      border: "border-red-200",
-      text: "text-red-700",
+      className: "card-td",
     },
-  }
+  };
 
   const positionData: any = { ...positionResponse?.data };
 
@@ -83,7 +74,7 @@ const positionDetail = () => {
     { label: "DS 1", value: positionData.DS1, type: "DS" },
     { label: "DS 2", value: positionData.DS2, type: "DS" },
     { label: "DI 1", value: positionData.DI1, type: "DI" },
-    { label: "DI 2 ", value: positionData.DS2, type: "DI" },
+    { label: "DI 2", value: positionData.DS2, type: "DI" },
     { label: "TD 1", value: positionData.TD1, type: "TD" },
     { label: "TD 2", value: positionData.TD2, type: "TD" },
   ];
@@ -98,7 +89,7 @@ const positionDetail = () => {
         </p>
 
         <div className="overflow-x-auto">
-          <div className="prose border-1 border-red-700 bg-red-200/50 opacity-90 rounded-2xl max-w-none mt-5 p-2">
+          <div className="prose border-1 border-info/60 bg-info/20 rounded-2xl max-w-none mt-5 p-2">
             <thead>
               <tr>
                 {standards.map((item) => (
@@ -106,7 +97,7 @@ const positionDetail = () => {
                     key={item.key}
                     className="px-3 py-2 text-sm font-semibold text-base-content border-b "
                   >
-                    {item.key} 
+                    {item.key}
                   </th>
                 ))}
               </tr>
@@ -114,10 +105,7 @@ const positionDetail = () => {
             <tbody>
               <tr className="text-center">
                 {standards.map((item) => (
-                  <td
-                    key={item.key}
-                    className="px-3 py-2 "
-                  >
+                  <td key={item.key} className="px-3 py-2 ">
                     {item.value}
                   </td>
                 ))}
@@ -127,23 +115,21 @@ const positionDetail = () => {
         </div>
 
         <div className="mt-8 grid grid-cols-2 gap-5 space-y-4">
-          {conditions.map((item) => {
-          const style = ConditionStyle[item.type];
+          {conditions.map((item: any) => {
+            const style = ConditionStyle[item.type];
 
-            return(
-            <div
-              key={item.label}
-              className={`border rounded-2xl p-4 ${style.bg} ${style.border} `}
-            >
-              <p className="text-sm font-semibold text-base-content">
-                {item.label}
-              </p>
-              <p className="text-base-content break-words">
-                {item.value}
-              </p>
+            return (
+              <div
+                key={item.label}
+                className={`rounded-2xl p-4 ${style.className} `}
+              >
+                <p className="text-sm font-semibold text-base-content">
+                  {item.label}
+                </p>
+                <p className="text-base-content break-words">{item.value}</p>
               </div>
-          )
-})}
+            );
+          })}
         </div>
       </div>
     </div>
