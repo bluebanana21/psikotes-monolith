@@ -72,7 +72,7 @@ export class evalService {
         // only checks scores that arent null i.e L, P, and I
         // If evaluating for Staff position
         if (value !== null) {
-          if (value < restOfStandards[`${key}Standard`]) {
+          if (value! < restOfStandards[`${key}Standard`]) {
             console.log(
               `user score of ${key} dit not meet the ${key} standard which is ${restOfStandards[`${key}Standard`]}`,
             );

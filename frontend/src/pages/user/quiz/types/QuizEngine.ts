@@ -101,7 +101,6 @@ export function useQuizEngine(quizId: string, quiz: any | null) {
 
       const section = prevState.currentSection;
       const duration = getSectionTime(section);
-      console.log("Duration isssss ", duration);
 
       if (duration <= 0) {
         return prevState;

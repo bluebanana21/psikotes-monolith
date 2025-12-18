@@ -153,12 +153,13 @@ const Survey = () => {
         data={filteredUserData}
         columns={[
           { header: "Id", accessor: "id" },
-          { header: "posisi", accessor: "position" },
           { header: "Nama", accessor: "name" },
+
+          { header: "posisi", accessor: "position" },
           { header: "Klien", accessor: "client" },
           { header: "Tgl Psikotes", accessor: "tgl_psikotes" },
           {
-            header: "Modul 1 Status", accessor: "modul1Status",
+            header: "Score Psikotes 1", accessor: "modul1Status",
             render: (row) => (
               <span>
                 {row.modul1Status} / 100
@@ -166,7 +167,7 @@ const Survey = () => {
             ),
           },
           {
-            header: "Modul 2 Status", accessor: "modul2Status",
+            header: "Psikotes 2 Status", accessor: "modul2Status",
             render: (row) => (
               <span
                 className={`badge ${row.modul2Status === "Finished" ? "badge-success" : "badge-neutral"

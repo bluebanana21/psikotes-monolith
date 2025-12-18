@@ -10,8 +10,6 @@ import { PiUploadDuotone, PiUserPlusDuotone } from "react-icons/pi";
 import { SlPlus } from "react-icons/sl";
 import type { clientType, positionType, responseType } from "@/interfaces/interfaces";
 
-
-
 const Modal = () => {
   const InviteRef = useRef<any>(null);
   const AddUserRef = useRef<any>(null);
@@ -174,13 +172,6 @@ const Modal = () => {
         value: combineConditionParts(value as any),
       }))
       .filter((cond) => cond.value !== "");
-  };
-
-  const openInviteModal = () => {
-    if (InviteRef.current) {
-      InviteRef.current.close();
-      setTimeout(() => InviteRef.current?.showModal(), 0);
-    }
   };
 
   const openAddModal = () => {
@@ -390,7 +381,6 @@ const Modal = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("amonguuuuuuuuuuuuuuuu");
 
     try {
       const response = await fetch("http://localhost:3005/api/register", {
@@ -658,37 +648,37 @@ const Modal = () => {
                   />
                 </div>
                 <div className="flex flex-col w-full">
-                <h3>Jabatan name :</h3>
-                <select
-                  defaultValue={"Staff"}
-                  onChange={(event) => setPositionRole(event.target.value)}
-                  value={positionRole}
-                  className="select appearance-none"
-                >
-                  <div>
-                    <option hidden={true}>Select Position role</option>
-                    {["Staff", "Leader", "Other"].map((role) => (
-                      <option id={role} value={role}>
-                        {role}
-                      </option>
-                    ))}
-                  </div>
-                </select>
+                  <h3>Jabatan name :</h3>
+                  <select
+                    defaultValue={"Staff"}
+                    onChange={(event) => setPositionRole(event.target.value)}
+                    value={positionRole}
+                    className="select appearance-none"
+                  >
+                    <div>
+                      <option hidden={true}>Select Position role</option>
+                      {["Staff", "Leader"].map((role) => (
+                        <option id={role} value={role}>
+                          {role}
+                        </option>
+                      ))}
+                    </div>
+                  </select>
                 </div>
               </div>
-              
+
               <div className="">
-              <fieldset className="fieldset">
-                <legend className="fieldset-legend">Deskripsi Jabatan</legend>
-                <textarea
-                  className="textarea w-full h-12"
-                  placeholder="Bio"
-                  value={positionDesc}
-                  onChange={(e) => {
-                    setPositionDesc(e.target.value);
-                  }}
-                ></textarea>
-              </fieldset>
+                <fieldset className="fieldset">
+                  <legend className="fieldset-legend">Deskripsi Jabatan</legend>
+                  <textarea
+                    className="textarea w-full h-12"
+                    placeholder="Bio"
+                    value={positionDesc}
+                    onChange={(e) => {
+                      setPositionDesc(e.target.value);
+                    }}
+                  ></textarea>
+                </fieldset>
               </div>
 
               <KostickStandardInput
@@ -806,42 +796,42 @@ const Modal = () => {
             <div className="flex flex-col p-4 space-y-6">
               <ConditionInput
                 title="Kondisi 1"
-                condition="disarankan"
+                condition="Disarankan"
                 numCond="firstCond"
                 handleOnChange={handleOnChange}
               />
 
               <ConditionInput
                 title="Kondisi 2"
-                condition="disarankan"
+                condition="Disarankan"
                 numCond="secondCond"
                 handleOnChange={handleOnChange}
               />
 
               <ConditionInput
                 title="Kondisi 3"
-                condition="dipertimbangkan"
+                condition="Dipertimbangkan"
                 numCond="thirdCond"
                 handleOnChange={handleOnChange}
               />
 
               <ConditionInput
                 title="Kondisi 4"
-                condition="dipertimbangkan"
+                condition="Dipertimbangkan"
                 numCond="fourthCond"
                 handleOnChange={handleOnChange}
               />
 
               <ConditionInput
                 title="Kondisi 5"
-                condition="tidakDisarankan"
+                condition="Tidak disarankan"
                 numCond="fifthCond"
                 handleOnChange={handleOnChange}
               />
 
               <ConditionInput
                 title="Kondisi 6"
-                condition="tidakDisarankan"
+                condition="Tidak disarankan"
                 numCond="sixthCond"
                 handleOnChange={handleOnChange}
               />
