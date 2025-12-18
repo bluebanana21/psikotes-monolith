@@ -3,6 +3,9 @@ import { useParams } from "react-router-dom";
 import KemampuanNSikap from "../../components/KU_SK_table";
 import ManajerialNPribadian from "../../components/AS_K_table";
 import type { kostickType, responseType } from "@/interfaces/interfaces";
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas-pro';
+import './TableExport.css'; // Import the CSS file
 
 function TableExport() {
   const [kostickR, setKostickR] = useState<responseType>()
@@ -11,11 +14,11 @@ function TableExport() {
   const [position, setPosition] = useState<responseType>()
   const [client, setClient] = useState<responseType>();
   const [conditionsR, setConditionsR] = useState<responseType>()
-  const [sheetData, setSheetData] = useState(null)
+  const [infoSection, setInfoSection] = useState(false);
+  const infoSectionRef = useRef(null);
 
   var hasil: string = ""
 
-  const targetRef = useRef();
   const { userId } = useParams();
 
   useEffect(() => {
@@ -61,9 +64,54 @@ function TableExport() {
     return <div>conditions results belonging to user {userId} not found</div>
   }
 
-  const handleOnExport = () => {
-    console.log(sheetData)
-  }
+  const handleOnExport = async () => {
+    setInfoSection(true);
+    console.log("exporting ...");
+    const page1 = document.querySelector('#page1') as HTMLElement;
+    const page2 = document.querySelector('#page2') as HTMLElement
+
+    if (!page1 || !page2) {
+      console.error('Pages not found');
+      return;
+    }
+
+    try {
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const imgWidth = 210;
+      const pageHeight = 297;
+
+      const canvas1 = await html2canvas(page1, {
+        scale: 2,
+        useCORS: true,
+        logging: true,
+        backgroundColor: '#ffffff'
+      });
+
+      const imgData1 = canvas1.toDataURL('image/png');
+      const imgHeight1 = (canvas1.height * imgWidth) / canvas1.width
+
+      pdf.addImage(imgData1, 'PNG', 0, 0, imgWidth, imgHeight1);
+
+      pdf.addPage();
+
+      const canvas2 = await html2canvas(page2, {
+        scale: 2,
+        useCORS: true,
+        logging: true,
+        backgroundColor: '#ffffff'
+      });
+
+      const imgData2 = canvas2.toDataURL('image/png');
+      const imgHeight2 = (canvas2.height * imgWidth) / canvas2.width
+
+      pdf.addImage(imgData2, 'PNG', 0, 0, imgWidth, imgHeight2);
+      pdf.save(`psikogram-${userR?.data.name}.pdf`);
+      setInfoSection(false);
+      console.log("PDF exported successfully");
+    } catch (error) {
+      console.error('Error generating PDF: ', error)
+    }
+  };
 
   var userScores: any = { ...ciftR.data, ...kostickR.data }
   var scoreStandards: any = position.data
@@ -71,13 +119,10 @@ function TableExport() {
   const { scale, ...rest } = userScores;
   const { id, positionName, KUStandard, DTStandard, ...restOfStandards } = scoreStandards
 
-  var staffScores = []; // For scores applicable to staff role
+  var staffScores = [];
 
   let unmetStandards = 0
 
-  // check to see how many aspects dont meet standards
-  // only checks scores that arent null i.e L, P, and I
-  // If evaluating for Staff position
   for (let [key, value] of Object.entries(rest)) {
     console.log(key)
     if (value !== null) {
@@ -85,7 +130,6 @@ function TableExport() {
         console.log(`user score of ${value} did not meet the ${key} standard which is ${restOfStandards[`${key}Standard`]}`)
         unmetStandards++;
       }
-
     }
   }
 
@@ -110,18 +154,6 @@ function TableExport() {
     hasil = "Tidak Disarankan"
   }
 
-  const conditionStyles: Record<string, string> = {
-    "Disarankan": "bg-green-400 border border-green-800",
-    "Dipertimbangkan": "bg-yellow-400 border border-yellow-800 ",
-    "Tidak Disarankan": "bg-red-400 border border-red-800"
-  }
-
-  const penjelasanStyles: Record<string, string> = {
-    "Disarankan": "bg-green-200 text-green-800",
-    "Dipertimbangkan": "bg-yellow-200 text-yellow-800",
-    "Tidak Disarankan": "bg-red-200 text-red-800"
-  }
-
   const usersBirthDay = new Date(userR?.data.DoB)
   const formattedBirthDay = usersBirthDay.toLocaleDateString('en-GB', {
     day: 'numeric',
@@ -137,112 +169,134 @@ function TableExport() {
   })
 
   return (
-    <div className="w-full max-w-5xl mx-auto p-8 bg-white">
-      <div className="text-center mb-6">
-        <h1 className="text-2xl font-bold">PSIKOGRAM</h1>
-      </div>
-
-      <div className="mb-6 border-b border-gray-300 pb-4">
-        <table className="w-full text-sm">
-          <tbody>
-            <tr>
-              <td className="py-1 w-32">Nama</td>
-              <td className="py-1 w-64">: {userR?.data.name} ( {userR?.data.jenisKelamin} )</td>
-              <td className="py-1 text-right pr-4">Pendidikan</td>
-              <td className="py-1">: {userR?.data.education}</td>
-            </tr>
-            <tr>
-              <td className="py-1">Tempat/Tgl. Lahir</td>
-              <td className="py-1">: {userR?.data.PoB ? userR?.data.PoB : '-'}, {formattedBirthDay}</td>
-              <td className="py-1"></td>
-              <td className="py-1"></td>
-            </tr>
-            <tr>
-              <td className="py-1">Tanggal Psikotes</td>
-              <td className="py-1">: {formattedTestDate}</td>
-              <td className="py-1 text-right pr-4">Untuk Klien - Posisi</td>
-              <td className="py-1">: {client?.data.clientName} - {positionName}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div className="flex justify-between mb-4">
-        <button
-          onClick={handleOnExport}
-          className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
-        >
+    <div className="flex flex-col justify-center items-center">
+      <div className="button-container flex justify-between" style={{ marginBottom: '20px' }}>
+        <button onClick={handleOnExport} className="export-button">
           Export to PDF
         </button>
 
+        <div className=""></div>
       </div>
 
-      <div className="mb-6 flex flex-col gap-8">
-        <div>
-          <h2 className="text-lg font-bold mb-2">A. KEMAMPUAN UMUM & SIKAP KERJA</h2>
+      <div id="page1" className="psikogram-container">
+        <div className="text-center">
+          <h1 className="title">PSIKOGRAM</h1>
+        </div>
 
-          <table className="w-full border-collapse border border-black text-sm">
-            <thead>
-              <tr className="bg-gray-100">
-                <th className="border border-black px-2 py-2 text-center" rowSpan={2}>
-                  ASPEK PSIKOLOGIS
-                </th>
-                <th className="border border-black px-2 py-2 text-center" colSpan={7}>
-                  SKALA
-                </th>
-              </tr>
-            </thead>
+        <div className="info-section">
+          <table className="info-table">
             <tbody>
-              <KemampuanNSikap userScores={userScores} scoreStandards={scoreStandards} />
+              <tr>
+                <td className="info-label">Nama</td>
+                <td className="info-value">: {userR?.data.name} ( {userR?.data.jenisKelamin} )</td>
+                <td className="info-label-right">Pendidikan</td>
+                <td className="info-value">: {userR?.data.education}</td>
+              </tr>
+              <tr>
+                <td className="info-label">Tempat/Tgl. Lahir</td>
+                <td className="info-value">: {userR?.data.PoB ? userR?.data.PoB : '-'}, {formattedBirthDay}</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td className="info-label">Tanggal Psikotes</td>
+                <td className="info-value">: {formattedTestDate}</td>
+                <td className="info-label-right">Untuk Klien - Posisi</td>
+                <td className="info-value">: {client?.data.clientName} - {positionName}</td>
+              </tr>
             </tbody>
           </table>
         </div>
-        <div>
-          <h2 className="text-lg font-bold mb-2">{position.data.positionRole == "Staff" ? "B. KEPRIBADIAN" : "B. ASPEK MANAJERIAL & KEPRIBADIAN"}</h2>
-          <table className="w-full border-collapse border border-black text-sm">
-            <thead>
-              <tr className="bg-gray-100">
-                <th className="border border-black px-2 py-2 text-center" rowSpan={2}>
-                  ASPEK PSIKOLOGIS
-                </th>
-                <th className="border border-black px-2 py-2 text-center" colSpan={7}>
-                  SKALA
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {position.data.positionRole === "Staff" ? (
-                <>
+
+        <div className="tables-section">
+          <div>
+            <h2 className="section-title">A. KEMAMPUAN UMUM & SIKAP KERJA</h2>
+            <table className="data-table">
+              <thead>
+                <tr className="table-header">
+                  <th className="table-cell" rowSpan={2}>ASPEK PSIKOLOGIS</th>
+                  <th className="table-cell" colSpan={7}>SKALA</th>
+                </tr>
+              </thead>
+              <tbody>
+                <KemampuanNSikap userScores={userScores} scoreStandards={scoreStandards} />
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="page2" className="psikogram-container">
+        {infoSection &&
+          <div ref={infoSectionRef}>
+            <div className="text-center">
+              <h1 className="title">PSIKOGRAM</h1>
+            </div>
+            <div className="info-section">
+              <table className="info-table">
+                <tbody>
+                  <tr>
+                    <td className="info-label">Nama</td>
+                    <td className="info-value">: {userR?.data.name} ( {userR?.data.jenisKelamin} )</td>
+                    <td className="info-label-right">Pendidikan</td>
+                    <td className="info-value">: {userR?.data.education}</td>
+                  </tr>
+                  <tr>
+                    <td className="info-label">Tempat/Tgl. Lahir</td>
+                    <td className="info-value">: {userR?.data.PoB ? userR?.data.PoB : '-'}, {formattedBirthDay}</td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td className="info-label">Tanggal Psikotes</td>
+                    <td className="info-value">: {formattedTestDate}</td>
+                    <td className="info-label-right">Untuk Klien - Posisi</td>
+                    <td className="info-value">: {client?.data.clientName} - {positionName}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        }
+        <div className="tables-section">
+          <div >
+            <h2 className="section-title">
+              {position.data.positionRole == "Staff" ? "B. KEPRIBADIAN" : "B. ASPEK MANAJERIAL & KEPRIBADIAN"}
+            </h2>
+            <table className="data-table">
+              <thead>
+                <tr className="table-header">
+                  <th className="table-cell" rowSpan={2}>ASPEK PSIKOLOGIS</th>
+                  <th className="table-cell" colSpan={7}>SKALA</th>
+                </tr>
+              </thead>
+              <tbody>
+                {position.data.positionRole === "Staff" ? (
                   <ManajerialNPribadian userScores={userScores} scoreStandards={scoreStandards} isLeader={false} />
-                </>
-              ) : (
-                <>
+                ) : (
                   <ManajerialNPribadian userScores={userScores} scoreStandards={scoreStandards} isLeader={true} />
-                </>
-              )}
-            </tbody>
-          </table>
-        </div>
+                )}
+              </tbody>
+            </table>
+          </div>
 
-        <p className="text-xs mt-2 italic">
-          (1 = Jauh dibawah rata-rata; 2 = Dibawah rata-rata; 3 = Rata-rata batas bawah; 4 = Rata-rata; 5 = Rata-rata batas atas; 6 = Diatas rata-rata; 7 = Jauh diatas rata-rata)
-        </p>
-      </div>
-
-      <div className="mt-6 grid grid-cols-4 gap-4">
-        <div className={`${conditionStyles[hasil]} text-center border-2 flex text-white font-bold text-lg px-4 py-2 rounded-2xl items-center justify-center`}>
-          {hasil}
-        </div>
-        <div className="col-span-1">
-        </div>
-        <div className={`${penjelasanStyles[hasil]} text-sm p-4 col-span-2 rounded-2xl`}>
-          <p className="">
-            Berdasarkan hasil tes yang dilakukan, {userR?.data.name} <strong>{hasil}</strong> untuk menempati posisi sebagai {positionName} di {client?.data.clientName}.
+          <p className="scale-description">
+            (1 = Jauh dibawah rata-rata; 2 = Dibawah rata-rata; 3 = Rata-rata batas bawah; 4 = Rata-rata; 5 = Rata-rata batas atas; 6 = Diatas rata-rata; 7 = Jauh diatas rata-rata)
           </p>
         </div>
+
+        <div className="result-section">
+          <div className={`result-badge result-${hasil.toLowerCase().replace(/\s+/g, '-')}`}>
+            {hasil}
+          </div>
+          <div className="spacer"></div>
+          <div className={`result-explanation explanation-${hasil.toLowerCase().replace(/\s+/g, '-')}`}>
+            <p>
+              Berdasarkan hasil tes yang dilakukan, {userR?.data.name} <strong>{hasil}</strong> untuk menempati posisi sebagai {positionName} di {client?.data.clientName}.
+            </p>
+          </div>
+        </div>
       </div>
-
-
     </div>
   );
 };

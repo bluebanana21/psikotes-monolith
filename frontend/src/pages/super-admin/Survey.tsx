@@ -153,8 +153,9 @@ const Survey = () => {
         data={filteredUserData}
         columns={[
           { header: "Id", accessor: "id" },
-          { header: "posisi", accessor: "position" },
           { header: "Nama", accessor: "name" },
+
+          { header: "posisi", accessor: "position" },
           { header: "Klien", accessor: "client" },
           { header: "Tgl Psikotes", accessor: "tgl_psikotes" },
           {
