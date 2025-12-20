@@ -2,8 +2,7 @@ import TableData from "@/components/tables";
 import { useBreadcrumb } from "@/context/breadcrumbContext";
 import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
-import { stringify } from "querystring";
-import { type } from "os";
+import { useModal } from "@/components/Modal_alert";
 import type { clientType, positionType, responseType, userType } from "@/interfaces/interfaces";
 
 const Superuser = () => {
@@ -20,10 +19,22 @@ const Superuser = () => {
   const wsRef = useRef<WebSocket | null>(null);
 
   const openUpdateUserModal = (userId: number) => { setSelectedUser(userId); updateUserRef.current?.showModal(); };
-  const { showAlert } = useAlert();
 
+  const { showAlert } = useAlert();
+  const { confirm } = useModal();
 
   const handleDelete = async (userId: number) => {
+
+    const ok = await confirm({
+      intent: "danger",
+      title: "Delete User",
+      message: "This user will be permanently deleted. This action cannot be undone.",
+      confirmText: "Delete user",
+      cancelText: "Cancel"
+    });
+
+    if (!ok) return;
+
     try {
       console.log("delete this shit")
       const response = await fetch(`http://localhost:3005/api/delete-user/${userId}`, {
@@ -34,8 +45,9 @@ const Superuser = () => {
       });
 
       if (response.ok) {
-
-        console.log(`DELETED USER !!!`);
+        showAlert("User berhasil dihapus", "success")
+      } else {
+        showAlert("Gagal menghapus user", "error")
       }
     } catch (error) {
       console.error(`CANT DELETE USER: ${error}`);

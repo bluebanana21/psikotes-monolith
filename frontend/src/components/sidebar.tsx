@@ -18,20 +18,10 @@ interface SidebarProps {
 
 const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
   const { showAlert } = useAlert();
-  const navigate = useNavigate();
   const [userResponse, setUserResponse] = useState<responseType>();
   const [navHeight, setNavHeight] = useState(0);
 
-  useEffect(() => {
-    fetch(
-      `http://localhost:3005/api/get-users/${localStorage.getItem("userId")}`
-    )
-      .then((res) => res.json())
-      .then((data) => {
-        setUserResponse(data);
-      })
-      .catch((error) => console.error(`error fetching data: `, error));
-  }, []);
+
 
   useLayoutEffect(() => {
     const navbar = document.querySelector("nav");
@@ -45,31 +35,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
     }
   });
 
-  const handleLogout = async (e: React.FormEvent) => {
-    e.preventDefault();
 
-    try {
-      const response = await fetch("http://localhost:3005/api/logout", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
-      });
-
-      if (response.ok) {
-        await response.json();
-        localStorage.clear();
-        showAlert("successfully logged out", "success");
-        setTimeout(() => navigate("/"), 2000);
-      } else {
-        showAlert(`unable to logout ${response}`, "error");
-      }
-    } catch (error) {
-      console.error(`logout error: ${error}`);
-      showAlert(`error ${error}`, "error");
-    }
-  };
 
   const storedRole = localStorage.getItem("role") || "admin";
   const role: "admin" | "super_admin" = storedRole as "admin" | "super_admin";
@@ -199,38 +165,6 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
             ))}
         </div>
 
-        {/* User Info */}
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0, x: -182 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -182 }}
-              transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-              className="py-3 px-4 max-w-sm mx-auto bg-base-100 text-base-content rounded-xl border border-base-200 shadow-lg flex flex-col items-center gap-4"
-            >
-              <div className="flex gap-6">
-                <div className="bg-neutral text-neutral-content sm:w-12 sm:h-12 w-10 h-10 rounded-full flex flex-col items-center justify-center">
-                  <span className="text-xl font-bold">D</span>
-                </div>
-                <div>
-                  <p className="text-base-content font-semibold text-nowrap">
-                    {userResponse?.data.name}
-                  </p>
-                  <p className="text-slate-500 text-sm text-nowrap">
-                    {localStorage.getItem("role")?.split("_").join(" ")}
-                  </p>
-                </div>
-              </div>
-              <button
-                onClick={handleLogout}
-                className="btn btn-sm btn-wide btn-outline btn-error font-semibold"
-              >
-                Logout
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </motion.div>
       {/* Main Content */}
       <motion.div
