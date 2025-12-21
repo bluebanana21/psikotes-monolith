@@ -18,19 +18,18 @@ import { BreadcrumbProvider } from "@/context/breadcrumbContext";
 import UserRegister from "@/pages/user/quiz/pages/user_register";
 import UserModul from "@/pages/user/quiz/pages/user_modul";
 import UserLayout from "@/layout/UserLayout";
-import Kostick from "@/pages/test/kostick";
-import User from "@/pages/test/getUsers";
-import CIFT from "@/pages/test/getCIFT";
 import Modul1 from "@/pages/user/quiz/pages/modul1";
 import Modul2 from "@/pages/user/quiz/pages/modul2";
 import ModulDeskripsi from "@/pages/user/quiz/pages/modulDeskripsi";
 import TableExport from "@/pages/test/tableForExport";
 import { QuizProvider } from "@/pages/user/quiz/context/QuizProvider";
 import UploadExcelPage from "@/pages/test/uploadExcelPage";
+import { ModalProvider } from "@/components/Modal_alert";
 
 function AppRouter() {
   return (
     <AlertProvider>
+      <ModalProvider>
       <BreadcrumbProvider>
         <Router>
           <Routes>
@@ -102,13 +101,13 @@ function AppRouter() {
               />
 
               <Route
-                path="modul"
+                path="position-detail/:positionId"
                 element={
                   <ProtectedRoute allowedRoles={["super_admin"]}>
-                    <Modul />
-                  </ProtectedRoute>
-                }
+                    <PositionDetail />
+                  </ProtectedRoute>}
               />
+
               <Route
                 path="survey"
                 element={
@@ -137,61 +136,82 @@ function AppRouter() {
                 </ProtectedRoute>
               }
             >
-              <Route path="/user/modul"
+              <Route
+                path="/user/modul"
                 element={
-                  <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <ProtectedRoute
+                    allowedRoles={["user", "super_admin", "admin"]}
+                  >
                     <UserModul />
                   </ProtectedRoute>
                 }
               />
 
-              <Route path="/user/modul-deskripsi/:id"
+              <Route
+                path="/user/modul-deskripsi/:id"
                 element={
-                  <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <ProtectedRoute
+                    allowedRoles={["user", "super_admin", "admin"]}
+                  >
                     <ModulDeskripsi />
                   </ProtectedRoute>
                 }
               />
 
-              <Route path="/user/modul1"
+              <Route
+                path="/user/modul1"
                 element={
-                  <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <ProtectedRoute
+                    allowedRoles={["user", "super_admin", "admin"]}
+                  >
                     <Modul1 />
                   </ProtectedRoute>
                 }
               />
 
-              <Route path="/user/modul2"
+              <Route
+                path="/user/modul2"
                 element={
-                  <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <ProtectedRoute
+                    allowedRoles={["user", "super_admin", "admin"]}
+                  >
                     <Modul2 />
                   </ProtectedRoute>
                 }
               />
 
+
             </Route>
 
-            <Route path="Quiz/:quizId"
+            <Route
+              path="Quiz/:quizId"
               element={
                 <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
                   <QuizProvider>
                     <TakeQuizPage />
                   </QuizProvider>
-                </ProtectedRoute>} />
+                </ProtectedRoute>
+              }
+            />
 
             {/* Route buat testing */}
-            <Route path="/user/register/:token?/:email?" element={<UserRegister />} />
-            <Route path="position-detail/:positionId" element={<PositionDetail />} />
+            <Route
+              path="/user/register/:token?/:email?"
+              element={<UserRegister />}
+            />
+            <Route
+              path="position-detail/:positionId"
+              element={<PositionDetail />}
+            />
             <Route path="/modul2" element={<Modul2 />} />
-            <Route path="getKostick" element={<Kostick />} />
-            <Route path="getUsers" element={<User />} />
-            <Route path="getCIFT" element={<CIFT />} />
+
             <Route path="/TableForExp/:userId" element={<TableExport />} />
             <Route path="/uploadExcel" element={<UploadExcelPage />} />
           </Routes>
         </Router>
       </BreadcrumbProvider>
-    </AlertProvider >
+      </ModalProvider>
+    </AlertProvider>
   );
 }
 

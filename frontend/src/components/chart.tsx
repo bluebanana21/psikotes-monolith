@@ -24,7 +24,6 @@ const data = [
   { bulan: "Mar", peminjaman: 45, pengembalian: 25 },
 ];
 
-
 export default function Chart({ height }: ChartProps) {
   const chartHeight = height && height > 0 ? Math.floor(height) : 320;
 

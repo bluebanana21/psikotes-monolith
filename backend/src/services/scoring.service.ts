@@ -15,6 +15,13 @@ export class scoringService {
     rawResults: resultsFromDb,
     userId: number,
   ): Promise<number> {
+    const userData: any = await databaseService.getUserById(userId);
+    const positionData: any = await databaseService.getPositionById(
+      userData.positionId,
+    );
+
+    const positionRole = positionData.positionRole;
+
     return new Promise((resolve, reject) => {
       let G = 0,
         L = 0,
@@ -57,7 +64,11 @@ export class scoringService {
         return;
       }
 
+      // Staff shouldnt get L, P, and I.
+      // those 3 only used for leadership roles
+
       const query = `insert into kostickresults(userId, G, L, I, T, V, S, R, D, C, E, N, A, P, X, B, O, Z, K, F, W) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`;
+      const staffQuery = `insert into kostickresults(userId, G, T, V, S, R, D, C, E, N, A, X, B, O, Z, K, F, W) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`;
 
       Promise.all(
         answerData.map(async (answer: Answer) => {
@@ -96,6 +107,9 @@ export class scoringService {
                 break;
 
               case 3:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   P++;
                 } else if (answerStat == 0) {
@@ -104,6 +118,9 @@ export class scoringService {
                 break;
 
               case 4:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   X++;
                 } else if (answerStat == 0) {
@@ -176,6 +193,9 @@ export class scoringService {
                 break;
 
               case 13:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   P++;
                 } else if (answerStat == 0) {
@@ -192,6 +212,9 @@ export class scoringService {
                 break;
 
               case 15:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   B++;
                 } else if (answerStat == 0) {
@@ -256,6 +279,9 @@ export class scoringService {
                 break;
 
               case 23:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   I++;
                 } else if (answerStat == 0) {
@@ -280,6 +306,9 @@ export class scoringService {
                 break;
 
               case 26:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   O++;
                 } else if (answerStat == 0) {
@@ -336,6 +365,9 @@ export class scoringService {
                 break;
 
               case 33:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   I++;
                 } else if (answerStat == 0) {
@@ -344,6 +376,9 @@ export class scoringService {
                 break;
 
               case 34:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   T++;
                 } else if (answerStat == 0) {
@@ -368,6 +403,9 @@ export class scoringService {
                 break;
 
               case 37:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   Z++;
                 } else if (answerStat == 0) {
@@ -416,6 +454,9 @@ export class scoringService {
                 break;
 
               case 43:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   I++;
                 } else if (answerStat == 0) {
@@ -424,6 +465,9 @@ export class scoringService {
                 break;
 
               case 44:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   T++;
                 } else if (answerStat == 0) {
@@ -456,6 +500,9 @@ export class scoringService {
                 break;
 
               case 48:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   K++;
                 } else if (answerStat == 0) {
@@ -496,6 +543,9 @@ export class scoringService {
                 break;
 
               case 53:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   I++;
                 } else if (answerStat == 0) {
@@ -504,6 +554,9 @@ export class scoringService {
                 break;
 
               case 54:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   T++;
                 } else if (answerStat == 0) {
@@ -544,6 +597,9 @@ export class scoringService {
                 break;
 
               case 59:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   F++;
                 } else if (answerStat == 0) {
@@ -576,6 +632,9 @@ export class scoringService {
                 break;
 
               case 63:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   I++;
                 } else if (answerStat == 0) {
@@ -584,6 +643,9 @@ export class scoringService {
                 break;
 
               case 64:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   T++;
                 } else if (answerStat == 0) {
@@ -632,6 +694,9 @@ export class scoringService {
                 break;
 
               case 70:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   W++;
                 } else if (answerStat == 0) {
@@ -640,6 +705,9 @@ export class scoringService {
                 break;
 
               case 71:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   G++;
                 } else if (answerStat == 0) {
@@ -648,6 +716,9 @@ export class scoringService {
                 break;
 
               case 72:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   L++;
                 } else if (answerStat == 0) {
@@ -656,6 +727,9 @@ export class scoringService {
                 break;
 
               case 73:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   I++;
                 } else if (answerStat == 0) {
@@ -664,6 +738,9 @@ export class scoringService {
                 break;
 
               case 74:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   T++;
                 } else if (answerStat == 0) {
@@ -728,6 +805,9 @@ export class scoringService {
                 break;
 
               case 82:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   L++;
                 } else if (answerStat == 0) {
@@ -736,6 +816,10 @@ export class scoringService {
                 break;
 
               case 83:
+                if (positionRole == "Staff") {
+                  break;
+                }
+
                 if (answerStat == 1) {
                   I++;
                 } else if (answerStat == 0) {
@@ -744,6 +828,9 @@ export class scoringService {
                 break;
 
               case 84:
+                if (positionRole == "Staff") {
+                  break;
+                }
                 if (answerStat == 1) {
                   T++;
                 } else if (answerStat == 0) {
@@ -805,42 +892,59 @@ export class scoringService {
         }),
       )
         .then(() => {
-          db.query(
-            query,
-            [
-              userId,
-              G,
-              L,
-              I,
-              T,
-              V,
-              S,
-              R,
-              D,
-              C,
-              E,
-              N,
-              A,
-              P,
-              X,
-              B,
-              O,
-              Z,
-              K,
-              F,
-              W,
-            ],
-            (err: any, results: any) => {
-              if (err) {
-                reject(err);
-              } else {
-                resolve(results);
-              }
-            },
-          );
+          if (positionRole == "Staff") {
+            console.log("evaluating for Staff role");
+            db.query(
+              staffQuery,
+              [userId, G, T, V, S, R, D, C, E, N, A, X, B, O, Z, K, F, W],
+              (err: any, results: any) => {
+                if (err) {
+                  reject(err);
+                } else {
+                  resolve(results);
+                }
+              },
+            );
+          } else {
+            console.log("evaluating for Leadership role");
+            db.query(
+              query,
+              [
+                userId,
+                G,
+                L,
+                I,
+                T,
+                V,
+                S,
+                R,
+                D,
+                C,
+                E,
+                N,
+                A,
+                P,
+                X,
+                B,
+                O,
+                Z,
+                K,
+                F,
+                W,
+              ],
+              (err: any, results: any) => {
+                if (err) {
+                  reject(err);
+                } else {
+                  resolve(results);
+                }
+              },
+            );
+          }
         })
         .then(async () => {
           await evalService.getUserAssessment(userId);
+          console.info("GOT USER ASSESSMENT");
 
           const kostickCount = await databaseService.getFinishedKostickCount();
           broadcastUpdate("KOSTCIK_COUNT", {

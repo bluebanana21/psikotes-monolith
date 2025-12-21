@@ -13,6 +13,9 @@ import type {
 } from "../interfaces/answer.interface";
 import type { positionConditions, User } from "../interfaces/user.interface.ts";
 import type { PositionRules } from "../interfaces/user.interface.ts";
+import { query } from "express";
+import { rejects } from "assert";
+import { resolve } from "path";
 
 export class databaseService {
   static async getAllUsers(): Promise<User> {
@@ -181,11 +184,12 @@ export class databaseService {
 
   static async createSection(
     surveyId: number,
+    time: number,
     stage: string,
     surveyInstructions: string,
   ): Promise<number> {
     return new Promise((resolve, reject) => {
-      const query = `insert into sections (surveyId, stage, surveyInstructions) values (?, ?, ?)`;
+      const query = `insert into sections (surveyId, time, stage, surveyInstructions) values (?, ?, ?, ?)`;
 
       if (!surveyId) {
         throw new Error(`All section fields are required`);
@@ -193,7 +197,7 @@ export class databaseService {
 
       db.query(
         query,
-        [surveyId, stage, surveyInstructions],
+        [surveyId, time, stage, surveyInstructions],
         (err: any, results: any) => {
           if (err) {
             reject(err);
@@ -306,15 +310,16 @@ export class databaseService {
 
   static async createResults(
     quizId: number,
+    time: number,
     takerId: number,
     resultData: results,
   ): Promise<number> {
     return new Promise((resolve, reject) => {
-      const query = `insert into results (takerId, surveyId, results) values (?, ?, ?)`;
+      const query = `insert into results (takerId, timeToFinish, surveyId, results) values (?, ?, ?, ?)`;
 
       db.query(
         query,
-        [takerId, quizId, JSON.stringify(resultData.answers)],
+        [takerId, time, quizId, JSON.stringify(resultData.answers)],
         (err: any, result: any) => {
           if (err) {
             reject(err);
@@ -971,15 +976,20 @@ export class databaseService {
     });
   }
 
-  static async submitUserAssessment(clientId: number, assessment: string) {
+  static async submitUserAssessment(
+    userId: number,
+    time: number,
+    assessment: string,
+  ) {
     return new Promise((resolve, reject) => {
-      const query = `update reviews join results on reviews.resultId = results.id set reviews.keterangan = ? where results.takerId = ?`;
-
-      db.query(query, [assessment, clientId], (err: any, results: any) => {
+      const query = `UPDATE reviews JOIN results ON reviews.resultId = results.id SET reviews.keterangan = ?, reviews.timeToFinish = ? WHERE results.takerId = ?`;
+      db.query(query, [assessment, time, userId], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.affectedRows === 0) {
-          reject(new Error(`client not found`));
+          reject(
+            new Error("client not found or no matching review/result found"),
+          );
         } else {
           resolve(results);
         }
@@ -992,6 +1002,20 @@ export class databaseService {
       const query = `select COUNT(*) from reviews where keterangan = ?`;
 
       db.query(query, [keterangan], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
+  static async getCombinedTtF(userId: number) {
+    return new Promise((resolve, reject) => {
+      const query = `SELECT COALESCE(SUM(timeToFinish), 0) as combinedTimeToFinish FROM results WHERE surveyId IN (1, 2) AND takerId = ?;`;
+
+      db.query(query, [userId], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else {

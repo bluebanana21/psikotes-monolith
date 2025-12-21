@@ -6,39 +6,7 @@ import KostickStandardInput from "../../components/Kostick-standard-input";
 import ConditionInput from "../../components/conditionInput";
 import * as XLSX from 'xlsx';
 import { error } from "console";
-
-interface responseType {
-  success: string;
-  message: string;
-  data: [];
-}
-
-interface positionType {
-  id: string;
-  positionName: string;
-  KUStandard: number;
-  DTStandard: number;
-  GStandard: number;
-  LStandard: number;
-  IStandard: number;
-  TStandard: number;
-  VStandard: number,
-  SStandard: number,
-  RStandard: number,
-  DStandard: number,
-  CStandard: number,
-  EStandard: number,
-  NStandard: number,
-  AStandard: number,
-  PStandard: number,
-  XStandard: number,
-  BStandard: number,
-  OStandard: number,
-  ZStandard: number,
-  KStandard: number,
-  FStandard: number,
-  WStandard: number
-}
+import type { positionType, responseType } from "@/interfaces/interfaces";
 
 const superPosition = () => {
   const { setBreadcrumbs } = useBreadcrumb();
@@ -68,6 +36,7 @@ const superPosition = () => {
   const [KS, setKS] = useState(0);
   const [FS, setFS] = useState(0);
   const [WS, setWS] = useState(0);
+  const [searchQuery, setSearchQuery] = useState("")
 
   const initConditions: any = {
     firstCond: {
@@ -244,8 +213,20 @@ const superPosition = () => {
   }, [setBreadcrumbs])
 
   var positionsData: any = positionResponse?.data?.map((position: positionType) => ({
-    id: position.id, 'position name': position.positionName, 'norma Kecerdasan Umum': position.KUStandard, 'norma daya tangkap': position.DTStandard, 'norma G': position.GStandard, 'norma L': position.LStandard, 'norma I': position.IStandard, 'norma T': position.TStandard, 'norma V': position.VStandard, 'norma S': position.SStandard, 'norma R': position.RStandard, 'norma D': position.DStandard, 'norma C': position.CStandard, 'norma E': position.EStandard, 'norma N': position.NStandard, 'norma A': position.AStandard, 'norma P': position.PStandard, 'norma X': position.XStandard, 'norma B': position.BStandard, 'norma O': position.OStandard, 'norma Z': position.ZStandard, 'norma K': position.KStandard, 'norma F': position.FStandard, 'norma W': position.WStandard
+    id: position.id, 'positionName': position.positionName, 'norma Kecerdasan Umum': position.KUStandard, 'norma daya tangkap': position.DTStandard, 'norma G': position.GStandard, 'norma L': position.LStandard, 'norma I': position.IStandard, 'norma T': position.TStandard, 'norma V': position.VStandard, 'norma S': position.SStandard, 'norma R': position.RStandard, 'norma D': position.DStandard, 'norma C': position.CStandard, 'norma E': position.EStandard, 'norma N': position.NStandard, 'norma A': position.AStandard, 'norma P': position.PStandard, 'norma X': position.XStandard, 'norma B': position.BStandard, 'norma O': position.OStandard, 'norma Z': position.ZStandard, 'norma K': position.KStandard, 'norma F': position.FStandard, 'norma W': position.WStandard
   }));
+
+  const filteredPositionData = positionsData?.filter((position: positionType) => {
+    if (!searchQuery) {
+      return true;
+    }
+
+    const query = searchQuery.toLowerCase()
+
+    return (
+      position.id?.toString().includes(query) || position.positionName?.toLowerCase().includes(query)
+    )
+  })
 
   console.log(positionsData)
 
@@ -423,16 +404,16 @@ const superPosition = () => {
       <TableData
         title="Position"
         searchable
-        onSearch={(e) => console.log(`search: ${e}`)}
-        data={positionsData}
+        onSearch={(query) => setSearchQuery(query)}
+        data={filteredPositionData}
         columns={[
           { header: "Id", accessor: "id" },
-          { header: "Position Name", accessor: "position name" }
+          { header: "Position Name", accessor: "positionName" }
         ]}
 
         rowActions={(row) => (
           <>
-            <button className="btn btn-outline btn-sm btn-warning" ><a href={`http://localhost:5173/position-detail/${row.id}`}>View</a></button>
+            <button className="btn btn-outline btn-sm btn-warning" ><a href={`http://localhost:3000/super-admin/position-detail/${row.id}`}>View</a></button>
 
             <button className="btn btn-outline btn-sm btn-info" onClick={() => openUpdateClientModal(row.id)}>Edit</button>
             <button className="btn btn-outline btn-sm btn-error" onClick={() => handleDelete(row.id)}>Delete</button>

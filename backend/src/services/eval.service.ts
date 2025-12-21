@@ -1,4 +1,4 @@
-import type { results, resultsFromDb } from "../interfaces/answer.interface.ts";
+import type { resultsFromDb } from "../interfaces/answer.interface.ts";
 import { databaseService } from "./database.service.ts";
 import { scoringService } from "./scoring.service.ts";
 
@@ -38,6 +38,9 @@ export class evalService {
       }
 
       const userScores: any = await databaseService.getUserScores(userId);
+      let timeData: any = await databaseService.getCombinedTtF(userId);
+      const time = timeData.combinedTimeToFinish || 0;
+      console.log(time);
 
       console.log(userScores);
 
@@ -48,19 +51,33 @@ export class evalService {
         userScores.id,
       );
 
+      console.log("Time isssssssss ", time);
+      console.log("Assessment ", assessment);
+
       const { scale, ...rest } = userScores;
-      const { id, positionName, KUStandard, DTStandard, ...restOfStandards } =
-        position;
+      const {
+        id,
+        positionName,
+        positionRole,
+        KUStandard,
+        DTStandard,
+        ...restOfStandards
+      } = position;
 
       const positionWconditions = { ...position, ...condition };
 
       for (const [key, value] of Object.entries(rest)) {
         console.log(key);
-        if (value < restOfStandards[`${key}Standard`]) {
-          console.log(
-            `user score of ${key} dit not meet the ${key} standard which is ${restOfStandards[`${key}Standard`]}`,
-          );
-          unmetStandards++;
+
+        // only checks scores that arent null i.e L, P, and I
+        // If evaluating for Staff position
+        if (value !== null) {
+          if (value! < restOfStandards[`${key}Standard`]) {
+            console.log(
+              `user score of ${key} dit not meet the ${key} standard which is ${restOfStandards[`${key}Standard`]}`,
+            );
+            unmetStandards++;
+          }
         }
       }
 
@@ -76,8 +93,14 @@ export class evalService {
 
       const finalAssessment = await databaseService.submitUserAssessment(
         userId,
+        time,
         assessment,
       );
+      if (finalAssessment) {
+        console.log("This is final Assessment", finalAssessment);
+      } else {
+        console.log("final assessement isnt hereeeeeee");
+      }
 
       console.log(positionWconditions);
 

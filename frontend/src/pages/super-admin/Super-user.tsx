@@ -2,34 +2,8 @@ import TableData from "@/components/tables";
 import { useBreadcrumb } from "@/context/breadcrumbContext";
 import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
-import { stringify } from "querystring";
-import { type } from "os";
-
-interface responseType {
-  success: string;
-  message: string;
-  data: [];
-}
-interface userType {
-  id: number;
-  name: string;
-  email: string;
-  DoB: string;
-  PoB: string;
-  role: string;
-  status: string
-}
-
-interface clientType {
-  id: number;
-  clientName: string;
-}
-
-interface positionType {
-  id: number;
-  positionName: string;
-}
-
+import { useModal } from "@/components/Modal_alert";
+import type { clientType, positionType, responseType, userType } from "@/interfaces/interfaces";
 
 const Superuser = () => {
   const { setBreadcrumbs } = useBreadcrumb();
@@ -41,14 +15,26 @@ const Superuser = () => {
   const [newEmail, setNewEmail] = useState("");
   const [newClient, setNewClient] = useState(0);
   const [newPosition, setNewPosition] = useState(0);
+  const [searchQuery, setSearchQuery] = useState("");
   const wsRef = useRef<WebSocket | null>(null);
 
-
   const openUpdateUserModal = (userId: number) => { setSelectedUser(userId); updateUserRef.current?.showModal(); };
-  const { showAlert } = useAlert();
 
+  const { showAlert } = useAlert();
+  const { confirm } = useModal();
 
   const handleDelete = async (userId: number) => {
+
+    const ok = await confirm({
+      intent: "danger",
+      title: "Delete User",
+      message: "This user will be permanently deleted. This action cannot be undone.",
+      confirmText: "Delete user",
+      cancelText: "Cancel"
+    });
+
+    if (!ok) return;
+
     try {
       console.log("delete this shit")
       const response = await fetch(`http://localhost:3005/api/delete-user/${userId}`, {
@@ -59,8 +45,9 @@ const Superuser = () => {
       });
 
       if (response.ok) {
-
-        console.log(`DELETED USER !!!`);
+        showAlert("User berhasil dihapus", "success")
+      } else {
+        showAlert("Gagal menghapus user", "error")
       }
     } catch (error) {
       console.error(`CANT DELETE USER: ${error}`);
@@ -140,6 +127,22 @@ const Superuser = () => {
     ...user, DoB: user.DoB ? new Date(user.DoB).toLocaleDateString('en-CA') : user.DoB,
   }));
 
+  const filteredUserArray = userArray?.filter((user: userType) => {
+    if (!searchQuery) {
+      return true;
+    }
+
+    const query = searchQuery.toLowerCase()
+
+    return (
+      user.name?.toLowerCase().includes(query)
+      || user.email?.toLowerCase().includes(query)
+      || user.role?.toLowerCase().includes(query)
+      || user.DoB?.toLowerCase().includes(query)
+      || user.status?.toLowerCase().includes(query)
+    )
+  })
+
   console.log(userArray)
 
   if (!userResponse) return <div>users not found</div>
@@ -203,12 +206,11 @@ const Superuser = () => {
         </div>
       </dialog>
 
-
       <TableData
         title="User Online"
         searchable
-        onSearch={(v) => console.log("search:", v)}
-        data={userArray}
+        onSearch={(query) => setSearchQuery(query)}
+        data={filteredUserArray}
         columns={[
           { header: "Id", accessor: "id" },
           { header: "Nama", accessor: "name" },
@@ -216,7 +218,15 @@ const Superuser = () => {
           { header: "Date of birth", accessor: "DoB" },
           { header: "Place of birth", accessor: "PoB" },
           { header: "Role", accessor: "role" },
-          { header: "waktu", accessor: "waktu" },
+          {
+            header: "Status", accessor: "status",
+            render: (row) => (
+              <span className={`badge ${row.status === "verified" ? "badge-success" : "badge-error"
+                }`}>
+                {row.status}
+              </span>
+            )
+          }
         ]}
 
         rowActions={(row) => (

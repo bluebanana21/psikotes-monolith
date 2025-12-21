@@ -1,140 +1,195 @@
+import { div, label } from "framer-motion/client";
+import type { responseType } from "@/interfaces/interfaces";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-
-interface responseType {
-  success: string;
-  message: string;
-  data: [positionType];
-}
-
-interface positionType {
-  id: string;
-  positionName: string;
-  positionDesc: string;
-  KUStandard: number;
-  DTStandard: number;
-  GStandard: number;
-  LStandard: number;
-  IStandard: number;
-  TStandard: number;
-  VStandard: number,
-  SStandard: number,
-  RStandard: number,
-  DStandard: number,
-  CStandard: number,
-  EStandard: number,
-  NStandard: number,
-  AStandard: number,
-  PStandard: number,
-  XStandard: number,
-  BStandard: number,
-  OStandard: number,
-  ZStandard: number,
-  KStandard: number,
-  FStandard: number,
-  WStandard: number
-}
+import { useBreadcrumb } from "@/context/breadcrumbContext";
 
 const positionDetail = () => {
-
-  const [positionResponse, setPositionResponse] = useState<responseType>()
-  const { positionId } = useParams();
+  const { setBreadcrumbs } = useBreadcrumb();
+  const [positionResponse, setPositionResponse] = useState<responseType>();
+  const { positionId, positionName } = useParams();
 
   useEffect(() => {
-    console.log("bitches be crazy")
-    fetch(`http://localhost:3005/api/get-position-detail/${positionId}`).then((res) => res.json()).then((data) => { setPositionResponse(data) })
-  })
+    setBreadcrumbs([
+      { label: "Position Data", path: "/super-admin/super-position" },
+      {
+        label: `Posision-detail/${positionId}`,
+        path: "/super-admin/super-dashboard",
+      },
+    ]);
+  }, [setBreadcrumbs]);
+
+  useEffect(() => {
+    console.log("bitches be crazy");
+    fetch(`http://localhost:3005/api/get-position-detail/${positionId}`)
+      .then((res) => res.json())
+      .then((data) => {
+        setPositionResponse(data);
+      });
+  }, [positionId]);
 
   if (!positionResponse) {
-    return <div>Position not found</div>
+    return <div>Position not found</div>;
   }
 
-  console.log(positionResponse)
+  console.log(positionResponse);
 
-  var positionData: any = { ...positionResponse?.data }
+  const ConditionStyle: Record<
+    "Disarankan" | "Dipertimbangkan" | "TidakDisarankan",
+    { className: string }
+  > = {
+    Disarankan: {
+      className: "card-ds",
+    },
+    Dipertimbangkan: {
+      className: "card-di",
+    },
+    TidakDisarankan: {
+      className: "card-td",
+    },
+  };
 
+  const ConditionBadge: Record<
+    "Disarankan" | "Dipertimbangkan" | "TidakDisarankan",
+    string
+  > = {
+    Disarankan: "badge-success",
+    Dipertimbangkan: "badge-warning",
+    TidakDisarankan: "badge-error",
+  };
+
+  const positionData: any = { ...positionResponse?.data };
+
+  const standards = [
+    { key: "KU", value: positionData.KUStandard },
+    { key: "DT", value: positionData.DTStandard },
+    { key: "G", value: positionData.GStandard },
+    { key: "L", value: positionData.LStandard },
+    { key: "I", value: positionData.IStandard },
+    { key: "T", value: positionData.TStandard },
+    { key: "V", value: positionData.VStandard },
+    { key: "S", value: positionData.SStandard },
+    { key: "R", value: positionData.RStandard },
+    { key: "D", value: positionData.DStandard },
+    { key: "C", value: positionData.CStandard },
+    { key: "E", value: positionData.EStandard },
+    { key: "N", value: positionData.NStandard },
+    { key: "A", value: positionData.AStandard },
+    { key: "P", value: positionData.PStandard },
+    { key: "X", value: positionData.XStandard },
+    { key: "B", value: positionData.BStandard },
+    { key: "O", value: positionData.OStandard },
+    { key: "Z", value: positionData.ZStandard },
+    { key: "K", value: positionData.KStandard },
+    { key: "F", value: positionData.FStandard },
+    { key: "W", value: positionData.WStandard },
+  ];
+
+  const conditions = [
+    { label: "Disarankan 1", value: positionData.DS1, type: "Disarankan" },
+    { label: "Disarankan 2", value: positionData.DS2, type: "Disarankan" },
+    {
+      label: "Dipertimbangkan 1",
+      value: positionData.DI1,
+      type: "Dipertimbangkan",
+    },
+    {
+      label: "Dipertimbangkan 2",
+      value: positionData.DS2,
+      type: "Dipertimbangkan",
+    },
+    {
+      label: "TidakDisarankan 1",
+      value: positionData.TD1,
+      type: "TidakDisarankan",
+    },
+    {
+      label: "TidakDisarankan 2",
+      value: positionData.TD2,
+      type: "TidakDisarankan",
+    },
+  ];
   return (
-    <div>
-      <h3>position Name: {positionData.positionName}</h3>
-      <p>position desc: {positionData.positionDesc}</p>
-      <table className="table">
-        {/* head */}
-        <thead>
-          <tr>
-            <th>KU S</th>
-            <th>DT S</th>
-            <th>G S</th>
-            <th>L S</th>
-            <th>I S</th>
-            <th>T S</th>
-            <th>V S</th>
-            <th>S S</th>
-            <th>R S</th>
-            <th>D S</th>
-            <th>C S</th>
-            <th>E S</th>
-            <th>N S</th>
-            <th>A S</th>
-            <th>P S</th>
-            <th>X S</th>
-            <th>B S</th>
-            <th>O S</th>
-            <th>Z S</th>
-            <th>K S</th>
-            <th>F S</th>
-            <th>W S</th>
+    <div className="flex bg-primary-slate min-h-screen  justify-center">
+      <div className="max-w-6xl bg-base-100 rounded-2xl shadow-xl p-10 gap-4">
+        <h3 className="text-2xl font-semibold text-base-content text-center">
+          Informasi Posisi {positionData.positionName}
+        </h3>
+        <p className="text-base-content">{positionData.positionDesc}</p>
 
-          </tr>
-        </thead>
-        <tbody>
-          {/* row 1 */}
-          <tr>
-            <td>{positionData.KUStandard}</td>
-            <td>{positionData.DTStandard}</td>
-            <td>{positionData.GStandard}</td>
-            <td>{positionData.LStandard}</td>
-            <td>{positionData.IStandard}</td>
-            <td>{positionData.TStandard}</td>
+        <div className="mt-6">
+          <h4 className="text-sm font-semibold text-base-content">
+            Aspek Value
+          </h4>
+          <p className="text-xs text-base-content/60">
+            Nilai standar setiap aspek penilaian posisi
+          </p>
+        </div>
 
-            <td>{positionData.VStandard}</td>
-            <td>{positionData.SStandard}</td>
-            <td>{positionData.RStandard}</td>
+        <div className="overflow-x-auto">
+          <div className="prose border-1 border-info/60 bg-info/20 rounded-2xl max-w-none mt-5 p-2">
+            <thead>
+              <tr>
+                {standards.map((item) => (
+                  <th
+                    key={item.key}
+                    className="px-3 py-2 text-sm font-semibold text-base-content border-b "
+                  >
+                    {item.key}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="text-center">
+                {standards.map((item) => (
+                  <td key={item.key} className="px-3 py-2 ">
+                    {item.value}
+                  </td>
+                ))}
+              </tr>
+            </tbody>
+          </div>
+        </div>
 
-            <td>{positionData.DStandard}</td>
-            <td>{positionData.CStandard}</td>
-            <td>{positionData.EStandard}</td>
+          <div className="mt-6">
+          <h4 className="text-sm font-semibold text-base-content">
+            Kondisi
+          </h4>
+          <p className="text-xs text-base-content/60">
+            Nilai standar kondisi yang telah dibuat 
+          </p>
+        </div>
 
-            <td>{positionData.NStandard}</td>
-            <td>{positionData.AStandard}</td>
+        <div className="mt-8 grid grid-cols-2 gap-5 space-y-4">
+          {conditions.map((item: any) => {
+            const style = ConditionStyle[item.type];
 
-            <td>{positionData.PStandard}</td>
-            <td>{positionData.XStandard}</td>
-            <td>{positionData.BStandard}</td>
-
-            <td>{positionData.OStandard}</td>
-            <td>{positionData.ZStandard}</td>
-            <td>{positionData.KStandard}</td>
-            <td>{positionData.FStandard}</td>
-            <td>{positionData.WStandard}</td>
-
-          </tr>
-        </tbody>
-      </table>
-
-      <h1>{positionData.DS1}</h1>
-
-      <h1>{positionData.DS2}</h1>
-
-      <h1>{positionData.DI1}</h1>
-
-      <h1>{positionData.DI2}</h1>
-
-      <h1>{positionData.TD1}</h1>
-
-      <h1>{positionData.TD2}</h1>
-
+            return (
+              <div
+                key={item.label}
+                className={`rounded-2xl p-4 ${style.className} `}
+              >
+                <div className="flex items-center justify-between mb-1">
+                  <p className="text-sm font-semibold text-base-content">
+                    {item.label}
+                  </p>
+                  <span
+                    className={`badge badge-outline text-xs ${
+                      ConditionBadge[item.type]
+                    }`}
+                  >
+                    {item.type}
+                  </span>
+                </div>
+                <p className="text-base-content break-words">{item.value}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </div>
-  )
-}
+  );
+};
 
 export default positionDetail;

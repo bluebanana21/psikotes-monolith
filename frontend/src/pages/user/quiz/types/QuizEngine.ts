@@ -4,15 +4,12 @@ import { ScatterChart } from "recharts";
 export type SingleAnswers = Record<number, number>;
 export type MultiAnswers = Record<number, number[]>;
 
-export function useQuizEngine(
-  quizId: string,
-  quiz: any | null,
-) {
+export function useQuizEngine(quizId: string, quiz: any | null) {
   const baseKey = `timer_modul_${quizId}_section_`;
 
   const getSectionTime = (sectionIndex: number): number => {
     if (!quiz) return 0;
-    return quiz.sections[sectionIndex]?.time ?? 0; 
+    return quiz.sections[sectionIndex]?.time ?? 0;
   };
 
   return {
@@ -32,9 +29,7 @@ export function useQuizEngine(
     loadTime(section: number): number {
       const key = baseKey + section;
       const saved = localStorage.getItem(key);
-      return saved 
-        ? Number(saved) 
-        : getSectionTime(section);
+      return saved ? Number(saved) : getSectionTime(section);
     },
 
     saveTime(section: number, t: number) {
@@ -45,7 +40,7 @@ export function useQuizEngine(
       if (!quiz) return;
       quiz.sections.forEach((_: any, index: number) => {
         localStorage.removeItem(baseKey + index);
-      })
+      });
     },
 
     handleChoice(
@@ -88,11 +83,8 @@ export function useQuizEngine(
       return Math.max(0, question - 1);
     },
 
-    changeSection(
-      prevState: any,
-      nextSection: number
-    ) {
-      this.saveTime(prevState.currentSection, prevState.time)
+    changeSection(prevState: any, nextSection: number) {
+      this.saveTime(prevState.currentSection, prevState.time);
 
       const Newtime = this.loadTime(nextSection);
 
@@ -101,7 +93,7 @@ export function useQuizEngine(
         currentSection: nextSection,
         currentStep: 0,
         time: Newtime,
-      }
+      };
     },
 
     tick(prevState: any, quiz: any) {
@@ -111,20 +103,20 @@ export function useQuizEngine(
       const duration = getSectionTime(section);
 
       if (duration <= 0) {
-        return prevState
-      }
-
-      if (prevState.time <=0) {
         return prevState;
       }
 
-      const updateTime = prevState.time -1;
+      if (prevState.time <= 0) {
+        return prevState;
+      }
+
+      const updateTime = prevState.time - 1;
       this.saveTime(section, updateTime);
 
       return {
         ...prevState,
         time: updateTime,
-      }
+      };
     },
 
     autoAdvance(prevState: any, quiz: any) {
@@ -133,21 +125,21 @@ export function useQuizEngine(
       const section = prevState.currentSection;
       const duration = getSectionTime(section);
 
-      if(duration <= 0) return prevState;
-      if(prevState.time > 0) return prevState;
+      if (duration <= 0) return prevState;
+      if (prevState.time > 0) return prevState;
 
       const next = section + 1;
 
       if (!quiz || next >= quiz.section.length) {
-        return prevState
+        return prevState;
       }
-      
+
       return {
         ...prevState,
         currentSection: next,
         currentStep: 0,
         time: this.loadTime(next),
-      }
+      };
     },
 
     formatAnswers(

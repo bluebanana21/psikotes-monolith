@@ -6,21 +6,26 @@ interface customColumnProps {
 }
 
 export default function CustomTableColumn({ title, desc, minScore, userScore }: customColumnProps) {
+  if (userScore > 7) {
+    userScore = 7
+  } else if (userScore < 1) {
+    userScore = 1
+  }
+
   return (
     <>
-      <tr className="hover:bg-gray-50">
-        <td className="py-3 px-4 border-b border-gray-200 font-medium">{title}</td>
+      <tr className="hover:bg-gray-50 border-black">
+        <td className="py-3 px-4 border-l border-r border-black font-medium">{title}</td>
 
         {[1, 2, 3, 4, 5, 6, 7].map(scale => (
-          <td className={"py-3 px-4 border-b border-gray-200 " + (minScore == scale ? 'bg-gray-200' : '')}>
-            {userScore == scale ? 'X' : ''}
-            {}
+          <td className={"py-3 px-4 border border-black " + (minScore == scale ? 'bg-gray-300' : '')}>
+            <p className="font-bold">{userScore == scale ? 'X' : ''}</p>
           </td>
         ))}
 
       </tr>
       <tr>
-        <td className="py-3 px-4 border-b border-gray-200 font-medium">
+        <td className="py-3 px-4 border-b border-r border-black font-medium">
           <p>{desc}</p>
         </td>
       </tr>

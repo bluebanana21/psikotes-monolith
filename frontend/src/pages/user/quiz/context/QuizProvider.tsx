@@ -9,7 +9,7 @@ type QuizContextType = {
   selectedCheckboxes: MultiAnswers;
   currentStep: number;
   currentQuestionIndex: number; time: number;
-  progressValue: number;
+  progressValue: any;
   progressLabel: string;
   currentView: QuizView;
   isInstructionStep: boolean;
@@ -29,43 +29,32 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   const navigate = useNavigate();
   const { quizId } = useParams<{ quizId?: string }>();
 
-  const engine = useQuizEngine(quizId! ?? "0",);
-
   const hasSubmitted = useRef(false);
   const timerRef = useRef<number | null>(null);
   const [quiz, setSurvey] = useState<any>(null);
+
+  const engine = useQuizEngine(quizId! ?? "0", quiz);
   const [selectedAnswers, setSelectedAnswers] = useState<SingleAnswers>({});
   const [selectedCheckboxes, setSelectedCheckboxes] = useState<MultiAnswers>({});
   const [currentStep, setCurrentStep] = useState<number>(0);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState<number>(0);
-  const [time, setTime] = useState<number>(() => engine.loadTime());
 
+  const [time, setTime] = useState<any>(null);
+
+  let timeToFinish = useRef(0);
   const instructionSections = [0, 2, 4, 6]; //section mulainya dari 0
 
   //progress bar value
-
-  const currentSectionData = quiz ? quiz.sections[currentStep] : null;
-  const currentQuestion =
-    currentSectionData ? currentSectionData.questions : [];
-
-  const completedSections = quiz ? quiz.sections.filter((section: any) =>
-    section.questions.every((question: any) => {
-      return (
-        selectedAnswers[question.id] !== undefined ||
-        (selectedCheckboxes[question.id]?.length ?? 0) > 0
-      );
-    })
-  ).length
-    : 0;
-
   const totalSections = quiz ? quiz.sections.length : 0;
 
   const progressValue =
-    totalSections > 0 ? (completedSections / totalSections) * 100 : 0;
+    totalSections > 0 ? (currentStep / totalSections) * 100 : 0;
 
+  console.log('progressssssss vals  ', progressValue)
   console.log(currentStep)
 
   useEffect(() => {
+
     if (!quizId) return;
     fetch(`http://localhost:3005/api/quiz/${quizId}`, {
       headers: {
@@ -78,26 +67,46 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   }, [quizId]);
 
   useEffect(() => {
-    engine.saveTime(time);
-  }, [time, quizId]);
+    if (!quiz) {
+      return;
+    }
+    setTime(engine.loadTime(currentStep))
+  }, [currentStep, quiz])
 
   const startTimer = () => {
-    if (timerRef.current != null) return;
+    if (timerRef.current != null) {
+      return;
+    }
 
     timerRef.current = window.setInterval(() => {
-      setTime((prev) => {
-        if (prev <= 1) {
-          if (timerRef.current != null) {
-            clearInterval(timerRef.current!);
-            timerRef.current = null;
+      timeToFinish.current = timeToFinish.current + 1;
+      console.log(timeToFinish.current);
+      setTime((prev: any) => {
+        const newTime = prev - 1;
+        engine.saveTime(currentStep, newTime);
+
+        if (newTime <= 0) {
+
+          const isLastSection = quiz && currentStep >= quiz.sections.length - 1;
+
+          if (isLastSection) {
+            if (timerRef.current != null) {
+              clearInterval(timerRef.current);
+              timerRef.current = null;
+            }
+
+            void submitQuiz()
+          } else {
+            setCurrentStep(prev => prev + 1);
+            setCurrentQuestionIndex(0);
           }
-          void submitQuiz();
           return 0;
         }
-        return prev - 1;
+        return newTime;
       });
     }, 1000);
   };
+
 
   const pauseTimer = () => {
     if (timerRef.current != null) {
@@ -107,7 +116,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
-    if (instructionSections.includes(currentStep)) {
+    if (currentView == 'instruction') {
       pauseTimer();
     } else {
       startTimer();
@@ -197,6 +206,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
           body: JSON.stringify({
+            time: timeToFinish.current,
             answerData: {
               answers: combinedAnswers,
             },
@@ -215,9 +225,9 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const isInstructionStep = instructionSections.includes(currentStep);
+  let isInstructionStep = instructionSections.includes(currentStep) && Number(quizId) == 1;
 
-  const currentView: QuizView = isInstructionStep
+  const currentView: QuizView = isInstructionStep || 0
     ? "instruction"
     : "quiz"
 
@@ -230,7 +240,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
         currentStep,
         currentQuestionIndex,
         time,
-        progressValue,
+        progressValue: progressValue,
         progressLabel: `Section ${currentStep + 1} of ${totalSections}`,
         currentView,
         isInstructionStep,

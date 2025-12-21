@@ -31,6 +31,7 @@ export interface QuizControllerProps {
   description?: string;
   leftContent: React.ReactNode;
   rightContent?: React.ReactNode;
+  progressValue: any;
   navigation: any;
 }
 export interface QuestionType {

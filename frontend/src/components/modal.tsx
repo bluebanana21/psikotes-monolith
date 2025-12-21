@@ -1,26 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useAlert } from "./alert";
-import { IoMail } from "react-icons/io5";
+import { IoMail, IoMailOpenOutline } from "react-icons/io5";
 import { LiaUserPlusSolid } from "react-icons/lia";
 import KostickStandardInput from "./Kostick-standard-input";
 import ConditionInput from "./conditionInput";
 import readXlsxFile from "read-excel-file";
-
-interface responseType {
-  success: string;
-  message: string;
-  data: [];
-}
-
-interface positionType {
-  id: number;
-  positionName: string;
-}
-
-interface clientType {
-  id: number;
-  clientName: string;
-}
+import { HiOutlineUserPlus } from "react-icons/hi2";
+import { PiUploadDuotone, PiUserPlusDuotone } from "react-icons/pi";
+import { SlPlus } from "react-icons/sl";
+import type { clientType, positionType, responseType } from "@/interfaces/interfaces";
 
 const Modal = () => {
   const InviteRef = useRef<any>(null);
@@ -171,11 +159,7 @@ const Modal = () => {
         condition.value2,
       ];
     } else {
-      parts = [
-        condition.aspekValues,
-        condition.operator,
-        condition.value,
-      ];
+      parts = [condition.aspekValues, condition.operator, condition.value];
     }
 
     return parts.filter((part) => part !== "").join("");
@@ -188,13 +172,6 @@ const Modal = () => {
         value: combineConditionParts(value as any),
       }))
       .filter((cond) => cond.value !== "");
-  };
-
-  const openInviteModal = () => {
-    if (InviteRef.current) {
-      InviteRef.current.close();
-      setTimeout(() => InviteRef.current?.showModal(), 0);
-    }
   };
 
   const openAddModal = () => {
@@ -404,7 +381,6 @@ const Modal = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("amonguuuuuuuuuuuuuuuu")
 
     try {
       const response = await fetch("http://localhost:3005/api/register", {
@@ -525,36 +501,51 @@ const Modal = () => {
         <div
           tabIndex={0}
           role="button"
-          className="btn btn-lg btn-circle btn-info"
+          className="btn btn-lg btn-circle bg-purple-500/70"
         >
-          0
+          <SlPlus />
         </div>
         <div className="fab-close">
-          Close <span className="btn btn-circle btn-lg btn-error">✕</span>
+          Close{" "}
+          <span className="btn btn-circle btn-lg btn-error bg-red-700/70">
+            ✕
+          </span>
         </div>
 
         <div>
+          Invite User{" "}
+          <button
+            className="btn btn-lg btn-circle bg-blue-400/50"
+            onClick={openAddModal}
+          >
+            <IoMailOpenOutline />
+          </button>
+        </div>
+        <div>
           Add New Client{" "}
-          <button className="btn btn-lg btn-circle" onClick={openClientModal}>
-            <LiaUserPlusSolid />
-          </button>
-        </div>
-        <div>
-          Add New User{" "}
-          <button className="btn btn-lg btn-circle" onClick={openAddModal}>
-            <LiaUserPlusSolid />
-          </button>
-        </div>
-        <div>
-          Upload excel file{" "}
-          <button className="btn btn-lg btn-circle" onClick={openExcelModal}>
-            <LiaUserPlusSolid />
+          <button
+            className="btn btn-lg btn-circle bg-yellow-300/50"
+            onClick={openClientModal}
+          >
+            <HiOutlineUserPlus />
           </button>
         </div>
         <div>
           Add New Position{" "}
-          <button className="btn btn-lg btn-circle" onClick={openPositionModal}>
-            <LiaUserPlusSolid />
+          <button
+            className="btn btn-lg btn-circle bg-yellow-300/50"
+            onClick={openPositionModal}
+          >
+            <PiUserPlusDuotone />
+          </button>
+        </div>
+        <div>
+          Upload excel file{" "}
+          <button
+            className="btn btn-lg btn-circle bg-green-300/50"
+            onClick={openExcelModal}
+          >
+            <PiUploadDuotone />
           </button>
         </div>
       </div>
@@ -656,29 +647,39 @@ const Modal = () => {
                     className="input input-bordered w-full"
                   />
                 </div>
+                <div className="flex flex-col w-full">
+                  <h3>Jabatan name :</h3>
+                  <select
+                    defaultValue={"Staff"}
+                    onChange={(event) => setPositionRole(event.target.value)}
+                    value={positionRole}
+                    className="select appearance-none"
+                  >
+                    <div>
+                      <option hidden={true}>Select Position role</option>
+                      {["Staff", "Leader"].map((role) => (
+                        <option id={role} value={role}>
+                          {role}
+                        </option>
+                      ))}
+                    </div>
+                  </select>
+                </div>
               </div>
 
-              <select
-                defaultValue={"Staff"}
-                onChange={(event) => setPositionRole(event.target.value)}
-                value={positionRole}
-                className="select appearance-none"
-              >
-                <div>
-                  <option hidden={true}>Select Position role</option>
-                  {["Staff", "Leader", "Other"].map(role => (
-                    <option id={role} value={role}>
-                      {role}
-                    </option>
-                  ))
-                  }
-                </div>
-              </select>
-
-              <fieldset className="fieldset">
-                <legend className="fieldset-legend">Deskripsi Jabatan</legend>
-                <textarea className="textarea h-24" placeholder="Bio" value={positionDesc} onChange={(e) => { setPositionDesc(e.target.value) }}></textarea>
-              </fieldset>
+              <div className="">
+                <fieldset className="fieldset">
+                  <legend className="fieldset-legend">Deskripsi Jabatan</legend>
+                  <textarea
+                    className="textarea w-full h-12"
+                    placeholder="Bio"
+                    value={positionDesc}
+                    onChange={(e) => {
+                      setPositionDesc(e.target.value);
+                    }}
+                  ></textarea>
+                </fieldset>
+              </div>
 
               <KostickStandardInput
                 title="Kecerdasan Umum"
@@ -795,42 +796,42 @@ const Modal = () => {
             <div className="flex flex-col p-4 space-y-6">
               <ConditionInput
                 title="Kondisi 1"
-                condition="disarankan"
+                condition="Disarankan"
                 numCond="firstCond"
                 handleOnChange={handleOnChange}
               />
 
               <ConditionInput
                 title="Kondisi 2"
-                condition="disarankan"
+                condition="Disarankan"
                 numCond="secondCond"
                 handleOnChange={handleOnChange}
               />
 
               <ConditionInput
                 title="Kondisi 3"
-                condition="dipertimbangkan"
+                condition="Dipertimbangkan"
                 numCond="thirdCond"
                 handleOnChange={handleOnChange}
               />
 
               <ConditionInput
                 title="Kondisi 4"
-                condition="dipertimbangkan"
+                condition="Dipertimbangkan"
                 numCond="fourthCond"
                 handleOnChange={handleOnChange}
               />
 
               <ConditionInput
                 title="Kondisi 5"
-                condition="tidakDisarankan"
+                condition="Tidak disarankan"
                 numCond="fifthCond"
                 handleOnChange={handleOnChange}
               />
 
               <ConditionInput
                 title="Kondisi 6"
-                condition="tidakDisarankan"
+                condition="Tidak disarankan"
                 numCond="sixthCond"
                 handleOnChange={handleOnChange}
               />

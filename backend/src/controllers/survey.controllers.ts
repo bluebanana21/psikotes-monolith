@@ -130,6 +130,7 @@ export class surveyController {
             id: section.id,
             surveyId: section.surveyId,
             stage: section.stage,
+            time: section.time,
             surveyInstructions: section.surveyInstructions,
             questions: questionsWithChoices,
           };

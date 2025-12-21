@@ -3,17 +3,7 @@ import { useBreadcrumb } from "@/context/breadcrumbContext";
 import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
 import * as XLSX from 'xlsx';
-
-interface responseType {
-  success: string;
-  message: string;
-  data: [];
-}
-
-interface clientType {
-  id: string;
-  clientName: string
-}
+import type { clientType, responseType } from "@/interfaces/interfaces";
 
 const superClient = () => {
   const { setBreadcrumbs } = useBreadcrumb();
@@ -21,6 +11,7 @@ const superClient = () => {
   const [clientName, setClientName] = useState("");
   const [selectedClient, setSelectedClient] = useState(0)
   const updateClientRef = useRef<any>(null)
+  const [searchQuery, setSearchQuery] = useState("")
   const wsRef = useRef<WebSocket | null>(null);
 
   const openUpdateClientModal = (userId: number) => { setSelectedClient(userId); updateClientRef.current?.showModal(); };
@@ -116,10 +107,19 @@ const superClient = () => {
   }, [setBreadcrumbs])
 
   var clientsData: any = clientResponse?.data?.map((client: clientType) => ({
-    id: client.id, 'client name': client.clientName
+    id: client.id, 'clientName': client.clientName
   }));
 
-  console.log(clientsData)
+  const filteredClientsData = clientsData?.filter((client: clientType) => {
+    if (!searchQuery) {
+      return true;
+    }
+
+    const query = searchQuery.toLowerCase()
+    return (
+      client.id?.toString().includes(query) || client.clientName?.toLowerCase().includes(query)
+    )
+  })
 
   if (!clientResponse) {
     return <div>Clients not found</div>
@@ -158,11 +158,11 @@ const superClient = () => {
       <TableData
         title="Clients"
         searchable
-        onSearch={(e) => console.log(`search: ${e}`)}
-        data={clientsData}
+        onSearch={(query) => setSearchQuery(query)}
+        data={filteredClientsData}
         columns={[
           { header: "Id", accessor: "id" },
-          { header: "Client Name", accessor: "client name" }
+          { header: "Client Name", accessor: "clientName" }
         ]}
 
         rowActions={(row) => (

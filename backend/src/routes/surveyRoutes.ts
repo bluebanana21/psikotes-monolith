@@ -13,9 +13,4 @@ surveyRouter.get(
   surveyController.getUserTestScores,
 );
 
-//surveyRouter.get(
-//  "/get-user-assesment/:userId",
-//  surveyController.getUserAssessment,
-//);
-
 export default surveyRouter;

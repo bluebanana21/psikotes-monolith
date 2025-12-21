@@ -8,11 +8,13 @@ export class answerController {
   static async testSendAnswers(req: any, res: any) {
     try {
       let answerTest: results;
+      let time;
       const userId = req.user.userId;
       const quizId = req.params.quizId;
       console.log(req.body);
       try {
         answerTest = req.body.answerData;
+        time = req.body.time;
       } catch (error) {
         return res.status(400).json({
           success: false,
@@ -21,7 +23,7 @@ export class answerController {
       }
       console.info(`USER ID IS ${userId} !!!!!!`);
 
-      if (!quizId || !answerTest.answers || !userId || isNaN(userId)) {
+      if (!quizId || !answerTest.answers || !time || !userId || isNaN(userId)) {
         return res.status(400).json({
           success: false,
           message: "Failed to send answers",
@@ -31,6 +33,7 @@ export class answerController {
       try {
         const resultsId = await AnswerService.createCompleteResults(
           quizId,
+          time,
           answerTest,
           userId,
         );

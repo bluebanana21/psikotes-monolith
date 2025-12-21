@@ -4,54 +4,9 @@ import { useBreadcrumb } from "@/context/breadcrumbContext";
 import AdminLayout from "@/layout/AdminLayout";
 import TableData from "@/components/tables";
 import DetailList from "@/components/detail_list";
-import KostickChart from "@/components/kostick_chart";
 import { span } from "framer-motion/client";
+import type { responseType } from "@/interfaces/interfaces";
 
-interface responseType {
-  success: string;
-  message: string;
-  data: fuck;
-}
-
-interface fuck {
-  id: number;
-  name: string;
-  email: string;
-  password: string;
-  jenisKelamin: string;
-  education: string
-  DoB: Date,
-  PoB: string,
-  role: string,
-  status: string,
-  userId: number,
-  G: number,
-  L: number,
-  I: number,
-  T: number,
-  V: number,
-  S: number,
-  R: number,
-  D: number,
-  C: number,
-  E: number,
-  N: number,
-  A: number,
-  P: number,
-  X: number,
-  B: number,
-  O: number,
-  Z: number,
-  K: number,
-  F: number,
-  W: number,
-  resultId: number,
-  testDate: Date,
-  jumlahBenar: number,
-  description: string,
-  IQscore: number,
-  scale: number
-}
 
 const SurveyDetail = () => {
   const { id } = useParams();
@@ -108,11 +63,6 @@ const SurveyDetail = () => {
                 <DetailList title="Detail Peserta" items={items} />
               </div>
 
-              <div className="card card-border h-full w-full bg-base-100 overflow-hidden">
-                <div className="overflow-x-auto">
-                  <KostickChart userId={userInfo.userId} />
-                </div>
-              </div>
 
             </div>
           </div>
