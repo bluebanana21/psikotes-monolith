@@ -45,7 +45,7 @@ const Breadcrums = () => {
 
   return (
     <motion.div
-      className="sticky bg-liquidglass z-35  px-6 breadcrumbs text-sm"
+      className="sticky bg-liquidglass z-35 px-6 breadcrumbs text-sm"
       style={{ top: navHeight }}
       initial={{ y: 0, opacity: 1}}
       animate={{

@@ -12,7 +12,10 @@ const positionDetail = () => {
   useEffect(() => {
     setBreadcrumbs([
       { label: "Position Data", path: "/super-admin/super-position" },
-      { label: `Posision-detail/${positionId}`, path: "/super-admin/super-dashboard",},
+      {
+        label: `Posision-detail/${positionId}`,
+        path: "/super-admin/super-dashboard",
+      },
     ]);
   }, [setBreadcrumbs]);
 
@@ -31,16 +34,28 @@ const positionDetail = () => {
 
   console.log(positionResponse);
 
-  const ConditionStyle: Record<"DS" | "DI" | "TD", { className: string }> = {
-    DS: {
+  const ConditionStyle: Record<
+    "Disarankan" | "Dipertimbangkan" | "TidakDisarankan",
+    { className: string }
+  > = {
+    Disarankan: {
       className: "card-ds",
     },
-    DI: {
+    Dipertimbangkan: {
       className: "card-di",
     },
-    TD: {
+    TidakDisarankan: {
       className: "card-td",
     },
+  };
+
+  const ConditionBadge: Record<
+    "Disarankan" | "Dipertimbangkan" | "TidakDisarankan",
+    string
+  > = {
+    Disarankan: "badge-success",
+    Dipertimbangkan: "badge-warning",
+    TidakDisarankan: "badge-error",
   };
 
   const positionData: any = { ...positionResponse?.data };
@@ -71,22 +86,45 @@ const positionDetail = () => {
   ];
 
   const conditions = [
-    { label: "DS 1", value: positionData.DS1, type: "DS" },
-    { label: "DS 2", value: positionData.DS2, type: "DS" },
-    { label: "DI 1", value: positionData.DI1, type: "DI" },
-    { label: "DI 2", value: positionData.DS2, type: "DI" },
-    { label: "TD 1", value: positionData.TD1, type: "TD" },
-    { label: "TD 2", value: positionData.TD2, type: "TD" },
+    { label: "Disarankan 1", value: positionData.DS1, type: "Disarankan" },
+    { label: "Disarankan 2", value: positionData.DS2, type: "Disarankan" },
+    {
+      label: "Dipertimbangkan 1",
+      value: positionData.DI1,
+      type: "Dipertimbangkan",
+    },
+    {
+      label: "Dipertimbangkan 2",
+      value: positionData.DS2,
+      type: "Dipertimbangkan",
+    },
+    {
+      label: "TidakDisarankan 1",
+      value: positionData.TD1,
+      type: "TidakDisarankan",
+    },
+    {
+      label: "TidakDisarankan 2",
+      value: positionData.TD2,
+      type: "TidakDisarankan",
+    },
   ];
   return (
-    <div className="flex p-10 bg-primary-slate min-h-screen  justify-center">
+    <div className="flex bg-primary-slate min-h-screen  justify-center">
       <div className="max-w-6xl bg-base-100 rounded-2xl shadow-xl p-10 gap-4">
         <h3 className="text-2xl font-semibold text-base-content text-center">
           Informasi Posisi {positionData.positionName}
         </h3>
-        <p className="text-base-content">
-          position desc: {positionData.positionDesc}
-        </p>
+        <p className="text-base-content">{positionData.positionDesc}</p>
+
+        <div className="mt-6">
+          <h4 className="text-sm font-semibold text-base-content">
+            Aspek Value
+          </h4>
+          <p className="text-xs text-base-content/60">
+            Nilai standar setiap aspek penilaian posisi
+          </p>
+        </div>
 
         <div className="overflow-x-auto">
           <div className="prose border-1 border-info/60 bg-info/20 rounded-2xl max-w-none mt-5 p-2">
@@ -114,6 +152,15 @@ const positionDetail = () => {
           </div>
         </div>
 
+          <div className="mt-6">
+          <h4 className="text-sm font-semibold text-base-content">
+            Kondisi
+          </h4>
+          <p className="text-xs text-base-content/60">
+            Nilai standar kondisi yang telah dibuat 
+          </p>
+        </div>
+
         <div className="mt-8 grid grid-cols-2 gap-5 space-y-4">
           {conditions.map((item: any) => {
             const style = ConditionStyle[item.type];
@@ -123,9 +170,18 @@ const positionDetail = () => {
                 key={item.label}
                 className={`rounded-2xl p-4 ${style.className} `}
               >
-                <p className="text-sm font-semibold text-base-content">
-                  {item.label}
-                </p>
+                <div className="flex items-center justify-between mb-1">
+                  <p className="text-sm font-semibold text-base-content">
+                    {item.label}
+                  </p>
+                  <span
+                    className={`badge badge-outline text-xs ${
+                      ConditionBadge[item.type]
+                    }`}
+                  >
+                    {item.type}
+                  </span>
+                </div>
                 <p className="text-base-content break-words">{item.value}</p>
               </div>
             );

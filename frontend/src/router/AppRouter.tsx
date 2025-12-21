@@ -24,10 +24,12 @@ import ModulDeskripsi from "@/pages/user/quiz/pages/modulDeskripsi";
 import TableExport from "@/pages/test/tableForExport";
 import { QuizProvider } from "@/pages/user/quiz/context/QuizProvider";
 import UploadExcelPage from "@/pages/test/uploadExcelPage";
+import { ModalProvider } from "@/components/Modal_alert";
 
 function AppRouter() {
   return (
     <AlertProvider>
+      <ModalProvider>
       <BreadcrumbProvider>
         <Router>
           <Routes>
@@ -208,6 +210,7 @@ function AppRouter() {
           </Routes>
         </Router>
       </BreadcrumbProvider>
+      </ModalProvider>
     </AlertProvider>
   );
 }
