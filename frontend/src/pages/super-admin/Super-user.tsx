@@ -50,6 +50,7 @@ const Superuser = () => {
         showAlert("Gagal menghapus user", "error")
       }
     } catch (error) {
+      showAlert("Gagal menghapus user", "error")
       console.error(`CANT DELETE USER: ${error}`);
     }
   }

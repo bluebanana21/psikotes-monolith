@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useAlert } from "./alert";
 import { IoMail, IoMailOpenOutline } from "react-icons/io5";
-import { LiaUserPlusSolid } from "react-icons/lia";
 import KostickStandardInput from "./Kostick-standard-input";
 import ConditionInput from "./conditionInput";
 import readXlsxFile from "read-excel-file";
@@ -230,8 +229,8 @@ const Modal = () => {
             name,
             email,
             role: "user",
-            clientId: 1,
-            positionId: 1,
+            clientId: clientPersada,
+            positionId: userPosition,
           }),
         });
 
@@ -355,7 +354,8 @@ const Modal = () => {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ clientName }),
+        body:
+          JSON.stringify({ clientName }),
       });
 
       console.log(response);
@@ -368,7 +368,7 @@ const Modal = () => {
         );
       } else {
         showAlert(
-          `Fail bro ${response.status} ${response.statusText}`,
+          `Error occured: ${response.status} ${response.statusText}`,
           "error",
           clientRef.current!
         );
@@ -402,15 +402,15 @@ const Modal = () => {
 
       if (response.ok) {
         showAlert(
-          `Register berhasil dibuat kepada ${email}`,
+          `Register berhasil dikirim kepada ${email}`,
           "success",
-          InviteRef.current.remove()
+          AddUserRef.current.remove()
         );
       } else {
         showAlert(
           `Fail bro ${response.status} ${response.statusText}`,
           "error",
-          InviteRef.current!
+          AddUserRef.current!
         );
       }
     } catch (error) {
@@ -420,7 +420,6 @@ const Modal = () => {
   };
 
   useEffect(() => {
-    // Initial fetch for positions and clients
     fetch(`http://localhost:3005/api/get-positions`)
       .then((res) => res.json())
       .then((data) => {
@@ -551,53 +550,13 @@ const Modal = () => {
       </div>
 
       <dialog
-        ref={InviteRef}
-        id="Invite_Modal"
-        className="modal modal-bottom sm:modal-middle z-44"
-      >
-        <input type="checkbox" id="my_modal_1" className="modal-toggle" />
-        <div className="modal-box relative">
-          <h3 className="font-bold text-lg">Register user</h3>
-          <form
-            method="dialog"
-            className="space-y-4 p-4"
-            onSubmit={handleSubmit}
-          >
-            <input
-              type="text"
-              placeholder="Name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="input input-bordered w-full"
-            />
-            <input
-              type="text"
-              placeholder="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="input input-bordered w-full"
-            />
-
-            <div className="modal-action">
-              <button className="btn-primary" type="submit">
-                Register
-              </button>
-            </div>
-          </form>
-        </div>
-        <form method="dialog" className="modal-backdrop">
-          <button>close</button>
-        </form>
-      </dialog>
-
-      <dialog
         ref={clientRef}
         id="Invite_Modal"
         className="modal modal-bottom sm:modal-middle z-44"
       >
         <input type="checkbox" id="my_modal_1" className="modal-toggle" />
         <div className="modal-box relative">
-          <h3 className="font-bold text-lg">Register user</h3>
+          <h3 className="font-bold text-lg">Add New Client</h3>
           <form
             method="dialog"
             className="space-y-4 p-4"
@@ -861,6 +820,42 @@ const Modal = () => {
               className="file-input"
               onChange={handleChangeFile}
             />
+            <select
+              defaultValue={1}
+              onChange={(e) => setClientPersada(Number(e.target.value))}
+              value={clientPersada}
+              className="select appearance-none "
+            >
+              <div>
+                <option hidden={true}> select client</option>
+                {client.data.map((client: clientType) => {
+                  return (
+                    <option key={client.id} value={client.id}>
+                      {client.clientName}
+                    </option>
+                  );
+                })}
+              </div>
+            </select>
+            <select
+              defaultValue={"HR"}
+              className="select appearance-none"
+              onChange={(event) => setUserPosition(event.target.value)}
+              value={userPosition}
+            >
+              <div>
+                <option hidden={true}>Select Position</option>
+                {position.data?.map((position: positionType) => {
+                  return (
+                    <option key={position.id} value={position.id}>
+                      {position.positionName}
+                    </option>
+                  );
+                })}
+              </div>
+            </select>
+
+
             <input type="submit" />
           </form>
         </div>

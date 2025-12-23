@@ -75,7 +75,7 @@ export default function TakeQuizPage() {
       selectedAnswers={selectedAnswers}
       selectedCheckboxes={selectedCheckboxes}
       onRadioChange={handleChoiceChange}
-      onCheckboxChange={handleCheckboxChange}/>
+      onCheckboxChange={handleCheckboxChange} />
   )
 
   return (
@@ -106,7 +106,7 @@ export default function TakeQuizPage() {
             type="button"
             className="btn btn-outline"
             onClick={handlePrevious}
-            disabled={currentStep === 0 && currentQuestionIndex === 0}
+            disabled={(currentStep === 0 && currentQuestionIndex == 0) || currentQuestionIndex === 0}
           >
             Previous
           </button>
