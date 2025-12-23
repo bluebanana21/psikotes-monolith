@@ -110,41 +110,6 @@ export function broadcastUpdate(type: string, payload: any) {
   });
 }
 
-// Polling function to check for updates (optional)
-//function pollForUpdates() {
-//  setInterval(() => {
-//    const userScoresQuery = `SELECT * FROM user_scores ORDER BY id DESC`;
-//    const ciftCountQuery = `SELECT COUNT(*) FROM cift_results`;
-//    const kostickCountQuery = `SELECT COUNT(*) FROM kostick_results`;
-//
-//    db.query(userScoresQuery, (err, userScoresResult) => {
-//r     if (!err) {
-//        broadcastUpdate("USER_SCORES", {
-//          success: "true",
-//          message: "success",
-//          data: userScoresResult,
-//        });
-//      }
-//    });
-//
-//    db.query(ciftCountQuery, (err, ciftCountResult) => {
-//      if (!err) {
-//        broadcastUpdate("CIFT_COUNT", {
-//          count: ciftCountResult[0],
-//        });
-//      }
-//    });
-//
-//    db.query(kostickCountQuery, (err, kostickCountResult) => {
-//      if (!err) {
-//        broadcastUpdate("KOSTICK_COUNT", {
-//          count: kostickCountResult[0],
-//        });
-//      }
-//    });
-//  }, 5000); // Poll every 5 seconds
-//}
-
 if (process.env.NODE_ENV === "production") {
   app.use(express.static(path.join(__dirname, "../build")));
   app.get("*", (req: Request, res: Response) => {
@@ -163,9 +128,6 @@ async function startServer() {
       console.log(`Server is running at http://10.9.0.226:${PORT}`);
       console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
       console.log(`WebSocket server is running`);
-
-      // Start polling for updates
-      //      pollForUpdates();
     });
   } catch (error) {
     console.error("Failed to start server:", error);

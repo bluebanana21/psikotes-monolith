@@ -1,9 +1,8 @@
 import { motion } from "framer-motion";
-import { nav } from "framer-motion/client";
 import React, { useState, useEffect, useLayoutEffect } from "react";
 import type { responseType } from "@/interfaces/interfaces";
 import { useAlert } from "@/components/alert";
-import { NavLink, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { IoIosArrowDown } from 'react-icons/io'
 import { CiLogout } from "react-icons/ci";
 
@@ -50,31 +49,31 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
     }
   }, []);
 
-   const handleLogout = async (e: React.FormEvent) => {
-      e.preventDefault();
-  
-      try {
-        const response = await fetch("http://localhost:3005/api/logout", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
-        });
-  
-        if (response.ok) {
-          await response.json();
-          localStorage.clear();
-          showAlert("successfully logged out", "success");
-          setTimeout(() => navigate("/"), 2000);
-        } else {
-          showAlert(`unable to logout ${response}`, "error");
-        }
-      } catch (error) {
-        console.error(`logout error: ${error}`);
-        showAlert(`error ${error}`, "error");
+  const handleLogout = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    try {
+      const response = await fetch("http://localhost:3005/api/logout", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+      });
+
+      if (response.ok) {
+        await response.json();
+        localStorage.clear();
+        showAlert("successfully logged out", "success");
+        setTimeout(() => navigate("/"), 2000);
+      } else {
+        showAlert(`unable to logout ${response}`, "error");
       }
-    };
+    } catch (error) {
+      console.error(`logout error: ${error}`);
+      showAlert(`error ${error}`, "error");
+    }
+  };
 
   return (
     <motion.nav
@@ -141,19 +140,19 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
 
               <div className="hidden sm:flex flex-col leading-tight">
                 <span className="text-sm font-semibold">
-                  {userResponse?.data?.name?.[0]}
+                  {userResponse?.data?.name}
                 </span>
                 <span className="text-sm font-medium opacity-60">
-                  {localStorage.getItem("role")?.replace("_", "")}
+                  {localStorage.getItem("role")?.replace("_", " ")}
                 </span>
               </div>
 
               <div className="flex">
-                  <IoIosArrowDown className="w-2 h-2 lg:w-3 lg:h-3 xl:w-4 xl:h-4" />
+                <IoIosArrowDown className="w-2 h-2 lg:w-3 lg:h-3 xl:w-4 xl:h-4" />
               </div>
             </label>
-            <ul 
-              tabIndex={0} 
+            <ul
+              tabIndex={0}
               className="dropdown-content z-60 menu p-2 shadow bg-base-100 border border-base-200 rounded-box w-52 mt-4"
             >
               <li>
@@ -163,12 +162,12 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
               </li>
 
               <li>
-                <button 
+                <button
                   onClick={handleLogout}
                   className="text-error font-medium">
-                    <CiLogout className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
+                  <CiLogout className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
                   Logout
-                  
+
                 </button>
               </li>
 
