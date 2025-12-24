@@ -225,7 +225,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  let isInstructionStep = instructionSections.includes(currentStep) && Number(quizId) == 1;
+  let isInstructionStep = instructionSections.includes(currentStep) && Number(quizId) % 2 == 1;
 
   const currentView: QuizView = isInstructionStep || 0
     ? "instruction"
