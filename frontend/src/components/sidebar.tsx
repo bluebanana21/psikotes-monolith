@@ -2,7 +2,6 @@ import React, { useState, useLayoutEffect, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { IoAppsOutline, IoLogoBuffer, IoPeopleOutline } from "react-icons/io5";
 
-import { LiaUserCogSolid } from "react-icons/lia";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAlert } from "@/components/alert";
@@ -17,11 +16,7 @@ interface SidebarProps {
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
-  const { showAlert } = useAlert();
-  const [userResponse, setUserResponse] = useState<responseType>();
   const [navHeight, setNavHeight] = useState(0);
-
-
 
   useLayoutEffect(() => {
     const navbar = document.querySelector("nav");
@@ -34,8 +29,6 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       return () => observer.disconnect();
     }
   });
-
-
 
   const storedRole = localStorage.getItem("role") || "admin";
   const role: "admin" | "super_admin" = storedRole as "admin" | "super_admin";

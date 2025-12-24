@@ -2,7 +2,7 @@ import bcrypt from "bcrypt";
 import db from "../config/database.conf.ts";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import jwt from "jsonwebtoken";
-import tokenSender from "../config/tokenSender.ts";
+import tokenSender from "../config/tokenSender.tsx";
 import { resolve } from "path";
 import { databaseService } from "../services/database.service.ts";
 
@@ -294,6 +294,38 @@ export class authController {
     } catch (error) {
       console.log(`Error in logout controller: ${error}`);
       return res.status(500).json({ error: "Internal Server Error" });
+    }
+  }
+
+  static async sendOTPMail(req: any, res: any) {
+    try {
+      const { email } = req.body;
+      if (!email) {
+        return res.status(400).json({
+          success: false,
+          message: "Bad request, email required",
+        });
+      }
+
+      const trimmedMail = email.trim();
+      const otp = Math.floor(100000 + Math.random() * 900000);
+
+      const response = tokenSender.sendOTPMail(trimmedMail, otp);
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: "Internal server error, Error occured:" + error,
+      });
+    }
+  }
+
+  static async sendOTP(req: any, res: any) {
+    try {
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: "Failed to send OTP link",
+      });
     }
   }
 

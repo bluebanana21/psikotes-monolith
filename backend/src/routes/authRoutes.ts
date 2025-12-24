@@ -28,6 +28,13 @@ authRouter.post(
   authController.logout,
 );
 
+authRouter.post(
+  "/send-OTP/",
+  authenticateToken,
+  authorizeRole(["super_admin", "admin"]),
+  authController.sendOTPMail,
+);
+
 authRouter.put(
   "/change-password",
   authenticateToken,

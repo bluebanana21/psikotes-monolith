@@ -42,7 +42,6 @@ const superPosition = () => {
   const [aspectStandard, setAspectStandard] = useState(initialAspect);
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Define conditions structure dynamically
   const conditionsConfig = [
     { key: "firstCond", title: "Kondisi 1", type: "Disarankan" as const },
     { key: "secondCond", title: "Kondisi 2", type: "Disarankan" as const },
@@ -127,16 +126,12 @@ const superPosition = () => {
     }
   };
 
-  // Dynamic editData function
-  // Purpose: Populate the modal form with existing position data for editing
   const editData = (positionId: number, position: positionType) => {
     // Set basic fields
     setPositionName(position.positionName);
     setKecerdasanUmum(position.KUStandard);
     setDayaTangkap(position.DTStandard);
 
-    // Dynamically set aspect standards based on initialAspect
-    // This maps through each aspect in initialAspect and fetches its value from the position object
     const updatedAspects = initialAspect.map(aspect => {
       // Example: "GS" becomes "GStandard" to match the position object property
       const aspectKey = aspect.aspect.replace('S', '') + 'Standard';
@@ -163,19 +158,10 @@ const superPosition = () => {
     try {
       console.log(`update that shit`);
 
-      // Build the aspects object dynamically from aspectStandard array
       const aspectsData: any = {};
       aspectStandard.forEach(aspect => {
-        // Convert "GS" to "GS" as the key, and use its Standard value
         aspectsData[aspect.aspect] = aspect.Standard;
       });
-
-      // OR using reduce (more concise):
-      // const aspectsData = aspectStandard.reduce((acc, aspect) => {
-      //   acc[aspect.aspect] = aspect.Standard;
-      //   return acc;
-      // }, {} as any);
-
       const response = await fetch(`http://localhost:3005/api/update-position/${userId}`, {
         method: "PATCH",
         headers: {
@@ -333,7 +319,6 @@ const superPosition = () => {
                 aspect={dayaTangkap}
                 setAspect={setDayaTangkap}
               />
-              {/* Dynamic aspect inputs */}
               {aspectStandard.map((aspect, index) => (
                 <KostickStandardInput
                   key={aspect.aspect}
@@ -345,7 +330,6 @@ const superPosition = () => {
             </div>
 
             <div className="flex flex-col p-4 space-y-6">
-              {/* Dynamic condition inputs */}
               {conditionsConfig.map((config) => (
                 <ConditionInput
                   key={config.key}
