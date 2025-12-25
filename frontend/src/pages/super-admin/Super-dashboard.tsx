@@ -3,8 +3,9 @@ import { motion } from "framer-motion";
 import { useBreadcrumb } from "@/context/breadcrumbContext";
 import { useEffect, useState, useRef } from "react";
 import type { responseType } from "@/interfaces/interfaces";
+import { PiCheckCircleLight, PiClipboardTextLight, PiUserCheckLight, PiUserFocusLight, PiUserMinusLight, PiUserPlusLight } from "react-icons/pi";
 
-type DateFilter = 'all' | 'week' | 'month' | '3months' | '6months';
+type DateFilter = "all" | "week" | "month" | "3months" | "6months";
 
 const SuperDashboard = () => {
   const { setBreadcrumbs } = useBreadcrumb();
@@ -15,36 +16,39 @@ const SuperDashboard = () => {
   const [DSCount, setDSCOunt] = useState<any>();
   const [DICount, setDICount] = useState<any>();
   const [TDCount, setTDCount] = useState<any>();
-  const [dateFilter, setDateFilter] = useState<DateFilter>('all');
+  const [dateFilter, setDateFilter] = useState<DateFilter>("all");
   const wsRef = useRef<WebSocket | null>(null);
 
   const secondsToTime = (e: number) => {
-    const
-      m = Math.floor(e % 3600 / 60).toString().padStart(2, '0'),
-      s = Math.floor(e % 60).toString().padStart(2, '0');
+    const m = Math.floor((e % 3600) / 60)
+        .toString()
+        .padStart(2, "0"),
+      s = Math.floor(e % 60)
+        .toString()
+        .padStart(2, "0");
 
-    return m + ':' + s;
+    return m + ":" + s;
     //return `${h}:${m}:${s}`;
   };
 
   // Function to filter data based on date range
   const filterDataByDate = (data: any[], filter: DateFilter) => {
-    if (filter === 'all') return data;
+    if (filter === "all") return data;
 
     const now = new Date();
     const filterDate = new Date();
 
     switch (filter) {
-      case 'week':
+      case "week":
         filterDate.setDate(now.getDate() - 7);
         break;
-      case 'month':
+      case "month":
         filterDate.setMonth(now.getMonth() - 1);
         break;
-      case '3months':
+      case "3months":
         filterDate.setMonth(now.getMonth() - 3);
         break;
-      case '6months':
+      case "6months":
         filterDate.setMonth(now.getMonth() - 6);
         break;
     }
@@ -59,8 +63,8 @@ const SuperDashboard = () => {
     return data.filter((item: any) => item.keterangan === keterangan).length;
   };
 
-  const countCompletedTests = (data: any[], testType: 'CIFT' | 'kostick') => {
-    if (testType === 'CIFT') {
+  const countCompletedTests = (data: any[], testType: "CIFT" | "kostick") => {
+    if (testType === "CIFT") {
       return data.filter((item: any) => item.resultId !== null).length;
     } else {
       return data.filter((item: any) => item.G !== null).length;
@@ -74,11 +78,11 @@ const SuperDashboard = () => {
       setFilteredScores({ ...scoresResponse, data: filtered as [any] });
 
       // Update counts based on filtered data
-      const dsCount = countByKeterangan(filtered, 'Disarankan');
-      const diCount = countByKeterangan(filtered, 'Dipertimbangkan');
-      const tdCount = countByKeterangan(filtered, 'Tidak disarankan');
-      const ciftCount = countCompletedTests(filtered, 'CIFT');
-      const kostickCountValue = countCompletedTests(filtered, 'kostick');
+      const dsCount = countByKeterangan(filtered, "Disarankan");
+      const diCount = countByKeterangan(filtered, "Dipertimbangkan");
+      const tdCount = countByKeterangan(filtered, "Tidak disarankan");
+      const ciftCount = countCompletedTests(filtered, "CIFT");
+      const kostickCountValue = countCompletedTests(filtered, "kostick");
 
       setDSCOunt({ count: { "COUNT(*)": dsCount } });
       setDICount({ count: { "COUNT(*)": diCount } });
@@ -90,20 +94,22 @@ const SuperDashboard = () => {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Dashboard", path: "/super-admin/super-dashboard" }
+      { label: "Dashboard", path: "/super-admin/super-dashboard" },
     ]);
 
     fetch(`http://localhost:3005/api/get-user-scores`)
       .then((res) => res.json())
-      .then((data) => { setScoresResponse(data) })
-      .catch(error => console.error(`error fetching clients ${error}`));
+      .then((data) => {
+        setScoresResponse(data);
+      })
+      .catch((error) => console.error(`error fetching clients ${error}`));
 
     const ws = new WebSocket("ws://localhost:3005");
     wsRef.current = ws;
 
     ws.onopen = () => {
       console.log("WebSocket connected");
-      ws.send(JSON.stringify({ type: 'GET_INITIAL_DATA' }));
+      ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
     };
 
     ws.onmessage = (event) => {
@@ -111,10 +117,10 @@ const SuperDashboard = () => {
         const data = JSON.parse(event.data);
 
         switch (data.type) {
-          case 'USER_SCORES':
+          case "USER_SCORES":
             setScoresResponse(data.payload);
             break;
-          case 'INITIAL_DATA':
+          case "INITIAL_DATA":
             setScoresResponse(data.payload.userScores);
             break;
           default:
@@ -131,7 +137,7 @@ const SuperDashboard = () => {
     };
 
     ws.onclose = () => {
-      console.log('websocket disconnected');
+      console.log("websocket disconnected");
     };
 
     return () => {
@@ -143,8 +149,8 @@ const SuperDashboard = () => {
 
   const formatDate = (isoDate: string) => {
     const date = new Date(isoDate);
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, "0");
+    const month = String(date.getMonth() + 1).padStart(2, "0");
     const year = date.getFullYear();
     return `${day}-${month}-${year}`;
   };
@@ -157,32 +163,42 @@ const SuperDashboard = () => {
         {/* Date Filter */}
         <div className="flex gap-2">
           <button
-            onClick={() => setDateFilter('all')}
-            className={`btn btn-sm ${dateFilter === 'all' ? 'btn-primary' : 'btn-outline'}`}
+            onClick={() => setDateFilter("all")}
+            className={`btn btn-sm ${
+              dateFilter === "all" ? "btn-primary" : "btn-outline"
+            }`}
           >
             All Time
           </button>
           <button
-            onClick={() => setDateFilter('week')}
-            className={`btn btn-sm ${dateFilter === 'week' ? 'btn-primary' : 'btn-outline'}`}
+            onClick={() => setDateFilter("week")}
+            className={`btn btn-sm ${
+              dateFilter === "week" ? "btn-primary" : "btn-outline"
+            }`}
           >
             This Week
           </button>
           <button
-            onClick={() => setDateFilter('month')}
-            className={`btn btn-sm ${dateFilter === 'month' ? 'btn-primary' : 'btn-outline'}`}
+            onClick={() => setDateFilter("month")}
+            className={`btn btn-sm ${
+              dateFilter === "month" ? "btn-primary" : "btn-outline"
+            }`}
           >
             This Month
           </button>
           <button
-            onClick={() => setDateFilter('3months')}
-            className={`btn btn-sm ${dateFilter === '3months' ? 'btn-primary' : 'btn-outline'}`}
+            onClick={() => setDateFilter("3months")}
+            className={`btn btn-sm ${
+              dateFilter === "3months" ? "btn-primary" : "btn-outline"
+            }`}
           >
             3 Months
           </button>
           <button
-            onClick={() => setDateFilter('6months')}
-            className={`btn btn-sm ${dateFilter === '6months' ? 'btn-primary' : 'btn-outline'}`}
+            onClick={() => setDateFilter("6months")}
+            className={`btn btn-sm ${
+              dateFilter === "6months" ? "btn-primary" : "btn-outline"
+            }`}
           >
             6 Months
           </button>
@@ -197,60 +213,119 @@ const SuperDashboard = () => {
         <motion.div
           layout
           key={1}
-          className="card card-border flex-1 bg-base-100 h-32"
+          className="card-ds flex-1 h-32 rounded-xl"
           transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
         >
-          <div className="card-body">
-            <h2 className="card-title">Total User Disarankan</h2>
-            <p>{DSCount?.count["COUNT(*)"]}</p>
+          <div className="flex flex-col card-body justify-between p-4 ">
+            <div className="flex items-start justify-between">
+              <span className="card-title text-sm">User Disarankan</span>
+
+              <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-black/5">
+                <PiUserCheckLight className="w-5 h-5" />
+              </div>
+            </div>
+
+            <div className="mt-2">
+              <p className="text-2xl font-semibold leading-none">
+                {DSCount?.count["COUNT(*)"]}
+              </p>
+            </div>
           </div>
         </motion.div>
 
         <motion.div
           layout
           key={2}
-          className="card card-border flex-1 bg-base-100 h-32"
+          className="card-di flex-1 h-32 rounded-xl"
           transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
         >
-          <div className="card-body">
-            <h2 className="card-title">Total User Dipertimbangkan</h2>
-            <p>{DICount?.count["COUNT(*)"]}</p>
+          <div className="flex flex-col card-body justify-between p-4 ">
+            <div className="flex items-start justify-between">
+              <span className="card-title text-sm">User Dipertimbangkan</span>
+
+              <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-black/5">
+                <PiUserPlusLight className="w-5 h-5" />
+              </div>
+            </div>
+
+            <div className="mt-2">
+              <p className="text-2xl font-semibold leading-none">
+                {DICount?.count["COUNT(*)"]}
+              </p>
+            </div>
           </div>
         </motion.div>
 
         <motion.div
           layout
           key={3}
-          className="card card-border flex-1 bg-base-100 h-32"
+          className="card-td flex-1 h-32 rounded-xl"
           transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
         >
-          <div className="card-body">
-            <h2 className="card-title">Total User Tidak disarankan</h2>
-            <p>{TDCount?.count["COUNT(*)"]}</p>
+          <div className="flex flex-col card-body justify-between p-4 ">
+            <div className="flex items-start justify-between">
+              <span className="card-title text-sm">User tidak Disarankan</span>
+
+              <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-black/5">
+                <PiUserMinusLight className="w-5 h-5" />
+              </div>
+            </div>
+
+            <div className="mt-2">
+              <p className="text-2xl font-semibold leading-none">
+                {TDCount?.count["COUNT(*)"]}
+              </p>
+            </div>
           </div>
         </motion.div>
 
         <motion.div
           layout
           key={6}
-          className="card card-border flex-1 bg-base-100 h-32"
+          className="card card-border flex-1 bg-base-100 h-32 rounded-xl"
           transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
         >
-          <div className="card-body">
-            <h2 className="card-title">Total CIFT finished</h2>
-            <p>{CIFTCount?.count["COUNT(*)"]}</p>
+          <div className="flex flex-col card-body justify-between p-4 ">
+            <div className="flex items-start justify-between">
+              <span className="card-title text-sm">Finish CFIT</span>
+
+              <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-black/5">
+                <PiClipboardTextLight className="w-5 h-5" />
+              </div>
+            </div>
+
+            <div className="mt-2">
+              <p className="text-2xl font-semibold leading-none">
+                {CIFTCount?.count["COUNT(*)"]}
+              </p>
+            </div>
+
+            <span className="text-sm opacity-60">completed</span>
           </div>
         </motion.div>
 
         <motion.div
           layout
           key={7}
-          className="card card-border flex-1 bg-base-100 h-32"
+          className="card card-border flex-1 bg-base-100 h-32 rounded-xl"
           transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
         >
-          <div className="card-body">
-            <h2 className="card-title">Total kostick finished</h2>
-            <p>{kostickCount?.count["COUNT(*)"]}</p>
+          <div className="flex flex-col card-body justify-between p-4 ">
+            <div className="flex items-start justify-between">
+              <span className="card-title text-sm">Kostick finish</span>
+
+              <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-black/5">
+                <PiClipboardTextLight className="w-5 h-5" />
+              </div>
+            </div>
+
+            <div className="mt-2">
+              <p className="text-2xl font-semibold leading-none">
+                {kostickCount?.count["COUNT(*)"]}
+              </p>
+            </div>
+
+            <span className="text-sm opacity-60">completed</span>
           </div>
         </motion.div>
       </motion.div>
@@ -291,8 +366,16 @@ const SuperDashboard = () => {
                     <tr key={scores.id}>
                       <td>{scores.id}</td>
                       <td>{scores.name}</td>
-                      <td>{scores.G !== null && scores.resultId !== null ? 'Done' : 'in progress'}</td>
-                      <td>{scores.timeToFinish ? secondsToTime(scores.timeToFinish) : '-'}</td>
+                      <td>
+                        {scores.G !== null && scores.resultId !== null
+                          ? "Done"
+                          : "in progress"}
+                      </td>
+                      <td>
+                        {scores.timeToFinish
+                          ? secondsToTime(scores.timeToFinish)
+                          : "-"}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
