@@ -63,7 +63,7 @@ export class tokenSender {
       from: process.env.SMTP_USER || '"Persada" <no-reply@persada.com>',
       to: email,
       subject: "OTP request",
-      Html: emailHtml
+      html: emailHtml
     };
 
     try {

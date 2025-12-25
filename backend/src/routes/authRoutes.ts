@@ -28,12 +28,7 @@ authRouter.post(
   authController.logout,
 );
 
-authRouter.post(
-  "/send-OTP/",
-  authenticateToken,
-  authorizeRole(["super_admin", "admin"]),
-  authController.sendOTPMail,
-);
+authRouter.post("/send-OTP", authController.sendOTPMail);
 
 authRouter.put(
   "/change-password",

@@ -309,22 +309,18 @@ export class authController {
 
       const trimmedMail = email.trim();
       const otp = Math.floor(100000 + Math.random() * 900000);
+      console.log(otp + " is the otp");
 
-      const response = tokenSender.sendOTPMail(trimmedMail, otp);
+      const response = await tokenSender.sendOTPMail(trimmedMail, otp);
+
+      return res.status(200).json({
+        success: true,
+        message: "sent OTP",
+      });
     } catch (error) {
       return res.status(500).json({
         success: false,
         message: "Internal server error, Error occured:" + error,
-      });
-    }
-  }
-
-  static async sendOTP(req: any, res: any) {
-    try {
-    } catch (error) {
-      return res.status(500).json({
-        success: false,
-        message: "Failed to send OTP link",
       });
     }
   }

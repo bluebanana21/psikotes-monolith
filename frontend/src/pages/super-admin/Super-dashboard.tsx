@@ -24,7 +24,6 @@ const SuperDashboard = () => {
       s = Math.floor(e % 60).toString().padStart(2, '0');
 
     return m + ':' + s;
-    //return `${h}:${m}:${s}`;
   };
 
   // Function to filter data based on date range
@@ -141,14 +140,6 @@ const SuperDashboard = () => {
     };
   }, [setBreadcrumbs]);
 
-  const formatDate = (isoDate: string) => {
-    const date = new Date(isoDate);
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const year = date.getFullYear();
-    return `${day}-${month}-${year}`;
-  };
-
   return (
     <div className="h-full flex flex-col gap-5 z-30 p-1">
       <div className="flex justify-between items-center">
@@ -232,7 +223,7 @@ const SuperDashboard = () => {
 
         <motion.div
           layout
-          key={6}
+          key={4}
           className="card card-border flex-1 bg-base-100 h-32"
           transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
         >
@@ -244,7 +235,7 @@ const SuperDashboard = () => {
 
         <motion.div
           layout
-          key={7}
+          key={5}
           className="card card-border flex-1 bg-base-100 h-32"
           transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
         >
@@ -266,7 +257,12 @@ const SuperDashboard = () => {
           transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
         >
           <div className="card-body">
-            <ChartWrapper />
+            <ChartWrapper
+              dsCount={DSCount?.count["COUNT(*)"]}
+              diCount={DICount?.count["COUNT(*)"]}
+              tdCount={TDCount?.count["COUNT(*)"]}
+              period={dateFilter}
+            />
           </div>
         </motion.div>
 
