@@ -3,7 +3,7 @@ import type {
   Question,
   Survey,
 } from "../interfaces/survey.interface.ts";
-import db from "../config/database.conf.ts";
+import db, { legacyQuery } from "../config/database.conf.ts";
 import type {
   Answer,
   CIFTResults,
@@ -13,16 +13,13 @@ import type {
 } from "../interfaces/answer.interface";
 import type { positionConditions, User } from "../interfaces/user.interface.ts";
 import type { PositionRules } from "../interfaces/user.interface.ts";
-import { query } from "express";
-import { rejects } from "assert";
-import { resolve } from "path";
 
 export class databaseService {
   static async getAllUsers(): Promise<User> {
     return new Promise((resolve, reject) => {
       const query = `select * from users`;
 
-      db.query(query, (err: any, results: any) => {
+      legacyQuery(query, "", (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -38,7 +35,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select * from users where id = ?`;
 
-      db.query(query, userId, (err: any, results: any) => {
+      legacyQuery(query, userId, (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -54,7 +51,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select * from users where positionId = ?`;
 
-      db.query(query, [positionId], (err: any, results: any) => {
+      legacyQuery(query, [positionId], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -70,7 +67,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select * from users where clientId = ?`;
 
-      db.query(query, [clientId], (err: any, results: any) => {
+      legacyQuery(query, [clientId], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -90,7 +87,7 @@ export class databaseService {
         throw new Error(`email required`);
       }
 
-      db.query(query, [email], (err: any, results: any) => {
+      legacyQuery(query, [email], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results) {
@@ -110,7 +107,7 @@ export class databaseService {
         throw new Error(`Id required`);
       }
 
-      db.query(query, [id], (err: any, results: any) => {
+      legacyQuery(query, [id], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -131,7 +128,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `update users set email = ?, clientId = ?, positionId = ?, status = ? where id = ?`;
 
-      db.query(
+      legacyQuery(
         query,
         [email, clientId, positionId, "unverified", userId],
         (err: any, results: any) => {
@@ -163,7 +160,7 @@ export class databaseService {
         throw new Error(`All survey fields are required!`);
       }
 
-      db.query(
+      legacyQuery(
         query,
         [
           surveyData.title,
@@ -195,7 +192,7 @@ export class databaseService {
         throw new Error(`All section fields are required`);
       }
 
-      db.query(
+      legacyQuery(
         query,
         [surveyId, time, stage, surveyInstructions],
         (err: any, results: any) => {
@@ -218,7 +215,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `insert into questions (noSoal, noSoalOverall, questionText, questionType, sectionId, imagePath) values (?, ?, ?,?,?,?)`;
 
-      db.query(
+      legacyQuery(
         query,
         [
           noSoal,
@@ -245,7 +242,7 @@ export class databaseService {
   ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query = `insert into questionchoices (choiceText, questionId,status, imagePath) values (?,?,?,?)`;
-      db.query(
+      legacyQuery(
         query,
         [
           choiceData.answer_choice,
@@ -270,7 +267,7 @@ export class databaseService {
   ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query = `insert into answers (takerId, answerText, questionId) values (?, ?, ?)`;
-      db.query(
+      legacyQuery(
         query,
         [takerId, answerData.answerText, answerData.questionId],
         (err: any, results: any) => {
@@ -294,7 +291,7 @@ export class databaseService {
       if (!takerId || !answerChoiceData.questionChoiceId || !questionChoiceId) {
         throw new Error(`All answer choice fields are required`);
       }
-      db.query(
+      legacyQuery(
         query,
         [takerId, answerChoiceData.questionChoiceId],
         (err: any, results: any) => {
@@ -317,7 +314,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `insert into results (takerId, timeToFinish, surveyId, results) values (?, ?, ?, ?)`;
 
-      db.query(
+      legacyQuery(
         query,
         [takerId, time, quizId, JSON.stringify(resultData.answers)],
         (err: any, result: any) => {
@@ -335,7 +332,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select * from results where id=?`;
 
-      db.query(query, [resultsId], (err: any, results: any) => {
+      legacyQuery(query, [resultsId], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -351,7 +348,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select COUNT(*) from reviews;`;
 
-      db.query(query, (err: any, result: any) => {
+      legacyQuery(query, "", (err: any, result: any) => {
         if (err) {
           reject(err);
         } else {
@@ -365,7 +362,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select COUNT(*) from kostickresults;`;
 
-      db.query(query, (err: any, result: any) => {
+      legacyQuery(query, "", (err: any, result: any) => {
         if (err) {
           reject(err);
         } else {
@@ -379,7 +376,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select * from questions where noSoal = ?`;
 
-      db.query(query, [noSoal], (err: any, result: any) => {
+      legacyQuery(query, [noSoal], (err: any, result: any) => {
         if (err) {
           reject(err);
         } else {
@@ -395,7 +392,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select * from questionchoices where id = ?`;
 
-      db.query(query, [questionChoiceId], (err: any, results: any) => {
+      legacyQuery(query, [questionChoiceId], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -413,7 +410,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `SELECT q.* FROM questionchoices qc JOIN questions q ON qc.questionId = q.id WHERE qc.id = ?;`;
 
-      db.query(query, [questionChoiceId], (err: any, results: any) => {
+      legacyQuery(query, [questionChoiceId], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -431,7 +428,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `SELECT q.noSoalOverall FROM questionchoices qc JOIN questions q ON qc.questionId = q.id WHERE qc.id = ?;`;
 
-      db.query(query, [questionChoiceId], (err: any, results: any) => {
+      legacyQuery(query, [questionChoiceId], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -449,7 +446,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `SELECT q.noSoal FROM questionchoices qc JOIN questions q ON qc.questionId = q.id WHERE qc.id = ?;`;
 
-      db.query(query, [questionChoiceId], (err: any, results: any) => {
+      legacyQuery(query, [questionChoiceId], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -467,7 +464,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select * from kostickresults where id=?`;
 
-      db.query(query, [kostickResultId], (err: any, results: any) => {
+      legacyQuery(query, [kostickResultId], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -483,7 +480,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select * from kostickresults`;
 
-      db.query(query, (err: any, results: any) => {
+      legacyQuery(query, "", (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -499,7 +496,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select * from kostickresults where userId = ?`;
 
-      db.query(query, userId, (err: any, results: any) => {
+      legacyQuery(query, userId, (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -515,7 +512,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select * from reviews`;
 
-      db.query(query, (err: any, results: any) => {
+      legacyQuery(query, "", (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -531,7 +528,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select * from reviews where id=?`;
 
-      db.query(query, [id], (err: any, results: any) => {
+      legacyQuery(query, [id], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -547,7 +544,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select cr.* from  results re join reviews cr on re.id = cr.resultId where re.takerId = ?`;
 
-      db.query(query, [userId], (err: any, results: any) => {
+      legacyQuery(query, [userId], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -563,7 +560,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select users.*, kostickresults.*, reviews.* from users join kostickresults on users.id = kostickresults.userId join results on results.takerId = users.id join reviews on reviews.resultId = results.id `;
 
-      db.query(query, (err: any, results: any) => {
+      legacyQuery(query, "", (err: any, results: any) => {
         if (err) {
           reject(err);
         } else {
@@ -577,7 +574,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select users.*, kostickresults.*, reviews.* from users join kostickresults on users.id = kostickresults.userId join results on results.takerId = users.id join reviews on reviews.resultId = results.id where users.id = ?;`;
 
-      db.query(query, [userId], (err: any, results: any) => {
+      legacyQuery(query, [userId], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else {
@@ -598,7 +595,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `update users set name = ?, password = ?, jenisKelamin = ?, DoB= ?, education=? where email = ?`;
 
-      db.query(
+      legacyQuery(
         query,
         [name, password, gender, DoB, pendidikan, email],
         (err: any, results: any) => {
@@ -618,7 +615,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select users.*, kostickresults.*, reviews.* from users left join kostickresults on users.id = kostickresults.userId left join results on results.id = users.id left join reviews on reviews.resultId = results.id where users.id = ?;`;
 
-      db.query(query, [userId], (err: any, results: any) => {
+      legacyQuery(query, [userId], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -634,7 +631,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select users.*, kostickresults.*, reviews.* from users left join kostickresults on users.id = kostickresults.userId left join results on results.id = users.id left join reviews on reviews.resultId = results.id where users.id;`;
 
-      db.query(query, (err: any, results: any) => {
+      legacyQuery(query, "", (err: any, results: any) => {
         if (err) {
           reject(err);
         } else {
@@ -674,7 +671,7 @@ export class databaseService {
       WStandard 
     ) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
 
-      db.query(
+      legacyQuery(
         query,
         [
           positionData.position,
@@ -718,7 +715,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select * from positionrules`;
 
-      db.query(query, (err: any, results: any) => {
+      legacyQuery(query, "", (err: any, results: any) => {
         if (err) {
           reject(err);
         } else {
@@ -732,7 +729,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select * from positionrules where id=?`;
 
-      db.query(query, [pId], (err: any, results: any) => {
+      legacyQuery(query, [pId], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -748,7 +745,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `update positionrules set positionName = ?, positionDesc = ?, KUStandard = ?, DTStandard = ? ,GStandard  = ?, LStandard = ?, IStandard = ?, TStandard = ?, VStandard = ?, SStandard = ?, RStandard = ?, DStandard = ?, CStandard = ?, EStandard = ?, NStandard = ?, AStandard = ?, PStandard = ?, XStandard = ?, BStandard = ?, OStandard = ?, ZStandard = ?, KStandard = ?, FStandard = ?, WStandard = ? where id = ?`;
 
-      db.query(
+      legacyQuery(
         query,
         [
           positionData.position,
@@ -793,7 +790,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `delete from positionrules where id = ?`;
 
-      db.query(query, [positionId], (err: any, results: any) => {
+      legacyQuery(query, [positionId], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results) {
@@ -812,7 +809,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `insert into positionconditions(positionId, DS1, DS2, DI1, DI2, TD1, TD2) values (?, ?, ?, ?, ?, ?, ?)`;
 
-      db.query(
+      legacyQuery(
         query,
         [
           positionId,
@@ -838,7 +835,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `delete from positionconditions where positionId = ?`;
 
-      db.query(query, [id], (err: any, results: any) => {
+      legacyQuery(query, [id], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -854,7 +851,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `update positionconditions set DS1 = ?, DS2 = ?, DI1 = ?, DI2 = ?, TD1 = ? , TD2= ? where positionId = ?`;
 
-      db.query(
+      legacyQuery(
         query,
         [
           conditions.DS1,
@@ -882,7 +879,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select * from positionconditions where positionId = ?`;
 
-      db.query(query, [id], (err: any, results: any) => {
+      legacyQuery(query, [id], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
@@ -898,7 +895,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `insert into clientpersada(clientName) values (?)`;
 
-      db.query(query, [clientName], (err: any, results: any) => {
+      legacyQuery(query, [clientName], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else {
@@ -912,7 +909,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `update clientpersada set clientName = ? where id = ?`;
 
-      db.query(
+      legacyQuery(
         query,
         [clientData.clientName, clientId],
         (err: any, results: any) => {
@@ -932,7 +929,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select * from clientpersada`;
 
-      db.query(query, (err: any, results: any) => {
+      legacyQuery(query, "", (err: any, results: any) => {
         if (err) {
           reject(err);
         } else {
@@ -946,7 +943,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select * from clientpersada where id = ?`;
 
-      db.query(query, [clientId], (err: any, results: any) => {
+      legacyQuery(query, [clientId], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else {
@@ -964,7 +961,7 @@ export class databaseService {
         throw new Error(`Id required`);
       }
 
-      db.query(query, [clientId], (err: any, results: any) => {
+      legacyQuery(query, [clientId], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else if (!results) {
@@ -983,17 +980,21 @@ export class databaseService {
   ) {
     return new Promise((resolve, reject) => {
       const query = `UPDATE reviews JOIN results ON reviews.resultId = results.id SET reviews.keterangan = ?, reviews.timeToFinish = ? WHERE results.takerId = ?`;
-      db.query(query, [assessment, time, userId], (err: any, results: any) => {
-        if (err) {
-          reject(err);
-        } else if (!results || results.affectedRows === 0) {
-          reject(
-            new Error("client not found or no matching review/result found"),
-          );
-        } else {
-          resolve(results);
-        }
-      });
+      legacyQuery(
+        query,
+        [assessment, time, userId],
+        (err: any, results: any) => {
+          if (err) {
+            reject(err);
+          } else if (!results || results.affectedRows === 0) {
+            reject(
+              new Error("client not found or no matching review/result found"),
+            );
+          } else {
+            resolve(results);
+          }
+        },
+      );
     });
   }
 
@@ -1001,7 +1002,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `select COUNT(*) from reviews where keterangan = ?`;
 
-      db.query(query, [keterangan], (err: any, results: any) => {
+      legacyQuery(query, [keterangan], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else {
@@ -1015,7 +1016,7 @@ export class databaseService {
     return new Promise((resolve, reject) => {
       const query = `SELECT COALESCE(SUM(timeToFinish), 0) as combinedTimeToFinish FROM results WHERE surveyId IN (1, 2) AND takerId = ?;`;
 
-      db.query(query, [userId], (err: any, results: any) => {
+      legacyQuery(query, [userId], (err: any, results: any) => {
         if (err) {
           reject(err);
         } else {

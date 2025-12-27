@@ -1,5 +1,5 @@
 import * as dotenv from "dotenv";
-import { createConnection } from "mysql2";
+import { createConnection } from "mysql2/promise"; // Changed to promise version
 
 dotenv.config({ path: "../../.env" });
 
@@ -8,21 +8,29 @@ const db = process.env.DATABASE_NAME;
 const db_user = process.env.DATABASE_USER;
 const db_pass = process.env.DATABASE_PASSWORD;
 
-export const connection = createConnection({
+export const connection = await createConnection({
   host: host || "127.0.0.1",
   database: db || "psikotes_mono",
   user: db_user || "root",
-  // ini root yang di password dikosongin kolo kagakbisa
-  // abhi kosong affan root :)
+  password: db_pass || "",
   multipleStatements: true,
 });
 
-connection.connect(function (err: any) {
-  if (err) {
-    console.error(`error: ${err} `);
-  } else {
-    console.info("Connected to Database");
-  }
-});
+console.info("Connected to Database");
+
+export const legacyQuery = (sql: string, params: any, callback: Function) => {
+  connection
+    .query(sql, params)
+    .then(([results, fields]) => {
+      callback(null, results);
+    })
+    .catch((err) => {
+      callback(err);
+    });
+};
+
+export const query = async (sql: string, params?: any[]) => {
+  return await connection.query(sql, params);
+};
 
 export default connection;

@@ -173,6 +173,16 @@ create table if not exists positionconditions (
   TD2 varchar(255),
   CONSTRAINT FK_pcP FOREIGN KEY (positionId) REFERENCES positionrules(id) ON DELETE CASCADE 
 );
+
+create table if not exists otpCodes(
+  id int PRIMARY KEY AUTO_INCREMENT,
+  email varchar(255),
+  otpCode varchar(6),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  expires_at TIMESTAMP NOT NULL,
+  is_verified BOOLEAN DEFAULT FALSE
+);
+
 `;
 
 db.query(initializeTables, function (err: any) {

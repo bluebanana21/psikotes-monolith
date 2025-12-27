@@ -19,6 +19,8 @@ const validatePassword = (password: string) => {
 };
 // Password must contain a minimum eight characters, at least one uppercase and lowercase letter and, one number and one special character
 
+var regExp = /[a-zA-Z]/g;
+
 export class authController {
   static async register(req: any, res: any) {
     try {
@@ -308,14 +310,78 @@ export class authController {
       }
 
       const trimmedMail = email.trim();
+
+      const userExists = await db.query(
+        `Select id from users where email = ?`,
+        [trimmedMail],
+      );
+
+      if (userExists.length == 0) {
+        return res.status(400).json({
+          success: false,
+          message: "email not found",
+        });
+      }
+
       const otp = Math.floor(100000 + Math.random() * 900000);
-      console.log(otp + " is the otp");
+      console.log(`OTP ${otp} generated for ${email}`);
+
+      await db.query(`delete from otpCodes where email=?`, [trimmedMail]);
+
+      const expiresAt = new Date(Date.now() + 60000);
+
+      await db.query(
+        "insert into otpCodes (email, otpCode, expires_at) values (?, ?, ?)",
+        [trimmedMail, otp.toString(), expiresAt],
+      );
 
       const response = await tokenSender.sendOTPMail(trimmedMail, otp);
 
       return res.status(200).json({
         success: true,
         message: "sent OTP",
+        data: response,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: "Internal server error, Error occured:" + error,
+      });
+    }
+  }
+
+  static async verifyOTP(req: any, res: any) {
+    try {
+      const { email, otpCode } = req.body;
+
+      if (!email || !otpCode) {
+        return res.status(400).json({
+          success: false,
+          message: "Email and OTP code required",
+        });
+      }
+
+      const trimmedEmail = email.trim().toLowercase();
+
+      const otpRecord: any = await db.query(
+        "select * from otpCodes where email = ? and otpCode = ? and expires_at > NOW() and is_verified = false order by created_at desc limit 1",
+        [trimmedEmail, otpCode],
+      );
+
+      if (otpRecord.length == 0) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid or expired OTP",
+        });
+      }
+
+      await db.query("update otpCodes set is is_verified = true where id = ?", [
+        otpRecord[0].id,
+      ]);
+
+      return res.status(200).json({
+        success: true,
+        message: "OTP verified successfully",
       });
     } catch (error) {
       return res.status(500).json({
@@ -327,10 +393,10 @@ export class authController {
 
   static async changePassword(req: any, res: any) {
     try {
-      const { password, email } = req.body;
+      const { email, password } = req.body;
       const saltRounds = 10;
 
-      if (!password || !email) {
+      if (!email || !password) {
         return res.status(400).json({
           success: false,
           message: "password and email are required",
@@ -339,18 +405,23 @@ export class authController {
 
       const trimmedEmail = email.trim().toLowerCase();
 
-      if (!trimmedEmail) {
-        return res.status(400).json({
-          success: false,
-          message: "Email should not be empty",
-        });
-      }
-
-      if (validatePassword(password)) {
+      if (!validatePassword(password)) {
         return res.status(400).json({
           success: false,
           message:
             "Password must contain a minimum eight characters, at least one uppercase and lowercase letter and, one number and one special character",
+        });
+      }
+
+      const verifiedOTP = await db.query(
+        "select * from otpCodes where email = ? and is_verified = true and expires_at > NOW() order by created_at desc limit 1",
+        [trimmedEmail],
+      );
+
+      if (verifiedOTP.length == 0) {
+        return res.status(403).json({
+          success: false,
+          message: "Please verify OTP first",
         });
       }
 
@@ -429,6 +500,15 @@ export class authController {
         success: false,
         message: "Internal server error",
       });
+    }
+  }
+
+  static async cleanupExpiredOTPS() {
+    try {
+      await db.query("delete from otpCodes where expires_at < NOW()");
+      console.log("Expired OTPs cleaned up");
+    } catch (error) {
+      console.error("Error cleaning up OTPs: ", error);
     }
   }
 }

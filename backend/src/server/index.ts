@@ -2,7 +2,6 @@ import express, { type Request, type Response } from "express";
 import cors from "cors";
 import { createServer } from "http";
 import { WebSocketServer, WebSocket } from "ws";
-import initializeDatabase from "../database/db.create.ts";
 import insertUsers from "../database/db.user.create.ts";
 import authRouter from "../routes/authRoutes.ts";
 import surveyRouter from "../routes/surveyRoutes.ts";
@@ -13,6 +12,7 @@ import kostickRouter from "../routes/kostickRoutes.ts";
 import path from "path";
 import CIFTRouter from "../routes/CIFTRoutes.ts";
 import userRouter from "../routes/userRoutes.ts";
+import { authController } from "../controllers/auth.controllers.ts";
 
 const app = express();
 const PORT = process.env.PORT || 3005;
@@ -117,10 +117,14 @@ if (process.env.NODE_ENV === "production") {
   });
 }
 
+// clean up OTP's every hour
+setInterval(() => {
+  authController.cleanupExpiredOTPS();
+}, 3600000);
+
 async function startServer() {
   try {
     console.log("Initializing database...");
-    initializeDatabase;
     insertUsers;
     console.log("Database initialized successfully");
 
