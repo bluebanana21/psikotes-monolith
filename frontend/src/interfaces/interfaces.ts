@@ -22,6 +22,7 @@ export interface userType {
 export interface positionType {
   id: string;
   positionName: string;
+  positionRole: string;
   positionDesc: string;
   KUStandard: number;
   DTStandard: number;

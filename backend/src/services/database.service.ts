@@ -743,12 +743,14 @@ export class databaseService {
 
   static async updatePosition(positionId: number, positionData: PositionRules) {
     return new Promise((resolve, reject) => {
-      const query = `update positionrules set positionName = ?, positionDesc = ?, KUStandard = ?, DTStandard = ? ,GStandard  = ?, LStandard = ?, IStandard = ?, TStandard = ?, VStandard = ?, SStandard = ?, RStandard = ?, DStandard = ?, CStandard = ?, EStandard = ?, NStandard = ?, AStandard = ?, PStandard = ?, XStandard = ?, BStandard = ?, OStandard = ?, ZStandard = ?, KStandard = ?, FStandard = ?, WStandard = ? where id = ?`;
+      const query = `update positionrules set positionName = ?, positionRole = ?, positionDesc = ?, KUStandard = ?, DTStandard = ? ,GStandard  = ?, LStandard = ?, IStandard = ?, TStandard = ?, VStandard = ?, SStandard = ?, RStandard = ?, DStandard = ?, CStandard = ?, EStandard = ?, NStandard = ?, AStandard = ?, PStandard = ?, XStandard = ?, BStandard = ?, OStandard = ?, ZStandard = ?, KStandard = ?, FStandard = ?, WStandard = ? where id = ?`;
 
       legacyQuery(
         query,
         [
           positionData.position,
+          positionData.role,
+          positionData.desc,
           positionData.KU,
           positionData.DT,
           positionData.GS,
