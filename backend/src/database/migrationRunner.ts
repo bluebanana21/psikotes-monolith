@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import db from "../config/database.conf.ts";
+import { queryPromise } from "../config/database.conf.ts";
 
 interface Migration {
   id: number;
@@ -13,28 +13,38 @@ class MigrationRunner {
 
   constructor(migrationsPath: string = "./migrations/") {
     this.migrationPath = path.resolve(migrationsPath);
+    console.log(`Migration path resolved to: ${this.migrationPath}`);
   }
 
   async initializeMigrationsTable() {
     const createTableSQL = `
-      create table if not exists migrations(
+      CREATE TABLE IF NOT EXISTS migrations(
         id INT AUTO_INCREMENT PRIMARY KEY,
         name VARCHAR(255) NOT NULL UNIQUE,
         executed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
     `;
 
-    await db.query(createTableSQL);
-    console.log("Migrations table initialized");
+    await queryPromise(createTableSQL);
+    console.log("✓ Migrations table initialized");
   }
 
   async getExecutedMigrations(): Promise<string[]> {
-    const [rows]: any = await db.query("SELECT name FROM migrations");
-    return rows.map((row: any) => row.name);
+    try {
+      const rows: any = await queryPromise("SELECT name FROM migrations");
+      console.log(`Found ${rows.length} executed migrations in database`);
+      return rows.map((row: any) => row.name);
+    } catch (error) {
+      console.log("No migrations executed yet (table might be empty)");
+      return [];
+    }
   }
 
   async executeMigrations(fileName: string) {
+    console.log(`\n→ Executing migration: ${fileName}`);
     const filePath = path.join(this.migrationPath, fileName);
+
+    console.log(`  Reading file: ${filePath}`);
     const sql = fs.readFileSync(filePath, "utf8");
 
     const statements = sql
@@ -42,22 +52,49 @@ class MigrationRunner {
       .map((stmt) => stmt.trim())
       .filter((stmt) => stmt.length > 0 && !stmt.startsWith("--"));
 
-    for (const statement of statements) {
-      await db.query(statement);
+    console.log(`  Found ${statements.length} SQL statement(s)`);
+
+    for (let i = 0; i < statements.length; i++) {
+      const statement = statements[i];
+      console.log(`  Executing statement ${i + 1}/${statements.length}...`);
+
+      try {
+        await queryPromise(statement);
+        console.log(`  ✓ Statement ${i + 1} executed successfully`);
+      } catch (error: any) {
+        console.error(`  ✗ Error in statement ${i + 1}:`);
+        console.error(`    SQL: ${statement.substring(0, 100)}...`);
+        console.error(`    Error: ${error.message}`);
+        throw error; // Stop migration on error
+      }
     }
 
-    await db.query("insert into migrations (name) values (?)", [fileName]);
-    console.log(`Executed migration: ${fileName}`);
+    await queryPromise("INSERT INTO migrations (name) VALUES (?)", [fileName]);
+    console.log(`✓ Executed migration: ${fileName}`);
   }
 
   async runMigrations() {
     try {
+      console.log("\n=== Starting Migration Process ===\n");
+
       await this.initializeMigrationsTable();
+
+      console.log(`\nScanning directory: ${this.migrationPath}`);
+
+      if (!fs.existsSync(this.migrationPath)) {
+        console.error(
+          `ERROR: Migration directory does not exist: ${this.migrationPath}`,
+        );
+        return;
+      }
 
       const files = fs
         .readdirSync(this.migrationPath)
         .filter((f) => f.endsWith(".sql"))
         .sort();
+
+      console.log(`Found ${files.length} .sql file(s):`);
+      files.forEach((f) => console.log(`  - ${f}`));
 
       const executedMigrations = await this.getExecutedMigrations();
 
@@ -66,19 +103,20 @@ class MigrationRunner {
       );
 
       if (pendingMigrations.length === 0) {
-        console.log("No pending migrations");
+        console.log("\n✓ No pending migrations");
         return;
       }
 
-      console.log(`Found ${pendingMigrations.length} pending migration(s)`);
+      console.log(`\nFound ${pendingMigrations.length} pending migration(s):`);
+      pendingMigrations.forEach((m) => console.log(`  - ${m}`));
 
       for (const file of pendingMigrations) {
         await this.executeMigrations(file);
       }
 
-      console.log("All migrations completed successfully!");
+      console.log("\n✓ All migrations completed successfully!\n");
     } catch (error) {
-      console.error("Migration failed:", error);
+      console.error("\n✗ Migration failed:", error);
       throw error;
     }
   }

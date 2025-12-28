@@ -1,5 +1,6 @@
 import * as dotenv from "dotenv";
-import { createConnection } from "mysql2/promise"; // Changed to promise version
+import type { QueryError, QueryResult, FieldPacket } from "mysql2";
+import { createConnection } from "mysql2";
 
 dotenv.config({ path: "../../.env" });
 
@@ -8,29 +9,55 @@ const db = process.env.DATABASE_NAME;
 const db_user = process.env.DATABASE_USER;
 const db_pass = process.env.DATABASE_PASSWORD;
 
-export const connection = await createConnection({
+export const connection = createConnection({
   host: host || "127.0.0.1",
   database: db || "psikotes_mono",
   user: db_user || "root",
-  password: db_pass || "",
   multipleStatements: true,
 });
 
-console.info("Connected to Database");
+connection.connect(function (err: any) {
+  if (err) {
+    console.error(`error: ${err}`);
+  } else {
+    console.info("Connected to Database");
+  }
+});
 
-export const legacyQuery = (sql: string, params: any, callback: Function) => {
-  connection
-    .query(sql, params)
-    .then(([results, fields]) => {
-      callback(null, results);
-    })
-    .catch((err) => {
-      callback(err);
-    });
+// Callback version (for existing code)
+export const legacyQuery = <T = any>(
+  sql: string,
+  params: any,
+  callback: (
+    err: QueryError | null,
+    results: T,
+    fields?: FieldPacket[],
+  ) => void,
+): void => {
+  connection.query(
+    sql,
+    params,
+    (err: QueryError | null, results: any, fields: FieldPacket[]) => {
+      callback(err, results as T, fields);
+    },
+  );
 };
 
-export const query = async (sql: string, params?: any[]) => {
-  return await connection.query(sql, params);
+// Promise version (for new code and migrations)
+export const queryPromise = <T = any>(
+  sql: string,
+  params?: any[],
+): Promise<T> => {
+  return new Promise((resolve, reject) => {
+    connection.query(
+      sql,
+      params || [],
+      (err: QueryError | null, results: any) => {
+        if (err) return reject(err);
+        resolve(results as T);
+      },
+    );
+  });
 };
 
 export default connection;

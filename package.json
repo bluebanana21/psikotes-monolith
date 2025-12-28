@@ -17,7 +17,7 @@
     "test": "npm run test:backend && npm run test:frontend",
     "test:backend": "cd backend && npm test",
     "test:frontend": "cd frontend && npm test",
-    "db:fresh": "concurrently \" npx ts-node backend/src/server/index.ts\" \"cd backend/src/database && node db.delete.ts && node db.create.ts && node db.user.create.ts\" ",
+    "db:fresh": "concurrently \" npx ts-node backend/src/server/index.ts\" \"cd backend/src/database && node db.delete.ts \" ",
     "excel": "npx ts-node frontend/src/pages/test/uploadExcel.ts"
   },
   "browser": {

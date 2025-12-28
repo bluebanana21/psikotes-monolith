@@ -1,5 +1,5 @@
 import bcrypt from "bcrypt";
-import db from "../config/database.conf.ts";
+import db, { legacyQuery, queryPromise } from "../config/database.conf.ts";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import jwt from "jsonwebtoken";
 import tokenSender from "../config/tokenSender.tsx";
@@ -58,9 +58,9 @@ export class authController {
         const insertQuery = `insert into users (name, email, role, status, positionId, clientId) values (?, ?, ?, ?, ?, ?)`;
 
         // promise database insert
-        const insertResults = await new Promise<ResultSetHeader>(
-          (resolve, reject) => {
-            db.query<ResultSetHeader>(
+        const insertResults: ResultSetHeader =
+          await new Promise<ResultSetHeader>((resolve, reject) => {
+            legacyQuery(
               insertQuery,
               [
                 trimmedName,
@@ -70,13 +70,12 @@ export class authController {
                 positionId,
                 clientId,
               ],
-              (err, results) => {
+              (err: any, results: any) => {
                 if (err) reject(err);
                 else resolve(results);
               },
             );
-          },
-        );
+          });
 
         if (insertResults.affectedRows === 0) {
           return res.status(500).json({
@@ -133,12 +132,14 @@ export class authController {
 
       const query = `select * from users where id = ?`;
 
-      const results = await new Promise<RowDataPacket[]>((resolve, reject) => {
-        db.query<RowDataPacket[]>(query, [userId], (err, results) => {
-          if (err) reject(err);
-          else resolve(results);
-        });
-      });
+      const results: RowDataPacket[] = await new Promise<RowDataPacket[]>(
+        (resolve, reject) => {
+          legacyQuery(query, [userId], (err: any, results: any) => {
+            if (err) reject(err);
+            else resolve(results);
+          });
+        },
+      );
 
       // check if user exists in database
       if (results.length === 0) {
@@ -200,8 +201,8 @@ export class authController {
       const query = `select * from users where email = ?`;
 
       // promise database query to use async
-      const results = await new Promise<RowDataPacket[]>((resolve, reject) => {
-        db.query<RowDataPacket[]>(query, [email], (err, results) => {
+      const results: RowDataPacket[] = await new Promise((resolve, reject) => {
+        legacyQuery(query, [email], (err: any, results: any) => {
           if (err) reject(err);
           else resolve(results);
         });
@@ -311,7 +312,7 @@ export class authController {
 
       const trimmedMail = email.trim();
 
-      const userExists = await db.query(
+      const userExists = await queryPromise(
         `Select id from users where email = ?`,
         [trimmedMail],
       );
@@ -326,11 +327,11 @@ export class authController {
       const otp = Math.floor(100000 + Math.random() * 900000);
       console.log(`OTP ${otp} generated for ${email}`);
 
-      await db.query(`delete from otpCodes where email=?`, [trimmedMail]);
+      await queryPromise(`delete from otpCodes where email=?`, [trimmedMail]);
 
       const expiresAt = new Date(Date.now() + 60000);
 
-      await db.query(
+      await queryPromise(
         "insert into otpCodes (email, otpCode, expires_at) values (?, ?, ?)",
         [trimmedMail, otp.toString(), expiresAt],
       );
@@ -363,7 +364,7 @@ export class authController {
 
       const trimmedEmail = email.trim().toLowercase();
 
-      const otpRecord: any = await db.query(
+      const otpRecord: any = await queryPromise(
         "select * from otpCodes where email = ? and otpCode = ? and expires_at > NOW() and is_verified = false order by created_at desc limit 1",
         [trimmedEmail, otpCode],
       );
@@ -375,9 +376,10 @@ export class authController {
         });
       }
 
-      await db.query("update otpCodes set is is_verified = true where id = ?", [
-        otpRecord[0].id,
-      ]);
+      await queryPromise(
+        "update otpCodes set is is_verified = true where id = ?",
+        [otpRecord[0].id],
+      );
 
       return res.status(200).json({
         success: true,
@@ -413,7 +415,7 @@ export class authController {
         });
       }
 
-      const verifiedOTP = await db.query(
+      const verifiedOTP = await queryPromise(
         "select * from otpCodes where email = ? and is_verified = true and expires_at > NOW() order by created_at desc limit 1",
         [trimmedEmail],
       );
@@ -427,16 +429,12 @@ export class authController {
 
       const verifyQuery = `select (status) from users where email = ?`;
 
-      const queryResults = await new Promise<RowDataPacket[]>(
+      const queryResults: RowDataPacket[] = await new Promise<RowDataPacket[]>(
         (resolve, reject) => {
-          db.query<RowDataPacket[]>(
-            verifyQuery,
-            [trimmedEmail],
-            (err, results) => {
-              if (err) reject(err);
-              else resolve(results);
-            },
-          );
+          legacyQuery(verifyQuery, [trimmedEmail], (err: any, results: any) => {
+            if (err) reject(err);
+            else resolve(results);
+          });
         },
       );
 
@@ -462,18 +460,17 @@ export class authController {
 
       const hashedPass = await bcrypt.hash(password, saltRounds);
 
-      const changePassword = await new Promise<ResultSetHeader>(
-        (resolve, reject) => {
-          db.query<ResultSetHeader>(
-            query,
-            [hashedPass, trimmedEmail],
-            (err, results) => {
-              if (err) reject(err);
-              else resolve(results);
-            },
-          );
-        },
-      );
+      const changePassword = await queryPromise<ResultSetHeader>(query, [
+        hashedPass,
+        trimmedEmail,
+      ]);
+
+      if (changePassword.affectedRows === 0) {
+        return res.status(400).json({
+          success: false,
+          message: "Failed to change password",
+        });
+      }
 
       if (changePassword.affectedRows === 0) {
         return res.status(500).json({
@@ -505,7 +502,7 @@ export class authController {
 
   static async cleanupExpiredOTPS() {
     try {
-      await db.query("delete from otpCodes where expires_at < NOW()");
+      await queryPromise("delete from otpCodes where expires_at < NOW()");
       console.log("Expired OTPs cleaned up");
     } catch (error) {
       console.error("Error cleaning up OTPs: ", error);

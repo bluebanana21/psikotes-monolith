@@ -7,7 +7,7 @@ import authRouter from "../routes/authRoutes.ts";
 import surveyRouter from "../routes/surveyRoutes.ts";
 import answerRouter from "../routes/answerRoutes.ts";
 import jwt from "jsonwebtoken";
-import db from "../config/database.conf.ts";
+import db, { legacyQuery } from "../config/database.conf.ts";
 import kostickRouter from "../routes/kostickRoutes.ts";
 import path from "path";
 import CIFTRouter from "../routes/CIFTRoutes.ts";
@@ -23,7 +23,7 @@ const server = createServer(app);
 // Create WebSocket server
 const wss = new WebSocketServer({ server });
 
-// Store connected clients
+// Store connected WS clients
 const clients = new Set<WebSocket>();
 
 app.use(cors());
@@ -67,7 +67,7 @@ app.get("/verify/:token/:email", (req, res) => {
       res.send("email validation failed, link is possibly invalid or expired");
     } else {
       const query = `update users set status='verified' where email = ?`;
-      db.query(query, email, (err, res) => {
+      legacyQuery(query, email, (err: any, res: any) => {
         if (err) throw err;
       });
       return res.send("Email verified succesfully");

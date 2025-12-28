@@ -1,5 +1,5 @@
 
-create table if not exists clientpersada(
+CREATE TABLE IF NOT EXISTS clientpersada(
   id int PRIMARY KEY AUTO_INCREMENT,
   clientName varchar(255)
 );

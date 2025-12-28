@@ -1,4 +1,4 @@
-import db from "../config/database.conf.ts";
+import db, { legacyQuery } from "../config/database.conf.ts";
 import type { Survey } from "../interfaces/survey.interface.ts";
 import { databaseService } from "../services/database.service.ts";
 import { surveyService } from "../services/survey.service.ts";
@@ -70,7 +70,7 @@ export class surveyController {
       // promise database queries for easier async handling
       const queryAsync = (query: string, params: any[]) => {
         return new Promise((resolve, reject) => {
-          db.query(query, params, (err, results) => {
+          legacyQuery(query, params, (err: any, results: any) => {
             if (err) reject(err);
             else resolve(results);
           });
@@ -160,7 +160,7 @@ export class surveyController {
 
     const queryAsync = (query: string, params: any[]) => {
       return new Promise((resolve, reject) => {
-        db.query(query, params, (err, results) => {
+        legacyQuery(query, params, (err: any, results: any) => {
           if (err) reject(err);
           else resolve(results);
         });
