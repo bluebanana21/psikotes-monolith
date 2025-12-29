@@ -26,7 +26,7 @@ export class tokenSender {
     );
 
     console.info("created JWT...");
-    const emailHtml = await render(<VerifyEmail verifyUrl={token} email={email} />)
+    const emailHtml = await render(<VerifyEmail verifyUrl={token} email={email} role={role} />)
 
     const mailConfiguration = {
       from: process.env.SMTP_USER || '"Persada" <no-reply@persada.com>',

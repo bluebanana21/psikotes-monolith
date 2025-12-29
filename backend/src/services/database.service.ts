@@ -591,13 +591,14 @@ export class databaseService {
     DoB: any,
     pendidikan: string,
     email: string,
+    role: string,
   ) {
     return new Promise((resolve, reject) => {
-      const query = `update users set name = ?, password = ?, jenisKelamin = ?, DoB= ?, education=? where email = ?`;
+      const query = `update users set name = ?, password = ?, jenisKelamin = ?, DoB= ?, education=? where email = ? and role = ?`;
 
       legacyQuery(
         query,
-        [name, password, gender, DoB, pendidikan, email],
+        [name, password, gender, DoB, pendidikan, email, role],
         (err: any, results: any) => {
           if (err) {
             reject(err);

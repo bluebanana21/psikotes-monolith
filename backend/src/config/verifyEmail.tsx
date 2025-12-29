@@ -2,10 +2,11 @@ import { Html } from "@react-email/components";
 
 interface VerifyEmailProps {
   verifyUrl?: string;
-  email: string
+  email: string,
+  role: string
 }
 
-export function VerifyEmail({ verifyUrl, email }: VerifyEmailProps) {
+export function VerifyEmail({ verifyUrl, email, role }: VerifyEmailProps) {
   return (
     <Html>
       <body style={{
@@ -59,7 +60,7 @@ export function VerifyEmail({ verifyUrl, email }: VerifyEmailProps) {
                         </p>
 
                         <a
-                          href={`http://localhost:5173/user/register/${verifyUrl}/${email}`}
+                          href={`http://localhost:5173/user/register/${verifyUrl}/${email}/${role}`}
                           style={{
                             display: "inline-block",
                             background: "#0666eb",

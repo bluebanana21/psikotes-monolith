@@ -64,10 +64,9 @@ function ForgotPassword() {
         setVerifyOTP(false)
         setPasswordUpdate(true)
         console.info(data)
-
       } else {
         const message = await response.text();
-        showAlert("Wrong OTP", "error");
+        showAlert("Invalid or Expired OTP", "error");
       }
 
     } catch (error) {
@@ -85,7 +84,7 @@ function ForgotPassword() {
       }
 
       const response = await fetch("http://localhost:3005/api/change-password", {
-        method: "POST",
+        method: "PATCH",
         headers: {
           "Content-Type": "application/json"
         },
@@ -96,6 +95,7 @@ function ForgotPassword() {
       })
 
       if (response.ok) {
+        showAlert("Password successfully changed", "success")
         setTimeout(() => navigate("/"), 3000);
       } else {
         showAlert("Error occured, pleasy try again", "error");
@@ -181,7 +181,7 @@ function ForgotPassword() {
                   />
                 </motion.div>
 
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-2 gap-2 flex flex-col justify-center items-center">
                   <motion.div
                     initial={{ x: -50, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
@@ -204,7 +204,7 @@ function ForgotPassword() {
 
                   <motion.button
                     type="submit"
-                    className="btn btn-primary w-1/2 rounded-3xl"
+                    className=" btn btn-primary w-3/4 rounded-3xl"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     initial={{ y: 20, opacity: 0 }}
@@ -254,7 +254,7 @@ function ForgotPassword() {
                   />
                 </motion.div>
 
-                <form onSubmit={verifyOTP} className="space-y-4">
+                <form onSubmit={verifyOTP} className="space-y-4 gap-2 flex flex-col justify-center items-center">
                   <motion.div
                     initial={{ x: -50, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
@@ -327,7 +327,7 @@ function ForgotPassword() {
                   />
                 </motion.div>
 
-                <form onSubmit={changePassword} className="space-y-4">
+                <form onSubmit={changePassword} className="space-y-4 gap-2 flex flex-col justify-center items-center">
                   <motion.div
                     initial={{ x: -50, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}

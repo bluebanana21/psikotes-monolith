@@ -86,7 +86,7 @@ export class authController {
 
         return res.status(200).json({
           success: true,
-          message: `User successfully registered. Please check email inbox`,
+          message: `User successfully registered.`,
         });
       } catch (emailError) {
         console.error(`error sending email: ${emailError}`);
@@ -355,6 +355,8 @@ export class authController {
     try {
       const { email, otpCode } = req.body;
 
+      console.log(`Body request is `, req.body);
+
       if (!email || !otpCode) {
         return res.status(400).json({
           success: false,
@@ -362,7 +364,7 @@ export class authController {
         });
       }
 
-      const trimmedEmail = email.trim().toLowercase();
+      const trimmedEmail = email.trim().toLowerCase();
 
       const otpRecord: any = await queryPromise(
         "select * from otpCodes where email = ? and otpCode = ? and expires_at > NOW() and is_verified = false order by created_at desc limit 1",
@@ -376,8 +378,10 @@ export class authController {
         });
       }
 
+      console.info("OTP ID in records is ", otpRecord[0].id);
+
       await queryPromise(
-        "update otpCodes set is is_verified = true where id = ?",
+        "update otpCodes set is_verified = true where id = ?",
         [otpRecord[0].id],
       );
 
@@ -388,7 +392,7 @@ export class authController {
     } catch (error) {
       return res.status(500).json({
         success: false,
-        message: "Internal server error, Error occured:" + error,
+        message: `Internal server error, Error occured: ${error}`,
       });
     }
   }
