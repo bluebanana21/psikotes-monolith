@@ -22,6 +22,7 @@ function TableExport() {
   const [conditionsR, setConditionsR] = useState<responseType>();
   const [ScoresR, setScoresR] = useState<responseType>();
   const [infoSection, setInfoSection] = useState(false);
+  const [buttonIsVisible, setButtonIsVisible] = useState(true);
   const infoSectionRef = useRef(null);
 
   const { userId } = useParams();
@@ -56,6 +57,7 @@ function TableExport() {
   }
 
   const handleOnExport = async () => {
+    setButtonIsVisible(false);
     setInfoSection(true);
     console.log("exporting ...");
     const page1 = document.querySelector('#page1') as HTMLElement;
@@ -98,6 +100,7 @@ function TableExport() {
       pdf.addImage(imgData2, 'PNG', 0, 0, imgWidth, imgHeight2);
       pdf.save(`psikogram-${userR?.data.name}.pdf`);
       setInfoSection(false);
+      setButtonIsVisible(true)
       console.log("PDF exported successfully");
     } catch (error) {
       console.error('Error generating PDF: ', error)
@@ -132,11 +135,7 @@ function TableExport() {
     <div className="justify-center items-center">
 
       <div className="">
-        <div className="button-container flex justify-between" style={{ marginBottom: '20px' }}>
-          <button onClick={handleOnExport} className="export-button">
-            Export to PDF
-          </button>
-        </div>
+
         <div id="page1" className="psikogram-container">
           <div className="text-center">
             <h1 className="title">PSIKOGRAM</h1>
@@ -176,6 +175,16 @@ function TableExport() {
               </tbody>
             </table>
           </div>
+
+          {buttonIsVisible ?
+            <div className="button-container flex justify-between" style={{ marginBottom: '20px' }}>
+              <button onClick={handleOnExport} className="export-button">
+                Export to PDF
+              </button>
+            </div>
+            :
+            null
+          }
 
           <div className="tables-section">
             <div>

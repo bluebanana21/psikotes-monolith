@@ -20,15 +20,11 @@ const SuperDashboard = () => {
   const wsRef = useRef<WebSocket | null>(null);
 
   const secondsToTime = (e: number) => {
-    const m = Math.floor((e % 3600) / 60)
-        .toString()
-        .padStart(2, "0"),
-      s = Math.floor(e % 60)
-        .toString()
-        .padStart(2, "0");
+    const
+      m = Math.floor(e % 3600 / 60).toString().padStart(2, '0'),
+      s = Math.floor(e % 60).toString().padStart(2, '0');
 
-    return m + ":" + s;
-    //return `${h}:${m}:${s}`;
+    return m + ':' + s;
   };
 
   // Function to filter data based on date range
@@ -281,7 +277,7 @@ const SuperDashboard = () => {
 
         <motion.div
           layout
-          key={6}
+          key={4}
           className="card card-border flex-1 bg-base-100 h-32 rounded-xl"
           transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
         >
@@ -306,7 +302,7 @@ const SuperDashboard = () => {
 
         <motion.div
           layout
-          key={7}
+          key={5}
           className="card card-border flex-1 bg-base-100 h-32 rounded-xl"
           transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
         >
@@ -341,7 +337,12 @@ const SuperDashboard = () => {
           transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
         >
           <div className="card-body">
-            <ChartWrapper />
+            <ChartWrapper
+              dsCount={DSCount?.count["COUNT(*)"]}
+              diCount={DICount?.count["COUNT(*)"]}
+              tdCount={TDCount?.count["COUNT(*)"]}
+              period={dateFilter}
+            />
           </div>
         </motion.div>
 

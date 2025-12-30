@@ -29,7 +29,7 @@ function UserRegister() {
   const [DoB, setDoB] = useState("");
   const [pendidikan, setPendidikan] = useState("");
   const [currentStep, setCurrentStep] = useState(1);
-  const { token, email } = useParams();
+  const { token, email, role } = useParams();
   const { showAlert } = useAlert();
   const navigate = useNavigate();
 
@@ -55,6 +55,7 @@ function UserRegister() {
           DoB,
           pendidikan,
           email,
+          role,
         }),
       });
 
@@ -68,8 +69,13 @@ function UserRegister() {
           localStorage.setItem("token", data.token);
         }
 
-        navigate("/user/modul");
-        setCurrentStep(currentStep + 1);
+        if (role == 'user') {
+
+          navigate("/user/modul");
+          setCurrentStep(currentStep + 1);
+        } else {
+          navigate("/");
+        }
       } else {
         console.log("user failed to register");
         showAlert("Failed to finish registration", "error");
@@ -82,7 +88,7 @@ function UserRegister() {
     }
   };
 
-   return (
+  return (
     <div className="flex flex-col items-center justify-center min-h-screen relative overflow-hidden bg-primary-slate">
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none blur-2xl z-10">
         <svg
@@ -218,10 +224,15 @@ function UserRegister() {
           </button>
         </form>
       </div>
+      {
+        role == "user" ?
+          <div className="w-1/2">
+            <StepsProgress currentStep={currentStep} />
+          </div>
+          :
+          null
+      }
 
-      <div className="w-1/2">
-        <StepsProgress currentStep={currentStep} />
-      </div>
     </div>
   );
 }

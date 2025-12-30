@@ -139,9 +139,17 @@ export class userController {
 
   static async userRegister(req: any, res: any) {
     try {
-      const { name, password, gender, DoB, pendidikan, email } = req.body;
+      const { name, password, gender, DoB, pendidikan, email, role } = req.body;
 
-      if (!name || !password || !gender || !DoB || !pendidikan || !email) {
+      if (
+        !name ||
+        !password ||
+        !gender ||
+        !DoB ||
+        !pendidikan ||
+        !email ||
+        !role
+      ) {
         return res.status(400).json({
           success: false,
           message: `All fields are required`,
@@ -160,6 +168,7 @@ export class userController {
         DoB,
         pendidikan,
         email,
+        role,
       );
 
       const token = jwt.sign(
@@ -305,6 +314,8 @@ export class userController {
 
       const requiredFields = [
         "position",
+        "role",
+        "desc",
         "KU",
         "DT",
         "GS",
@@ -350,7 +361,7 @@ export class userController {
 
       for (const [key, value] of Object.entries(positionData)) {
         i++;
-        if (i < 24) {
+        if (i < 26) {
           Object.assign(positionFields, { [key]: value });
         } else {
           Object.assign(conditionsFields, { [key]: value });
@@ -533,6 +544,7 @@ export class userController {
 
       const requiredFields = [
         "position",
+        "role",
         "desc",
         "KU",
         "DT",

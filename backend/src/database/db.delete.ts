@@ -6,9 +6,17 @@ DROP TABLE IF EXISTS users, surveys, sections, questions, questionchoices, answe
 SET FOREIGN_KEY_CHECKS = 1;
 `;
 
-db.query(dropTables, function (err: any) {
-  if (err) throw err;
-  console.info("All Tables deleted");
-});
+try {
+  db.query(dropTables, function (err: any) {
+    if (err) {
+      throw err;
+    }
+    console.info("All Tables deleted");
+    process.exit(0);
+  });
+} catch (error) {
+  console.error("Database delete error: ", error);
+  process.exit(1);
+}
 
 export default dropTables;

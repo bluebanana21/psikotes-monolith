@@ -55,6 +55,7 @@ const Modal = () => {
   const [FS, setFS] = useState(0);
   const [WS, setWS] = useState(0);
   const [file, setFile] = useState<File | null>(null);
+  const [isLoading, setIsLoading] = useState(false)
 
   const initConditions: any = {
     firstCond: {
@@ -163,6 +164,7 @@ const Modal = () => {
 
     return parts.filter((part) => part !== "").join("");
   };
+
 
   const getAllCombinedConditions = () => {
     return Object.entries(conditions)
@@ -381,6 +383,7 @@ const Modal = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    //setIsLoading(true)
 
     try {
       const response = await fetch("http://localhost:3005/api/register", {
@@ -400,19 +403,23 @@ const Modal = () => {
 
       console.log(response);
 
+
       if (response.ok) {
+        //setIsLoading(false);
         showAlert(
           `Register berhasil dikirim kepada ${email}`,
           "success",
           AddUserRef.current.remove()
         );
       } else {
+        //setIsLoading(false)
         showAlert(
           `Fail bro ${response.status} ${response.statusText}`,
           "error",
           AddUserRef.current!
         );
       }
+
     } catch (error) {
       console.error(`User registration error: ${error}`);
       showAlert("Something went wrong please try again", "error");
@@ -493,6 +500,15 @@ const Modal = () => {
 
   if (!position) return <div>Position not found</div>;
   if (!client) return <div>Client not found</div>;
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center items-center">
+        <span className="loading loading-spinner loading-xl"></span>
+
+      </div>
+    )
+  }
 
   return (
     <div>
@@ -607,7 +623,7 @@ const Modal = () => {
                   />
                 </div>
                 <div className="flex flex-col w-full">
-                  <h3>Jabatan name :</h3>
+                  <h3>Jenis jabatan:</h3>
                   <select
                     defaultValue={"Staff"}
                     onChange={(event) => setPositionRole(event.target.value)}

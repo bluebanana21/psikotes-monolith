@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "concurrently \"bun backend/src/server/index.ts\" \"npm run dev:frontend\"",
     "abhi": "concurrently \"cd backend && npx tsx src/server/index.ts\" \"npm run dev:frontend\"",
+    "migrate": "bun run backend/src/scripts/migrate.ts",
     "dev:backend": "cd backend && npm run dev",
     "dev:frontend": "cd frontend && npm run dev",
     "build": "npm run build:backend && npm run build:frontend",
@@ -16,7 +17,7 @@
     "test": "npm run test:backend && npm run test:frontend",
     "test:backend": "cd backend && npm test",
     "test:frontend": "cd frontend && npm test",
-    "db:fresh": "concurrently \" npx ts-node backend/src/server/index.ts\" \"cd backend/src/database && node db.delete.ts && node db.create.ts && node db.user.create.ts\" ",
+    "db:fresh": "concurrently \" npx ts-node backend/src/server/index.ts\" \"cd backend/src/database && node db.delete.ts \" ",
     "excel": "npx ts-node frontend/src/pages/test/uploadExcel.ts"
   },
   "browser": {
@@ -37,6 +38,7 @@
   ],
   "dependencies": {
     "@aws-sdk/client-s3": "^3.940.0",
+    "@react-email/components": "1.0.2",
     "@types/bun": "^1.2.22",
     "@types/cors": "^2.8.19",
     "@types/multer": "^2.0.0",

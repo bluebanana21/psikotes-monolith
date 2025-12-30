@@ -1,10 +1,11 @@
 import bcrypt from "bcrypt";
-import db from "../config/database.conf.ts";
+import db, { legacyQuery, queryPromise } from "../config/database.conf.ts";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import jwt from "jsonwebtoken";
-import tokenSender from "../config/tokenSender.ts";
+import tokenSender from "../config/tokenSender.tsx";
 import { resolve } from "path";
 import { databaseService } from "../services/database.service.ts";
+import { broadcastUpdate } from "../server/index.ts";
 
 // email validation
 const validateEmail = (email: string) => {
@@ -18,6 +19,8 @@ const validatePassword = (password: string) => {
   return /^(.{0,7}|[^0-9]*|[^A-Z]*|[^a-z]*|[a-zA-Z0-9]*)$/.test(password);
 };
 // Password must contain a minimum eight characters, at least one uppercase and lowercase letter and, one number and one special character
+
+var regExp = /[a-zA-Z]/g;
 
 export class authController {
   static async register(req: any, res: any) {
@@ -56,9 +59,9 @@ export class authController {
         const insertQuery = `insert into users (name, email, role, status, positionId, clientId) values (?, ?, ?, ?, ?, ?)`;
 
         // promise database insert
-        const insertResults = await new Promise<ResultSetHeader>(
-          (resolve, reject) => {
-            db.query<ResultSetHeader>(
+        const insertResults: ResultSetHeader =
+          await new Promise<ResultSetHeader>((resolve, reject) => {
+            legacyQuery(
               insertQuery,
               [
                 trimmedName,
@@ -68,13 +71,12 @@ export class authController {
                 positionId,
                 clientId,
               ],
-              (err, results) => {
+              (err: any, results: any) => {
                 if (err) reject(err);
                 else resolve(results);
               },
             );
-          },
-        );
+          });
 
         if (insertResults.affectedRows === 0) {
           return res.status(500).json({
@@ -83,9 +85,16 @@ export class authController {
           });
         }
 
+        const allUsers = await databaseService.getAllUsers();
+        broadcastUpdate("USERS_UPDATED", {
+          success: true,
+          message: "users updated",
+          data: allUsers,
+        });
+
         return res.status(200).json({
           success: true,
-          message: `User successfully registered. Please check email inbox`,
+          message: `User successfully registered.`,
         });
       } catch (emailError) {
         console.error(`error sending email: ${emailError}`);
@@ -131,12 +140,14 @@ export class authController {
 
       const query = `select * from users where id = ?`;
 
-      const results = await new Promise<RowDataPacket[]>((resolve, reject) => {
-        db.query<RowDataPacket[]>(query, [userId], (err, results) => {
-          if (err) reject(err);
-          else resolve(results);
-        });
-      });
+      const results: RowDataPacket[] = await new Promise<RowDataPacket[]>(
+        (resolve, reject) => {
+          legacyQuery(query, [userId], (err: any, results: any) => {
+            if (err) reject(err);
+            else resolve(results);
+          });
+        },
+      );
 
       // check if user exists in database
       if (results.length === 0) {
@@ -198,8 +209,8 @@ export class authController {
       const query = `select * from users where email = ?`;
 
       // promise database query to use async
-      const results = await new Promise<RowDataPacket[]>((resolve, reject) => {
-        db.query<RowDataPacket[]>(query, [email], (err, results) => {
+      const results: RowDataPacket[] = await new Promise((resolve, reject) => {
+        legacyQuery(query, [email], (err: any, results: any) => {
           if (err) reject(err);
           else resolve(results);
         });
@@ -297,12 +308,109 @@ export class authController {
     }
   }
 
+  static async sendOTPMail(req: any, res: any) {
+    try {
+      const { email } = req.body;
+      if (!email) {
+        return res.status(400).json({
+          success: false,
+          message: "Bad request, email required",
+        });
+      }
+
+      const trimmedMail = email.trim();
+
+      const userExists = await queryPromise(
+        `Select id from users where email = ?`,
+        [trimmedMail],
+      );
+
+      if (userExists.length == 0) {
+        return res.status(400).json({
+          success: false,
+          message: "email not found",
+        });
+      }
+
+      const otp = Math.floor(100000 + Math.random() * 900000);
+      console.log(`OTP ${otp} generated for ${email}`);
+
+      await queryPromise(`delete from otpCodes where email=?`, [trimmedMail]);
+
+      const expiresAt = new Date(Date.now() + 60000);
+
+      await queryPromise(
+        "insert into otpCodes (email, otpCode, expires_at) values (?, ?, ?)",
+        [trimmedMail, otp.toString(), expiresAt],
+      );
+
+      const response = await tokenSender.sendOTPMail(trimmedMail, otp);
+
+      return res.status(200).json({
+        success: true,
+        message: "sent OTP",
+        data: response,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: "Internal server error, Error occured:" + error,
+      });
+    }
+  }
+
+  static async verifyOTP(req: any, res: any) {
+    try {
+      const { email, otpCode } = req.body;
+
+      console.log(`Body request is `, req.body);
+
+      if (!email || !otpCode) {
+        return res.status(400).json({
+          success: false,
+          message: "Email and OTP code required",
+        });
+      }
+
+      const trimmedEmail = email.trim().toLowerCase();
+
+      const otpRecord: any = await queryPromise(
+        "select * from otpCodes where email = ? and otpCode = ? and expires_at > NOW() and is_verified = false order by created_at desc limit 1",
+        [trimmedEmail, otpCode],
+      );
+
+      if (otpRecord.length == 0) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid or expired OTP",
+        });
+      }
+
+      console.info("OTP ID in records is ", otpRecord[0].id);
+
+      await queryPromise(
+        "update otpCodes set is_verified = true where id = ?",
+        [otpRecord[0].id],
+      );
+
+      return res.status(200).json({
+        success: true,
+        message: "OTP verified successfully",
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `Internal server error, Error occured: ${error}`,
+      });
+    }
+  }
+
   static async changePassword(req: any, res: any) {
     try {
-      const { password, email } = req.body;
+      const { email, password } = req.body;
       const saltRounds = 10;
 
-      if (!password || !email) {
+      if (!email || !password) {
         return res.status(400).json({
           success: false,
           message: "password and email are required",
@@ -311,14 +419,7 @@ export class authController {
 
       const trimmedEmail = email.trim().toLowerCase();
 
-      if (!trimmedEmail) {
-        return res.status(400).json({
-          success: false,
-          message: "Email should not be empty",
-        });
-      }
-
-      if (validatePassword(password)) {
+      if (!validatePassword(password)) {
         return res.status(400).json({
           success: false,
           message:
@@ -326,18 +427,26 @@ export class authController {
         });
       }
 
+      const verifiedOTP = await queryPromise(
+        "select * from otpCodes where email = ? and is_verified = true and expires_at > NOW() order by created_at desc limit 1",
+        [trimmedEmail],
+      );
+
+      if (verifiedOTP.length == 0) {
+        return res.status(403).json({
+          success: false,
+          message: "Please verify OTP first",
+        });
+      }
+
       const verifyQuery = `select (status) from users where email = ?`;
 
-      const queryResults = await new Promise<RowDataPacket[]>(
+      const queryResults: RowDataPacket[] = await new Promise<RowDataPacket[]>(
         (resolve, reject) => {
-          db.query<RowDataPacket[]>(
-            verifyQuery,
-            [trimmedEmail],
-            (err, results) => {
-              if (err) reject(err);
-              else resolve(results);
-            },
-          );
+          legacyQuery(verifyQuery, [trimmedEmail], (err: any, results: any) => {
+            if (err) reject(err);
+            else resolve(results);
+          });
         },
       );
 
@@ -363,18 +472,17 @@ export class authController {
 
       const hashedPass = await bcrypt.hash(password, saltRounds);
 
-      const changePassword = await new Promise<ResultSetHeader>(
-        (resolve, reject) => {
-          db.query<ResultSetHeader>(
-            query,
-            [hashedPass, trimmedEmail],
-            (err, results) => {
-              if (err) reject(err);
-              else resolve(results);
-            },
-          );
-        },
-      );
+      const changePassword = await queryPromise<ResultSetHeader>(query, [
+        hashedPass,
+        trimmedEmail,
+      ]);
+
+      if (changePassword.affectedRows === 0) {
+        return res.status(400).json({
+          success: false,
+          message: "Failed to change password",
+        });
+      }
 
       if (changePassword.affectedRows === 0) {
         return res.status(500).json({
@@ -401,6 +509,15 @@ export class authController {
         success: false,
         message: "Internal server error",
       });
+    }
+  }
+
+  static async cleanupExpiredOTPS() {
+    try {
+      await queryPromise("delete from otpCodes where expires_at < NOW()");
+      console.log("Expired OTPs cleaned up");
+    } catch (error) {
+      console.error("Error cleaning up OTPs: ", error);
     }
   }
 }

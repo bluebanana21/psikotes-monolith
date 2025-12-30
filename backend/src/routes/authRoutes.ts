@@ -28,10 +28,9 @@ authRouter.post(
   authController.logout,
 );
 
-authRouter.put(
-  "/change-password",
-  authenticateToken,
-  authController.changePassword,
-);
+authRouter.post("/send-OTP", authController.sendOTPMail);
+authRouter.post("/verify-OTP", authController.verifyOTP);
+
+authRouter.patch("/change-password", authController.changePassword);
 
 export default authRouter;

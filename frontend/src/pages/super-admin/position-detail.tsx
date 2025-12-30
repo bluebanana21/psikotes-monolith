@@ -109,9 +109,24 @@ const positionDetail = () => {
       type: "TidakDisarankan",
     },
   ];
+
+  const convertReadable = (value: string) => {
+    value = value
+      .replaceAll(/&&/gi, "dan ").replaceAll("||", "atau ")
+      .replaceAll(/userScores./gi, "nilai aspek ")
+      .replaceAll(/kecerdasanUmum/gi, "kecerdasan umum ").replaceAll(/KUStandard/gi, "nilai standar kecerdasan umum ")
+      .replaceAll(/dayaTangkap/gi, "daya tangkap ").replaceAll(/DTStandard/gi, "nilai standar daya tangkap ")
+      .replaceAll(/unmetStandards/gi, "angka dibawah standar ")
+      .replaceAll(/>=/gi, "lebih dari atau sama dengan ").replaceAll(/>/gi, "lebih dari ")
+      .replaceAll(/<=/gi, "kurang dari atau sama dengan ").replaceAll(/</gi, "kurang dari ")
+      .replaceAll(/==/gi, "sama dengan ")
+
+    return value;
+  }
+
   return (
-    <div className="flex bg-primary-slate min-h-screen  justify-center">
-      <div className="max-w-6xl bg-base-100 rounded-2xl shadow-xl p-10 gap-4">
+    <div className="flex bg-primary-slate min-h-screen justify-center">
+      <div className="flex flex-col max-w-6xl bg-base-100 rounded-2xl shadow-xl p-10 gap-4">
         <h3 className="text-2xl font-semibold text-base-content text-center">
           Informasi Posisi {positionData.positionName}
         </h3>
@@ -152,12 +167,12 @@ const positionDetail = () => {
           </div>
         </div>
 
-          <div className="mt-6">
+        <div className="mt-6">
           <h4 className="text-sm font-semibold text-base-content">
             Kondisi
           </h4>
           <p className="text-xs text-base-content/60">
-            Nilai standar kondisi yang telah dibuat 
+            Nilai standar kondisi yang telah dibuat
           </p>
         </div>
 
@@ -175,19 +190,30 @@ const positionDetail = () => {
                     {item.label}
                   </p>
                   <span
-                    className={`badge badge-outline text-xs ${
-                      ConditionBadge[item.type]
-                    }`}
+                    className={`badge badge-outline text-xs ${ConditionBadge[item.type]
+                      }`}
                   >
                     {item.type}
                   </span>
                 </div>
-                <p className="text-base-content break-words">{item.value}</p>
+                <p className="text-base-content break-words">{
+                  convertReadable(item.value)
+                }
+                </p>
               </div>
             );
           })}
         </div>
+
+        <div className="justify-end">
+          <p className="text-xs text-base-content/60">
+            Note: <br />
+            KU = Kecerdasan umum <br />
+            DT = Daya tangkap
+          </p>
+        </div >
       </div>
+
     </div>
   );
 };
