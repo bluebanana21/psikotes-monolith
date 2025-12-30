@@ -5,6 +5,7 @@ import jwt from "jsonwebtoken";
 import tokenSender from "../config/tokenSender.tsx";
 import { resolve } from "path";
 import { databaseService } from "../services/database.service.ts";
+import { broadcastUpdate } from "../server/index.ts";
 
 // email validation
 const validateEmail = (email: string) => {
@@ -83,6 +84,13 @@ export class authController {
             message: "Failed to register user",
           });
         }
+
+        const allUsers = await databaseService.getAllUsers();
+        broadcastUpdate("USERS_UPDATED", {
+          success: true,
+          message: "users updated",
+          data: allUsers,
+        });
 
         return res.status(200).json({
           success: true,

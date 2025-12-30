@@ -198,7 +198,7 @@ function AppRouter() {
 
               {/* Route buat testing */}
               <Route
-                path="/user/register/:token?/:email?"
+                path="/user/register/:token?/:email?/:role?"
                 element={<UserRegister />}
               />
               <Route
