@@ -212,48 +212,60 @@ const Modal = () => {
 
   const readExcel = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsLoading(true)
 
     if (!file) {
       throw new Error(`error reading file`);
     }
 
-    readXlsxFile(file, { schema: excelSchema }).then((rows) => {
-      console.log(rows.rows);
+    try {
+      readXlsxFile(file, { schema: excelSchema }).then((rows) => {
+        console.log(rows.rows);
 
-      rows.rows.map(async (userData) => {
-        const name = userData.name;
-        const email = userData.email;
+        rows.rows.map(async (userData) => {
+          const name = userData.name;
+          const email = userData.email;
 
-        const response = await fetch("http://localhost:3005/api/register", {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            name,
-            email,
-            role: "user",
-            clientId: clientPersada,
-            positionId: userPosition,
-          }),
+          const response = await fetch("http://localhost:3005/api/register", {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("token")}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              name,
+              email,
+              role: "user",
+              clientId: clientPersada,
+              positionId: userPosition,
+            }),
+          });
+
+          if (!response.ok) {
+            showAlert(
+              `Fail bro ${response.status} ${response.statusText}`,
+              "error",
+              InviteRef.current!
+            );
+          }
         });
+        console.log(`successfully sent emails to all the different users`);
+        showAlert(
+          `successfully sent emails to users`,
+          "success",
+        );
+        if (UploadExcelRef.current) {
 
-        if (!response.ok) {
-          showAlert(
-            `Fail bro ${response.status} ${response.statusText}`,
-            "error",
-            InviteRef.current!
-          );
+          UploadExcelRef.current.remove()
         }
       });
-      console.log(`successfully sent emails to all the different users`);
-      showAlert(
-        `successfully sent emails to users`,
-        "success",
-        UploadExcelRef.current.remove()
-      );
-    });
+    } catch (error) {
+      console.error(`User registration error: ${error}`);
+      showAlert("Something went wrong please try again", "error");
+    } finally {
+      setIsLoading(false)
+    }
+
   };
 
   const handleChangeFile = (event: any) => {
@@ -263,6 +275,7 @@ const Modal = () => {
 
   const handlePositionSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsLoading(true)
     const firstCondString = combineConditionParts(conditions.firstCond);
     const secondCondString = combineConditionParts(conditions.secondCond);
     const thirdCondString = combineConditionParts(conditions.thirdCond);
@@ -328,13 +341,15 @@ const Modal = () => {
         showAlert(
           `Jabatan ${allPositionData.position} berhasil diregistrasi`,
           "success",
-          PositionRef.current.remove()
         );
+        if (PositionRef.current) {
+
+          PositionRef.current.remove()
+        }
       } else {
         showAlert(
           `Fail bro ${response.status} ${response.statusText}`,
           "error",
-          PositionRef.current!
         );
       }
 
@@ -346,11 +361,14 @@ const Modal = () => {
     } catch (error) {
       console.error(`Position creation error: ${error}`);
       showAlert("Something went wrong please try again", "error");
+    } finally {
+      setIsLoading(false)
     }
   };
 
   const handleClientSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsLoading(true)
 
     try {
       const response = await fetch("http://localhost:3005/api/create-client", {
@@ -368,24 +386,27 @@ const Modal = () => {
         showAlert(
           `Client ${clientName} berhasil diregistarsi`,
           "success",
-          clientRef.current.remove()
         );
+        if (clientRef.current) {
+          clientRef.current.remove()
+        }
       } else {
         showAlert(
           `Error occured: ${response.status} ${response.statusText}`,
           "error",
-          clientRef.current!
         );
       }
     } catch (error) {
       console.error(`User registration error: ${error}`);
       showAlert("Something went wrong please try again", "error");
+    } finally {
+      setIsLoading(false)
     }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    //setIsLoading(true)
+    setIsLoading(true)
 
     try {
       const response = await fetch("http://localhost:3005/api/register", {
@@ -395,9 +416,9 @@ const Modal = () => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          name,
-          email,
-          role,
+          name: name,
+          email: email,
+          role: role,
           clientId: clientPersada,
           positionId: userPosition,
         }),
@@ -406,23 +427,24 @@ const Modal = () => {
       console.log(response);
 
       if (response.ok) {
-        //setIsLoading(false);
         showAlert(
           `Register berhasil dikirim kepada ${email}`,
           "success",
-          AddUserRef.current.remove()
         );
+        if (AddUserRef.current) {
+          AddUserRef.current.remove()
+        }
       } else {
-        //setIsLoading(false)
         showAlert(
-          `Fail bro ${response.status} ${response.statusText}`,
+          `Error occured: ${response.status} ${response.statusText}`,
           "error",
-          AddUserRef.current!
         );
       }
     } catch (error) {
       console.error(`User registration error: ${error}`);
       showAlert("Something went wrong please try again", "error");
+    } finally {
+      setIsLoading(false)
     }
   };
 

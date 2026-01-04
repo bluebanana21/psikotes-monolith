@@ -3,9 +3,10 @@ create table if not exists otpCodes(
   email varchar(255),
   otpCode varchar(6),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  expires_at TIMESTAMP DEFAULT 0,
+  expires_at TIMESTAMP DEFAULT NOT NULL,
   is_verified BOOLEAN DEFAULT FALSE
 );
 
-CREATE INDEX IF NOT EXISTS idx_email ON otpCodes(email);
-CREATE INDEX IF NOT EXISTS idx_expires ON otpCodes(expires_at);
+
+CREATE INDEX idx_email ON otpCodes(email);
+CREATE INDEX idx_expires ON otpCodes(expires_at);

@@ -160,41 +160,36 @@ const SuperDashboard = () => {
         <div className="flex gap-2">
           <button
             onClick={() => setDateFilter("all")}
-            className={`btn btn-sm ${
-              dateFilter === "all" ? "btn-primary" : "btn-outline"
-            }`}
+            className={`btn btn-sm ${dateFilter === "all" ? "btn-primary" : "btn-outline"
+              }`}
           >
             All Time
           </button>
           <button
             onClick={() => setDateFilter("week")}
-            className={`btn btn-sm ${
-              dateFilter === "week" ? "btn-primary" : "btn-outline"
-            }`}
+            className={`btn btn-sm ${dateFilter === "week" ? "btn-primary" : "btn-outline"
+              }`}
           >
             This Week
           </button>
           <button
             onClick={() => setDateFilter("month")}
-            className={`btn btn-sm ${
-              dateFilter === "month" ? "btn-primary" : "btn-outline"
-            }`}
+            className={`btn btn-sm ${dateFilter === "month" ? "btn-primary" : "btn-outline"
+              }`}
           >
             This Month
           </button>
           <button
             onClick={() => setDateFilter("3months")}
-            className={`btn btn-sm ${
-              dateFilter === "3months" ? "btn-primary" : "btn-outline"
-            }`}
+            className={`btn btn-sm ${dateFilter === "3months" ? "btn-primary" : "btn-outline"
+              }`}
           >
             3 Months
           </button>
           <button
             onClick={() => setDateFilter("6months")}
-            className={`btn btn-sm ${
-              dateFilter === "6months" ? "btn-primary" : "btn-outline"
-            }`}
+            className={`btn btn-sm ${dateFilter === "6months" ? "btn-primary" : "btn-outline"
+              }`}
           >
             6 Months
           </button>

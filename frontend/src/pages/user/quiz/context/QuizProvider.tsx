@@ -28,8 +28,11 @@ type QuizContextType = {
 export const QuizContext = createContext<QuizContextType | null>(null);
 
 export function QuizProvider({ children }: { children: React.ReactNode }) {
+
+
   const navigate = useNavigate();
   const { quizId } = useParams<{ quizId?: string }>();
+  const [isLoading, setIsLoading] = useState(false)
 
   const hasSubmitted = useRef(false);
   const timerRef = useRef<number | null>(null);
@@ -46,7 +49,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
       const stored = localStorage.getItem(getStorageKey(key));
       return stored ? JSON.parse(stored) : defaultValue;
     } catch (error) {
-      console.error(`Error loading ${key} from localStorage:`, error);
+      console.error('Error loading ${key} from localStorage:', error);
       return defaultValue;
     }
   };
@@ -105,7 +108,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     }
   }, [currentStep, quizId]);
 
-  // Save currentQuestionIndex to localStorage whenever it changes
+  // Save currentQuestionIndex di localStorage kolo ganti
   useEffect(() => {
     if (quizId) {
       localStorage.setItem(
@@ -115,7 +118,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     }
   }, [currentQuestionIndex, quizId]);
 
-  // Save timeToFinish to localStorage
+  // Save timeToFinish di localStorage
   useEffect(() => {
     if (quizId) {
       localStorage.setItem(
@@ -267,6 +270,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   };
 
   const submitQuiz = async () => {
+    setIsLoading(true)
     if (hasSubmitted.current) return;
     hasSubmitted.current = true;
 
@@ -321,9 +325,17 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
   let isInstructionStep = instructionSections.includes(currentStep) && Number(quizId) % 2 == 1;
 
-  const currentView: QuizView = isInstructionStep || 0
+  const currentView: QuizView = isInstructionStep || (currentStep == 0)
     ? "instruction"
     : "quiz";
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center items-center">
+        <span className="loading loading-spinner loading-xl"></span>
+      </div>
+    )
+  }
 
   return (
     <QuizContext.Provider

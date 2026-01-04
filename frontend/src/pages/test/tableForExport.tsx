@@ -65,6 +65,9 @@ function TableExport() {
 
     if (!page1 || !page2) {
       console.error('Pages not found');
+      setInfoSection(false);
+      setButtonIsVisible(true)
+
       return;
     }
 
@@ -99,11 +102,15 @@ function TableExport() {
 
       pdf.addImage(imgData2, 'PNG', 0, 0, imgWidth, imgHeight2);
       pdf.save(`psikogram-${userR?.data.name}.pdf`);
-      setInfoSection(false);
-      setButtonIsVisible(true)
+
       console.log("PDF exported successfully");
+
     } catch (error) {
       console.error('Error generating PDF: ', error)
+    } finally {
+      setButtonIsVisible(true)
+
+      setInfoSection(false);
     }
   };
 
@@ -135,6 +142,18 @@ function TableExport() {
     <div className="justify-center items-center">
 
       <div className="">
+        <div className="p-6 button-container flex justify-between" style={{ marginBottom: '20px' }}>
+          {buttonIsVisible ?
+            <button onClick={handleOnExport} className="export-button">
+              Export to PDF
+            </button>
+            :
+            <div className="text-center">
+              <p>Generating PDF...</p>
+            </div>
+          }
+
+        </div>
 
         <div id="page1" className="psikogram-container">
           <div className="text-center">
@@ -176,15 +195,7 @@ function TableExport() {
             </table>
           </div>
 
-          {buttonIsVisible ?
-            <div className="button-container flex justify-between" style={{ marginBottom: '20px' }}>
-              <button onClick={handleOnExport} className="export-button">
-                Export to PDF
-              </button>
-            </div>
-            :
-            null
-          }
+
 
           <div className="tables-section">
             <div>

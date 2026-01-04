@@ -10,7 +10,7 @@ export interface Question {
   section_id: number;
   no_soal: number;
   question_text: string;
-  question_type: "essay" | "choice" | "scale";
+  question_type: "choice" | "multi-choice";
   choices?: Choice[];
   image?: string | null;
 }
