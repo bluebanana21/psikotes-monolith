@@ -8,5 +8,5 @@ create table if not exists otpCodes(
   is_verified BOOLEAN DEFAULT FALSE
 );
 
-CREATE INDEX IF NOT EXISTS idx_email ON otpCodes(email);
-CREATE INDEX IF NOT EXISTS idx_expires ON otpCodes(expires_at);
+CREATE INDEX idx_email ON otpCodes(email);
+CREATE INDEX idx_expires ON otpCodes(expires_at);

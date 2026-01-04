@@ -58,11 +58,11 @@ export default function TakeQuizPage() {
 
   const handleSubmitWithConfirm = async () => {
     const ok = await confirm({
-       title: "Submit Quiz",
-        message: "Jawaban quiz akan langsung tersimpan setelah disubmit",
-        intent: "danger",
-        confirmText: "Submit",
-        cancelText: "Tinjau ulang"
+      title: "Submit Quiz",
+      message: "Jawaban quiz akan langsung tersimpan setelah disubmit",
+      intent: "danger",
+      confirmText: "Submit",
+      cancelText: "Tinjau ulang"
     });
 
     if (!ok) return;
@@ -71,7 +71,7 @@ export default function TakeQuizPage() {
   }
 
   const handleNextInstruction = () => {
-    if(!isLastInstruction) {
+    if (!isLastInstruction) {
       setInstructonIndex(prev => prev + 1);
     }
   };
@@ -83,10 +83,10 @@ export default function TakeQuizPage() {
   const handleStartQuiz = async () => {
     const ok = await confirm({
       title: "Mulai Quiz",
-        message: "Jika anda menekan tombol mulai Timer akan berjalan dan instruksi tidak bisa diakses lagi.",
-        intent: "warning",
-        confirmText: "Mulai quiz",
-        cancelText: "Lihat instruksi"
+      message: "Jika anda menekan tombol mulai Timer akan berjalan dan instruksi tidak bisa diakses lagi.",
+      intent: "warning",
+      confirmText: "Mulai quiz",
+      cancelText: "Lihat instruksi"
     });
 
     if (!ok) return;
@@ -97,10 +97,10 @@ export default function TakeQuizPage() {
   const handleNextSection = async () => {
     const ok = await confirm({
       title: "Lanjut ke Section Berikutnya",
-        message: "Jika anda lanjut ke section berikutnya maka anda tidak bisa kembali ke section ini.",
-        intent: "info",
-        confirmText: "Lanjut Section",
-        cancelText: "Tinjau ulang"
+      message: "Jika anda lanjut ke section berikutnya maka anda tidak bisa kembali ke section ini.",
+      intent: "info",
+      confirmText: "Lanjut Section",
+      cancelText: "Tinjau ulang"
     });
 
     if (!ok) return;
@@ -113,7 +113,7 @@ export default function TakeQuizPage() {
 
   const isLastStep = currentStep === quiz.sections.length - 1;
 
-  const isLastQuestion = 
+  const isLastQuestion =
     currentQuestionIndex === currentQuestions.length - 1;
 
 
@@ -149,7 +149,7 @@ export default function TakeQuizPage() {
     <QuizInstructionCard
       key={currentQuestion.id}
       question={currentQuestion}
-      isCheckbox={currentQuestion.question_type === "checkbox"}
+      isCheckbox={currentQuestion.question_type === "multi-choice"}
       selectedAnswers={selectedAnswers}
       selectedCheckboxes={selectedCheckboxes}
       onRadioChange={handleChoiceChange}
@@ -189,13 +189,13 @@ export default function TakeQuizPage() {
             Previous
           </button>
 
-          {currentView === "instruction" && isLastQuestion &&(
+          {currentView === "instruction" && isLastQuestion && (
             <button
-             className="btn btn-primary"
-             onClick={handleStartQuiz}
-             >
+              className="btn btn-primary"
+              onClick={handleStartQuiz}
+            >
               Start Quiz
-             </button>
+            </button>
           )}
 
           {currentView === "instruction" && !isLastQuestion && (
@@ -207,7 +207,7 @@ export default function TakeQuizPage() {
             >
               Next
             </button>
-          )} 
+          )}
 
           {currentView === "quiz" && !isLastQuestion && (
             <button
@@ -218,19 +218,19 @@ export default function TakeQuizPage() {
             >
               Next
             </button>
-          )} 
+          )}
 
           {currentView === "quiz" && isLastQuestion && !isLastSection && (
             <button
-            type="button"
-            className="btn btn-outline"
-            onClick={handleNextSection}
-            disabled={!isSectionComplete}
+              type="button"
+              className="btn btn-outline"
+              onClick={handleNextSection}
+              disabled={!isSectionComplete}
             >
-              Next Section  
+              Next Section
             </button>
           )}
-          
+
           {currentView === "quiz" && isLastQuestion && isLastSection && (
             <button
               type="button"
