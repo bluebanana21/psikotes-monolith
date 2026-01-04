@@ -1,10 +1,9 @@
-
 create table if not exists otpCodes(
   id int PRIMARY KEY AUTO_INCREMENT,
   email varchar(255),
   otpCode varchar(6),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  expires_at TIMESTAMP NOT NULL,
+  expires_at TIMESTAMP DEFAULT 0,
   is_verified BOOLEAN DEFAULT FALSE
 );
 
