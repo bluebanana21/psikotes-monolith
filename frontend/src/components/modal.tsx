@@ -7,7 +7,11 @@ import readXlsxFile from "read-excel-file";
 import { HiOutlineUserPlus } from "react-icons/hi2";
 import { PiUploadDuotone, PiUserPlusDuotone } from "react-icons/pi";
 import { SlPlus } from "react-icons/sl";
-import type { clientType, positionType, responseType } from "@/interfaces/interfaces";
+import type {
+  clientType,
+  positionType,
+  responseType,
+} from "@/interfaces/interfaces";
 
 const Modal = () => {
   const InviteRef = useRef<any>(null);
@@ -55,7 +59,7 @@ const Modal = () => {
   const [FS, setFS] = useState(0);
   const [WS, setWS] = useState(0);
   const [file, setFile] = useState<File | null>(null);
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(false);
 
   const initConditions: any = {
     firstCond: {
@@ -164,7 +168,6 @@ const Modal = () => {
 
     return parts.filter((part) => part !== "").join("");
   };
-
 
   const getAllCombinedConditions = () => {
     return Object.entries(conditions)
@@ -374,8 +377,7 @@ const Modal = () => {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
           "Content-Type": "application/json",
         },
-        body:
-          JSON.stringify({ clientName }),
+        body: JSON.stringify({ clientName }),
       });
 
       console.log(response);
@@ -526,7 +528,7 @@ const Modal = () => {
       <div className="flex justify-center items-center">
         <span className="loading loading-spinner loading-xl"></span>
       </div>
-    )
+    );
   }
 
   return (
@@ -547,7 +549,9 @@ const Modal = () => {
         </div>
 
         <div>
-          Invite User{" "}
+          <div className="bg-liquidglass px-3 py-1 rounded-lg">
+            Invite User{" "}
+          </div>
           <button
             className="btn btn-lg btn-circle bg-blue-400/50"
             onClick={openAddModal}
@@ -556,7 +560,7 @@ const Modal = () => {
           </button>
         </div>
         <div>
-          Add New Client{" "}
+          <div className="bg-liquidglass px-3 py-1 rounded-lg">Add client </div>
           <button
             className="btn btn-lg btn-circle bg-yellow-300/50"
             onClick={openClientModal}
@@ -565,7 +569,10 @@ const Modal = () => {
           </button>
         </div>
         <div>
-          Add New Position{" "}
+          <div className="bg-liquidglass px-3 py-1 rounded-lg">
+            Add New Position{" "}
+          </div>
+
           <button
             className="btn btn-lg btn-circle bg-yellow-300/50"
             onClick={openPositionModal}
@@ -574,7 +581,9 @@ const Modal = () => {
           </button>
         </div>
         <div>
-          Upload excel file{" "}
+          <div className="bg-liquidglass px-3 py-1 rounded-lg">
+            Upload exel file{" "}
+          </div>
           <button
             className="btn btn-lg btn-circle bg-green-300/50"
             onClick={openExcelModal}
@@ -889,7 +898,6 @@ const Modal = () => {
                 })}
               </div>
             </select>
-
 
             <input type="submit" />
           </form>
