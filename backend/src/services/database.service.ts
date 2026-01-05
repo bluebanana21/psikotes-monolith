@@ -17,7 +17,7 @@ import type { PositionRules } from "../interfaces/user.interface.ts";
 export class databaseService {
   static async getAllUsers(): Promise<User> {
     return new Promise((resolve, reject) => {
-      const query = `select * from users`;
+      const query = `select id, name, email, jenisKelamin, education, clientId, positionId, DoB, PoB, role, status from users`;
 
       legacyQuery(query, "", (err: any, results: any) => {
         if (err) {
@@ -33,7 +33,7 @@ export class databaseService {
 
   static async getUserById(userId: number): Promise<User> {
     return new Promise((resolve, reject) => {
-      const query = `select * from users where id = ?`;
+      const query = `select id, name, email, jenisKelamin, education, clientId, positionId, DoB, PoB, role, status from users where id = ?`;
 
       legacyQuery(query, userId, (err: any, results: any) => {
         if (err) {

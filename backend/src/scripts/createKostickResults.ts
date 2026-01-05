@@ -23,7 +23,7 @@ export function evaluateKostcikAnswers(
   W: number,
   positionRole: string,
 ) {
-  switch (noSoal) {
+  switch (noSoal - 1) {
     case 1:
       if (answerStat == 1) {
         G++;

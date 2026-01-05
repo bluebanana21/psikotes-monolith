@@ -56,7 +56,7 @@ export class evalService {
         userScores.positionId,
       );
       const condition: any = await databaseService.getPositionConditionsById(
-        userScores.id,
+        userScores.positionId,
       );
 
       console.log("Time isssssssss ", time);
@@ -123,7 +123,7 @@ export class evalService {
 
       return finalAssessment;
     } catch (error) {
-      throw new Error("failed to evaluate keterangan");
+      throw new Error(`failed to evaluate keterangan: ${error}`);
     }
   }
 }

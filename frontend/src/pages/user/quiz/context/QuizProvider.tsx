@@ -30,6 +30,18 @@ export const QuizContext = createContext<QuizContextType | null>(null);
 export function QuizProvider({ children }: { children: React.ReactNode }) {
 
 
+  //------------ No Back Button ------------
+  window.location.hash = " ";
+
+  // Again because Google Chrome doesn't insert
+  // the first hash into the history
+  window.location.hash = " ";
+
+  window.onhashchange = function() {
+    window.location.hash = " ";
+  }
+  //----------------------------------------
+
   const navigate = useNavigate();
   const { quizId } = useParams<{ quizId?: string }>();
   const [isLoading, setIsLoading] = useState(false)
@@ -130,7 +142,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!quizId) return;
-    fetch(`http://localhost:3005/api/quiz/${quizId}`, {
+    fetch(`http://localhost:3005/api/quiz/${quizId.split('#')[0]}`, {
       headers: {
         Authorization: `Bearer ${localStorage.getItem("token")}`,
       },

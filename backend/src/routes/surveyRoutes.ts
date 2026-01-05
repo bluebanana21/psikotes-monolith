@@ -13,4 +13,6 @@ surveyRouter.get(
   surveyController.getUserTestScores,
 );
 
+surveyRouter.post("/get-user-ass/:userId", surveyController.getAss);
+
 export default surveyRouter;

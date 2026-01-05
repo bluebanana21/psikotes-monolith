@@ -1,11 +1,5 @@
 import db from "../config/database.conf.ts";
-import type {
-  Answer,
-  CIFTResults,
-  kostickResults,
-  results,
-  resultsFromDb,
-} from "../interfaces/answer.interface";
+import type { Answer, resultsFromDb } from "../interfaces/answer.interface";
 import { evaluateKostcikAnswers } from "../scripts/createKostickResults.ts";
 import { broadcastUpdate } from "../server/index.ts";
 import { databaseService } from "./database.service.ts";
@@ -88,13 +82,10 @@ export class scoringService {
 
             const answerStat = questionChoice.status;
 
-            console.log("-------New Soal-------");
             console.log(`noSoal is ${noSoal}`);
-            console.log(`Answer stat is ${answerStat}`);
-            console.log("----------------------");
 
             evaluateKostcikAnswers(
-              noSoal - 1,
+              noSoal,
               answerStat,
               G,
               L,
@@ -253,7 +244,7 @@ export class scoringService {
 
             const answerStat = questionChoice.status;
 
-            console.log(`---- Checking question no ${noSoal}----`);
+            console.log("---- Checking new question ----");
             console.log(`this question is in section : ${questionSection}`);
             console.log(
               `correct is 1, false is 0 : ${answerStat} for question number ${noSoal}`,
@@ -286,7 +277,6 @@ export class scoringService {
             }
 
             console.log(`total score right now is ${jumlahBenar}`);
-            console.log(`---- Finished checking question ${noSoal} ----`);
           }
         }),
       )
