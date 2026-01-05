@@ -7,24 +7,14 @@ import type { clientType, positionType, responseType, userType } from "@/interfa
 
 const Superuser = () => {
   const { setBreadcrumbs } = useBreadcrumb();
-  const updateUserRef = useRef<any>(null)
   const [userResponse, setUserResponse] = useState<responseType>()
-  const [position, setPosition] = useState<responseType>();
-  const [client, setClient] = useState<responseType>();
-  const [selectedUser, setSelectedUser] = useState(0)
-  const [newEmail, setNewEmail] = useState("");
-  const [newClient, setNewClient] = useState(0);
-  const [newPosition, setNewPosition] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const wsRef = useRef<WebSocket | null>(null);
-
-  const openUpdateUserModal = (userId: number) => { setSelectedUser(userId); updateUserRef.current?.showModal(); };
 
   const { showAlert } = useAlert();
   const { confirm } = useModal();
 
   const handleDelete = async (userId: number) => {
-
     const ok = await confirm({
       intent: "danger",
       title: "Delete User",
@@ -55,45 +45,11 @@ const Superuser = () => {
     }
   }
 
-  const handleUpdate = async (userId: number) => {
-    try {
-      console.log(`update that shit`);
-      const response = await fetch(`http://localhost:3005/api/update-user/${userId}`, {
-        method: "PATCH",
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email: newEmail, clientId: newClient, positionId: newPosition })
-      });
-
-      if (response.ok) {
-        console.log(`updated User`);
-
-      }
-    } catch (error) {
-      console.error(`User registration error: ${error}`);
-      showAlert("Something went wrong please try again", "success",);
-
-    }
-  }
-
   useEffect(() => {
     setBreadcrumbs([
       { label: "User Data", path: "/super-admin/super-user" }
     ]);
     fetch("http://localhost:3005/api/get-users/").then((res) => res.json()).then((data) => { setUserResponse(data); }).catch(error => console.error(`error fetching users ${error}`));
-    fetch(`http://localhost:3005/api/get-positions`)
-      .then((res) => res.json())
-      .then((data) => {
-        setPosition(data);
-      })
-    fetch(`http://localhost:3005/api/get-clients`)
-      .then((res) => res.json())
-      .then((data) => {
-        setClient(data);
-      })
-      .catch((error) => console.error(`error fetching positions ${error}`));
 
     const ws = new WebSocket("ws://localhost:3005");
     wsRef.current = ws
@@ -149,64 +105,6 @@ const Superuser = () => {
   if (!userResponse) return <div>users not found</div>
   return (
     <div>
-      <dialog
-        ref={updateUserRef}
-        id="Invite_Modal"
-        className="modal modal-bottom sm:modal-middle z-44"
-
-      >
-        <div className="modal-box relative">
-          <form method="dialog"
-            className="space-y-4 p-4"
-            onSubmit={() => handleUpdate(selectedUser)}
-          >
-            <input
-              type="email"
-              placeholder="user email"
-              value={newEmail}
-              onChange={(e) => setNewEmail(e.target.value)}
-            />
-            <select value={newClient}
-              onChange={(e) => setNewClient(Number(e.target.value))}
-              className="select appearance-none"
-            >
-              <div>
-                <option hidden={true}> select client</option>
-                {client?.data.map((client: clientType) => {
-                  return (
-                    <option key={client.id} value={client.id}>
-                      {client.clientName}
-                    </option>
-                  );
-                })}
-              </div>
-            </select >
-            <select
-              defaultValue={"HR"}
-              className="select appearance-none"
-              onChange={(event) => setNewPosition(Number(event.target.value))}
-              value={newPosition}
-            >
-              <div>
-                <option hidden={true}>Select Position</option>
-                {
-                  position?.data?.map((position: positionType) => {
-                    return (
-                      <option key={position.id} value={position.id}>
-                        {position.positionName}
-                      </option>
-                    );
-                  })}
-              </div>
-            </select>
-            <button className="btn-primary" type="submit">
-              Update User
-            </button>
-          </form>
-
-        </div>
-      </dialog>
-
       <TableData
         title="User Online"
         searchable
@@ -232,8 +130,6 @@ const Superuser = () => {
 
         rowActions={(row) => (
           <>
-
-            <button className="btn btn-outline btn-sm btn-info" onClick={() => openUpdateUserModal(row.id)}>Edit</button>
             <button className="btn btn-outline btn-sm btn-error" onClick={() => handleDelete(row.id)}>Delete</button>
           </>
         )} />

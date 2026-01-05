@@ -170,9 +170,9 @@ function ForgotPassword() {
 
                 <motion.div
                   className="flex justify-center mb-6"
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ delay: 0.3, type: "spring" }}
+                  initial={{ y: -30, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 0.3, duration: 0.5 }}
                 >
                   <img
                     src="https://persada.id/assets/img/logo_persada.png"
@@ -216,178 +216,183 @@ function ForgotPassword() {
                 </form>
               </div>
             </motion.div>
-          )}
+          )
+          }
 
           {/* OTP Verification Form */}
-          {verifyOTPPage && (
-            <motion.div
-              key="otp-form"
-              variants={cardVariants}
-              initial="initial"
-              animate="animate"
-              exit="exit"
-              className="w-full max-w-md mx-4"
-            >
-              <div className="bg-white rounded-3xl shadow-2xl p-10 z-20">
-                <motion.h2
-                  className="text-2xl font-bold p-4 gap-2 mb-6 text-center"
-                  initial={{ y: -20, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.2 }}
-                >
-                  Verify OTP
-                  <p className="text-sm font-light text-gray-600 mt-2">
-                    Enter the 6-digit code we just sent to your email
-                  </p>
-                </motion.h2>
-
-                <motion.div
-                  className="flex justify-center mb-6"
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ delay: 0.3, type: "spring" }}
-                >
-                  <img
-                    src="https://persada.id/assets/img/logo_persada.png"
-                    alt="Logo"
-                    className="w-40"
-                  />
-                </motion.div>
-
-                <form onSubmit={verifyOTP} className="space-y-4 gap-2 flex flex-col justify-center items-center">
-                  <motion.div
-                    initial={{ x: -50, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: 0.4 }}
-                  >
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      OTP Code
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="Enter 6-digit code"
-                      value={otp}
-                      onChange={(e) => setOTP(e.target.value)}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all text-center text-2xl tracking-widest"
-                      required
-                      maxLength={6}
-                      pattern="[0-9]{6}"
-                    />
-                  </motion.div>
-
-                  <motion.button
-                    type="submit"
-                    className="btn btn-primary w-1/2 rounded-3xl"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    initial={{ y: 20, opacity: 0 }}
+          {
+            verifyOTPPage && (
+              <motion.div
+                key="otp-form"
+                variants={cardVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                className="w-full max-w-md mx-4"
+              >
+                <div className="bg-white rounded-3xl shadow-2xl p-10 z-20">
+                  <motion.h2
+                    className="text-2xl font-bold p-4 gap-2 mb-6 text-center"
+                    initial={{ y: -20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    transition={{ delay: 0.5 }}
+                    transition={{ delay: 0.2 }}
                   >
                     Verify OTP
-                  </motion.button>
-                </form>
-              </div>
-            </motion.div>
-          )}
+                    <p className="text-sm font-light text-gray-600 mt-2">
+                      Enter the 6-digit code we just sent to your email
+                    </p>
+                  </motion.h2>
+
+                  <motion.div
+                    className="flex justify-center mb-6"
+                    initial={{ y: -30, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ delay: 0.3, duration: 0.5 }}
+                  >
+                    <img
+                      src="https://persada.id/assets/img/logo_persada.png"
+                      alt="Logo"
+                      className="w-40"
+                    />
+                  </motion.div>
+
+                  <form onSubmit={verifyOTP} className="space-y-4 gap-2 flex flex-col justify-center items-center">
+                    <motion.div
+                      initial={{ x: -50, opacity: 0 }}
+                      animate={{ x: 0, opacity: 1 }}
+                      transition={{ delay: 0.4 }}
+                    >
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        OTP Code
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Enter 6-digit code"
+                        value={otp}
+                        onChange={(e) => setOTP(e.target.value)}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all text-center text-2xl tracking-widest"
+                        required
+                        maxLength={6}
+                        pattern="[0-9]{6}"
+                      />
+                    </motion.div>
+
+                    <motion.button
+                      type="submit"
+                      className="btn btn-primary w-1/2 rounded-3xl"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      initial={{ y: 20, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      transition={{ delay: 0.5 }}
+                    >
+                      Verify OTP
+                    </motion.button>
+                  </form>
+                </div>
+              </motion.div>
+            )
+          }
 
           {/* Password Reset Form */}
-          {updatePassword && (
-            <motion.div
-              key="password-form"
-              variants={cardVariants}
-              initial="initial"
-              animate="animate"
-              exit="exit"
-              className="w-full max-w-md mx-4"
-            >
-              <div className="bg-white rounded-3xl shadow-2xl p-10 z-20">
-                <motion.h2
-                  className="text-2xl font-bold p-4 gap-2 mb-6 text-center"
-                  initial={{ y: -20, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.2 }}
-                >
-                  Set a New Password
-                  <p className="text-sm font-light text-gray-600 mt-2">
-                    Choose a strong password for your account
-                  </p>
-                </motion.h2>
-
-                <motion.div
-                  className="flex justify-center mb-6"
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ delay: 0.3, type: "spring" }}
-                >
-                  <img
-                    src="https://persada.id/assets/img/logo_persada.png"
-                    alt="Logo"
-                    className="w-40"
-                  />
-                </motion.div>
-
-                <form onSubmit={changePassword} className="space-y-4 gap-2 flex flex-col justify-center items-center">
-                  <motion.div
-                    initial={{ x: -50, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: 0.4 }}
-                  >
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      New Password
-                    </label>
-                    <input
-                      type="password"
-                      placeholder="Enter new password"
-                      value={newPassword}
-                      onChange={(e) => setNewPassword(e.target.value)}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
-                      required
-                      minLength={8}
-                      pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
-                      title="Must be at least 8 characters with uppercase, lowercase, and number"
-                    />
-                  </motion.div>
-
-                  <motion.div
-                    initial={{ x: -50, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: 0.5 }}
-                  >
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Confirm Password
-                    </label>
-                    <input
-                      type="password"
-                      placeholder="Re-enter password"
-                      value={confirmPassword}
-                      onChange={(e) => setConfirmPassword(e.target.value)}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
-                      required
-                      minLength={8}
-                      pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
-                      title="Must match the password above"
-                    />
-                  </motion.div>
-
-                  <motion.button
-                    type="submit"
-                    className="btn btn-primary w-1/2 rounded-3xl"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    initial={{ y: 20, opacity: 0 }}
+          {
+            updatePassword && (
+              <motion.div
+                key="password-form"
+                variants={cardVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                className="w-full max-w-md mx-4"
+              >
+                <div className="bg-white rounded-3xl shadow-2xl p-10 z-20">
+                  <motion.h2
+                    className="text-2xl font-bold p-4 gap-2 mb-6 text-center"
+                    initial={{ y: -20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    transition={{ delay: 0.6 }}
+                    transition={{ delay: 0.2 }}
                   >
-                    Set New Password
-                  </motion.button>
-                </form>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>      </div>
+                    Set a New Password
+                    <p className="text-sm font-light text-gray-600 mt-2">
+                      Choose a strong password for your account
+                    </p>
+                  </motion.h2>
 
-    </motion.div>
+                  <motion.div
+                    className="flex justify-center mb-6"
+                    initial={{ y: -30, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ delay: 0.3, duration: 0.5 }}
+                  >
+                    <img
+                      src="https://persada.id/assets/img/logo_persada.png"
+                      alt="Logo"
+                      className="w-40"
+                    />
+                  </motion.div>
+
+                  <form onSubmit={changePassword} className="space-y-4 gap-2 flex flex-col justify-center items-center">
+                    <motion.div
+                      initial={{ x: -50, opacity: 0 }}
+                      animate={{ x: 0, opacity: 1 }}
+                      transition={{ delay: 0.4 }}
+                    >
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        New Password
+                      </label>
+                      <input
+                        type="password"
+                        placeholder="Enter new password"
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                        required
+                        minLength={8}
+                        pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                        title="Must be at least 8 characters with uppercase, lowercase, and number"
+                      />
+                    </motion.div>
+
+                    <motion.div
+                      initial={{ x: -50, opacity: 0 }}
+                      animate={{ x: 0, opacity: 1 }}
+                      transition={{ delay: 0.5 }}
+                    >
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Confirm Password
+                      </label>
+                      <input
+                        type="password"
+                        placeholder="Re-enter password"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                        required
+                        minLength={8}
+                        pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                        title="Must match the password above"
+                      />
+                    </motion.div>
+
+                    <motion.button
+                      type="submit"
+                      className="btn btn-primary w-1/2 rounded-3xl"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      initial={{ y: 20, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      transition={{ delay: 0.6 }}
+                    >
+                      Set New Password
+                    </motion.button>
+                  </form>
+                </div>
+              </motion.div>
+            )
+          }
+        </AnimatePresence >      </div >
+
+    </motion.div >
   );
 }
 
