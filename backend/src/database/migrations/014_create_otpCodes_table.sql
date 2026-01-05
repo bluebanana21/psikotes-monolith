@@ -3,7 +3,7 @@ create table if not exists otpCodes(
   email varchar(255),
   otpCode varchar(6),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  expires_at TIMESTAMP DEFAULT NOT NULL,
+  expires_at TIMESTAMP NULL DEFAULT NULL,
   is_verified BOOLEAN DEFAULT FALSE
 );
 

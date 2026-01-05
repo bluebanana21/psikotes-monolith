@@ -303,7 +303,7 @@ const SuperDashboard = () => {
         >
           <div className="flex flex-col card-body justify-between p-4 ">
             <div className="flex items-start justify-between">
-              <span className="card-title text-sm">Kostick finish</span>
+              <span className="card-title text-sm">Finish Kostick</span>
 
               <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-black/5">
                 <PiClipboardTextLight className="w-5 h-5" />

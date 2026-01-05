@@ -91,7 +91,7 @@ export class databaseService {
         if (err) {
           reject(err);
         } else if (!results) {
-          reject(new Error(`results not found`));
+          reject(new Error(`No users found`));
         } else {
           resolve(results[0]);
         }
@@ -330,7 +330,7 @@ export class databaseService {
 
   static async getResults(resultsId: number): Promise<resultsFromDb> {
     return new Promise((resolve, reject) => {
-      const query = `select * from results where id=?`;
+      const query = `select * from results where id = ?`;
 
       legacyQuery(query, [resultsId], (err: any, results: any) => {
         if (err) {
@@ -396,7 +396,7 @@ export class databaseService {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
-          reject(new Error("failed to get results"));
+          reject(new Error("failed to get question choices"));
         } else {
           resolve(results[0]);
         }
@@ -414,7 +414,7 @@ export class databaseService {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
-          reject(new Error("failed to get results"));
+          reject(new Error("failed to get question by Qchoice id"));
         } else {
           resolve(results[0]);
         }
@@ -432,7 +432,7 @@ export class databaseService {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
-          reject(new Error(`results not found`));
+          reject(new Error(`Failed to get no soal overall`));
         } else {
           resolve(results[0].noSoalOverall);
         }
@@ -450,7 +450,7 @@ export class databaseService {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
-          reject(new Error(`results not found`));
+          reject(new Error(`failed to get no soal by QChoice id`));
         } else {
           resolve(results[0].noSoal);
         }
@@ -468,7 +468,7 @@ export class databaseService {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
-          reject(new Error("failed to get results"));
+          reject(new Error("failed to get kostick results"));
         } else {
           resolve(results[0]);
         }
@@ -484,7 +484,7 @@ export class databaseService {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
-          reject(new Error("no results found"));
+          reject(new Error("no kostick results found"));
         } else {
           resolve(results);
         }
@@ -516,7 +516,7 @@ export class databaseService {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
-          reject(new Error("no results found"));
+          reject(new Error("no reviews found"));
         } else {
           resolve(results);
         }
@@ -532,7 +532,7 @@ export class databaseService {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
-          reject(new Error("no results found"));
+          reject(new Error("no reviews found"));
         } else {
           resolve(results[0]);
         }
@@ -548,7 +548,7 @@ export class databaseService {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
-          reject(new Error("no results found"));
+          reject(new Error("no CFIT for user found"));
         } else {
           resolve(results[0]);
         }
@@ -572,7 +572,7 @@ export class databaseService {
 
   static async getUserScores(userId: number) {
     return new Promise((resolve, reject) => {
-      const query = `select users.*, kostickresults.*, reviews.* from users join kostickresults on users.id = kostickresults.userId join results on results.takerId = users.id join reviews on reviews.resultId = results.id where users.id = ?;`;
+      const query = `select users.*, kostickresults.*, reviews.* from users join kostickresults on users.id = kostickresults.userId join results on results.takerId = users.id join reviews on reviews.resultId = results.id where users.id = ? order by users.id DESC limit 1;`;
 
       legacyQuery(query, [userId], (err: any, results: any) => {
         if (err) {
@@ -612,6 +612,7 @@ export class databaseService {
     });
   }
 
+  // Shoudl probably delete this
   static async haveYouEverPlayedThe(userId: number) {
     return new Promise((resolve, reject) => {
       const query = `select users.*, kostickresults.*, reviews.* from users left join kostickresults on users.id = kostickresults.userId left join results on results.id = users.id left join reviews on reviews.resultId = results.id where users.id = ?;`;
@@ -734,7 +735,7 @@ export class databaseService {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
-          reject(new Error(`results not found`));
+          reject(new Error(`Position not found`));
         } else {
           resolve(results[0]);
         }
@@ -842,7 +843,7 @@ export class databaseService {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
-          reject(new Error(`results not found`));
+          reject(new Error(`Position conditions not found`));
         } else {
           resolve(results[0]);
         }
@@ -886,7 +887,7 @@ export class databaseService {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
-          reject(new Error(`results not found`));
+          reject(new Error(`position conditions not found`));
         } else {
           resolve(results[0]);
         }
@@ -968,7 +969,7 @@ export class databaseService {
         if (err) {
           reject(err);
         } else if (!results) {
-          reject(new Error(`couldnt delete user`));
+          reject(new Error(`couldnt delete client`));
         } else {
           resolve(results[0]);
         }
@@ -1017,7 +1018,7 @@ export class databaseService {
 
   static async getCombinedTtF(userId: number) {
     return new Promise((resolve, reject) => {
-      const query = `SELECT COALESCE(SUM(timeToFinish), 0) as combinedTimeToFinish FROM results WHERE surveyId IN (1, 2) AND takerId = ?;`;
+      const query = `SELECT COALESCE(SUM(timeToFinish), 0) as combinedTimeToFinish FROM results WHERE surveyId IN (1, 2) AND takerId = ? limit 2;`;
 
       legacyQuery(query, [userId], (err: any, results: any) => {
         if (err) {

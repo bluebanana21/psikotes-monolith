@@ -55,16 +55,29 @@ export function useQuizEngine(quizId: string, quiz: any | null) {
       prev: MultiAnswers,
       questionId: number,
       questionChoiceId: number,
+      max: number = 2,
     ): MultiAnswers {
       const current = prev[questionId] ?? [];
       const exists = current.includes(questionChoiceId);
 
-      return {
+      console.log("Before:", current);
+      console.log("Exists:", exists);
+      console.log("Current length:", current.length);
+      console.log("Max:", max);
+
+      const newState = {
         ...prev,
         [questionId]: exists
           ? current.filter((id) => id !== questionChoiceId)
-          : [...current, questionChoiceId],
+          : current.length < max
+            ? [...current, questionChoiceId]
+            : current,
       };
+
+      console.log("After:", newState[questionId]);
+      console.log("---");
+
+      return newState;
     },
 
     nextStep(currentStep: number): number {

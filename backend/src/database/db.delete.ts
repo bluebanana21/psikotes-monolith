@@ -2,7 +2,7 @@ import db from "../config/database.conf.ts";
 
 const dropTables = `
 SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS users, surveys, sections, questions, questionchoices, answers, answerchoices, results, reviews, kostickresults, positionconditions, positionrules, clientpersada; 
+DROP TABLE IF EXISTS users, surveys, sections, questions, questionchoices, answers, answerchoices, results, reviews, kostickresults, positionconditions, positionrules, clientpersada, migrations, otpCodes; 
 SET FOREIGN_KEY_CHECKS = 1;
 `;
 

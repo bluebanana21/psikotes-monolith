@@ -88,10 +88,13 @@ export class scoringService {
 
             const answerStat = questionChoice.status;
 
+            console.log("-------New Soal-------");
             console.log(`noSoal is ${noSoal}`);
+            console.log(`Answer stat is ${answerStat}`);
+            console.log("----------------------");
 
             evaluateKostcikAnswers(
-              noSoal,
+              noSoal - 1,
               answerStat,
               G,
               L,
@@ -250,7 +253,7 @@ export class scoringService {
 
             const answerStat = questionChoice.status;
 
-            console.log("---- Checking new question ----");
+            console.log(`---- Checking question no ${noSoal}----`);
             console.log(`this question is in section : ${questionSection}`);
             console.log(
               `correct is 1, false is 0 : ${answerStat} for question number ${noSoal}`,
@@ -283,6 +286,7 @@ export class scoringService {
             }
 
             console.log(`total score right now is ${jumlahBenar}`);
+            console.log(`---- Finished checking question ${noSoal} ----`);
           }
         }),
       )

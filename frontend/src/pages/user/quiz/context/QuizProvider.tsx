@@ -211,7 +211,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   };
 
   const handleCheckboxChange = (q: number, choice: number, checked: boolean) => {
-    setSelectedCheckboxes((prev) => engine.handleCheckbox(prev, q, choice));
+    setSelectedCheckboxes((prev) => engine.handleCheckbox(prev, q, choice, 2)); // Pass max value
   };
 
   const handleNext = () => {

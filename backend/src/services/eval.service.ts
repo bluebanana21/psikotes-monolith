@@ -9,6 +9,11 @@ export class evalService {
   ): Promise<number> {
     try {
       let reviewId;
+
+      if (!resultData || !userId) {
+        throw new Error(`Bad request: results data and userId required`);
+      }
+
       if (resultData.surveyId == 2) {
         const kostickResultsId = await scoringService.createKostickResults(
           resultData,
@@ -25,7 +30,7 @@ export class evalService {
 
       return reviewId;
     } catch (error) {
-      throw new Error(`Failed to evaluate results: ${error}`);
+      throw new Error(`Failed to evaluate resultsssssss: ${error}`);
     }
   }
 
@@ -37,7 +42,10 @@ export class evalService {
         throw new Error(`failed to get userId`);
       }
 
+      console.log("------Got user scoress------");
       const userScores: any = await databaseService.getUserScores(userId);
+
+      console.log("------Got combined TTF-------");
       let timeData: any = await databaseService.getCombinedTtF(userId);
       const time = timeData.combinedTimeToFinish || 0;
       console.log(time);
@@ -81,21 +89,30 @@ export class evalService {
         }
       }
 
+      if (!userId || !time || !assessment) {
+        console.log("jkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk");
+      }
+
       if (eval(positionWconditions.DS1) || eval(positionWconditions.DS2)) {
         assessment = "Disarankan";
+        console.log(assessment);
       }
       if (eval(positionWconditions.DI1) || eval(positionWconditions.DI2)) {
         assessment = "Dipertimbangkan";
+        console.log(assessment);
       }
       if (eval(positionWconditions.TD1) || eval(positionWconditions.TD2)) {
         assessment = "Tidak disarankan";
+        console.log(assessment);
       }
 
+      console.log("sadddddddddddddd");
       const finalAssessment = await databaseService.submitUserAssessment(
         userId,
         time,
         assessment,
       );
+
       if (finalAssessment) {
         console.log("This is final Assessment", finalAssessment);
       } else {
