@@ -3,7 +3,7 @@ import type {
   Question,
   Survey,
 } from "../interfaces/survey.interface.ts";
-import db, { legacyQuery } from "../config/database.conf.ts";
+import { legacyQuery } from "../config/database.conf.ts";
 import type {
   Answer,
   CIFTResults,
@@ -1018,7 +1018,7 @@ export class databaseService {
 
   static async getCombinedTtF(userId: number) {
     return new Promise((resolve, reject) => {
-      const query = `SELECT COALESCE(SUM(timeToFinish), 0) as combinedTimeToFinish FROM results WHERE surveyId IN (1, 2) AND takerId = ? limit 2;`;
+      const query = `SELECT COALESCE(SUM(timeToFinish), 0) as combinedTimeToFinish FROM results WHERE surveyId IN (1, 2) AND takerId = ? limit 1;`;
 
       legacyQuery(query, [userId], (err: any, results: any) => {
         if (err) {

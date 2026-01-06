@@ -30,7 +30,7 @@ export class evalService {
 
       return reviewId;
     } catch (error) {
-      throw new Error(`Failed to evaluate resultsssssss: ${error}`);
+      throw new Error(`Failed to evaluate results: ${error}`);
     }
   }
 
@@ -59,8 +59,8 @@ export class evalService {
         userScores.positionId,
       );
 
-      console.log("Time isssssssss ", time);
-      console.log("Assessment ", assessment);
+      console.log(`--------- Total Time : ${time} ---------`);
+      console.log(`--------- Current Assessment : ${assessment} ---------`);
 
       const { scale, ...rest } = userScores;
       const {
@@ -90,7 +90,7 @@ export class evalService {
       }
 
       if (!userId || !time || !assessment) {
-        console.log("jkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk");
+        console.log("Invalid data");
       }
 
       if (eval(positionWconditions.DS1) || eval(positionWconditions.DS2)) {
@@ -106,7 +106,6 @@ export class evalService {
         console.log(assessment);
       }
 
-      console.log("sadddddddddddddd");
       const finalAssessment = await databaseService.submitUserAssessment(
         userId,
         time,
@@ -114,9 +113,12 @@ export class evalService {
       );
 
       if (finalAssessment) {
-        console.log("This is final Assessment", finalAssessment);
+        console.log(`---------- Final Review ----------`);
+        console.log(finalAssessment);
+        console.log("------------------------------");
       } else {
-        console.log("final assessement isnt hereeeeeee");
+        console.log("final assessement Invalid");
+        throw new Error("Final assessment is Invalid");
       }
 
       console.log(positionWconditions);

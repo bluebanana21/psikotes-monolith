@@ -1,4 +1,4 @@
-import db from "../config/database.conf.ts";
+import { legacyQuery } from "../config/database.conf.ts";
 
 const dropTables = `
 SET FOREIGN_KEY_CHECKS = 0;
@@ -7,7 +7,7 @@ SET FOREIGN_KEY_CHECKS = 1;
 `;
 
 try {
-  db.query(dropTables, function (err: any) {
+  legacyQuery(dropTables, "", function (err: any) {
     if (err) {
       throw err;
     }
