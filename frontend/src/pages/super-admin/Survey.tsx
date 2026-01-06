@@ -54,6 +54,7 @@ const Survey = () => {
   const [clientResponse, setClientResponse] = useState<responseType>();
   const [positionResponse, setPositionResponse] = useState<responseType>();
   const [searchQuery, setSearchQuery] = useState("")
+
   const navigate = useNavigate();
   const { setBreadcrumbs } = useBreadcrumb();
 

@@ -18,7 +18,7 @@ type ConfirmOptions = {
   title?: string;
   message: string;
   confirmText?: string;
-  cancelText?: string;
+  cancelText?: string | null;
   intent?: ModalIntent;
   icon?: React.ReactNode;
 };
@@ -46,7 +46,7 @@ const intentConfig: Record<
     ring: "",
   },
   info: {
-    icon: <IoIosInformationCircleOutline  className="text-primary"/>,
+    icon: <IoIosInformationCircleOutline className="text-primary" />,
     button: "btn-primary",
     ring: "",
   },
@@ -73,7 +73,7 @@ export const ModalProvider: React.FC<{ children: ReactNode }> = ({
       title: options.title ?? "Confirmation",
       message: options.message,
       confirmText: options.confirmText ?? "Confirm",
-      cancelText: options.cancelText ?? "Cancel",
+      cancelText: options.cancelText,
       intent: options.intent ?? "info",
       icon: options.icon,
     });
@@ -145,9 +145,14 @@ export const ModalProvider: React.FC<{ children: ReactNode }> = ({
                 <p className="py-4 text-sm opacity-80">{options.message}</p>
 
                 <div className="modal-action justify-center">
-                  <button className="btn btn-outline rounded-xl min-w-[200px]" onClick={handleCancel}>
-                    {options.cancelText}
-                  </button>
+
+                  {
+                    options.cancelText ?
+                      <button className="btn btn-outline rounded-xl min-w-[200px]" onClick={handleCancel}>
+                        {options.cancelText}
+                      </button>
+                      : null
+                  }
 
                   <button className={`btn ${config.button} rounded-xl min-w-[200px]`} onClick={handleConfirm}>
                     {options.confirmText}

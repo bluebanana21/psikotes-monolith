@@ -15,16 +15,53 @@ function UserModul() {
     modul2Done: localStorage.getItem("modul2Done") === "true",
   });
 
+  // ----- No back button -----
   useEffect(() => {
-    const handleStorageChange = () => {
+    // Push a state to prevent back navigation
+    window.history.pushState(null, "", window.location.href);
+
+    const handlePopState = (event: any) => {
+      // Prevent going back
+      window.history.pushState(null, "", window.location.href);
+    };
+
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, []);
+  // -----------------------
+
+  useEffect(() => {
+    const updateProgress = () => {
       setProgress({
         modul1Done: localStorage.getItem("modul1Done") === "true",
         modul2Done: localStorage.getItem("modul2Done") === "true",
       });
     };
 
-    window.addEventListener("storage", handleStorageChange);
-    return () => window.removeEventListener("storage", handleStorageChange);
+    updateProgress();
+
+    const handleVisibilityChange = () => {
+      if (!document.hidden) {
+        updateProgress();
+      }
+    };
+
+    const handleFocus = () => {
+      updateProgress();
+    };
+
+    window.addEventListener("storage", updateProgress);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("focus", handleFocus);
+
+    return () => {
+      window.removeEventListener("storage", updateProgress);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("focus", handleFocus);
+    };
   }, []);
 
   return (

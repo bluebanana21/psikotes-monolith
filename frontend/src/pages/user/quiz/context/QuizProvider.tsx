@@ -1,6 +1,7 @@
 import React, { useEffect, useState, createContext, useContext, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useQuizEngine, type MultiAnswers, type SingleAnswers } from "../types/QuizEngine";
+import { useModal } from "@/components/Modal_alert";
 
 type QuizView = "instruction" | "quiz";
 type QuizContextType = {
@@ -24,22 +25,26 @@ type QuizContextType = {
   submitQuiz: () => Promise<void>;
   clearSavedProgress: () => void; // New function to clear saved data
 };
-
 export const QuizContext = createContext<QuizContextType | null>(null);
 
 export function QuizProvider({ children }: { children: React.ReactNode }) {
 
-
   //------------ No Back Button ------------
-  window.location.hash = " ";
+  useEffect(() => {
+    // Push a state to prevent back navigation
+    window.history.pushState(null, "", window.location.href);
 
-  // Again because Google Chrome doesn't insert
-  // the first hash into the history
-  window.location.hash = " ";
+    const handlePopState = (event: any) => {
+      // Prevent going back
+      window.history.pushState(null, "", window.location.href);
+    };
 
-  window.onhashchange = function() {
-    window.location.hash = " ";
-  }
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, []);
   //----------------------------------------
 
   const navigate = useNavigate();
@@ -142,12 +147,19 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!quizId) return;
-    fetch(`http://localhost:3005/api/quiz/${quizId.split('#')[0]}`, {
+
+    fetch(`http://localhost:3005/api/quiz/${quizId}`, {
       headers: {
         Authorization: `Bearer ${localStorage.getItem("token")}`,
       },
     })
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) {
+          navigate("/user/modul");
+          console.log("Error here");
+        }
+        return res.json();
+      })
       .then((data) => setSurvey(data))
       .catch((err) => console.error("Fetch quiz error:", err));
   }, [quizId]);
@@ -158,6 +170,37 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     }
     setTime(engine.loadTime(currentStep));
   }, [currentStep, quiz]);
+
+  const { confirm } = useModal();
+
+  const handleTimeWarning = async () => {
+    const ok = await confirm({
+      title: "Waktu segera berakhir",
+      message: "Waktu anda tersisa 30 detik",
+      intent: "danger",
+      confirmText: "Ok",
+      cancelText: null
+    })
+
+    if (ok) {
+      startTimer()
+      return;
+    };
+  }
+
+  const timeWarning = (time: any) => {
+    if (time == 30) {
+      console.log("--------------------------");
+      console.log("Time has reached 30 seconds");
+      console.log("--------------------------");
+      pauseTimer()
+      handleTimeWarning()
+    } else {
+      console.log("--------------------------");
+      console.log("Plenty of time");
+      console.log("--------------------------");
+    }
+  }
 
   const startTimer = () => {
     if (timerRef.current != null) {
@@ -179,6 +222,8 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
       setTime((prev: any) => {
         const newTime = prev - 1;
         engine.saveTime(currentStep, newTime);
+
+        timeWarning(newTime);
 
         if (newTime <= 0) {
           const isLastSection = quiz && currentStep >= quiz.sections.length - 1;
@@ -326,6 +371,12 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
         clearSavedProgress();
 
         localStorage.setItem(`modul${quizId}Done`, "true");
+
+        const data = await response.json();
+        if (data.token) {
+          console.log('--------------- setting new token -------------------')
+          localStorage.setItem("token", data.token)
+        }
         navigate("/user/modul");
       } else {
         console.log("Failed to send survey");

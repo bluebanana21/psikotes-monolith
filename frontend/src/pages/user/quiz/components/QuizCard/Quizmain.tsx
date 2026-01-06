@@ -27,7 +27,7 @@ export default function QuizCard({
         </h3>
         {info && (
           <p className="text-xs text-base-content/60 mb-4">{info}</p>)}
-        
+
         {question.question_text && (
           <p>
             {question.question_text}
@@ -35,14 +35,14 @@ export default function QuizCard({
         )}
       </div>
 
-        {question.image && <QuizImage src={question.image} />}
-        
-      
+      {question.image && <QuizImage src={question.image} />}
+
+
       <div className="space-y-2 pt-4">
         {isCheckbox ? (
           <QuizCheckboxList
             question={question}
-            selectedAnswers={selectedAnswers ?? {}}
+            selectedCheckboxes={selectedAnswers ?? {}}
             onCheckboxChange={onCheckboxChange!}
           />
         ) : (

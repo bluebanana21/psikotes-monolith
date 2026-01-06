@@ -1,5 +1,9 @@
 import db from "../config/database.conf.ts";
-import type { Answer, resultsFromDb } from "../interfaces/answer.interface";
+import type {
+  Answer,
+  KostickScores,
+  resultsFromDb,
+} from "../interfaces/answer.interface";
 import { evaluateKostcikAnswers } from "../scripts/createKostickResults.ts";
 import { broadcastUpdate } from "../server/index.ts";
 import { databaseService } from "./database.service.ts";
@@ -18,26 +22,29 @@ export class scoringService {
     const positionRole = positionData.positionRole;
 
     return new Promise((resolve, reject) => {
-      let G = 0,
-        L = 0,
-        I = 0,
-        T = 0,
-        V = 0,
-        S = 0,
-        R = 0,
-        D = 0,
-        C = 0,
-        E = 0,
-        N = 0,
-        A = 0,
-        P = 0,
-        X = 0,
-        B = 0,
-        O = 0,
-        Z = 0,
-        K = 0,
-        F = 0,
-        W = 0;
+      // Initialize scores object
+      let scores: KostickScores = {
+        G: 0,
+        L: 0,
+        I: 0,
+        T: 0,
+        V: 0,
+        S: 0,
+        R: 0,
+        D: 0,
+        C: 0,
+        E: 0,
+        N: 0,
+        A: 0,
+        P: 0,
+        X: 0,
+        B: 0,
+        O: 0,
+        Z: 0,
+        K: 0,
+        F: 0,
+        W: 0,
+      };
 
       let answerData = rawResults.results;
 
@@ -52,6 +59,7 @@ export class scoringService {
 
       if (!userId || isNaN(userId)) {
         reject(new Error("user id not found"));
+        return;
       }
 
       if (!Array.isArray(answerData)) {
@@ -59,17 +67,12 @@ export class scoringService {
         return;
       }
 
-      // Staff shouldnt get L, P, and I.
-      // those 3 only used for leadership roles
-
       const query = `insert into kostickresults(userId, G, L, I, T, V, S, R, D, C, E, N, A, P, X, B, O, Z, K, F, W) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`;
       const staffQuery = `insert into kostickresults(userId, G, T, V, S, R, D, C, E, N, A, X, B, O, Z, K, F, W) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`;
 
       Promise.all(
         answerData.map(async (answer: Answer) => {
           if (answer.questionChoiceId) {
-            // ini dua-duanya make await karnea functionnya make async
-            // kalo kagak make await nanti undefined
             const noSoal =
               await databaseService.getNosoalOverallByChoiceQuestionId(
                 answer.questionChoiceId,
@@ -84,29 +87,11 @@ export class scoringService {
 
             console.log(`noSoal is ${noSoal}`);
 
-            evaluateKostcikAnswers(
+            // Use the evaluator function instead of switch statement
+            scores = evaluateKostcikAnswers(
               noSoal,
               answerStat,
-              G,
-              L,
-              I,
-              T,
-              V,
-              S,
-              R,
-              D,
-              C,
-              E,
-              N,
-              A,
-              P,
-              X,
-              B,
-              O,
-              Z,
-              K,
-              F,
-              W,
+              scores,
               positionRole,
             );
           }
@@ -117,7 +102,26 @@ export class scoringService {
             console.log("evaluating for Staff role");
             db.query(
               staffQuery,
-              [userId, G, T, V, S, R, D, C, E, N, A, X, B, O, Z, K, F, W],
+              [
+                userId,
+                scores.G,
+                scores.T,
+                scores.V,
+                scores.S,
+                scores.R,
+                scores.D,
+                scores.C,
+                scores.E,
+                scores.N,
+                scores.A,
+                scores.X,
+                scores.B,
+                scores.O,
+                scores.Z,
+                scores.K,
+                scores.F,
+                scores.W,
+              ],
               (err: any, results: any) => {
                 if (err) {
                   reject(err);
@@ -132,26 +136,26 @@ export class scoringService {
               query,
               [
                 userId,
-                G,
-                L,
-                I,
-                T,
-                V,
-                S,
-                R,
-                D,
-                C,
-                E,
-                N,
-                A,
-                P,
-                X,
-                B,
-                O,
-                Z,
-                K,
-                F,
-                W,
+                scores.G,
+                scores.L,
+                scores.I,
+                scores.T,
+                scores.V,
+                scores.S,
+                scores.R,
+                scores.D,
+                scores.C,
+                scores.E,
+                scores.N,
+                scores.A,
+                scores.P,
+                scores.X,
+                scores.B,
+                scores.O,
+                scores.Z,
+                scores.K,
+                scores.F,
+                scores.W,
               ],
               (err: any, results: any) => {
                 if (err) {
@@ -184,7 +188,6 @@ export class scoringService {
         .catch(reject);
     });
   }
-
   static async createReview(rawResults: resultsFromDb): Promise<number> {
     return new Promise((resolve, reject) => {
       let IQ = 0,

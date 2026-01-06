@@ -2,7 +2,9 @@ import * as dotenv from "dotenv";
 import type { QueryError, QueryResult, FieldPacket } from "mysql2";
 import { createConnection } from "mysql2";
 
-dotenv.config({ path: "../../.env" });
+export const dotenvPath = "../../.env";
+
+dotenv.config({ path: dotenvPath });
 
 const host = process.env.DATABASE_HOST;
 const db = process.env.DATABASE_NAME;

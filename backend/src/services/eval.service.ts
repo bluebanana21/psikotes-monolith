@@ -50,6 +50,7 @@ export class evalService {
       const time = timeData.combinedTimeToFinish || 0;
       console.log(time);
 
+      console.log("----------------- user scores -------------------");
       console.log(userScores);
 
       const position: any = await databaseService.getPositionById(
@@ -75,7 +76,7 @@ export class evalService {
       const positionWconditions = { ...position, ...condition };
 
       for (const [key, value] of Object.entries(rest)) {
-        console.log(key);
+        console.log(`${key} = ${value}`);
 
         // only checks scores that arent null i.e L, P, and I
         // If evaluating for Staff position

@@ -56,7 +56,7 @@ export class surveyController {
 
   static async getSurvey(req: any, res: any) {
     try {
-      const surveyId = req.params.quizId;
+      const surveyId = req.params.quizId.split("#")[0];
 
       if (!surveyId) {
         return res.status(400).json({
