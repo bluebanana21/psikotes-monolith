@@ -387,8 +387,9 @@ const superPosition = () => {
               ))}
 
               <div className="modal-action">
-                <button className="btn-primary" type="submit">
-                  Submit
+                <h1 className="justify-center"> Click "esc" to close </h1>
+                <button className="btn btn-custom" type="submit">
+                  Edit
                 </button>
               </div>
             </div>
