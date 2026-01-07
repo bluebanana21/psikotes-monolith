@@ -1,0 +1,16 @@
+meta {
+  name: Send results for kostick eval
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:3005/api/kostick-results/1/1
+  body: json
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

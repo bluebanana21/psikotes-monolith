@@ -1,0 +1,15 @@
+meta {
+  name: get kostick count
+  type: http
+  seq: 7
+}
+
+get {
+  url: http://localhost:3005/api/get-kostick-count
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

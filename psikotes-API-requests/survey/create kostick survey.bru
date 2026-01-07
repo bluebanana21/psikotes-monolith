@@ -1,0 +1,1641 @@
+meta {
+  name: create kostick survey
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:3005/api/create-quiz
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: 
+}
+
+body:json {
+  {
+    "surveyData": {
+      "title": "PAPI KOSTICK",
+      "description": "ACAB",
+      "startDate": "2024-01-01",
+      "endDate": "2024-12-31",
+      "sections": [
+        {
+          "surveyInstructions": "Pada quiz ini, Anda akan melihat 2 (dua) pilihan. Pilih jawaban yang paling menggambarkan kepribadian Anda.",
+          "stage": "instruction",
+          "questions": [
+            {
+              "question_text": "Pilih yang paling menggambarkan saya. Ini hanya contoh soal dan tidak berpengaruh pada penilaian akhir",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya orang optimis",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya orang pesimis",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "surveyInstructions": null,
+          "stage": "quiz",
+          "time": 60,
+          "questions": [
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya seorang pekerja keras",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya tidak suka uring - uringan",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka menghasilkan pekerjaan yang lebih baik daripada orang lain",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya akan tetap menangani suatu pekerjaan sampai selesai.",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka menunjukan pada orang lain cara melakukan sesuatu",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya ingin berusaha sebaik mungkin",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka melucu",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya senang memberitahu orang lain hal-hal yang harus dikerjakan.",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka bergabung dengan kelompok",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya senang diperhatikan oleh kelompok",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka menjalin hubungan pribadi yang akrab",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka berteman dengan kelompok",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya dapat cepat berubah jika merasa perlu",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka berusaha menjalin hubungan pribadi yang akrab",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka menyerang kembali jika benar-benar disakiti",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka melakukan hal-hal yang baru dan berbeda",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya ingin agar atasan saya menyukai saya",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka menegur orang lain jika mereka melakukan kesalahan",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya ska mengikuti petunjuk-petunjuk yang diberikan pada saya",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka menyenangkan orang-orang yang menjadi atasan saya",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "quiz",
+          "time": 60,
+          "questions": [
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya berusaha keras sekali",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya seorang yang teratur. Saya meletakan segala sesuatu pada tempatnya",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya dapat membuat orang lain melakukan apa yang saya inginkan",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya tidak mudah marah",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka memberitahu kelompok, hal-hal yang harus mereka kerjakan",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya selalu bertahan pada suatu pekerjaan sampai selesai",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya ingin menjadi orang yang penuh gairah dan menarik",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya ingin menjadi orang yang sangat berhasil",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya ingin menjadi bagian dalam kelompok",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka membantu orang lain mengambil keputusan",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya cemas bila seseorang tidak menyukai saya",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya ingin agar orang lain memperhatikan saya",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka mencoba hal-hal baru",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya lebih suka bekerja bersama orang lain daripada sendiri",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Kadang-kadang saya menyalahkan orang lain jika ada yang tidak beres",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya merasa terganggu jika seseorang tidak menyukai saya",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka menyenangkan orang yang menjadi atasan saya",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya senang mencoba pekerjaan yang baru dan berbeda",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya menyukai petunjuk-petunjuk terperinci untuk melaksanakan tugas",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka memberitahu orang lain apabila mereka menjengkelkan",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "quiz",
+          "time": 60,
+          "questions": [
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya selalu berusaha keras",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya selalu melaksanakan setiap langkah dengan sangat hati-hati",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya seorang pemimpin yang baik",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya menata pekerjaan dengan baik",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya mudah marah",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya lambat dalam membuat keputusan",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka mengerjakan beberapa tugas pada saat yang bersamaan",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Bila berada dalam satu kelompok, saya suka berdiam diri",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya senang sekali bila diundang",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya ingin melakukan sesuatu lebih baik dari orang lain",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka menjalin hubungan pribadi yang akrab",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka memberikan nasehat pada orang lain",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka melakukan hal-hal baru dan berbeda",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka menceritakan bagaimana saya berhasil dalam melakukan sesuatu",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Apabila pendapat saya benar, saya suka mempertahankannya",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya ingin menjadi bagian dalam kelompok",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya tidak mau berbeda dari orang lain",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya berusaha akrab dengan orang lain",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya senang diberitahu bagaimana melakukan suatu pekerjaan",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya mudah bosan",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 60,
+          "stage": "quiz",
+          "questions": [
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya bekerja keras",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya banyak berpikir dan membuat rencana",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya memimpin kelompok",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Detail(hal-hal kecil) menarik buat saya",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya membuat keputusan dengan mudah dan cepat",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya menyimpan barang-barang dengan rapih dan teratur",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya membuat keputusan dengan mudah dan cepat",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya jarang marah dan sedih",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya ingin menjadi bagian dalam kelompok",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya ingin melakukan hanya satu pekerjaan dalam satu waktu",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya berusaha berteman secara akrab",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya berusaha sangat keras untuk menjadi yang terbaik",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka gaya terbaru dalam hal pakaian dan mobil",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka bertanggung jawab atas orang lain",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya senang berdebat",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya senang mendapat perhatian",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka menyenangkan orang yang menjadi atasan saya",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya tertarik untuk menjadi bagian dalam kelompok",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka mengikuti peraturan dengan hati-hati",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka orang lain mengenal saya dengan baik",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "quiz",
+          "time": 60,
+          "questions": [
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya berusaha keras sekali",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya sangat marah",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Orang lain berpendapat bahwa saya pemimpin yang baik",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya berpikir hati-hati dan lama",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya sering memanfaatkan kesempatan",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka cerewet mengenai hal-hal yang kecil",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Orang lain berpendapat bahwa saya bekerja cepat",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Orang lain berpendapat bahwa saya menyimpan segala sesuatu secara teratur dan rapi",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya meenyukai permainan dan olah raga",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya sangat menyenangkan",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya senang bila orang lain bersikap akrab dan amarah",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya selalu berusaha menyelesaikan yang telah saya mulai",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka bereksperimen dan mencoba hal-hal baru",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "saya suka melaksanakan pekerjaan sulit dengan baik",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka diperlakukan secara adil",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka memberitahu orang lain cara mengerjakan sesuatu",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya melakukan hal-hal yang diharapkan dari saya",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka mendapat peratian",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka petunjuk-petunjuk terperinci untuk melaksanakan sautu tugas",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Sayang senang berada bersama orang lain",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "quiz",
+          "time": 60,
+          "questions": [
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya selalu berusaha melakukan pekerjaan secara sempurna",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Orang mengatakan bahwa saya hampir tidak pernah lelah",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya tipe seorang pemimpin",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya mudah berteman",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya memanfaatkan kesempatan",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya banyak sekali berpikir",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya bekerja dengan tempo yang cepat dan mantap",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya senang menangani pekerjaan detail",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya memiliki banyak tenaga untuk permainan dan olah raga",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya menyimpan segala sesuatu secara rapi dan teratur",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya bergaul dengan semua orang",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya berwatak tenang",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "saya ingin bertemu orang-orang baru dan melakukan hal-hal baru",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya selalu ingin  menyelesaikan pekerjaan yang telah saya mulai",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya biasanya suka mempertahankan keyakinan saya",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya biasanya suka bekerja keras",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya menyukai saran-saran dari orang-orang yang saya kagumi",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka bertanggung jawab terhadap orang lain",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya membiarkan orang lain mempengaruhi diri saya secara kuat",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka mendapat banyak perhatian",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "quiz",
+          "time": 60,
+          "questions": [
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya biasanya bekerja keras sekali",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya biasanya bekerja cepat",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Apabila saya berbicara, kelompok menyimak",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya terampil menggunakan peralatan",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya lambat dalam berteman",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya lambat dalam mengambil keputusan",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya biasanya makan dengan cepat",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya senang membaca",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya menyukai pekerjaan yang membuat saya banyak bergerak",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya menyukai pekerjaan yang harus saya kerjakan secara hati-hati",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya berteman dengan sebanyak mungkin orang",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya dapat menemukan  sesuatu yang telah saya sisihkan",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya merencana jauh di muka",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya selalu menyenangkan",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya sangat bangga akan nama baik saya",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya tetap menangani suatu permasalahan sampai terpecahkan",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka  menyenangkan orang-orang yang saya kagumi",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya ingin berhasil",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka orang-orang lain membuat keputusan-keputusan untuk kelompok",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka membuat keputusan-keputusan untuk kelompok",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "quiz",
+          "time": 60,
+          "questions": [
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya selalu berusaha sangat keras",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya membuat keputusan secara mudah dan cepat",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Kelompok biasanya melaksanakan keinginan saya",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya biasa tergesa-gesa",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya sering merasa lelah",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya lambat dalam membuat keputusan",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "saya bekerja cepat",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya mudah berteman",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya biasanya bersemangat atau bergairah",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya menggunakan banyak waktu untuk berpikir",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya sangat ramah terhadap orang lain",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya menyukai pekerjaan yang menuntut ketelitian",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya banyak berpikir dan merencana",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya menyimpan segala sesuatu pada tempatnya",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya menyukai pekerjaan yang menuntut hal-hal yang memadai",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya tidak cepat marah",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka mengikuti orang-orang yang saya kagumi",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya selalu menyelesaikan pekerjaan yang telah saya mulai",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya menyukai petunjuk-petunjuk yang jelas",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka bekerja keras",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "quiz",
+          "time": 60,
+          "questions": [
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya mengejar hal-hal yang menjadi keinginan saya",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya seorang pemimpin yang baik",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya membuat orang lain bekerja keras",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka bersenang-senang",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya membuat keputusan dengan cepat",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya berbicara cepat",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya biasanya bekerja secara tergesa-gesa",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya berolahraga secara teratur",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya tidak suka betemu orang-orang lain",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya cepat lelah",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya berteman dengan banyak orang sekali",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya menggunakan banyak waktu untuk berpikir",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka bekerja dengan teori",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka melaksanakan pekerjaan detail",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya suka melaksanakan pekerjaan detail",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya suka mengatur pekerjaan saya",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya meletakan segala sesuatu pada tempatnya",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya selalu menyenangkan",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih yang paling menggambarkan saya",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png",
+              "choices": [
+                {
+                  "answer_choice": "Saya senang diberitahu hal-hal yang harus saya kerjakan",
+                  "status": 1,
+                  "image": null
+                },
+                {
+                  "answer_choice": "Saya harus menyelesaikan apa yang telah saya mulai",
+                  "status": 0,
+                  "image": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
