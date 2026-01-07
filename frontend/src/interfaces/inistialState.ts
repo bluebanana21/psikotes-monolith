@@ -1,3 +1,6 @@
+import { m } from "framer-motion";
+import { Columns } from "react-feather";
+
 export const initialClient = { name: "" };
 
 export const initialUser = {
@@ -5,8 +8,30 @@ export const initialUser = {
   Email: "",
   role: "",
   userPosition: "",
-  clientPersada: 0,
+  userClient: 0,
 };
+
+export const excelSchema = {
+    name: {
+      column: "Nama",
+      type: String,
+    },
+    position:{
+      Columns: "Jabatan"
+    },
+    client:{
+      Columns: "Klien"
+
+    },
+    email: {
+      column: "Alamat Email",
+      type: String,
+    },
+    role: {
+      column: "Role",
+      type: String,
+    },
+  };
 
 export const initialFile = [{ file: null }];
 

@@ -3,7 +3,7 @@ import type {
   Question,
   Survey,
 } from "../interfaces/survey.interface.ts";
-import { legacyQuery } from "../config/database.conf.ts";
+import { legacyQuery, queryPromise } from "../config/database.conf.ts";
 import type {
   Answer,
   CIFTResults,
@@ -13,6 +13,8 @@ import type {
 } from "../interfaces/answer.interface";
 import type { positionConditions, User } from "../interfaces/user.interface.ts";
 import type { PositionRules } from "../interfaces/user.interface.ts";
+import { resolve } from "path";
+import { rejects } from "assert";
 
 export class databaseService {
   static async getAllUsers(): Promise<User> {
@@ -123,7 +125,7 @@ export class databaseService {
     userId: number,
     email: string,
     clientId: string,
-    positionId: string,
+    positionId: string
   ) {
     return new Promise((resolve, reject) => {
       const query = `update users set email = ?, clientId = ?, positionId = ?, status = ? where id = ?`;
@@ -139,13 +141,13 @@ export class databaseService {
           } else {
             resolve(results);
           }
-        },
+        }
       );
     });
   }
 
   static async createSurvey(
-    surveyData: Omit<Survey, "sections">,
+    surveyData: Omit<Survey, "sections">
   ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query =
@@ -174,7 +176,7 @@ export class databaseService {
           } else {
             resolve(results.insertId);
           }
-        },
+        }
       );
     });
   }
@@ -183,7 +185,7 @@ export class databaseService {
     surveyId: number,
     time: number,
     stage: string,
-    surveyInstructions: string,
+    surveyInstructions: string
   ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query = `insert into sections (surveyId, time, stage, surveyInstructions) values (?, ?, ?, ?)`;
@@ -201,7 +203,7 @@ export class databaseService {
           } else {
             resolve(results.insertId);
           }
-        },
+        }
       );
     });
   }
@@ -210,7 +212,7 @@ export class databaseService {
     questionData: Question,
     sectionId: number,
     noSoal: number,
-    noSoalOverall: number,
+    noSoalOverall: number
   ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query = `insert into questions (noSoal, noSoalOverall, questionText, questionType, sectionId, imagePath) values (?, ?, ?,?,?,?)`;
@@ -231,14 +233,14 @@ export class databaseService {
           } else {
             resolve(results.insertId);
           }
-        },
+        }
       );
     });
   }
 
   static async createChoice(
     choiceData: Choice,
-    questionId: number,
+    questionId: number
   ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query = `insert into questionchoices (choiceText, questionId,status, imagePath) values (?,?,?,?)`;
@@ -256,14 +258,14 @@ export class databaseService {
           } else {
             resolve(results.insertId);
           }
-        },
+        }
       );
     });
   }
 
   static async createAnswer(
     takerId: number,
-    answerData: Answer,
+    answerData: Answer
   ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query = `insert into answers (takerId, answerText, questionId) values (?, ?, ?)`;
@@ -276,7 +278,7 @@ export class databaseService {
           } else {
             resolve(results.insertId);
           }
-        },
+        }
       );
     });
   }
@@ -284,7 +286,7 @@ export class databaseService {
   static async createAnswerChoices(
     answerChoiceData: Answer,
     questionChoiceId: number,
-    takerId: number,
+    takerId: number
   ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query = `insert into answerchoices(takerId, questionChoiceId) values (?, ?)`;
@@ -300,7 +302,7 @@ export class databaseService {
           } else {
             resolve(results.insertId);
           }
-        },
+        }
       );
     });
   }
@@ -309,7 +311,7 @@ export class databaseService {
     quizId: number,
     time: number,
     takerId: number,
-    resultData: results,
+    resultData: results
   ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query = `insert into results (takerId, timeToFinish, surveyId, results) values (?, ?, ?, ?)`;
@@ -323,7 +325,7 @@ export class databaseService {
           } else {
             resolve(result.insertId);
           }
-        },
+        }
       );
     });
   }
@@ -387,7 +389,7 @@ export class databaseService {
   }
 
   static async getQuestionChoiceById(
-    questionChoiceId: number,
+    questionChoiceId: number
   ): Promise<Choice> {
     return new Promise((resolve, reject) => {
       const query = `select * from questionchoices where id = ?`;
@@ -405,7 +407,7 @@ export class databaseService {
   }
 
   static async getQuestionByQuestionChoiceId(
-    questionChoiceId: number,
+    questionChoiceId: number
   ): Promise<Question> {
     return new Promise((resolve, reject) => {
       const query = `SELECT q.* FROM questionchoices qc JOIN questions q ON qc.questionId = q.id WHERE qc.id = ?;`;
@@ -423,7 +425,7 @@ export class databaseService {
   }
 
   static async getNosoalOverallByChoiceQuestionId(
-    questionChoiceId: number,
+    questionChoiceId: number
   ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query = `SELECT q.noSoalOverall FROM questionchoices qc JOIN questions q ON qc.questionId = q.id WHERE qc.id = ?;`;
@@ -441,7 +443,7 @@ export class databaseService {
   }
 
   static async getNosoalByChoiceQuestionId(
-    questionChoiceId: number,
+    questionChoiceId: number
   ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query = `SELECT q.noSoal FROM questionchoices qc JOIN questions q ON qc.questionId = q.id WHERE qc.id = ?;`;
@@ -459,7 +461,7 @@ export class databaseService {
   }
 
   static async getKostickResultsById(
-    kostickResultId: number,
+    kostickResultId: number
   ): Promise<kostickResults> {
     return new Promise((resolve, reject) => {
       const query = `select * from kostickresults where id=?`;
@@ -624,7 +626,7 @@ LIMIT 1;
     DoB: any,
     pendidikan: string,
     email: string,
-    role: string,
+    role: string
   ) {
     return new Promise((resolve, reject) => {
       const query = `update users set name = ?, password = ?, jenisKelamin = ?, DoB= ?, education=? where email = ? and role = ?`;
@@ -640,39 +642,8 @@ LIMIT 1;
           } else {
             resolve(results);
           }
-        },
+        }
       );
-    });
-  }
-
-  // Shoudl probably delete this
-  static async haveYouEverPlayedThe(userId: number) {
-    return new Promise((resolve, reject) => {
-      const query = `select users.*, kostickresults.*, reviews.* from users left join kostickresults on users.id = kostickresults.userId left join results on results.id = users.id left join reviews on reviews.resultId = results.id where users.id = ?;`;
-
-      legacyQuery(query, [userId], (err: any, results: any) => {
-        if (err) {
-          reject(err);
-        } else if (!results || results.length === 0) {
-          reject(new Error("no results found"));
-        } else {
-          resolve(results[0]);
-        }
-      });
-    });
-  }
-
-  static async hitGameAmongUs() {
-    return new Promise((resolve, reject) => {
-      const query = `select users.*, kostickresults.*, reviews.* from users left join kostickresults on users.id = kostickresults.userId left join results on results.id = users.id left join reviews on reviews.resultId = results.id where users.id;`;
-
-      legacyQuery(query, "", (err: any, results: any) => {
-        if (err) {
-          reject(err);
-        } else {
-          resolve(results[0]);
-        }
-      });
     });
   }
 
@@ -741,7 +712,7 @@ LIMIT 1;
           } else {
             resolve(results.insertId);
           }
-        },
+        }
       );
     });
   }
@@ -818,7 +789,7 @@ LIMIT 1;
           } else {
             resolve(results);
           }
-        },
+        }
       );
     });
   }
@@ -841,7 +812,7 @@ LIMIT 1;
 
   static async createConditions(
     positionId: any,
-    conditions: positionConditions,
+    conditions: positionConditions
   ) {
     return new Promise((resolve, reject) => {
       const query = `insert into positionconditions(positionId, DS1, DS2, DI1, DI2, TD1, TD2) values (?, ?, ?, ?, ?, ?, ?)`;
@@ -863,7 +834,7 @@ LIMIT 1;
           } else {
             resolve(results);
           }
-        },
+        }
       );
     });
   }
@@ -907,7 +878,7 @@ LIMIT 1;
           } else {
             resolve(results[0]);
           }
-        },
+        }
       );
     });
   }
@@ -957,7 +928,7 @@ LIMIT 1;
           } else {
             resolve(results);
           }
-        },
+        }
       );
     });
   }
@@ -1013,7 +984,7 @@ LIMIT 1;
   static async submitUserAssessment(
     userId: number,
     time: number,
-    assessment: string,
+    assessment: string
   ) {
     return new Promise((resolve, reject) => {
       const query = `UPDATE reviews JOIN results ON reviews.resultId = results.id SET reviews.keterangan = ?, reviews.timeToFinish = ? WHERE results.takerId = ?`;
@@ -1025,12 +996,12 @@ LIMIT 1;
             reject(err);
           } else if (!results || results.affectedRows === 0) {
             reject(
-              new Error("client not found or no matching review/result found"),
+              new Error("client not found or no matching review/result found")
             );
           } else {
             resolve(results);
           }
-        },
+        }
       );
     });
   }
@@ -1060,6 +1031,139 @@ LIMIT 1;
           resolve(results[0]);
         }
       });
+    });
+  }
+
+  static async getAllModulInfo() {
+    return new Promise((resolve, reject) => {
+      const query = `Select * from modulInfo`;
+
+      legacyQuery(query, "", (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getModulInfoById(moduleId: number) {
+    return new Promise((resolve, reject) => {
+      const query = `Select * from modulInfo where id = ?`;
+
+      legacyQuery(query, [moduleId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async createModuleInfo(
+    title: string,
+    desc: string,
+    tujuanAssessment: string,
+    elemOfMeasurement: string,
+    measuredCapabilities: string,
+    waktuPengerjaan: number,
+    jumlahSoal: number,
+    quizId: number
+  ) {
+    return new Promise((resolve, reject) => {
+      const query = `insert into modulInfo (
+      title, 
+      description, 
+      tujuanAsessment, 
+      elemOfMeasurement, 
+      measuredCapabilities, 
+      waktuPengerjaan, 
+      jumlahSoal, 
+      quizId
+      ) 
+      values (
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?
+      )
+      `;
+      legacyQuery(
+        query,
+        [
+          title,
+          desc,
+          tujuanAssessment,
+          elemOfMeasurement,
+          measuredCapabilities,
+          waktuPengerjaan,
+          jumlahSoal,
+          quizId,
+        ],
+        (err: any, results: any) => {
+          if (err) {
+            reject(err);
+          } else {
+            resolve(results);
+          }
+        }
+      );
+    });
+  }
+
+  static async updateModuleInfo(
+    title: string,
+    desc: string,
+    tujuanAssessment: string,
+    elemOfMeasurement: string,
+    measuredCapabilities: string,
+    waktuPengerjaan: number,
+    jumlahSoal: number,
+    quizId: number,
+    id: number
+  ) {
+    return new Promise((resolve, reject) => {
+      const query = `update modulInfo set
+      title = ? , 
+      description = ? , 
+      tujuanAsessment = ? , 
+      elemOfMeasurement = ? , 
+      measuredCapabilities = ? , 
+      waktuPengerjaan = ? , 
+      jumlahSoal = ? , 
+      quizId = ?
+      where id = ?
+      `;
+
+      legacyQuery(
+        query,
+        [
+          title,
+          desc,
+          tujuanAssessment,
+          elemOfMeasurement,
+          measuredCapabilities,
+          waktuPengerjaan,
+          jumlahSoal,
+          quizId,
+          id,
+        ],
+        (err: any, results: any) => {
+          if (err) {
+            reject(err);
+          } else if (!results || results.affectedRows === 0) {
+            reject(new Error(`client not found`));
+          } else {
+            resolve(results);
+          }
+        }
+      );
     });
   }
 }

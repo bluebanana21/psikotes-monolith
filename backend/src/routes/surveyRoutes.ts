@@ -12,14 +12,23 @@ surveyRouter.post("/create-quiz", surveyController.createSurvey);
 surveyRouter.get(
   "/quiz/:quizId",
   authorizeQuizDynamic,
-  surveyController.getSurvey,
+  surveyController.getSurvey
 );
 
 surveyRouter.get(
   "/get-user-scores/:userId?",
-  surveyController.getUserTestScores,
+  surveyController.getUserTestScores
 );
 
 surveyRouter.post("/get-user-ass/:userId", surveyController.getAss);
+
+surveyRouter.get("/get-module/:modulId?", surveyController.getModuleInfo);
+
+surveyRouter.post("/create-module", surveyController.createModulInfo);
+
+surveyRouter.patch(
+  "/update-module/:modulId",
+  surveyController.updateModuleInfo
+);
 
 export default surveyRouter;

@@ -124,7 +124,7 @@ export class surveyController {
               }
 
               return questionData;
-            }),
+            })
           );
 
           return {
@@ -135,7 +135,7 @@ export class surveyController {
             surveyInstructions: section.surveyInstructions,
             questions: questionsWithChoices,
           };
-        }),
+        })
       );
 
       const response = {
@@ -196,7 +196,7 @@ export class surveyController {
         }
 
         return questionData;
-      }),
+      })
     );
 
     return res.status(200).json({
@@ -246,6 +246,149 @@ export class surveyController {
       return res.status(200).json({
         success: true,
         message: results,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `Internal server error: ${error}`,
+      });
+    }
+  }
+
+  static async getModuleInfo(req: any, res: any) {
+    const { modulId } = req.params;
+
+    try {
+      if (modulId) {
+        if (isNaN(modulId)) {
+          return res.status(400).json({
+            success: false,
+            message: "Bad request",
+          });
+        }
+        const results = await databaseService.getModulInfoById(modulId);
+        return res.status(200).json({
+          success: true,
+          message: `successfully got data`,
+          data: results,
+        });
+      } else {
+        const results = await databaseService.getAllModulInfo();
+        return res.status(200).json({
+          success: true,
+          message: `successfully got data`,
+          data: results,
+        });
+      }
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `Internal server error: ${error}`,
+      });
+    }
+  }
+
+  static async createModulInfo(req: any, res: any) {
+    try {
+      const {
+        title,
+        desc,
+        tujuanAssessment,
+        elemOfMeasurement,
+        measuredCapabilities,
+        waktuPengerjaan,
+        jumlahSoal,
+        quizId,
+      } = req.body;
+
+      if (
+        !title ||
+        !desc ||
+        !tujuanAssessment ||
+        !elemOfMeasurement ||
+        !measuredCapabilities ||
+        !waktuPengerjaan ||
+        !jumlahSoal ||
+        !quizId
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: `All fields are required`,
+        });
+      }
+
+      const moduleInfo = await databaseService.createModuleInfo(
+        title,
+        desc,
+        tujuanAssessment,
+        elemOfMeasurement,
+        measuredCapabilities,
+        waktuPengerjaan,
+        jumlahSoal,
+        quizId
+      );
+
+      return res.status(201).json({
+        success: true,
+        message: "successfully created module info",
+        data: moduleInfo,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `Internal server error: ${error}`,
+      });
+    }
+  }
+
+  static async updateModuleInfo(req: any, res: any) {
+    try {
+      const {
+        title,
+        desc,
+        tujuanAssessment,
+        elemOfMeasurement,
+        measuredCapabilities,
+        waktuPengerjaan,
+        jumlahSoal,
+        quizId,
+      } = req.body;
+
+      const { modulId } = req.params;
+
+      if (
+        !title ||
+        !desc ||
+        !tujuanAssessment ||
+        !elemOfMeasurement ||
+        !measuredCapabilities ||
+        !waktuPengerjaan ||
+        !jumlahSoal ||
+        !quizId ||
+        !modulId
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: `All fields are required`,
+        });
+      }
+
+      const moduleInfo = await databaseService.updateModuleInfo(
+        title,
+        desc,
+        tujuanAssessment,
+        elemOfMeasurement,
+        measuredCapabilities,
+        waktuPengerjaan,
+        jumlahSoal,
+        quizId,
+        modulId
+      );
+
+      return res.status(201).json({
+        success: true,
+        message: "successfully created module info",
+        data: moduleInfo,
       });
     } catch (error) {
       return res.status(500).json({
