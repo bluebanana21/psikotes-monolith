@@ -95,7 +95,7 @@ const superClient = () => {
   const handleExport = () => {
     console.log(clientsData)
     var wb = XLSX.utils.book_new(),
-      ws = XLSX.utils.json_to_sheet(clientsData)
+      ws = XLSX.utils.json_to_sheet(filteredClientsData)
 
     XLSX.utils.book_append_sheet(wb, ws, "MySheet1");
 

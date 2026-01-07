@@ -68,6 +68,7 @@ export interface QuizInstructionMainProps {
   survey_instruction?: string;
   isCheckbox: boolean;
   selectedAnswers?: Record<string | number, any>;
+  selectedCheckboxes?: any;
   selectedChange?: Record<string | number, any[]>;
   onRadioChange?: (questionId: any, choiceId: any) => void;
   onCheckboxChange?: (questionId: any, choiceId: any, checked: boolean) => void;
@@ -110,7 +111,7 @@ export interface QuizChoiceListProps {
 
 export interface QuizCheckboxListProps {
   question: QuestionType;
-  selectedAnswers: Record<string | number, (string | number)[]>;
+  selectedCheckboxes: Record<string | number, (string | number)[]>;
   onCheckboxChange: (questionId: any, choiceId: any, checked: boolean) => void;
   max?: number;
 }

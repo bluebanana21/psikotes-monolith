@@ -1,42 +1,26 @@
+import type { KostickScores } from "../interfaces/answer.interface";
+
 export function evaluateKostcikAnswers(
   noSoal: number,
   answerStat: number,
-  G: number,
-  L: number,
-  I: number,
-  T: number,
-  V: number,
-  S: number,
-  R: number,
-  D: number,
-  C: number,
-  E: number,
-  N: number,
-  A: number,
-  P: number,
-  X: number,
-  B: number,
-  O: number,
-  Z: number,
-  K: number,
-  F: number,
-  W: number,
+  scores: KostickScores,
   positionRole: string,
-) {
+): KostickScores {
+  const updatedScores = { ...scores };
   switch (noSoal - 1) {
     case 1:
       if (answerStat == 1) {
-        G++;
+        updatedScores.G++;
       } else if (answerStat == 0) {
-        E++;
+        updatedScores.E++;
       }
       break;
 
     case 2:
       if (answerStat == 1) {
-        A++;
+        updatedScores.A++;
       } else if (answerStat == 0) {
-        N++;
+        updatedScores.N++;
       }
       break;
 
@@ -45,9 +29,9 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        P++;
+        updatedScores.P++;
       } else if (answerStat == 0) {
-        A++;
+        updatedScores.A++;
       }
       break;
 
@@ -56,73 +40,73 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        X++;
+        updatedScores.X++;
       } else if (answerStat == 0) {
-        P++;
+        updatedScores.P++;
       }
       break;
 
     case 5:
       if (answerStat == 1) {
-        B++;
+        updatedScores.B++;
       } else if (answerStat == 0) {
-        X++;
+        updatedScores.X++;
       }
       break;
 
     case 6:
       if (answerStat == 1) {
-        O++;
+        updatedScores.O++;
       } else if (answerStat == 0) {
-        B++;
+        updatedScores.B++;
       }
       break;
 
     case 7:
       if (answerStat == 1) {
-        Z++;
+        updatedScores.Z++;
       } else if (answerStat == 0) {
-        O++;
+        updatedScores.O++;
       }
       break;
 
     case 8:
       if (answerStat == 1) {
-        K++;
+        updatedScores.K++;
       } else if (answerStat == 0) {
-        Z++;
+        updatedScores.Z++;
       }
       break;
 
     case 9:
       if (answerStat == 1) {
-        F++;
+        updatedScores.F++;
       } else if (answerStat == 0) {
-        K++;
+        updatedScores.K++;
       }
       break;
 
     case 10:
       if (answerStat == 1) {
-        W++;
+        updatedScores.W++;
       } else if (answerStat == 0) {
-        F++;
+        updatedScores.F++;
       }
       break;
 
     case 11:
       if (answerStat == 1) {
-        G++;
+        updatedScores.G++;
       } else if (answerStat == 0) {
-        C++;
+        updatedScores.C++;
       }
       break;
 
     case 12:
       if (answerStat == 1) {
-        L++;
+        updatedScores.L++;
       } else if (answerStat == 0) {
-        E++;
+        updatedScores.E++;
       }
       break;
 
@@ -131,17 +115,17 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        P++;
+        updatedScores.P++;
       } else if (answerStat == 0) {
-        N++;
+        updatedScores.N++;
       }
       break;
 
     case 14:
       if (answerStat == 1) {
-        X++;
+        updatedScores.X++;
       } else if (answerStat == 0) {
-        A++;
+        updatedScores.A++;
       }
       break;
 
@@ -150,65 +134,65 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        B++;
+        updatedScores.B++;
       } else if (answerStat == 0) {
-        P++;
+        updatedScores.P++;
       }
       break;
 
     case 16:
       if (answerStat == 1) {
-        O++;
+        updatedScores.O++;
       } else if (answerStat == 0) {
-        X++;
+        updatedScores.X++;
       }
       break;
 
     case 17:
       if (answerStat == 1) {
-        Z++;
+        updatedScores.Z++;
       } else if (answerStat == 0) {
-        B++;
+        updatedScores.B++;
       }
       break;
 
     case 18:
       if (answerStat == 1) {
-        K++;
+        updatedScores.K++;
       } else if (answerStat == 0) {
-        O++;
+        updatedScores.O++;
       }
       break;
 
     case 19:
       if (answerStat == 1) {
-        F++;
+        updatedScores.F++;
       } else if (answerStat == 0) {
-        Z++;
+        updatedScores.Z++;
       }
       break;
 
     case 20:
       if (answerStat == 1) {
-        W++;
+        updatedScores.W++;
       } else if (answerStat == 0) {
-        K++;
+        updatedScores.K++;
       }
       break;
 
     case 21:
       if (answerStat == 1) {
-        G++;
+        updatedScores.G++;
       } else if (answerStat == 0) {
-        D++;
+        updatedScores.D++;
       }
       break;
 
     case 22:
       if (answerStat == 1) {
-        L++;
+        updatedScores.L++;
       } else if (answerStat == 0) {
-        C++;
+        updatedScores.C++;
       }
       break;
 
@@ -217,25 +201,25 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        I++;
+        updatedScores.I++;
       } else if (answerStat == 0) {
-        E++;
+        updatedScores.E++;
       }
       break;
 
     case 24:
       if (answerStat == 1) {
-        X++;
+        updatedScores.X++;
       } else if (answerStat == 0) {
-        N++;
+        updatedScores.N++;
       }
       break;
 
     case 25:
       if (answerStat == 1) {
-        B++;
+        updatedScores.B++;
       } else if (answerStat == 0) {
-        A++;
+        updatedScores.A++;
       }
       break;
 
@@ -244,57 +228,57 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        O++;
+        updatedScores.O++;
       } else if (answerStat == 0) {
-        P++;
+        updatedScores.P++;
       }
       break;
 
     case 27:
       if (answerStat == 1) {
-        Z++;
+        updatedScores.Z++;
       } else if (answerStat == 0) {
-        X++;
+        updatedScores.X++;
       }
       break;
 
     case 28:
       if (answerStat == 1) {
-        K++;
+        updatedScores.K++;
       } else if (answerStat == 0) {
-        B++;
+        updatedScores.B++;
       }
       break;
 
     case 29:
       if (answerStat == 1) {
-        F++;
+        updatedScores.F++;
       } else if (answerStat == 0) {
-        O++;
+        updatedScores.O++;
       }
       break;
 
     case 30:
       if (answerStat == 1) {
-        W++;
+        updatedScores.W++;
       } else if (answerStat == 0) {
-        Z++;
+        updatedScores.Z++;
       }
       break;
 
     case 31:
       if (answerStat == 1) {
-        G++;
+        updatedScores.G++;
       } else if (answerStat == 0) {
-        R++;
+        updatedScores.R++;
       }
       break;
 
     case 32:
       if (answerStat == 1) {
-        L++;
+        updatedScores.L++;
       } else if (answerStat == 0) {
-        D++;
+        updatedScores.D++;
       }
       break;
 
@@ -303,9 +287,9 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        I++;
+        updatedScores.I++;
       } else if (answerStat == 0) {
-        C++;
+        updatedScores.C++;
       }
       break;
 
@@ -314,25 +298,25 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        T++;
+        updatedScores.T++;
       } else if (answerStat == 0) {
-        E++;
+        updatedScores.E++;
       }
       break;
 
     case 35:
       if (answerStat == 1) {
-        B++;
+        updatedScores.B++;
       } else if (answerStat == 0) {
-        N++;
+        updatedScores.N++;
       }
       break;
 
     case 36:
       if (answerStat == 1) {
-        O++;
+        updatedScores.O++;
       } else if (answerStat == 0) {
-        A++;
+        updatedScores.A++;
       }
       break;
 
@@ -341,49 +325,49 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        Z++;
+        updatedScores.Z++;
       } else if (answerStat == 0) {
-        P++;
+        updatedScores.P++;
       }
       break;
 
     case 38:
       if (answerStat == 1) {
-        K++;
+        updatedScores.K++;
       } else if (answerStat == 0) {
-        X++;
+        updatedScores.X++;
       }
       break;
 
     case 39:
       if (answerStat == 1) {
-        F++;
+        updatedScores.F++;
       } else if (answerStat == 0) {
-        B++;
+        updatedScores.B++;
       }
       break;
 
     case 40:
       if (answerStat == 1) {
-        W++;
+        updatedScores.W++;
       } else if (answerStat == 0) {
-        O++;
+        updatedScores.O++;
       }
       break;
 
     case 41:
       if (answerStat == 1) {
-        G++;
+        updatedScores.G++;
       } else if (answerStat == 0) {
-        S++;
+        updatedScores.S++;
       }
       break;
 
     case 42:
       if (answerStat == 1) {
-        L++;
+        updatedScores.L++;
       } else if (answerStat == 0) {
-        R++;
+        updatedScores.R++;
       }
       break;
 
@@ -392,9 +376,9 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        I++;
+        updatedScores.I++;
       } else if (answerStat == 0) {
-        D++;
+        updatedScores.D++;
       }
       break;
 
@@ -403,33 +387,33 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        T++;
+        updatedScores.T++;
       } else if (answerStat == 0) {
-        C++;
+        updatedScores.C++;
       }
       break;
 
     case 45:
       if (answerStat == 1) {
-        V++;
+        updatedScores.V++;
       } else if (answerStat == 0) {
-        E++;
+        updatedScores.E++;
       }
       break;
 
     case 46:
       if (answerStat == 1) {
-        O++;
+        updatedScores.O++;
       } else if (answerStat == 0) {
-        N++;
+        updatedScores.N++;
       }
       break;
 
     case 47:
       if (answerStat == 1) {
-        Z++;
+        updatedScores.Z++;
       } else if (answerStat == 0) {
-        A++;
+        updatedScores.A++;
       }
       break;
 
@@ -438,41 +422,41 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        K++;
+        updatedScores.K++;
       } else if (answerStat == 0) {
-        P++;
+        updatedScores.P++;
       }
       break;
 
     case 49:
       if (answerStat == 1) {
-        F++;
+        updatedScores.F++;
       } else if (answerStat == 0) {
-        X++;
+        updatedScores.X++;
       }
       break;
 
     case 50:
       if (answerStat == 1) {
-        W++;
+        updatedScores.W++;
       } else if (answerStat == 0) {
-        B++;
+        updatedScores.B++;
       }
       break;
 
     case 51:
       if (answerStat == 1) {
-        G++;
+        updatedScores.G++;
       } else if (answerStat == 0) {
-        V++;
+        updatedScores.V++;
       }
       break;
 
     case 52:
       if (answerStat == 1) {
-        L++;
+        updatedScores.L++;
       } else if (answerStat == 0) {
-        S++;
+        updatedScores.S++;
       }
       break;
 
@@ -481,9 +465,9 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        I++;
+        updatedScores.I++;
       } else if (answerStat == 0) {
-        R++;
+        updatedScores.R++;
       }
       break;
 
@@ -492,41 +476,41 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        T++;
+        updatedScores.T++;
       } else if (answerStat == 0) {
-        D++;
+        updatedScores.D++;
       }
       break;
 
     case 55:
       if (answerStat == 1) {
-        V++;
+        updatedScores.V++;
       } else if (answerStat == 0) {
-        C++;
+        updatedScores.C++;
       }
       break;
 
     case 56:
       if (answerStat == 1) {
-        S++;
+        updatedScores.S++;
       } else if (answerStat == 0) {
-        E++;
+        updatedScores.E++;
       }
       break;
 
     case 57:
       if (answerStat == 1) {
-        Z++;
+        updatedScores.Z++;
       } else if (answerStat == 0) {
-        N++;
+        updatedScores.N++;
       }
       break;
 
     case 58:
       if (answerStat == 1) {
-        K++;
+        updatedScores.K++;
       } else if (answerStat == 0) {
-        A++;
+        updatedScores.A++;
       }
       break;
 
@@ -535,33 +519,33 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        F++;
+        updatedScores.F++;
       } else if (answerStat == 0) {
-        P++;
+        updatedScores.P++;
       }
       break;
 
     case 60:
       if (answerStat == 1) {
-        W++;
+        updatedScores.W++;
       } else if (answerStat == 0) {
-        X++;
+        updatedScores.X++;
       }
       break;
 
     case 61:
       if (answerStat == 1) {
-        G++;
+        updatedScores.G++;
       } else if (answerStat == 0) {
-        T++;
+        updatedScores.T++;
       }
       break;
 
     case 62:
       if (answerStat == 1) {
-        L++;
+        updatedScores.L++;
       } else if (answerStat == 0) {
-        V++;
+        updatedScores.V++;
       }
       break;
 
@@ -570,9 +554,9 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        I++;
+        updatedScores.I++;
       } else if (answerStat == 0) {
-        S++;
+        updatedScores.S++;
       }
       break;
 
@@ -581,49 +565,49 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        T++;
+        updatedScores.T++;
       } else if (answerStat == 0) {
-        R++;
+        updatedScores.R++;
       }
       break;
 
     case 65:
       if (answerStat == 1) {
-        V++;
+        updatedScores.V++;
       } else if (answerStat == 0) {
-        D++;
+        updatedScores.D++;
       }
       break;
 
     case 66:
       if (answerStat == 1) {
-        S++;
+        updatedScores.S++;
       } else if (answerStat == 0) {
-        C++;
+        updatedScores.C++;
       }
       break;
 
     case 67:
       if (answerStat == 1) {
-        R++;
+        updatedScores.R++;
       } else if (answerStat == 0) {
-        E++;
+        updatedScores.E++;
       }
       break;
 
     case 68:
       if (answerStat == 1) {
-        K++;
+        updatedScores.K++;
       } else if (answerStat == 0) {
-        N++;
+        updatedScores.N++;
       }
       break;
 
     case 69:
       if (answerStat == 1) {
-        F++;
+        updatedScores.F++;
       } else if (answerStat == 0) {
-        A++;
+        updatedScores.A++;
       }
       break;
 
@@ -632,9 +616,9 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        W++;
+        updatedScores.W++;
       } else if (answerStat == 0) {
-        P++;
+        updatedScores.P++;
       }
       break;
 
@@ -643,9 +627,9 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        G++;
+        updatedScores.G++;
       } else if (answerStat == 0) {
-        I++;
+        updatedScores.I++;
       }
       break;
 
@@ -654,9 +638,9 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        L++;
+        updatedScores.L++;
       } else if (answerStat == 0) {
-        T++;
+        updatedScores.T++;
       }
       break;
 
@@ -665,9 +649,9 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        I++;
+        updatedScores.I++;
       } else if (answerStat == 0) {
-        V++;
+        updatedScores.V++;
       }
       break;
 
@@ -676,65 +660,65 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        T++;
+        updatedScores.T++;
       } else if (answerStat == 0) {
-        S++;
+        updatedScores.S++;
       }
       break;
 
     case 75:
       if (answerStat == 1) {
-        V++;
+        updatedScores.V++;
       } else if (answerStat == 0) {
-        R++;
+        updatedScores.R++;
       }
       break;
 
     case 76:
       if (answerStat == 1) {
-        S++;
+        updatedScores.S++;
       } else if (answerStat == 0) {
-        D++;
+        updatedScores.D++;
       }
       break;
 
     case 77:
       if (answerStat == 1) {
-        R++;
+        updatedScores.R++;
       } else if (answerStat == 0) {
-        C++;
+        updatedScores.C++;
       }
       break;
 
     case 78:
       if (answerStat == 1) {
-        D++;
+        updatedScores.D++;
       } else if (answerStat == 0) {
-        E++;
+        updatedScores.E++;
       }
       break;
 
     case 79:
       if (answerStat == 1) {
-        F++;
+        updatedScores.F++;
       } else if (answerStat == 0) {
-        N++;
+        updatedScores.N++;
       }
       break;
 
     case 80:
       if (answerStat == 1) {
-        W++;
+        updatedScores.W++;
       } else if (answerStat == 0) {
-        A++;
+        updatedScores.A++;
       }
       break;
 
     case 81:
       if (answerStat == 1) {
-        G++;
+        updatedScores.G++;
       } else if (answerStat == 0) {
-        L++;
+        updatedScores.L++;
       }
       break;
 
@@ -743,9 +727,9 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        L++;
+        updatedScores.L++;
       } else if (answerStat == 0) {
-        I++;
+        updatedScores.I++;
       }
       break;
 
@@ -755,9 +739,9 @@ export function evaluateKostcikAnswers(
       }
 
       if (answerStat == 1) {
-        I++;
+        updatedScores.I++;
       } else if (answerStat == 0) {
-        T++;
+        updatedScores.T++;
       }
       break;
 
@@ -766,60 +750,61 @@ export function evaluateKostcikAnswers(
         break;
       }
       if (answerStat == 1) {
-        T++;
+        updatedScores.T++;
       } else if (answerStat == 0) {
-        V++;
+        updatedScores.V++;
       }
       break;
 
     case 85:
       if (answerStat == 1) {
-        V++;
+        updatedScores.V++;
       } else if (answerStat == 0) {
-        S++;
+        updatedScores.S++;
       }
       break;
 
     case 86:
       if (answerStat == 1) {
-        S++;
+        updatedScores.S++;
       } else if (answerStat == 0) {
-        R++;
+        updatedScores.R++;
       }
       break;
 
     case 87:
       if (answerStat == 1) {
-        R++;
+        updatedScores.R++;
       } else if (answerStat == 0) {
-        D++;
+        updatedScores.D++;
       }
       break;
 
     case 88:
       if (answerStat == 1) {
-        D++;
+        updatedScores.D++;
       } else if (answerStat == 0) {
-        C++;
+        updatedScores.C++;
       }
       break;
 
     case 89:
       if (answerStat == 1) {
-        C++;
+        updatedScores.C++;
       } else if (answerStat == 0) {
-        E++;
+        updatedScores.E++;
       }
       break;
 
     case 90:
       if (answerStat == 1) {
-        W++;
+        updatedScores.W++;
       } else if (answerStat == 0) {
-        N++;
+        updatedScores.N++;
       }
       break;
     default:
       break;
   }
+  return updatedScores;
 }

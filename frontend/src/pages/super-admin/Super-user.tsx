@@ -3,6 +3,7 @@ import { useBreadcrumb } from "@/context/breadcrumbContext";
 import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
 import { useModal } from "@/components/Modal_alert";
+import * as XLSX from 'xlsx';
 import type { clientType, positionType, responseType, userType } from "@/interfaces/interfaces";
 
 const Superuser = () => {
@@ -13,6 +14,15 @@ const Superuser = () => {
 
   const { showAlert } = useAlert();
   const { confirm } = useModal();
+
+  const handleExport = () => {
+    var wb = XLSX.utils.book_new(),
+      ws = XLSX.utils.json_to_sheet(filteredUserArray)
+
+    XLSX.utils.book_append_sheet(wb, ws, "MySheet1");
+
+    XLSX.writeFile(wb, "user-data.xlsx");
+  }
 
   const handleDelete = async (userId: number) => {
     const ok = await confirm({
@@ -105,6 +115,9 @@ const Superuser = () => {
   if (!userResponse) return <div>users not found</div>
   return (
     <div>
+      <button className="btn btn-outline btn-sm btn-info" onClick={handleExport}>
+        Export to Excel
+      </button>
       <TableData
         title="User Online"
         searchable

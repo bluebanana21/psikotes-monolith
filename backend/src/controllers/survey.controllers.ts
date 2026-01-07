@@ -1,6 +1,7 @@
 import db, { legacyQuery } from "../config/database.conf.ts";
 import type { Survey } from "../interfaces/survey.interface.ts";
 import { databaseService } from "../services/database.service.ts";
+import { evalService } from "../services/eval.service.ts";
 import { surveyService } from "../services/survey.service.ts";
 import { userController } from "./user.controllers.ts";
 
@@ -55,7 +56,7 @@ export class surveyController {
 
   static async getSurvey(req: any, res: any) {
     try {
-      const surveyId = req.params.quizId;
+      const surveyId = req.params.quizId.split("#")[0];
 
       if (!surveyId) {
         return res.status(400).json({
@@ -233,6 +234,23 @@ export class surveyController {
       return res.status(500).json({
         success: false,
         message: `internal server error: ${error}`,
+      });
+    }
+  }
+
+  static async getAss(req: any, res: any) {
+    const { userId } = req.params;
+
+    try {
+      const results = await evalService.getUserAssessment(userId);
+      return res.status(200).json({
+        success: true,
+        message: results,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `Internal server error: ${error}`,
       });
     }
   }

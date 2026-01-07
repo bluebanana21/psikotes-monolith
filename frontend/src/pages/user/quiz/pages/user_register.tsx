@@ -5,22 +5,7 @@ import { LiaGraduationCapSolid, LiaKeySolid, LiaUser } from "react-icons/lia";
 import { PiGenderIntersexLight } from "react-icons/pi";
 import StepsProgress from "@/components/stepproggress";
 import { motion } from "framer-motion";
-
-// Define the user data type
-interface UserData {
-  id: number;
-  name: string;
-  email: string;
-  password: string;
-  jenisKelamin: string;
-  education: string;
-  clientId: number | null;
-  positionId: number | null;
-  DoB: string;
-  PoB: string;
-  role: string;
-  status: string;
-}
+import jwt from "jsonwebtoken";
 
 function UserRegister() {
   const [name, setUsername] = useState("");
@@ -59,7 +44,6 @@ function UserRegister() {
         }),
       });
 
-
       if (response.ok) {
         const data = await response.json();
         console.log("user registration finished");
@@ -70,9 +54,9 @@ function UserRegister() {
         }
 
         if (role == 'user') {
-
           navigate("/user/modul");
           setCurrentStep(currentStep + 1);
+
         } else {
           navigate("/");
         }

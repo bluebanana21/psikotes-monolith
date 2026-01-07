@@ -16,6 +16,7 @@ export default function QuizInstructionCard({
   survey_instruction,
   isCheckbox,
   selectedAnswers,
+  selectedCheckboxes,
   onRadioChange,
   onCheckboxChange,
   navigation,
@@ -47,7 +48,7 @@ export default function QuizInstructionCard({
         {isCheckbox ? (
           <QuizCheckboxList
             question={question}
-            selectedAnswers={selectedAnswers ?? {}}
+            selectedCheckboxes={selectedCheckboxes ?? {}}
             onCheckboxChange={onCheckboxChange!}
           />
         ) : (

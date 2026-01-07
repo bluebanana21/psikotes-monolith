@@ -176,6 +176,8 @@ export class userController {
           userId: userData.id,
           email: email,
           role: userData.role,
+          modul1Auth: 1,
+          modul2Auth: 0,
         },
         process.env.JWT_SECRET || "ourSecretKey",
         { expiresIn: "24h" },

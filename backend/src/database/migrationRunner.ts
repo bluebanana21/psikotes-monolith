@@ -2,12 +2,6 @@ import fs from "fs";
 import path from "path";
 import { queryPromise } from "../config/database.conf.ts";
 
-interface Migration {
-  id: number;
-  name: string;
-  executed_at: Date;
-}
-
 class MigrationRunner {
   private migrationPath: string;
 
@@ -26,7 +20,7 @@ class MigrationRunner {
     `;
 
     await queryPromise(createTableSQL);
-    console.log("✓ Migrations table initialized");
+    console.log("Migrations table initialized");
   }
 
   async getExecutedMigrations(): Promise<string[]> {
@@ -58,11 +52,15 @@ class MigrationRunner {
       const statement = statements[i];
       console.log(`  Executing statement ${i + 1}/${statements.length}...`);
 
+      if (!statement) {
+        throw new Error("Failed to execute migration");
+      }
+
       try {
         await queryPromise(statement);
-        console.log(`  ✓ Statement ${i + 1} executed successfully`);
+        console.log(`    Statement ${i + 1} executed successfully`);
       } catch (error: any) {
-        console.error(`  ✗ Error in statement ${i + 1}:`);
+        console.error(`    Error in statement ${i + 1}:`);
         console.error(`    SQL: ${statement.substring(0, 100)}...`);
         console.error(`    Error: ${error.message}`);
         throw error; // Stop migration on error
@@ -103,7 +101,7 @@ class MigrationRunner {
       );
 
       if (pendingMigrations.length === 0) {
-        console.log("\n✓ No pending migrations");
+        console.log("\n  No pending migrations");
         return;
       }
 
@@ -114,9 +112,9 @@ class MigrationRunner {
         await this.executeMigrations(file);
       }
 
-      console.log("\n✓ All migrations completed successfully!\n");
+      console.log("\n  All migrations completed successfully!\n");
     } catch (error) {
-      console.error("\n✗ Migration failed:", error);
+      console.error("\n  Migration failed:", error);
       throw error;
     }
   }
