@@ -97,7 +97,6 @@ export class answerController {
               data: {
                 reviewId: reviewId,
               },
-
               token: newToken,
             });
           }

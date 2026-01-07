@@ -349,6 +349,13 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     }
 
     try {
+      console.log("Submitting quiz data:", {
+        quizId,
+        time: timeToFinish.current,
+        answerData: { answers: combinedAnswers },
+        token: localStorage.getItem("token")
+      });
+
       const response = await fetch(
         `http://localhost:3005/api/send-quiz/${quizId}`,
         {
@@ -380,6 +387,20 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
         navigate("/user/modul");
       } else {
         console.log("Failed to send survey");
+        navigate("/user/modul");
+
+        Object.keys(localStorage)
+          .filter(x =>
+            x.includes(`quiz_${quizId}`))
+          .forEach(x =>
+            localStorage.removeItem(x));
+
+        Object.keys(localStorage)
+          .filter(x =>
+            x.includes(`timer_modul_${quizId}`))
+          .forEach(x =>
+            localStorage.removeItem(x));
+
       }
     } catch (error) {
       console.error("Survey sending error:", error);

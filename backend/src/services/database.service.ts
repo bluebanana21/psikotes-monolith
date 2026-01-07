@@ -572,7 +572,40 @@ export class databaseService {
 
   static async getUserScores(userId: number) {
     return new Promise((resolve, reject) => {
-      const query = `select users.*, kostickresults.*, reviews.* from users join kostickresults on users.id = kostickresults.userId join results on results.takerId = users.id join reviews on reviews.resultId = results.id where users.id = ? order by users.id DESC limit 1;`;
+      const query = `
+SELECT 
+  u.*,
+  kr.*,
+  r.*
+FROM users u
+
+-- newest kostickresults
+LEFT JOIN kostickresults kr
+  ON kr.id = (
+    SELECT k2.id
+    FROM kostickresults k2
+    WHERE k2.userId = u.id
+    ORDER BY k2.id DESC
+    LIMIT 1
+  )
+
+-- link results
+LEFT JOIN results res
+  ON res.takerId = u.id
+
+-- first review
+LEFT JOIN reviews r
+  ON r.id = (
+    SELECT r2.id
+    FROM reviews r2
+    WHERE r2.resultId = res.id
+    ORDER BY r2.id ASC
+    LIMIT 1
+  )
+
+WHERE u.id = ?
+LIMIT 1;
+`;
 
       legacyQuery(query, [userId], (err: any, results: any) => {
         if (err) {

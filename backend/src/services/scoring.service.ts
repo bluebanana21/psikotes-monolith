@@ -87,6 +87,16 @@ export class scoringService {
 
             console.log(`noSoal is ${noSoal}`);
 
+            const sum = (obj: any) => {
+              var sum = 0;
+              for (var el in obj) {
+                if (obj.hasOwnProperty(el)) {
+                  sum += parseFloat(obj[el]);
+                }
+              }
+              return sum;
+            };
+
             // Use the evaluator function instead of switch statement
             scores = evaluateKostcikAnswers(
               noSoal,
@@ -94,6 +104,12 @@ export class scoringService {
               scores,
               positionRole,
             );
+
+            console.log(`---------- Sum of scores ${sum(scores)}------------`);
+
+            if (sum(scores) < 64) {
+              reject(new Error("Answer all questions first"));
+            }
           }
         }),
       )
