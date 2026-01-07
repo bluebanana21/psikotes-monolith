@@ -13,11 +13,7 @@ import type {
   positionType,
   responseType,
 } from "@/interfaces/interfaces";
-import { div } from "framer-motion/client";
-import { resolve } from "path";
-import { rejects } from "assert";
-import { json } from "stream/consumers";
-import { initialClient, initialConditions, initialUser } from "@/interfaces/inistialState";
+import { initialClient, initialConditions, initialUser, excelSchema } from "@/interfaces/inistialState";
 
 const Modal = () => {
   const InviteRef = useRef<any>(null);
@@ -44,7 +40,7 @@ const Modal = () => {
   const [email, setEmail] = useState(initialUser.Email)
   const [role, setRole] = useState(initialUser.role);
   const [userPosition, setUserPosition] = useState(initialUser.userPosition);
-  const [userClient, setUserClient] = useState(initialUser.clientPersada);
+  const [userClient, setUserClient] = useState(initialUser.userClient);
 
   // ------- Client Values ------
   const [clientName, setClientname] = useState(initialClient.name);
@@ -80,21 +76,6 @@ const Modal = () => {
   const [file, setFile] = useState<File | null>(null);
 
   const [isLoading, setIsLoading] = useState(false);
-
-  const excelSchema = {
-    id: {
-      column: "No.",
-      type: Number,
-    },
-    name: {
-      column: "Nama",
-      type: String,
-    },
-    email: {
-      column: "Alamat Email",
-      type: String,
-    },
-  };
 
   const [conditions, setConditions] = useState(initialConditions);
 
@@ -207,19 +188,19 @@ const Modal = () => {
           body: JSON.stringify({
             name: userData?.name,
             email: userData?.email,
-            role: "user",
-            clientId: clientPersada,
-            positionId: userPosition,
+            role: userData?.role,
+            clientId: userData?.client,
+            positionId: userData?.position,
           }),
         });
 
         if (!response.ok) {
           showAlert(
-            `Fail bro ${response.status} ${response.statusText}`,
+            `Error occured ${response.status} ${response.statusText}`,
             "error",
             InviteRef.current!
           );
-          break;
+          return;
         }
 
         const percent = Math.round(((i + 1) / total) * 100);
@@ -264,8 +245,8 @@ const Modal = () => {
     setDragActive(false);
   };
 
-  const handleChangeFile = (event: any) => {
-    const file = event.target.files[0];
+  const handleChangeFile = (e: any) => {
+    const file = e.target.files[0];
     setFile(file);
   };
 
@@ -466,7 +447,7 @@ const Modal = () => {
       setEmail(initialUser.Email)
       setRole(initialUser.role)
       setUserPosition(initialUser.userPosition)
-      setUserClient(initialUser.clientPersada)
+      setUserClient(initialUser.userClient)
       setIsLoading(false)
     }
   };
@@ -496,9 +477,9 @@ const Modal = () => {
       ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
     };
 
-    ws.onmessage = (event) => {
+    ws.onmessage = (e) => {
       try {
-        const data = JSON.parse(event.data);
+        const data = JSON.parse(e.data);
 
         // Handle different message types from server
         switch (data.type) {
@@ -678,7 +659,7 @@ const Modal = () => {
                   <h3>Jenis jabatan:</h3>
                   <select
                     defaultValue={"Staff"}
-                    onChange={(event) => setPositionRole(event.target.value)}
+                    onChange={(e) => setPositionRole(e.target.value)}
                     value={positionRole}
                     className="select appearance-none"
                   >
@@ -999,9 +980,9 @@ const Modal = () => {
             )}
 
             <select
-              value={clientPersada}
+              onChange={(e) => setUserClient(Number(e.target.value))}
               className="select select-bordered w-full"
-              onChange={(e) => setClientPersada(Number(e.target.value))}
+              value={userClient}
             >
               <option disabled value="">
                 select client
@@ -1015,19 +996,19 @@ const Modal = () => {
 
             <select
               className="select select-bordered w-full"
-              onChange={(event) => setUserPosition(event.target.value)}
+              onChange={(e) => setUserPosition(e.target.value)}
               value={userPosition}
             >
               <option disabled value="">
                 Select Position
               </option>
-              {position.data?.map((position: positionType) => {
-                return (
+              {position.data?.map((position: positionType) => 
+                (
                   <option key={position.id} value={position.id}>
                     {position.positionName}
                   </option>
-                );
-              })}
+                )
+              )}
             </select>
 
             <button className="btn btn-custom" type="submit">
@@ -1067,7 +1048,7 @@ const Modal = () => {
             <select
               defaultValue={"admin"}
               className="select appearance-none"
-              onChange={(event) => changeRole(event.target.value)}
+              onChange={(e) => changeRole(e.target.value)}
               value={role}
             >
               <option hidden={true}>Select Role</option>
@@ -1078,8 +1059,8 @@ const Modal = () => {
             </select>
 
             <select
-              onChange={(e) => setClientPersada(Number(e.target.value))}
-              value={clientPersada}
+              onChange={(e) => setUserClient(Number(e.target.value))}
+              value={userClient}
               className="select select-bordered w-full"
             >
               <option disabled value="">
@@ -1094,7 +1075,7 @@ const Modal = () => {
 
             <select
               className="select appearance-none"
-              onChange={(event) => setUserPosition(event.target.value)}
+              onChange={(e) => setUserPosition(e.target.value)}
               value={userPosition}
             >
               <div>
