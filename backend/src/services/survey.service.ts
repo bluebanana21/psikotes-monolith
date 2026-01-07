@@ -33,7 +33,7 @@ export class surveyService {
 
             console.info("checkpoint 3");
 
-            if (question.question_type !== "essay" && question.choices) {
+            if (question.choices) {
               console.log("checkpoijnt 4");
               for (const choice of question.choices) {
                 await databaseService.createChoice(choice, questionId);

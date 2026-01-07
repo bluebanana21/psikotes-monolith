@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useAlert } from "./alert";
-import { IoMail, IoMailOpenOutline } from "react-icons/io5";
+import { IoMailOpenOutline } from "react-icons/io5";
 import KostickStandardInput from "./Kostick-standard-input";
 import ConditionInput from "./conditionInput";
 import readXlsxFile from "read-excel-file";
@@ -17,6 +17,7 @@ import { div } from "framer-motion/client";
 import { resolve } from "path";
 import { rejects } from "assert";
 import { json } from "stream/consumers";
+import { initialClient, initialConditions, initialUser } from "@/interfaces/inistialState";
 
 const Modal = () => {
   const InviteRef = useRef<any>(null);
@@ -34,16 +35,21 @@ const Modal = () => {
 
   const { showAlert } = useAlert();
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [role, setRole] = useState("");
-
+  // ------ fetch data ------
   const [position, setPosition] = useState<responseType>();
-  const [userPosition, setUserPosition] = useState<any | null>(null);
-  const [clientName, setClientname] = useState("");
   const [client, setClient] = useState<responseType>();
-  const [clientPersada, setClientPersada] = useState(0);
 
+  // ------ User Values ------
+  const [name, setName] = useState(initialUser.name)
+  const [email, setEmail] = useState(initialUser.Email)
+  const [role, setRole] = useState(initialUser.role);
+  const [userPosition, setUserPosition] = useState(initialUser.userPosition);
+  const [userClient, setUserClient] = useState(initialUser.clientPersada);
+
+  // ------- Client Values ------
+  const [clientName, setClientname] = useState(initialClient.name);
+
+  // ------ Position Values ------
   const [positionName, setPositionName] = useState("");
   const [positionDesc, setPositionDesc] = useState("");
   const [positionRole, setPositionRole] = useState("");
@@ -69,65 +75,11 @@ const Modal = () => {
   const [KS, setKS] = useState(0);
   const [FS, setFS] = useState(0);
   const [WS, setWS] = useState(0);
-  const [file, setFile] = useState<File | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
 
-  const initConditions: any = {
-    firstCond: {
-      aspekValues: "",
-      operator: "",
-      value: "",
-      media: "",
-      aspekValues2: "",
-      operator2: "",
-      value2: "",
-    },
-    secondCond: {
-      aspekValues: "",
-      operator: "",
-      value: "",
-      media: "",
-      aspekValues2: "",
-      operator2: "",
-      value2: "",
-    },
-    thirdCond: {
-      aspekValues: "",
-      operator: "",
-      value: "",
-      media: "",
-      aspekValues2: "",
-      operator2: "",
-      value2: "",
-    },
-    fourthCond: {
-      aspekValues: "",
-      operator: "",
-      value: "",
-      media: "",
-      aspekValues2: "",
-      operator2: "",
-      value2: "",
-    },
-    fifthCond: {
-      aspekValues: "",
-      operator: "",
-      value: "",
-      media: "",
-      aspekValues2: "",
-      operator2: "",
-      value2: "",
-    },
-    sixthCond: {
-      aspekValues: "",
-      operator: "",
-      value: "",
-      media: "",
-      aspekValues2: "",
-      operator2: "",
-      value2: "",
-    },
-  };
+  // ------ Excel File ------
+  const [file, setFile] = useState<File | null>(null);
+
+  const [isLoading, setIsLoading] = useState(false);
 
   const excelSchema = {
     id: {
@@ -144,7 +96,7 @@ const Modal = () => {
     },
   };
 
-  const [conditions, setConditions] = useState(initConditions);
+  const [conditions, setConditions] = useState(initialConditions);
 
   const handleOnChange = (
     text: string,
@@ -468,7 +420,8 @@ const Modal = () => {
       console.error(`User registration error: ${error}`);
       showAlert("Something went wrong please try again", "error");
     } finally {
-      setIsLoading(false);
+      setClientname(initialClient.name)
+      setIsLoading(false)
     }
   };
 
@@ -487,7 +440,7 @@ const Modal = () => {
           name: name,
           email: email,
           role: role,
-          clientId: clientPersada,
+          clientId: userClient,
           positionId: userPosition,
         }),
       });
@@ -509,7 +462,12 @@ const Modal = () => {
       console.error(`User registration error: ${error}`);
       showAlert("Something went wrong please try again", "error");
     } finally {
-      setIsLoading(false);
+      setName(initialUser.name)
+      setEmail(initialUser.Email)
+      setRole(initialUser.role)
+      setUserPosition(initialUser.userPosition)
+      setUserClient(initialUser.clientPersada)
+      setIsLoading(false)
     }
   };
 

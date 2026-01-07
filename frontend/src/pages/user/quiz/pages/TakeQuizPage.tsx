@@ -104,9 +104,10 @@ export default function TakeQuizPage() {
     });
 
     if (!ok) return;
-
-    handleNext();
+    handleNext()
   }
+
+
   //ambigu disini
   const isLastInstruction =
     instructionIndex === instructionCount - 1;
@@ -115,7 +116,6 @@ export default function TakeQuizPage() {
 
   const isLastQuestion =
     currentQuestionIndex === currentQuestions.length - 1;
-
 
   const isCurrentQuestionAnswered =
     selectedAnswers[currentQuestion.id] !== undefined ||
