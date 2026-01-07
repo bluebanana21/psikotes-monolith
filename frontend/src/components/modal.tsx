@@ -7,11 +7,16 @@ import readXlsxFile from "read-excel-file";
 import { HiOutlineUserPlus } from "react-icons/hi2";
 import { PiUploadDuotone, PiUserPlusDuotone } from "react-icons/pi";
 import { SlPlus } from "react-icons/sl";
+import { X } from "react-feather";
 import type {
   clientType,
   positionType,
   responseType,
 } from "@/interfaces/interfaces";
+import { div } from "framer-motion/client";
+import { resolve } from "path";
+import { rejects } from "assert";
+import { json } from "stream/consumers";
 import { initialClient, initialConditions, initialUser } from "@/interfaces/inistialState";
 
 const Modal = () => {
@@ -19,8 +24,14 @@ const Modal = () => {
   const AddUserRef = useRef<any>(null);
   const PositionRef = useRef<any>(null);
   const clientRef = useRef<any>(null);
+
+  // exel const
   const UploadExcelRef = useRef<any>(null);
   const wsRef = useRef<WebSocket | null>(null);
+  const [dragActive, setDragActive] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [previewExel, setPreviewExel] = useState<any[]>([]);
+  const [exelError, setExelError] = useState<string | null>(null);
 
   const { showAlert } = useAlert();
 
@@ -158,66 +169,99 @@ const Modal = () => {
     }
   };
 
+  const closeModal = (ref: React.RefObject<HTMLDialogElement>) => {
+    ref.current?.close();
+  };
+
   const changeRole = (newRole: string): void => {
     setRole(newRole);
   };
 
+  // logika exelllll
+
   const readExcel = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true)
 
     if (!file) {
-      throw new Error(`error reading file`);
+      showAlert("Please select an exel file first", "warning");
+      return;
     }
 
+    setIsLoading(true);
+    setUploadProgress(0);
+
     try {
-      readXlsxFile(file, { schema: excelSchema }).then((rows) => {
-        console.log(rows.rows);
+      const rows = await readXlsxFile(file, { schema: excelSchema });
+      const data = rows.rows;
+      const total = data.length;
 
-        rows.rows.map(async (userData) => {
-          const name = userData.name;
-          const email = userData.email;
+      for (let i = 0; i < total; i++) {
+        const userData = data[i];
 
-          const response = await fetch("http://localhost:3005/api/register", {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${localStorage.getItem("token")}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              name,
-              email,
-              role: "user",
-              clientId: userClient,
-              positionId: userPosition,
-            }),
-          });
-
-          if (!response.ok) {
-            showAlert(
-              `Fail bro ${response.status} ${response.statusText}`,
-              "error",
-              InviteRef.current!
-            );
-          }
+        const response = await fetch("http://localhost:3005/api/register", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            name: userData?.name,
+            email: userData?.email,
+            role: "user",
+            clientId: clientPersada,
+            positionId: userPosition,
+          }),
         });
-        console.log(`successfully sent emails to all the different users`);
-        showAlert(
-          `successfully sent emails to users`,
-          "success",
-        );
-        if (UploadExcelRef.current) {
 
-          UploadExcelRef.current.remove()
+        if (!response.ok) {
+          showAlert(
+            `Fail bro ${response.status} ${response.statusText}`,
+            "error",
+            InviteRef.current!
+          );
+          break;
         }
-      });
+
+        const percent = Math.round(((i + 1) / total) * 100);
+        setUploadProgress(percent);
+        
+          await new Promise((r) => setTimeout(r, 0)); // ⬅️ PENTING
+
+      }
+
+      showAlert("Successfully sent emails to users", "success");
+      UploadExcelRef.current?.close();
     } catch (error) {
       console.error(`User registration error: ${error}`);
       showAlert("Something went wrong please try again", "error");
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
+    }
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLLabelElement>) => {
+    e.preventDefault();
+    setDragActive(false);
+
+    const droppedFile = e.dataTransfer.files[0];
+    if (!droppedFile) return;
+
+    if (!droppedFile.name.match(/\.(xlsx|xls)$/)) {
+      setExelError("File must be an Exel (.xlsx / .xls)");
+      return;
     }
 
+    setExelError(null);
+    setFile(droppedFile);
+  };
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    setDragActive(true);
+  };
+
+  const handleDragLeave = () => {
+    setDragActive(false);
   };
 
   const handleChangeFile = (event: any) => {
@@ -225,9 +269,37 @@ const Modal = () => {
     setFile(file);
   };
 
+  const uploadWithProgress = (payload: any) => {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+
+      xhr.open("POST", "http://localhost:3005/api/register");
+      xhr.setRequestHeader(
+        "Authorization",
+        `Bearer ${localStorage.getItem("token")}`
+      );
+      xhr.setRequestHeader("Content-Type", "application/json");
+
+      xhr.upload.onprogress = (e) => {
+        if (e.lengthComputable) {
+          const percent = Math.round((e.loaded / e.total) * 100);
+          setUploadProgress(percent);
+        }
+      };
+
+      xhr.onload = () => {
+        xhr.status === 200 ? resolve(xhr.response) : reject(xhr.statusText);
+      };
+
+      xhr.onerror = reject;
+
+      xhr.send(JSON.stringify(payload));
+    });
+  };
+
   const handlePositionSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true)
+    setIsLoading(true);
     const firstCondString = combineConditionParts(conditions.firstCond);
     const secondCondString = combineConditionParts(conditions.secondCond);
     const thirdCondString = combineConditionParts(conditions.thirdCond);
@@ -292,16 +364,15 @@ const Modal = () => {
       if (response.ok) {
         showAlert(
           `Jabatan ${allPositionData.position} berhasil diregistrasi`,
-          "success",
+          "success"
         );
         if (PositionRef.current) {
-
-          PositionRef.current.remove()
+          PositionRef.current.close();
         }
       } else {
         showAlert(
           `Fail bro ${response.status} ${response.statusText}`,
-          "error",
+          "error"
         );
       }
 
@@ -314,13 +385,13 @@ const Modal = () => {
       console.error(`Position creation error: ${error}`);
       showAlert("Something went wrong please try again", "error");
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
   };
 
   const handleClientSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true)
+    setIsLoading(true);
 
     try {
       const response = await fetch("http://localhost:3005/api/create-client", {
@@ -335,17 +406,14 @@ const Modal = () => {
       console.log(response);
 
       if (response.ok) {
-        showAlert(
-          `Client ${clientName} berhasil diregistarsi`,
-          "success",
-        );
+        showAlert(`Client ${clientName} berhasil diregistarsi`, "success");
         if (clientRef.current) {
-          clientRef.current.remove()
+          clientRef.current.close();
         }
       } else {
         showAlert(
           `Error occured: ${response.status} ${response.statusText}`,
-          "error",
+          "error"
         );
       }
     } catch (error) {
@@ -359,7 +427,7 @@ const Modal = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true)
+    setIsLoading(true);
 
     try {
       const response = await fetch("http://localhost:3005/api/register", {
@@ -377,20 +445,17 @@ const Modal = () => {
         }),
       });
 
-      console.log(response);
+      console.log(response.body);
 
       if (response.ok) {
-        showAlert(
-          `Register berhasil dikirim kepada ${email}`,
-          "success",
-        );
+        showAlert(`Register berhasil dikirim kepada ${email}`, "success");
         if (AddUserRef.current) {
-          AddUserRef.current.remove()
+          AddUserRef.current.close();
         }
       } else {
         showAlert(
           `Error occured: ${response.status} ${response.statusText}`,
-          "error",
+          "error"
         );
       }
     } catch (error) {
@@ -481,10 +546,11 @@ const Modal = () => {
   if (!position) return <div>Position not found</div>;
   if (!client) return <div>Client not found</div>;
 
+  //loading
   if (isLoading) {
     return (
       <div className="flex justify-center items-center">
-        <span className="loading loading-spinner loading-xl"></span>
+        <span className="loading loading-dots loading-xl"></span>
       </div>
     );
   }
@@ -572,7 +638,7 @@ const Modal = () => {
               className="input input-bordered w-full"
             />
             <div className="modal-action">
-              <button className="btn-primary" type="submit">
+              <button className="btn btn-custom" type="submit">
                 Make new Client
               </button>
             </div>
@@ -798,7 +864,7 @@ const Modal = () => {
               />
 
               <div className="modal-action">
-                <button className="btn-primary" type="submit">
+                <button className="btn btn-custom" type="submit">
                   submit
                 </button>
               </div>
@@ -810,54 +876,163 @@ const Modal = () => {
         </form>
       </dialog>
 
+      {/* exel input */}
       <dialog
         ref={UploadExcelRef}
         id="uploadExcel_Modal"
-        className="modal modal-bottom s"
+        className="modal modal-bottom sm:modal-middle"
       >
-        <div className="modal-box relative sm:modal-middle z-44">
-          <form onSubmit={readExcel}>
-            <input
-              type="file"
-              className="file-input"
-              onChange={handleChangeFile}
-            />
-            <select
-              defaultValue={1}
-              onChange={(e) => setUserClient(Number(e.target.value))}
-              value={userClient}
-              className="select appearance-none "
+        <form
+          method="dialog"
+          className="modal-backdrop"
+          onClick={() => UploadExcelRef.current?.close()}
+        />
+
+        <div className="modal-box max-w-xl relative">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold">Upload Exel</h3>
+            <button
+              type="button"
+              className="btn btn-sm btn-circle btn-ghost"
+              onClick={() => UploadExcelRef.current?.close()}
             >
-              <div>
-                <option hidden={true}> select client</option>
-                {client.data.map((client: clientType) => {
-                  return (
-                    <option key={client.id} value={client.id}>
-                      {client.clientName}
-                    </option>
-                  );
-                })}
+              ✕
+            </button>
+          </div>
+
+          <form onSubmit={readExcel} className="flex flex-col gap-4">
+            <label
+              htmlFor="exel-upload"
+              onDrop={handleDrop}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              className={`border-2 border-dashed opacity-40 rounded-xl p-8 cursor-pointer flex flex-col items-center justify-center gap-2 hover:bg-base-200 transition
+                  ${dragActive ? "border-primary bg-primary/10" : "hover:bg-base-200"}`}
+            >
+              <div className="text-4xl opacity-60">
+                <img
+                  width="100"
+                  height="100"
+                  src="https://img.icons8.com/papercut/60/upload-to-cloud.png"
+                  alt="upload-to-cloud"
+                />
               </div>
-            </select>
+              <p className="font-medium">
+                {file ? file.name : "Select an Exel file to upload"}
+              </p>
+
+              <p className="text-sm opacity-60">
+                {file
+                  ? `${(file.size / 1024 / 1024).toFixed(2)} MB`
+                  : "or drag and drop it here"}
+              </p>
+
+              <input
+                id="exel-upload"
+                type="file"
+                accept=".xlsx,.xls"
+                className="hidden"
+                onChange={handleChangeFile}
+              />
+            </label>
+
+            {exelError && (
+              <div className="alert alert-error text-sm">{exelError}</div>
+            )}
+
+            {file && (
+              <div className="flex items-center gap-3 border border-base-300 rounded-lg p-3">
+                <div className="text-xl">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    x="0px"
+                    y="0px"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 48 48"
+                  >
+                    <path
+                      fill="#1b5e20"
+                      d="M9,17.139c0-2.624,2.126-4.75,4.749-4.75H41v27.444C41,41.582,39.583,43,37.834,43H15.332	C11.835,43,9,40.164,9,36.667C9,36.667,9,17.139,9,17.139z"
+                    ></path>
+                    <path
+                      fill="#43a047"
+                      d="M9,22.75C9,20.126,11.126,18,13.749,18h14.418c-1.749,0-3.166,1.418-3.166,3.167v6	c0,1.749-1.417,3.167-3.166,3.167h-6.502c-3.497,0-6.332,2.836-6.332,6.333L9,22.75L9,22.75z"
+                    ></path>
+                    <path
+                      fill="#9ccc65"
+                      d="M9,11.333C9,7.836,11.835,5,15.332,5h12.941v13H15.332C11.835,18,9,20.836,9,24.333	C9,24.333,9,11.333,9,11.333z"
+                    ></path>
+                    <path
+                      fill="#ccff90"
+                      d="M28.166,5h9.668C39.582,5,41,6.418,41,8.166v6.668C41,16.582,39.582,18,37.834,18h-9.668	C26.417,18,25,16.582,25,14.834V8.166C25,6.418,26.417,5,28.166,5z"
+                    ></path>
+                    <path
+                      fill="#2e7d32"
+                      d="M7.5,23h10c1.933,0,3.5,1.567,3.5,3.5v10c0,1.933-1.567,3.5-3.5,3.5h-10C5.567,40,4,38.433,4,36.5	v-10C4,24.567,5.567,23,7.5,23z"
+                    ></path>
+                    <path
+                      fill="#fff"
+                      d="M16.965,36.357h-2.62L12.7,33.261c-0.059-0.109-0.104-0.194-0.135-0.258	c-0.027-0.067-0.057-0.145-0.088-0.23H12.45c-0.041,0.109-0.079,0.197-0.115,0.264c-0.036,0.068-0.079,0.151-0.129,0.251	l-1.706,3.068H8.03l2.965-4.864l-2.762-4.85h2.586l1.462,2.764c0.059,0.113,0.109,0.213,0.149,0.298	c0.045,0.081,0.09,0.178,0.135,0.291h0.027c0.063-0.131,0.112-0.235,0.149-0.311c0.041-0.076,0.095-0.178,0.162-0.304l1.516-2.736	h2.464l-2.802,4.776L16.965,36.357L16.965,36.357z"
+                    ></path>
+                  </svg>
+                </div>
+                <div className="flex-1">
+                  <p className="text-sm font-medium">{file.name}</p>
+
+                  {isLoading && (
+                    <progress
+                      className="progress progress-primary w-full"
+                      value={uploadProgress}
+                      max="100"
+                    />
+                  )}
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-xs btn-ghost"
+                  onClick={() => setFile(null)}
+                >
+                  ✕
+                </button>
+              </div>
+            )}
+
             <select
-              defaultValue={"HR"}
-              className="select appearance-none"
+              value={clientPersada}
+              className="select select-bordered w-full"
+              onChange={(e) => setClientPersada(Number(e.target.value))}
+            >
+              <option disabled value="">
+                select client
+              </option>
+              {client.data.map((client: clientType) => (
+                <option key={client.id} value={client.id}>
+                  {client.clientName}
+                </option>
+              ))}
+            </select>
+
+            <select
+              className="select select-bordered w-full"
               onChange={(event) => setUserPosition(event.target.value)}
               value={userPosition}
             >
-              <div>
-                <option hidden={true}>Select Position</option>
-                {position.data?.map((position: positionType) => {
-                  return (
-                    <option key={position.id} value={position.id}>
-                      {position.positionName}
-                    </option>
-                  );
-                })}
-              </div>
+              <option disabled value="">
+                Select Position
+              </option>
+              {position.data?.map((position: positionType) => {
+                return (
+                  <option key={position.id} value={position.id}>
+                    {position.positionName}
+                  </option>
+                );
+              })}
             </select>
 
-            <input type="submit" />
+            <button className="btn btn-custom" type="submit">
+              {isLoading ? "Uploading..." : "Upload exel file"}
+            </button>
           </form>
         </div>
       </dialog>
@@ -901,26 +1076,23 @@ const Modal = () => {
               <option value="admin">Admin</option>
               <option value="super_admin">Super Admin</option>
             </select>
+
             <select
-              defaultValue={1}
-              onChange={(e) => setUserClient(Number(e.target.value))}
-              value={userClient}
-              className="select appearance-none "
+              onChange={(e) => setClientPersada(Number(e.target.value))}
+              value={clientPersada}
+              className="select select-bordered w-full"
             >
-              <div>
-                <option hidden={true}> select client</option>
-                {client.data.map((client: clientType) => {
-                  return (
-                    <option key={client.id} value={client.id}>
-                      {client.clientName}
-                    </option>
-                  );
-                })}
-              </div>
+              <option disabled value="">
+                select client
+              </option>
+              {client.data.map((client: clientType) => (
+                <option key={client.id} value={client.id}>
+                  {client.clientName}
+                </option>
+              ))}
             </select>
 
             <select
-              defaultValue={"HR"}
               className="select appearance-none"
               onChange={(event) => setUserPosition(event.target.value)}
               value={userPosition}
@@ -938,7 +1110,11 @@ const Modal = () => {
             </select>
 
             <div className="modal-action">
-              <button className="btn-primary" type="submit">
+              <button
+                className="btn btn-custom"
+                type="submit"
+                onClick={handleSubmit}
+              >
                 Register
               </button>
             </div>

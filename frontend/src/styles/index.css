@@ -12,7 +12,9 @@
 @plugin "daisyui/theme" {
   name: "corporate";
   --color-primary-slate: #f8fafc;
-
+  --color-primary-custom: #5B85D8;
+  --color-primary-custom-hover: #6C94E6;
+  
   --color-recommended: #f2fdf5;
   --color-recommended-border: #c2f6d2;
   --color-consider: #fefcea;
@@ -45,6 +47,8 @@
 @plugin "daisyui/theme" {
   name: "business";
   --color-primary-slate: #1b1b1b;
+  --color-primary-custom: #3a6ea5;
+  --color-primary-custom-hover: #336395;
 
   --color-recommended: #123a24;
   --color-recommended-border: #2fa36a;
@@ -97,6 +101,16 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
 
 
+}
+
+.btn-custom {
+  background: var(--color-primary-custom);
+  color: white;
+  border-radius: 9999px;
+}
+
+.btn-custom:hover {
+  background: var(--color-primary-custom-hover);
 }
 
 .card-ds {

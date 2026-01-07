@@ -178,8 +178,8 @@ const superClient = () => {
               onChange={(e) => setClientName(e.target.value)}
               className="input input-bordered w-full"
             />
-            <button className="btn-primary" type="submit">
-              Update client
+            <button className="btn btn-custom" type="submit">
+              Update
             </button>
           </form>
         </div>

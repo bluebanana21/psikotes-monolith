@@ -91,7 +91,7 @@ const Superuser = () => {
   }, [setBreadcrumbs]);
 
   var userArray: any = userResponse?.data?.map((user: userType) => ({
-    ...user, DoB: user.DoB ? new Date(user.DoB).toLocaleDateString('en-CA') : user.DoB,
+    ...user, DoB: user.DoB ? new Date(user.DoB).toLocaleDateString('CA-en') : user.DoB,
   }));
 
   const filteredUserArray = userArray?.filter((user: userType) => {
