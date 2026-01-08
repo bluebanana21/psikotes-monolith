@@ -6,19 +6,17 @@ export class surveyService {
     try {
       let noSoal: number = 0;
       let noSoalOverall: number = 0;
+      console.info("====== Creating Survey ======");
       const surveyId = await databaseService.createSurvey(surveyData);
-      console.info("checkpoint 1");
 
       for (const section of surveyData.sections) {
-        noSoal = 0; // resets the noSoal count
         const sectionId = await databaseService.createSection(
           surveyId,
           section.time,
-          section.stage,
-          section.surveyInstructions,
+          section.stage
         );
-
-        console.info("checkpoint 2");
+        console.info(`----- Creating Section ${sectionId} -----`);
+        noSoal = 0; // resets the noSoal count
 
         if (section.questions) {
           for (const question of section.questions) {
@@ -28,15 +26,19 @@ export class surveyService {
               question,
               sectionId,
               noSoal,
-              noSoalOverall,
+              noSoalOverall
             );
 
-            console.info("checkpoint 3");
+            console.info(
+              `====== Creating Question ${noSoal} in ${sectionId} ======`
+            );
 
             if (question.choices) {
-              console.log("checkpoijnt 4");
               for (const choice of question.choices) {
                 await databaseService.createChoice(choice, questionId);
+                console.info(
+                  `----- Creating Question Choice ${questionId} -----`
+                );
               }
             }
           }

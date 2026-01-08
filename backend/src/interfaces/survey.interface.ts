@@ -13,6 +13,7 @@ export interface Question {
   question_type: "choice" | "multi-choice";
   choices?: Choice[];
   image?: string | null;
+  questionInstructions?: string | null
 }
 
 export interface Section {

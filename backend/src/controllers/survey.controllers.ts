@@ -106,6 +106,7 @@ export class surveyController {
                 question_text: question.questionText,
                 question_type: question.questionType,
                 image: question.imagePath,
+                questionInstructions: question.questionInstructions,
                 choices: [] as any[],
               };
 
@@ -395,6 +396,39 @@ export class surveyController {
         success: false,
         message: `Internal server error: ${error}`,
       });
+    }
+  }
+
+  static async getQuestionInstructions(req: any, res: any) {
+    const { questionId } = req.params;
+    try {
+      if (!questionId) {
+        const questions = await databaseService.getAllInstructionQuestions();
+
+        return res.status(200).json({
+          success: true,
+          message: "successfully got question instructions",
+          data: questions,
+        });
+      } else {
+        if (isNaN(questionId)) {
+          return res.status(400).json({
+            success: false,
+            message: "Bad request",
+          });
+        }
+
+        const question =
+          await databaseService.getInstructionByQuestionId(questionId);
+
+        return res.status(200).json({
+          success: true,
+          message: "successfully got question instructions",
+          data: question,
+        });
+      }
+    } catch (error) {
+      return 0;
     }
   }
 }

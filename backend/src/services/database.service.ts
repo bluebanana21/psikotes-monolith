@@ -17,6 +17,10 @@ import { resolve } from "path";
 import { rejects } from "assert";
 
 export class databaseService {
+  //#####################
+  //## USER OPERATIONS ##
+  //#####################
+
   static async getAllUsers(): Promise<User> {
     return new Promise((resolve, reject) => {
       const query = `select id, name, email, jenisKelamin, education, clientId, positionId, DoB, PoB, role, status from users`;
@@ -146,6 +150,38 @@ export class databaseService {
     });
   }
 
+  static async userRegister(
+    name: string,
+    password: string,
+    gender: string,
+    DoB: any,
+    pendidikan: string,
+    email: string,
+    role: string
+  ) {
+    return new Promise((resolve, reject) => {
+      const query = `update users set name = ?, password = ?, jenisKelamin = ?, DoB= ?, education=? where email = ? and role = ?`;
+
+      legacyQuery(
+        query,
+        [name, password, gender, DoB, pendidikan, email, role],
+        (err: any, results: any) => {
+          if (err) {
+            reject(err);
+          } else if (!results || results.affectedRows === 0) {
+            reject(new Error(`client not found`));
+          } else {
+            resolve(results);
+          }
+        }
+      );
+    });
+  }
+
+  //#######################
+  //## SURVEY OPERATIONS ##
+  //#######################
+
   static async createSurvey(
     surveyData: Omit<Survey, "sections">
   ): Promise<number> {
@@ -181,32 +217,35 @@ export class databaseService {
     });
   }
 
+  //########################
+  //## SECTION OPERATIONS ##
+  //########################
+
   static async createSection(
     surveyId: number,
     time: number,
-    stage: string,
-    surveyInstructions: string
+    stage: string
   ): Promise<number> {
     return new Promise((resolve, reject) => {
-      const query = `insert into sections (surveyId, time, stage, surveyInstructions) values (?, ?, ?, ?)`;
+      const query = `insert into sections (surveyId, time, stage) values (?, ?, ?)`;
 
       if (!surveyId) {
         throw new Error(`All section fields are required`);
       }
 
-      legacyQuery(
-        query,
-        [surveyId, time, stage, surveyInstructions],
-        (err: any, results: any) => {
-          if (err) {
-            reject(err);
-          } else {
-            resolve(results.insertId);
-          }
+      legacyQuery(query, [surveyId, time, stage], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(results.insertId);
         }
-      );
+      });
     });
   }
+
+  //#########################
+  //## QUESTION OPERATIONS ##
+  //#########################
 
   static async createQuestions(
     questionData: Question,
@@ -215,7 +254,7 @@ export class databaseService {
     noSoalOverall: number
   ): Promise<number> {
     return new Promise((resolve, reject) => {
-      const query = `insert into questions (noSoal, noSoalOverall, questionText, questionType, sectionId, imagePath) values (?, ?, ?,?,?,?)`;
+      const query = `insert into questions (noSoal, noSoalOverall, questionText, questionType, sectionId, imagePath, questionInstructions) values (?, ?, ?,?,?,?, ?)`;
 
       legacyQuery(
         query,
@@ -226,6 +265,7 @@ export class databaseService {
           questionData.question_type,
           sectionId,
           questionData.image,
+          questionData.questionInstructions,
         ],
         (err: any, results: any) => {
           if (err) {
@@ -235,142 +275,6 @@ export class databaseService {
           }
         }
       );
-    });
-  }
-
-  static async createChoice(
-    choiceData: Choice,
-    questionId: number
-  ): Promise<number> {
-    return new Promise((resolve, reject) => {
-      const query = `insert into questionchoices (choiceText, questionId,status, imagePath) values (?,?,?,?)`;
-      legacyQuery(
-        query,
-        [
-          choiceData.answer_choice,
-          questionId,
-          choiceData.status,
-          choiceData.image,
-        ],
-        (err: any, results: any) => {
-          if (err) {
-            reject(err);
-          } else {
-            resolve(results.insertId);
-          }
-        }
-      );
-    });
-  }
-
-  static async createAnswer(
-    takerId: number,
-    answerData: Answer
-  ): Promise<number> {
-    return new Promise((resolve, reject) => {
-      const query = `insert into answers (takerId, answerText, questionId) values (?, ?, ?)`;
-      legacyQuery(
-        query,
-        [takerId, answerData.answerText, answerData.questionId],
-        (err: any, results: any) => {
-          if (err) {
-            reject(err);
-          } else {
-            resolve(results.insertId);
-          }
-        }
-      );
-    });
-  }
-
-  static async createAnswerChoices(
-    answerChoiceData: Answer,
-    questionChoiceId: number,
-    takerId: number
-  ): Promise<number> {
-    return new Promise((resolve, reject) => {
-      const query = `insert into answerchoices(takerId, questionChoiceId) values (?, ?)`;
-      if (!takerId || !answerChoiceData.questionChoiceId || !questionChoiceId) {
-        throw new Error(`All answer choice fields are required`);
-      }
-      legacyQuery(
-        query,
-        [takerId, answerChoiceData.questionChoiceId],
-        (err: any, results: any) => {
-          if (err) {
-            reject(err);
-          } else {
-            resolve(results.insertId);
-          }
-        }
-      );
-    });
-  }
-
-  static async createResults(
-    quizId: number,
-    time: number,
-    takerId: number,
-    resultData: results
-  ): Promise<number> {
-    return new Promise((resolve, reject) => {
-      const query = `insert into results (takerId, timeToFinish, surveyId, results) values (?, ?, ?, ?)`;
-
-      legacyQuery(
-        query,
-        [takerId, time, quizId, JSON.stringify(resultData.answers)],
-        (err: any, result: any) => {
-          if (err) {
-            reject(err);
-          } else {
-            resolve(result.insertId);
-          }
-        }
-      );
-    });
-  }
-
-  static async getResults(resultsId: number): Promise<resultsFromDb> {
-    return new Promise((resolve, reject) => {
-      const query = `select * from results where id = ?`;
-
-      legacyQuery(query, [resultsId], (err: any, results: any) => {
-        if (err) {
-          reject(err);
-        } else if (!results || results.length === 0) {
-          reject(new Error(`results not found`));
-        } else {
-          resolve(results[0]);
-        }
-      });
-    });
-  }
-
-  static async getFinishedCIFTCount() {
-    return new Promise((resolve, reject) => {
-      const query = `select COUNT(*) from reviews;`;
-
-      legacyQuery(query, "", (err: any, result: any) => {
-        if (err) {
-          reject(err);
-        } else {
-          resolve(result[0]);
-        }
-      });
-    });
-  }
-
-  static async getFinishedKostickCount() {
-    return new Promise((resolve, reject) => {
-      const query = `select COUNT(*) from kostickresults;`;
-
-      legacyQuery(query, "", (err: any, result: any) => {
-        if (err) {
-          reject(err);
-        } else {
-          resolve(result[0]);
-        }
-      });
     });
   }
 
@@ -455,6 +359,178 @@ export class databaseService {
           reject(new Error(`failed to get no soal by QChoice id`));
         } else {
           resolve(results[0].noSoal);
+        }
+      });
+    });
+  }
+
+  static async getAllInstructionQuestions() {
+    const query = `select * from questions where questionInstructions IS NOT NULL`;
+
+    const results = await queryPromise<any[]>(query);
+
+    if (!results || results.length === 0) {
+      throw new Error("Failed to get data");
+    }
+
+    return results;
+  }
+
+  static async getInstructionByQuestionId(questionId: number) {
+    const query =
+      "select * from questions where questionInstructions IS NOT NULL AND id = ?";
+
+    const results = await queryPromise<any[]>(query, [questionId]);
+
+    if (!results || results.length === 0) {
+      throw new Error("Failed to get data");
+    }
+    return results;
+  }
+
+  //#######################
+  //## CHOICE OPERATIONS ##
+  //#######################
+
+  static async createChoice(
+    choiceData: Choice,
+    questionId: number
+  ): Promise<number> {
+    return new Promise((resolve, reject) => {
+      const query = `insert into questionchoices (choiceText, questionId,status, imagePath) values (?,?,?,?)`;
+      legacyQuery(
+        query,
+        [
+          choiceData.answer_choice,
+          questionId,
+          choiceData.status,
+          choiceData.image,
+        ],
+        (err: any, results: any) => {
+          if (err) {
+            reject(err);
+          } else {
+            resolve(results.insertId);
+          }
+        }
+      );
+    });
+  }
+
+  //#######################
+  //## ANSWER OPERATIONS ##
+  //#######################
+
+  static async createAnswer(
+    takerId: number,
+    answerData: Answer
+  ): Promise<number> {
+    return new Promise((resolve, reject) => {
+      const query = `insert into answers (takerId, answerText, questionId) values (?, ?, ?)`;
+      legacyQuery(
+        query,
+        [takerId, answerData.answerText, answerData.questionId],
+        (err: any, results: any) => {
+          if (err) {
+            reject(err);
+          } else {
+            resolve(results.insertId);
+          }
+        }
+      );
+    });
+  }
+
+  static async createAnswerChoices(
+    answerChoiceData: Answer,
+    questionChoiceId: number,
+    takerId: number
+  ): Promise<number> {
+    return new Promise((resolve, reject) => {
+      const query = `insert into answerchoices(takerId, questionChoiceId) values (?, ?)`;
+      if (!takerId || !answerChoiceData.questionChoiceId || !questionChoiceId) {
+        throw new Error(`All answer choice fields are required`);
+      }
+      legacyQuery(
+        query,
+        [takerId, answerChoiceData.questionChoiceId],
+        (err: any, results: any) => {
+          if (err) {
+            reject(err);
+          } else {
+            resolve(results.insertId);
+          }
+        }
+      );
+    });
+  }
+
+  //########################
+  //## RESULTS OPERATIONS ##
+  //########################
+
+  static async createResults(
+    quizId: number,
+    time: number,
+    takerId: number,
+    resultData: results
+  ): Promise<number> {
+    return new Promise((resolve, reject) => {
+      const query = `insert into results (takerId, timeToFinish, surveyId, results) values (?, ?, ?, ?)`;
+
+      legacyQuery(
+        query,
+        [takerId, time, quizId, JSON.stringify(resultData.answers)],
+        (err: any, result: any) => {
+          if (err) {
+            reject(err);
+          } else {
+            resolve(result.insertId);
+          }
+        }
+      );
+    });
+  }
+
+  static async getResults(resultsId: number): Promise<resultsFromDb> {
+    return new Promise((resolve, reject) => {
+      const query = `select * from results where id = ?`;
+
+      legacyQuery(query, [resultsId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error(`results not found`));
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
+  static async getFinishedCIFTCount() {
+    return new Promise((resolve, reject) => {
+      const query = `select COUNT(*) from reviews;`;
+
+      legacyQuery(query, "", (err: any, result: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(result[0]);
+        }
+      });
+    });
+  }
+
+  static async getFinishedKostickCount() {
+    return new Promise((resolve, reject) => {
+      const query = `select COUNT(*) from kostickresults;`;
+
+      legacyQuery(query, "", (err: any, result: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(result[0]);
         }
       });
     });
@@ -619,26 +695,23 @@ LIMIT 1;
     });
   }
 
-  static async userRegister(
-    name: string,
-    password: string,
-    gender: string,
-    DoB: any,
-    pendidikan: string,
-    email: string,
-    role: string
+  static async submitUserAssessment(
+    userId: number,
+    time: number,
+    assessment: string
   ) {
     return new Promise((resolve, reject) => {
-      const query = `update users set name = ?, password = ?, jenisKelamin = ?, DoB= ?, education=? where email = ? and role = ?`;
-
+      const query = `UPDATE reviews JOIN results ON reviews.resultId = results.id SET reviews.keterangan = ?, reviews.timeToFinish = ? WHERE results.takerId = ?`;
       legacyQuery(
         query,
-        [name, password, gender, DoB, pendidikan, email, role],
+        [assessment, time, userId],
         (err: any, results: any) => {
           if (err) {
             reject(err);
           } else if (!results || results.affectedRows === 0) {
-            reject(new Error(`client not found`));
+            reject(
+              new Error("client not found or no matching review/result found")
+            );
           } else {
             resolve(results);
           }
@@ -647,15 +720,19 @@ LIMIT 1;
     });
   }
 
+  //#########################
+  //## POSITION OPERATIONS ##
+  //#########################
+
   static async createPosition(positionData: PositionRules) {
     return new Promise((resolve, reject) => {
       const query = `insert into positionrules(
-        positionName ,
-        positionRole,
-        PositionDesc,
-        KUStandard,
-       DTStandard,
-       GStandard ,
+      positionName ,
+      positionRole,
+      PositionDesc,
+      KUStandard,
+      DTStandard,
+      GStandard ,
       LStandard ,
       IStandard ,
       TStandard ,
@@ -899,6 +976,10 @@ LIMIT 1;
     });
   }
 
+  //#########################
+  //## CLIENT OPERATIONS ##
+  //#########################
+
   static async createClient(clientName: string) {
     return new Promise((resolve, reject) => {
       const query = `insert into clientpersada(clientName) values (?)`;
@@ -981,58 +1062,9 @@ LIMIT 1;
     });
   }
 
-  static async submitUserAssessment(
-    userId: number,
-    time: number,
-    assessment: string
-  ) {
-    return new Promise((resolve, reject) => {
-      const query = `UPDATE reviews JOIN results ON reviews.resultId = results.id SET reviews.keterangan = ?, reviews.timeToFinish = ? WHERE results.takerId = ?`;
-      legacyQuery(
-        query,
-        [assessment, time, userId],
-        (err: any, results: any) => {
-          if (err) {
-            reject(err);
-          } else if (!results || results.affectedRows === 0) {
-            reject(
-              new Error("client not found or no matching review/result found")
-            );
-          } else {
-            resolve(results);
-          }
-        }
-      );
-    });
-  }
-
-  static async getKeteranganUsersCount(keterangan: string) {
-    return new Promise((resolve, reject) => {
-      const query = `select COUNT(*) from reviews where keterangan = ?`;
-
-      legacyQuery(query, [keterangan], (err: any, results: any) => {
-        if (err) {
-          reject(err);
-        } else {
-          resolve(results[0]);
-        }
-      });
-    });
-  }
-
-  static async getCombinedTtF(userId: number) {
-    return new Promise((resolve, reject) => {
-      const query = `SELECT COALESCE(SUM(timeToFinish), 0) as combinedTimeToFinish FROM results WHERE surveyId IN (1, 2) AND takerId = ? limit 1;`;
-
-      legacyQuery(query, [userId], (err: any, results: any) => {
-        if (err) {
-          reject(err);
-        } else {
-          resolve(results[0]);
-        }
-      });
-    });
-  }
+  // #######################
+  // ## MODULE OPERATIONS ##
+  // #######################
 
   static async getAllModulInfo() {
     return new Promise((resolve, reject) => {
@@ -1164,6 +1196,38 @@ LIMIT 1;
           }
         }
       );
+    });
+  }
+
+  // ###########
+  // ## MISC. ##
+  // ###########
+
+  static async getKeteranganUsersCount(keterangan: string) {
+    return new Promise((resolve, reject) => {
+      const query = `select COUNT(*) from reviews where keterangan = ?`;
+
+      legacyQuery(query, [keterangan], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(results[0]);
+        }
+      });
+    });
+  }
+
+  static async getCombinedTtF(userId: number) {
+    return new Promise((resolve, reject) => {
+      const query = `SELECT COALESCE(SUM(timeToFinish), 0) as combinedTimeToFinish FROM results WHERE surveyId IN (1, 2) AND takerId = ? limit 1;`;
+
+      legacyQuery(query, [userId], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(results[0]);
+        }
+      });
     });
   }
 }
