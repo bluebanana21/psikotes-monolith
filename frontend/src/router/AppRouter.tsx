@@ -26,6 +26,7 @@ import { QuizProvider } from "@/pages/user/quiz/context/QuizProvider";
 import UploadExcelPage from "@/pages/test/uploadExcelPage";
 import { ModalProvider } from "@/components/Modal_alert";
 import ForgotPassword from "@/pages/auth/forgot-password";
+import Profile from "@/components/profile";
 
 function AppRouter() {
   return (
@@ -92,6 +93,13 @@ function AppRouter() {
                     </ProtectedRoute>
                   }
                 />
+
+                <Route
+                  path="profile"
+                  element={
+                  <ProtectedRoute allowedRoles={["admin ,super_admin"]}>
+                    <Profile/>
+                  </ProtectedRoute>}/>
 
                 <Route
                   path="super-position"
