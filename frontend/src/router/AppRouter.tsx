@@ -99,7 +99,8 @@ function AppRouter() {
                   element={
                   <ProtectedRoute allowedRoles={["admin ,super_admin"]}>
                     <Profile/>
-                  </ProtectedRoute>}/>
+                  </ProtectedRoute>}
+                />
 
                 <Route
                   path="super-position"
@@ -217,6 +218,13 @@ function AppRouter() {
 
               <Route path="/TableForExp/:userId" element={<TableExport />} />
               <Route path="/uploadExcel" element={<UploadExcelPage />} />
+                              <Route
+                  path="profile"
+                  element={
+                  
+                    <Profile/>
+                  }
+                />
             </Routes>
           </Router>
         </BreadcrumbProvider>

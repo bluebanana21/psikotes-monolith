@@ -542,7 +542,7 @@ const Modal = () => {
         <div
           tabIndex={0}
           role="button"
-          className="btn btn-lg btn-circle bg-purple-500/70"
+          className="btn btn-lg btn-circle bg-info/60"
         >
           <SlPlus />
         </div>
@@ -598,6 +598,7 @@ const Modal = () => {
         </div>
       </div>
 
+{/* Add client UI */}
       <dialog
         ref={clientRef}
         id="Invite_Modal"
@@ -630,12 +631,14 @@ const Modal = () => {
         </form>
       </dialog>
 
+{/* Add position UI */}
       <dialog
         ref={PositionRef}
         id="Invite_Modal"
         className="modal modal-bottom sm:modal-middle "
       >
         <input type="checkbox" id="my_modal_1" className="modal-toggle" />
+        
         <div className="modal-box  space-y-2 items-center">
           <h3 className="font-bold text-lg">Add new positions</h3>
           <form
@@ -857,7 +860,7 @@ const Modal = () => {
         </form>
       </dialog>
 
-      {/* exel input */}
+      {/* Upload exel UI */}
       <dialog
         ref={UploadExcelRef}
         id="uploadExcel_Modal"
