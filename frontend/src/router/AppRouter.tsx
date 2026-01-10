@@ -26,6 +26,7 @@ import { QuizProvider } from "@/pages/user/quiz/context/QuizProvider";
 import UploadExcelPage from "@/pages/test/uploadExcelPage";
 import { ModalProvider } from "@/components/Modal_alert";
 import ForgotPassword from "@/pages/auth/forgot-password";
+import Profile from "@/components/profile";
 
 function AppRouter() {
   return (
@@ -91,6 +92,14 @@ function AppRouter() {
                       <SuperClient />
                     </ProtectedRoute>
                   }
+                />
+
+                <Route
+                  path="profile"
+                  element={
+                  <ProtectedRoute allowedRoles={["admin ,super_admin"]}>
+                    <Profile/>
+                  </ProtectedRoute>}
                 />
 
                 <Route
@@ -209,6 +218,13 @@ function AppRouter() {
 
               <Route path="/TableForExp/:userId" element={<TableExport />} />
               <Route path="/uploadExcel" element={<UploadExcelPage />} />
+                              <Route
+                  path="profile"
+                  element={
+                  
+                    <Profile/>
+                  }
+                />
             </Routes>
           </Router>
         </BreadcrumbProvider>

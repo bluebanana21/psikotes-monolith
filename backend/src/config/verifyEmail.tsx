@@ -98,8 +98,7 @@ export function VerifyEmail({ verifyUrl, email, role }: VerifyEmailProps) {
                     {spacer(40)}
                     {[
                       "Yth. Bapak/Ibu [Nama],",
-                      "Dalam rangka proses seleksi karyawan baru di [Nama Perusahaan], kami mengundang Anda untuk mengikuti psychological assessment (psikotes) untuk posisi [Nama Jabatan].",
-                      "Assessment ini bertujuan untuk mendukung proses penempatan yang tepat sesuai dengan kompetensi dan karakter kerja kandidat. Partisipasi Anda sangat kami harapkan demi kelancaran proses seleksi.",
+                      "Dalam rangka proses seleksi karyawan di PT Personel Alih Daya Tbk (PERSADA), kami mengundang Saudara/i untuk mengikuti psychological assessment (psikotes) untuk posisi [Nama Jabatan].",
                       "Hormat kami,",
                       "Human Resources",
                     ].map((text, i) => (

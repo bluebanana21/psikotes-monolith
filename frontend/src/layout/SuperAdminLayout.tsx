@@ -29,7 +29,7 @@ const SuperAdminLayout = () => {
 
         
         {/* Main */}
-        <main className="flex flex-col p-6 mt-16 bg-primary-slate text-base-content min-h-max">
+        <main className="flex flex-col p-6 mt-16 bg-primary-slate text-base-content min-h-161">
           <Outlet />
         </main>
         <Modal/>
