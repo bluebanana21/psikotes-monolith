@@ -1,12 +1,12 @@
 import type { Answer, results } from "../interfaces/answer.interface.ts";
-import { databaseService } from "./database.service.ts";
+import { databaseService } from "./database/db.misc.service.ts";
 
 export class AnswerService {
   static async createCompleteResults(
     quizId: number,
     time: number,
     resultData: results,
-    userId: number,
+    userId: number
   ): Promise<number> {
     try {
       const answersData = resultData.answers;
@@ -21,23 +21,23 @@ export class AnswerService {
           } else {
             const questionId =
               await databaseService.getQuestionByQuestionChoiceId(
-                answer.questionChoiceId!,
+                answer.questionChoiceId!
               );
             await databaseService.createAnswerChoices(
               answer,
               questionId.id,
-              userId,
+              userId
             );
             console.log("created choice answer in db");
           }
-        }),
+        })
       );
 
       const resultsId = await databaseService.createResults(
         quizId,
         time,
         userId,
-        resultData,
+        resultData
       );
 
       console.log("checkpoint 1 for r");

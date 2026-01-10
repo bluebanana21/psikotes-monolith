@@ -1,6 +1,8 @@
 import db, { legacyQuery } from "../config/database.conf.ts";
 import type { Survey } from "../interfaces/survey.interface.ts";
-import { databaseService } from "../services/database.service.ts";
+import { dbModulesService } from "../services/database/db.modules.service.ts";
+import { dbResultsService } from "../services/database/db.results.service.ts";
+import { dbSurveyService } from "../services/database/db.survey.service.ts";
 import { evalService } from "../services/eval.service.ts";
 import { surveyService } from "../services/survey.service.ts";
 import { userController } from "./user.controllers.ts";
@@ -209,7 +211,7 @@ export class surveyController {
     const { userId } = req.params;
     try {
       if (!userId) {
-        const response = await databaseService.getAllUserScores();
+        const response = await dbResultsService.getAllUserScores();
 
         return res.status(200).json({
           success: true,
@@ -224,7 +226,7 @@ export class surveyController {
           });
         }
 
-        const response = await databaseService.getUserScores(userId);
+        const response = await dbResultsService.getUserScores(userId);
         return res.status(200).json({
           success: true,
           message: `successfully fetched data`,
@@ -267,14 +269,14 @@ export class surveyController {
             message: "Bad request",
           });
         }
-        const results = await databaseService.getModulInfoById(modulId);
+        const results = await dbModulesService.getModulInfoById(modulId);
         return res.status(200).json({
           success: true,
           message: `successfully got data`,
           data: results,
         });
       } else {
-        const results = await databaseService.getAllModulInfo();
+        const results = await dbModulesService.getAllModulInfo();
         return res.status(200).json({
           success: true,
           message: `successfully got data`,
@@ -318,7 +320,7 @@ export class surveyController {
         });
       }
 
-      const moduleInfo = await databaseService.createModuleInfo(
+      const moduleInfo = await dbModulesService.createModuleInfo(
         title,
         desc,
         tujuanAssessment,
@@ -374,7 +376,7 @@ export class surveyController {
         });
       }
 
-      const moduleInfo = await databaseService.updateModuleInfo(
+      const moduleInfo = await dbModulesService.updateModuleInfo(
         title,
         desc,
         tujuanAssessment,
@@ -403,7 +405,7 @@ export class surveyController {
     const { questionId } = req.params;
     try {
       if (!questionId) {
-        const questions = await databaseService.getAllInstructionQuestions();
+        const questions = await dbSurveyService.getAllInstructionQuestions();
 
         return res.status(200).json({
           success: true,
@@ -419,7 +421,7 @@ export class surveyController {
         }
 
         const question =
-          await databaseService.getInstructionByQuestionId(questionId);
+          await dbSurveyService.getInstructionByQuestionId(questionId);
 
         return res.status(200).json({
           success: true,

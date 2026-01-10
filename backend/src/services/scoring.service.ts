@@ -6,17 +6,21 @@ import type {
 } from "../interfaces/answer.interface";
 import { evaluateKostcikAnswers } from "../scripts/createKostickResults.ts";
 import { broadcastUpdate } from "../server/index.ts";
-import { databaseService } from "./database.service.ts";
+import { dbMiscService } from "./database/db.misc.service.ts";
+import { dbPositionsService } from "./database/db.positions.service.ts";
+import { dbResultsService } from "./database/db.results.service.ts";
+import { dbSurveyService } from "./database/db.survey.service.ts";
+import { dbUserService } from "./database/db.user.service.ts";
 import { evalService } from "./eval.service.ts";
 
 export class scoringService {
   static async createKostickResults(
     rawResults: resultsFromDb,
-    userId: number,
+    userId: number
   ): Promise<number> {
-    const userData: any = await databaseService.getUserById(userId);
-    const positionData: any = await databaseService.getPositionById(
-      userData.positionId,
+    const userData: any = await dbUserService.getUserById(userId);
+    const positionData: any = await dbPositionsService.getPositionById(
+      userData.positionId
     );
 
     const positionRole = positionData.positionRole;
@@ -74,13 +78,13 @@ export class scoringService {
         answerData.map(async (answer: Answer) => {
           if (answer.questionChoiceId) {
             const noSoal =
-              await databaseService.getNosoalOverallByChoiceQuestionId(
-                answer.questionChoiceId,
+              await dbSurveyService.getNosoalOverallByChoiceQuestionId(
+                answer.questionChoiceId
               );
 
             const questionChoice: any =
-              await databaseService.getQuestionChoiceById(
-                answer.questionChoiceId,
+              await dbSurveyService.getQuestionChoiceById(
+                answer.questionChoiceId
               );
 
             const answerStat = questionChoice.status;
@@ -97,12 +101,11 @@ export class scoringService {
               return sum;
             };
 
-            // Use the evaluator function instead of switch statement
             scores = evaluateKostcikAnswers(
               noSoal,
               answerStat,
               scores,
-              positionRole,
+              positionRole
             );
 
             console.log(`---------- Sum of scores ${sum(scores)}------------`);
@@ -111,7 +114,7 @@ export class scoringService {
               reject(new Error("Answer all questions first"));
             }
           }
-        }),
+        })
       )
         .then(() => {
           if (positionRole == "Staff") {
@@ -144,7 +147,7 @@ export class scoringService {
                 } else {
                   resolve(results);
                 }
-              },
+              }
             );
           } else {
             console.log("evaluating for Leadership role");
@@ -179,7 +182,7 @@ export class scoringService {
                 } else {
                   resolve(results);
                 }
-              },
+              }
             );
           }
         })
@@ -187,14 +190,14 @@ export class scoringService {
           await evalService.getUserAssessment(userId);
           console.info("GOT USER ASSESSMENT");
 
-          const kostickCount = await databaseService.getFinishedKostickCount();
+          const kostickCount = await dbMiscService.getFinishedKostickCount();
           broadcastUpdate("KOSTCIK_COUNT", {
             success: true,
             message: "got kostick count",
             data: kostickCount,
           });
 
-          const userScores = await databaseService.getAllUserScores();
+          const userScores = await dbResultsService.getAllUserScores();
           broadcastUpdate("USER_SCORES", {
             success: true,
             message: "got user scores",
@@ -246,19 +249,19 @@ export class scoringService {
         answerData.map(async (answer: Answer) => {
           if (answer.questionChoiceId) {
             const question: any =
-              await databaseService.getQuestionByQuestionChoiceId(
-                answer.questionChoiceId,
+              await dbSurveyService.getQuestionByQuestionChoiceId(
+                answer.questionChoiceId
               );
 
             const questionSection = question.sectionId;
 
-            const noSoal = await databaseService.getNosoalByChoiceQuestionId(
-              answer.questionChoiceId,
+            const noSoal = await dbSurveyService.getNosoalByChoiceQuestionId(
+              answer.questionChoiceId
             );
 
             const questionChoice: any =
-              await databaseService.getQuestionChoiceById(
-                answer.questionChoiceId,
+              await dbSurveyService.getQuestionChoiceById(
+                answer.questionChoiceId
               );
 
             const answerStat = questionChoice.status;
@@ -266,7 +269,7 @@ export class scoringService {
             console.log("---- Checking new question ----");
             console.log(`this question is in section : ${questionSection}`);
             console.log(
-              `correct is 1, false is 0 : ${answerStat} for question number ${noSoal}`,
+              `correct is 1, false is 0 : ${answerStat} for question number ${noSoal}`
             );
 
             console.log(`Hsdadann ${scores[noSoal]}`);
@@ -297,7 +300,7 @@ export class scoringService {
 
             console.log(`total score right now is ${jumlahBenar}`);
           }
-        }),
+        })
       )
         .then(() => {
           if (jumlahBenar >= 32) {
@@ -488,11 +491,11 @@ export class scoringService {
               } else {
                 resolve(results);
               }
-            },
+            }
           );
         })
         .then(async () => {
-          const ciftCount = await databaseService.getFinishedCIFTCount();
+          const ciftCount = await dbMiscService.getFinishedCIFTCount();
           broadcastUpdate("CIFT_COUNT", {
             success: true,
             message: "fetched cift count",

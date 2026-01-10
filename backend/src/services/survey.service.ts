@@ -1,5 +1,5 @@
 import type { Survey } from "../interfaces/survey.interface.ts";
-import { databaseService } from "./database.service.ts";
+import { dbSurveyService } from "./database/db.survey.service.ts";
 
 export class surveyService {
   static async createCompleteSurvey(surveyData: Survey): Promise<number> {
@@ -7,10 +7,10 @@ export class surveyService {
       let noSoal: number = 0;
       let noSoalOverall: number = 0;
       console.info("====== Creating Survey ======");
-      const surveyId = await databaseService.createSurvey(surveyData);
+      const surveyId = await dbSurveyService.createSurvey(surveyData);
 
       for (const section of surveyData.sections) {
-        const sectionId = await databaseService.createSection(
+        const sectionId = await dbSurveyService.createSection(
           surveyId,
           section.time,
           section.stage
@@ -22,7 +22,7 @@ export class surveyService {
           for (const question of section.questions) {
             noSoal++;
             noSoalOverall++; // dont reset noSoalOverAll count
-            const questionId = await databaseService.createQuestions(
+            const questionId = await dbSurveyService.createQuestions(
               question,
               sectionId,
               noSoal,
@@ -35,7 +35,7 @@ export class surveyService {
 
             if (question.choices) {
               for (const choice of question.choices) {
-                await databaseService.createChoice(choice, questionId);
+                await dbSurveyService.createChoice(choice, questionId);
                 console.info(
                   `----- Creating Question Choice ${questionId} -----`
                 );
