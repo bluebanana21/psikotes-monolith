@@ -2,17 +2,17 @@ import express, { type Request, type Response } from "express";
 import cors from "cors";
 import { createServer } from "http";
 import { WebSocketServer, WebSocket } from "ws";
-import initializeDatabase from "../database/db.create.ts";
 import insertUsers from "../database/db.user.create.ts";
 import authRouter from "../routes/authRoutes.ts";
 import surveyRouter from "../routes/surveyRoutes.ts";
 import answerRouter from "../routes/answerRoutes.ts";
 import jwt from "jsonwebtoken";
-import db from "../config/database.conf.ts";
+import db, { legacyQuery } from "../config/database.conf.ts";
 import kostickRouter from "../routes/kostickRoutes.ts";
 import path from "path";
 import CIFTRouter from "../routes/CIFTRoutes.ts";
 import userRouter from "../routes/userRoutes.ts";
+import { authController } from "../controllers/auth.controllers.ts";
 
 const app = express();
 const PORT = process.env.PORT || 3005;
@@ -23,7 +23,7 @@ const server = createServer(app);
 // Create WebSocket server
 const wss = new WebSocketServer({ server });
 
-// Store connected clients
+// Store connected WS clients
 const clients = new Set<WebSocket>();
 
 app.use(cors());
@@ -67,7 +67,7 @@ app.get("/verify/:token/:email", (req, res) => {
       res.send("email validation failed, link is possibly invalid or expired");
     } else {
       const query = `update users set status='verified' where email = ?`;
-      db.query(query, email, (err, res) => {
+      legacyQuery(query, email, (err: any, res: any) => {
         if (err) throw err;
       });
       return res.send("Email verified succesfully");
@@ -110,41 +110,6 @@ export function broadcastUpdate(type: string, payload: any) {
   });
 }
 
-// Polling function to check for updates (optional)
-//function pollForUpdates() {
-//  setInterval(() => {
-//    const userScoresQuery = `SELECT * FROM user_scores ORDER BY id DESC`;
-//    const ciftCountQuery = `SELECT COUNT(*) FROM cift_results`;
-//    const kostickCountQuery = `SELECT COUNT(*) FROM kostick_results`;
-//
-//    db.query(userScoresQuery, (err, userScoresResult) => {
-//r     if (!err) {
-//        broadcastUpdate("USER_SCORES", {
-//          success: "true",
-//          message: "success",
-//          data: userScoresResult,
-//        });
-//      }
-//    });
-//
-//    db.query(ciftCountQuery, (err, ciftCountResult) => {
-//      if (!err) {
-//        broadcastUpdate("CIFT_COUNT", {
-//          count: ciftCountResult[0],
-//        });
-//      }
-//    });
-//
-//    db.query(kostickCountQuery, (err, kostickCountResult) => {
-//      if (!err) {
-//        broadcastUpdate("KOSTICK_COUNT", {
-//          count: kostickCountResult[0],
-//        });
-//      }
-//    });
-//  }, 5000); // Poll every 5 seconds
-//}
-
 if (process.env.NODE_ENV === "production") {
   app.use(express.static(path.join(__dirname, "../build")));
   app.get("*", (req: Request, res: Response) => {
@@ -152,10 +117,14 @@ if (process.env.NODE_ENV === "production") {
   });
 }
 
+// clean up OTP's every hour
+setInterval(() => {
+  authController.cleanupExpiredOTPS();
+}, 3600000);
+
 async function startServer() {
   try {
     console.log("Initializing database...");
-    initializeDatabase;
     insertUsers;
     console.log("Database initialized successfully");
 
@@ -163,9 +132,6 @@ async function startServer() {
       console.log(`Server is running at http://10.9.0.226:${PORT}`);
       console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
       console.log(`WebSocket server is running`);
-
-      // Start polling for updates
-      //      pollForUpdates();
     });
   } catch (error) {
     console.error("Failed to start server:", error);

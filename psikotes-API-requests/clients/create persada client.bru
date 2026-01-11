@@ -1,0 +1,22 @@
+meta {
+  name: create persada client
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:3005/api/create-client
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "clientName": "Microsoft"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

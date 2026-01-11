@@ -1,0 +1,27 @@
+meta {
+  name: Update user (user-side)
+  type: http
+  seq: 6
+}
+
+patch {
+  url: http://localhost:3005/api/update-user/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name":"affan",
+    "email":"m.affanfahrozi@gmail.com",
+    "clientId": 1,
+    "positionId": 1,
+    "PoB": "",
+    "DoB":""
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

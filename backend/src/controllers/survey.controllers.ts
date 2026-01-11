@@ -1,6 +1,9 @@
-import db from "../config/database.conf.ts";
+import db, { legacyQuery } from "../config/database.conf.ts";
 import type { Survey } from "../interfaces/survey.interface.ts";
-import { databaseService } from "../services/database.service.ts";
+import { dbModulesService } from "../services/database/db.modules.service.ts";
+import { dbResultsService } from "../services/database/db.results.service.ts";
+import { dbSurveyService } from "../services/database/db.survey.service.ts";
+import { evalService } from "../services/eval.service.ts";
 import { surveyService } from "../services/survey.service.ts";
 import { userController } from "./user.controllers.ts";
 
@@ -55,7 +58,7 @@ export class surveyController {
 
   static async getSurvey(req: any, res: any) {
     try {
-      const surveyId = req.params.quizId;
+      const surveyId = req.params.quizId.split("#")[0];
 
       if (!surveyId) {
         return res.status(400).json({
@@ -70,7 +73,7 @@ export class surveyController {
       // promise database queries for easier async handling
       const queryAsync = (query: string, params: any[]) => {
         return new Promise((resolve, reject) => {
-          db.query(query, params, (err, results) => {
+          legacyQuery(query, params, (err: any, results: any) => {
             if (err) reject(err);
             else resolve(results);
           });
@@ -105,6 +108,7 @@ export class surveyController {
                 question_text: question.questionText,
                 question_type: question.questionType,
                 image: question.imagePath,
+                questionInstructions: question.questionInstructions,
                 choices: [] as any[],
               };
 
@@ -123,7 +127,7 @@ export class surveyController {
               }
 
               return questionData;
-            }),
+            })
           );
 
           return {
@@ -134,7 +138,7 @@ export class surveyController {
             surveyInstructions: section.surveyInstructions,
             questions: questionsWithChoices,
           };
-        }),
+        })
       );
 
       const response = {
@@ -160,7 +164,7 @@ export class surveyController {
 
     const queryAsync = (query: string, params: any[]) => {
       return new Promise((resolve, reject) => {
-        db.query(query, params, (err, results) => {
+        legacyQuery(query, params, (err: any, results: any) => {
           if (err) reject(err);
           else resolve(results);
         });
@@ -195,7 +199,7 @@ export class surveyController {
         }
 
         return questionData;
-      }),
+      })
     );
 
     return res.status(200).json({
@@ -207,7 +211,7 @@ export class surveyController {
     const { userId } = req.params;
     try {
       if (!userId) {
-        const response = await databaseService.getAllUserScores();
+        const response = await dbResultsService.getAllUserScores();
 
         return res.status(200).json({
           success: true,
@@ -222,7 +226,7 @@ export class surveyController {
           });
         }
 
-        const response = await databaseService.getUserScores(userId);
+        const response = await dbResultsService.getUserScores(userId);
         return res.status(200).json({
           success: true,
           message: `successfully fetched data`,
@@ -234,6 +238,199 @@ export class surveyController {
         success: false,
         message: `internal server error: ${error}`,
       });
+    }
+  }
+
+  static async getAss(req: any, res: any) {
+    const { userId } = req.params;
+
+    try {
+      const results = await evalService.getUserAssessment(userId);
+      return res.status(200).json({
+        success: true,
+        message: results,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `Internal server error: ${error}`,
+      });
+    }
+  }
+
+  static async getModuleInfo(req: any, res: any) {
+    const { modulId } = req.params;
+
+    try {
+      if (modulId) {
+        if (isNaN(modulId)) {
+          return res.status(400).json({
+            success: false,
+            message: "Bad request",
+          });
+        }
+        const results = await dbModulesService.getModulInfoById(modulId);
+        return res.status(200).json({
+          success: true,
+          message: `successfully got data`,
+          data: results,
+        });
+      } else {
+        const results = await dbModulesService.getAllModulInfo();
+        return res.status(200).json({
+          success: true,
+          message: `successfully got data`,
+          data: results,
+        });
+      }
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `Internal server error: ${error}`,
+      });
+    }
+  }
+
+  static async createModulInfo(req: any, res: any) {
+    try {
+      const {
+        title,
+        desc,
+        tujuanAssessment,
+        elemOfMeasurement,
+        measuredCapabilities,
+        waktuPengerjaan,
+        jumlahSoal,
+        quizId,
+      } = req.body;
+
+      if (
+        !title ||
+        !desc ||
+        !tujuanAssessment ||
+        !elemOfMeasurement ||
+        !measuredCapabilities ||
+        !waktuPengerjaan ||
+        !jumlahSoal ||
+        !quizId
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: `All fields are required`,
+        });
+      }
+
+      const moduleInfo = await dbModulesService.createModuleInfo(
+        title,
+        desc,
+        tujuanAssessment,
+        elemOfMeasurement,
+        measuredCapabilities,
+        waktuPengerjaan,
+        jumlahSoal,
+        quizId
+      );
+
+      return res.status(201).json({
+        success: true,
+        message: "successfully created module info",
+        data: moduleInfo,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `Internal server error: ${error}`,
+      });
+    }
+  }
+
+  static async updateModuleInfo(req: any, res: any) {
+    try {
+      const {
+        title,
+        desc,
+        tujuanAssessment,
+        elemOfMeasurement,
+        measuredCapabilities,
+        waktuPengerjaan,
+        jumlahSoal,
+        quizId,
+      } = req.body;
+
+      const { modulId } = req.params;
+
+      if (
+        !title ||
+        !desc ||
+        !tujuanAssessment ||
+        !elemOfMeasurement ||
+        !measuredCapabilities ||
+        !waktuPengerjaan ||
+        !jumlahSoal ||
+        !quizId ||
+        !modulId
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: `All fields are required`,
+        });
+      }
+
+      const moduleInfo = await dbModulesService.updateModuleInfo(
+        title,
+        desc,
+        tujuanAssessment,
+        elemOfMeasurement,
+        measuredCapabilities,
+        waktuPengerjaan,
+        jumlahSoal,
+        quizId,
+        modulId
+      );
+
+      return res.status(201).json({
+        success: true,
+        message: "successfully created module info",
+        data: moduleInfo,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `Internal server error: ${error}`,
+      });
+    }
+  }
+
+  static async getQuestionInstructions(req: any, res: any) {
+    const { questionId } = req.params;
+    try {
+      if (!questionId) {
+        const questions = await dbSurveyService.getAllInstructionQuestions();
+
+        return res.status(200).json({
+          success: true,
+          message: "successfully got question instructions",
+          data: questions,
+        });
+      } else {
+        if (isNaN(questionId)) {
+          return res.status(400).json({
+            success: false,
+            message: "Bad request",
+          });
+        }
+
+        const question =
+          await dbSurveyService.getInstructionByQuestionId(questionId);
+
+        return res.status(200).json({
+          success: true,
+          message: "successfully got question instructions",
+          data: question,
+        });
+      }
+    } catch (error) {
+      return 0;
     }
   }
 }

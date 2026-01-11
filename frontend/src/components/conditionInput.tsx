@@ -1,4 +1,3 @@
-import { option } from "framer-motion/client";
 import React, { useEffect, useRef, useState } from "react";
 type ConditionType = 'Disarankan' | 'Dipertimbangkan' | 'Tidak disarankan';
 

@@ -1,0 +1,29 @@
+meta {
+  name: register user
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:3005/api/register
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidGVzdEBnbWFpbC5jb20iLCJyb2xlIjoic3VwZXJfYWRtaW4iLCJpYXQiOjE3NjQ2NDQyNTUsImV4cCI6MTc2NDczMDY1NX0.QTvw66cVKD9sleszYSaTOPoe6fuAmn7OamFiuG5tM-E
+}
+
+body:json {
+  {
+    "name":"affan",
+    "email":"m.affanfahrozi@gmail.com",
+    "role": "user",
+    "clientId": 1,
+    "positionId": 1
+  }
+}
+
+settings {
+  encodeUrl: true
+}

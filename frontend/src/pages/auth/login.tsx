@@ -171,7 +171,9 @@ function Login() {
                 title="Must be more than 8 characters, including number, lowercase letter, uppercase letter"
               />
             </div>
+            <a href="/forgot_password" target="_blank">Forgot your password?</a>
           </fieldset>
+
 
           <button type="submit" className="btn btn-primary w-1/2 rounded-3xl">
             Login

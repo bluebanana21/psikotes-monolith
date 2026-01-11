@@ -1,8 +1,10 @@
 import db from "../config/database.conf.ts";
 import type { results } from "../interfaces/answer.interface.ts";
 import { AnswerService } from "../services/answer.service.ts";
-import { databaseService } from "../services/database.service.ts";
+import { dbResultsService } from "../services/database/db.results.service.ts";
+import { dbUserService } from "../services/database/db.user.service.ts";
 import { evalService } from "../services/eval.service.ts";
+import jwt from "jsonwebtoken";
 
 export class answerController {
   static async testSendAnswers(req: any, res: any) {
@@ -23,6 +25,8 @@ export class answerController {
       }
       console.info(`USER ID IS ${userId} !!!!!!`);
 
+      const userData = await dbUserService.getUserById(userId);
+
       if (!quizId || !answerTest.answers || !time || !userId || isNaN(userId)) {
         return res.status(400).json({
           success: false,
@@ -35,11 +39,11 @@ export class answerController {
           quizId,
           time,
           answerTest,
-          userId,
+          userId
         );
 
         try {
-          const rawResults = await databaseService.getResults(resultsId);
+          const rawResults = await dbResultsService.getResults(resultsId);
 
           if (!rawResults.results) {
             return res.status(400).json({
@@ -50,13 +54,53 @@ export class answerController {
 
           const reviewId = await evalService.evaluateAnswer(rawResults, userId);
 
-          return res.status(201).json({
-            success: true,
-            messsage: "sorta works. ig (check if either kostick or CFIT)",
-            data: {
-              reviewId: reviewId,
-            },
-          });
+          let newToken;
+
+          if (quizId == 1) {
+            console.log("----- Submitting quiz 1 --------");
+            newToken = jwt.sign(
+              {
+                userId: userId,
+                email: userData.email,
+                role: userData.role,
+                modul1Auth: 0,
+                modul2Auth: 1,
+              },
+              process.env.JWT_SECRET || "ourSecretKey",
+              { expiresIn: "24h" }
+            );
+
+            return res.status(201).json({
+              success: true,
+              messsage: "sorta works. ig (check if either kostick or CFIT)",
+              data: {
+                reviewId: reviewId,
+              },
+              token: newToken,
+            });
+          } else {
+            console.log("----- Submitting quiz 2 --------");
+            newToken = jwt.sign(
+              {
+                userId: userId,
+                email: userData.email,
+                role: userData.role,
+                modul1Auth: 0,
+                modul2Auth: 0,
+              },
+              process.env.JWT_SECRET || "ourSecretKey",
+              { expiresIn: "24h" }
+            );
+
+            return res.status(201).json({
+              success: true,
+              messsage: "sorta works. ig (check if either kostick or CFIT)",
+              data: {
+                reviewId: reviewId,
+              },
+              token: newToken,
+            });
+          }
         } catch (error) {
           console.error(`Kostick eval failed ${error}`);
           console.log(req.body);

@@ -62,3 +62,26 @@ export interface CIFTResults {
   IQ: number;
   scale: number;
 }
+
+export interface KostickScores {
+  G: number;
+  L: number;
+  I: number;
+  T: number;
+  V: number;
+  S: number;
+  R: number;
+  D: number;
+  C: number;
+  E: number;
+  N: number;
+  A: number;
+  P: number;
+  X: number;
+  B: number;
+  O: number;
+  Z: number;
+  K: number;
+  F: number;
+  W: number;
+}

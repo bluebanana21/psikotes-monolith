@@ -1,35 +1,56 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useAlert } from "./alert";
-import { IoMail, IoMailOpenOutline } from "react-icons/io5";
-import { LiaUserPlusSolid } from "react-icons/lia";
+import { IoMailOpenOutline } from "react-icons/io5";
 import KostickStandardInput from "./Kostick-standard-input";
 import ConditionInput from "./conditionInput";
 import readXlsxFile from "read-excel-file";
 import { HiOutlineUserPlus } from "react-icons/hi2";
 import { PiUploadDuotone, PiUserPlusDuotone } from "react-icons/pi";
 import { SlPlus } from "react-icons/sl";
-import type { clientType, positionType, responseType } from "@/interfaces/interfaces";
+import { X } from "react-feather";
+import type {
+  clientType,
+  positionType,
+  responseType,
+} from "@/interfaces/interfaces";
+import {
+  initialClient,
+  initialConditions,
+  initialUser,
+  excelSchema,
+} from "@/interfaces/inistialState";
 
 const Modal = () => {
   const InviteRef = useRef<any>(null);
   const AddUserRef = useRef<any>(null);
   const PositionRef = useRef<any>(null);
   const clientRef = useRef<any>(null);
+
+  // exel const
   const UploadExcelRef = useRef<any>(null);
   const wsRef = useRef<WebSocket | null>(null);
+  const [dragActive, setDragActive] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [previewExel, setPreviewExel] = useState<any[]>([]);
+  const [exelError, setExelError] = useState<string | null>(null);
 
   const { showAlert } = useAlert();
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [role, setRole] = useState("");
-
+  // ------ fetch data ------
   const [position, setPosition] = useState<responseType>();
-  const [userPosition, setUserPosition] = useState<any | null>(null);
-  const [clientName, setClientname] = useState("");
   const [client, setClient] = useState<responseType>();
-  const [clientPersada, setClientPersada] = useState(0);
 
+  // ------ User Values ------
+  const [name, setName] = useState(initialUser.name);
+  const [email, setEmail] = useState(initialUser.Email);
+  const [role, setRole] = useState(initialUser.role);
+  const [userPosition, setUserPosition] = useState(initialUser.userPosition);
+  const [userClient, setUserClient] = useState(initialUser.userClient);
+
+  // ------- Client Values ------
+  const [clientName, setClientname] = useState(initialClient.name);
+
+  // ------ Position Values ------
   const [positionName, setPositionName] = useState("");
   const [positionDesc, setPositionDesc] = useState("");
   const [positionRole, setPositionRole] = useState("");
@@ -55,81 +76,13 @@ const Modal = () => {
   const [KS, setKS] = useState(0);
   const [FS, setFS] = useState(0);
   const [WS, setWS] = useState(0);
+
+  // ------ Excel File ------
   const [file, setFile] = useState<File | null>(null);
 
-  const initConditions: any = {
-    firstCond: {
-      aspekValues: "",
-      operator: "",
-      value: "",
-      media: "",
-      aspekValues2: "",
-      operator2: "",
-      value2: "",
-    },
-    secondCond: {
-      aspekValues: "",
-      operator: "",
-      value: "",
-      media: "",
-      aspekValues2: "",
-      operator2: "",
-      value2: "",
-    },
-    thirdCond: {
-      aspekValues: "",
-      operator: "",
-      value: "",
-      media: "",
-      aspekValues2: "",
-      operator2: "",
-      value2: "",
-    },
-    fourthCond: {
-      aspekValues: "",
-      operator: "",
-      value: "",
-      media: "",
-      aspekValues2: "",
-      operator2: "",
-      value2: "",
-    },
-    fifthCond: {
-      aspekValues: "",
-      operator: "",
-      value: "",
-      media: "",
-      aspekValues2: "",
-      operator2: "",
-      value2: "",
-    },
-    sixthCond: {
-      aspekValues: "",
-      operator: "",
-      value: "",
-      media: "",
-      aspekValues2: "",
-      operator2: "",
-      value2: "",
-    },
-  };
+  const [isLoading, setIsLoading] = useState(false);
 
-  const excelSchema = {
-    id: {
-      column: "No.",
-      type: Number,
-    },
-    name: {
-      column: "Nama",
-      type: String,
-    },
-    email: {
-      column: "Alamat Email",
-      type: String,
-    },
-  };
-
-  const [conditions, setConditions] = useState(initConditions);
+  const [conditions, setConditions] = useState(initialConditions);
 
   const handleOnChange = (
     text: string,
@@ -202,23 +155,34 @@ const Modal = () => {
     }
   };
 
+  const closeModal = (ref: React.RefObject<HTMLDialogElement>) => {
+    ref.current?.close();
+  };
+
   const changeRole = (newRole: string): void => {
     setRole(newRole);
   };
+
+  // logika exelllll
 
   const readExcel = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!file) {
-      throw new Error(`error reading file`);
+      showAlert("Please select an exel file first", "warning");
+      return;
     }
 
-    readXlsxFile(file, { schema: excelSchema }).then((rows) => {
-      console.log(rows.rows);
+    setIsLoading(true);
+    setUploadProgress(0);
 
-      rows.rows.map(async (userData) => {
-        const name = userData.name;
-        const email = userData.email;
+    try {
+      const rows = await readXlsxFile(file, { schema: excelSchema });
+      const data = rows.rows;
+      const total = data.length;
+
+      for (let i = 0; i < total; i++) {
+        const userData = data[i];
 
         const response = await fetch("http://localhost:3005/api/register", {
           method: "POST",
@@ -227,38 +191,100 @@ const Modal = () => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            name,
-            email,
-            role: "user",
-            clientId: 1,
-            positionId: 1,
+            name: userData?.name,
+            email: userData?.email,
+            role: userData?.role,
+            clientId: userData?.client,
+            positionId: userData?.position,
           }),
         });
 
         if (!response.ok) {
           showAlert(
-            `Fail bro ${response.status} ${response.statusText}`,
+            `Error occured ${response.status} ${response.statusText}`,
             "error",
             InviteRef.current!
           );
+          return;
         }
-      });
-      console.log(`successfully sent emails to all the different users`);
-      showAlert(
-        `successfully sent emails to users`,
-        "success",
-        UploadExcelRef.current.remove()
-      );
-    });
+
+        const percent = Math.round(((i + 1) / total) * 100);
+        setUploadProgress(percent);
+
+        await new Promise((r) => setTimeout(r, 0)); // ⬅️ PENTING
+      }
+
+      showAlert("Successfully sent emails to users", "success");
+      UploadExcelRef.current?.close();
+    } catch (error) {
+      console.error(`User registration error: ${error}`);
+      showAlert("Something went wrong please try again", "error");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
-  const handleChangeFile = (event: any) => {
-    const file = event.target.files[0];
+  const handleDrop = (e: React.DragEvent<HTMLLabelElement>) => {
+    e.preventDefault();
+    setDragActive(false);
+
+    const droppedFile = e.dataTransfer.files[0];
+    if (!droppedFile) return;
+
+    if (!droppedFile.name.match(/\.(xlsx|xls)$/)) {
+      setExelError("File must be an Exel (.xlsx / .xls)");
+      return;
+    }
+
+    setExelError(null);
+    setFile(droppedFile);
+  };
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    setDragActive(true);
+  };
+
+  const handleDragLeave = () => {
+    setDragActive(false);
+  };
+
+  const handleChangeFile = (e: any) => {
+    const file = e.target.files[0];
     setFile(file);
+  };
+
+  const uploadWithProgress = (payload: any) => {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+
+      xhr.open("POST", "http://localhost:3005/api/register");
+      xhr.setRequestHeader(
+        "Authorization",
+        `Bearer ${localStorage.getItem("token")}`
+      );
+      xhr.setRequestHeader("Content-Type", "application/json");
+
+      xhr.upload.onprogress = (e) => {
+        if (e.lengthComputable) {
+          const percent = Math.round((e.loaded / e.total) * 100);
+          setUploadProgress(percent);
+        }
+      };
+
+      xhr.onload = () => {
+        xhr.status === 200 ? resolve(xhr.response) : reject(xhr.statusText);
+      };
+
+      xhr.onerror = reject;
+
+      xhr.send(JSON.stringify(payload));
+    });
   };
 
   const handlePositionSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsLoading(true);
     const firstCondString = combineConditionParts(conditions.firstCond);
     const secondCondString = combineConditionParts(conditions.secondCond);
     const thirdCondString = combineConditionParts(conditions.thirdCond);
@@ -323,14 +349,15 @@ const Modal = () => {
       if (response.ok) {
         showAlert(
           `Jabatan ${allPositionData.position} berhasil diregistrasi`,
-          "success",
-          PositionRef.current.remove()
+          "success"
         );
+        if (PositionRef.current) {
+          PositionRef.current.close();
+        }
       } else {
         showAlert(
           `Fail bro ${response.status} ${response.statusText}`,
-          "error",
-          PositionRef.current!
+          "error"
         );
       }
 
@@ -342,11 +369,14 @@ const Modal = () => {
     } catch (error) {
       console.error(`Position creation error: ${error}`);
       showAlert("Something went wrong please try again", "error");
+    } finally {
+      setIsLoading(false);
     }
   };
 
   const handleClientSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsLoading(true);
 
     try {
       const response = await fetch("http://localhost:3005/api/create-client", {
@@ -361,26 +391,28 @@ const Modal = () => {
       console.log(response);
 
       if (response.ok) {
-        showAlert(
-          `Client ${clientName} berhasil diregistarsi`,
-          "success",
-          clientRef.current.remove()
-        );
+        showAlert(`Client ${clientName} berhasil diregistarsi`, "success");
+        if (clientRef.current) {
+          clientRef.current.close();
+        }
       } else {
         showAlert(
-          `Fail bro ${response.status} ${response.statusText}`,
-          "error",
-          clientRef.current!
+          `Error occured: ${response.status} ${response.statusText}`,
+          "error"
         );
       }
     } catch (error) {
       console.error(`User registration error: ${error}`);
       showAlert("Something went wrong please try again", "error");
+    } finally {
+      setClientname(initialClient.name);
+      setIsLoading(false);
     }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsLoading(true);
 
     try {
       const response = await fetch("http://localhost:3005/api/register", {
@@ -390,37 +422,41 @@ const Modal = () => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          name,
-          email,
-          role,
-          clientId: clientPersada,
+          name: name,
+          email: email,
+          role: role,
+          clientId: userClient,
           positionId: userPosition,
         }),
       });
 
-      console.log(response);
+      console.log(response.body);
 
       if (response.ok) {
-        showAlert(
-          `Register berhasil dibuat kepada ${email}`,
-          "success",
-          InviteRef.current.remove()
-        );
+        showAlert(`Register berhasil dikirim kepada ${email}`, "success");
+        if (AddUserRef.current) {
+          AddUserRef.current.close();
+        }
       } else {
         showAlert(
-          `Fail bro ${response.status} ${response.statusText}`,
-          "error",
-          InviteRef.current!
+          `Error occured: ${response.status} ${response.statusText}`,
+          "error"
         );
       }
     } catch (error) {
       console.error(`User registration error: ${error}`);
       showAlert("Something went wrong please try again", "error");
+    } finally {
+      setName(initialUser.name);
+      setEmail(initialUser.Email);
+      setRole(initialUser.role);
+      setUserPosition(initialUser.userPosition);
+      setUserClient(initialUser.userClient);
+      setIsLoading(false);
     }
   };
 
   useEffect(() => {
-    // Initial fetch for positions and clients
     fetch(`http://localhost:3005/api/get-positions`)
       .then((res) => res.json())
       .then((data) => {
@@ -445,9 +481,9 @@ const Modal = () => {
       ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
     };
 
-    ws.onmessage = (event) => {
+    ws.onmessage = (e) => {
       try {
-        const data = JSON.parse(event.data);
+        const data = JSON.parse(e.data);
 
         // Handle different message types from server
         switch (data.type) {
@@ -495,13 +531,22 @@ const Modal = () => {
   if (!position) return <div>Position not found</div>;
   if (!client) return <div>Client not found</div>;
 
+  //loading
+  if (isLoading) {
+    return (
+      <div className="flex justify-center items-center">
+        <span className="loading loading-dots loading-xl"></span>
+      </div>
+    );
+  }
+
   return (
     <div>
       <div className="fab">
         <div
           tabIndex={0}
           role="button"
-          className="btn btn-lg btn-circle bg-purple-500/70"
+          className="btn btn-lg btn-circle bg-info/60"
         >
           <SlPlus />
         </div>
@@ -513,7 +558,9 @@ const Modal = () => {
         </div>
 
         <div>
-          Invite User{" "}
+          <div className="bg-liquidglass px-3 py-1 rounded-lg">
+            Invite User{" "}
+          </div>
           <button
             className="btn btn-lg btn-circle bg-blue-400/50"
             onClick={openAddModal}
@@ -522,7 +569,7 @@ const Modal = () => {
           </button>
         </div>
         <div>
-          Add New Client{" "}
+          <div className="bg-liquidglass px-3 py-1 rounded-lg">Add client </div>
           <button
             className="btn btn-lg btn-circle bg-yellow-300/50"
             onClick={openClientModal}
@@ -531,7 +578,10 @@ const Modal = () => {
           </button>
         </div>
         <div>
-          Add New Position{" "}
+          <div className="bg-liquidglass px-3 py-1 rounded-lg">
+            Add New Position{" "}
+          </div>
+
           <button
             className="btn btn-lg btn-circle bg-yellow-300/50"
             onClick={openPositionModal}
@@ -540,7 +590,9 @@ const Modal = () => {
           </button>
         </div>
         <div>
-          Upload excel file{" "}
+          <div className="bg-liquidglass px-3 py-1 rounded-lg">
+            Upload exel file{" "}
+          </div>
           <button
             className="btn btn-lg btn-circle bg-green-300/50"
             onClick={openExcelModal}
@@ -550,136 +602,119 @@ const Modal = () => {
         </div>
       </div>
 
-      <dialog
-        ref={InviteRef}
-        id="Invite_Modal"
-        className="modal modal-bottom sm:modal-middle z-44"
-      >
-        <input type="checkbox" id="my_modal_1" className="modal-toggle" />
-        <div className="modal-box relative">
-          <h3 className="font-bold text-lg">Register user</h3>
-          <form
-            method="dialog"
-            className="space-y-4 p-4"
-            onSubmit={handleSubmit}
-          >
-            <input
-              type="text"
-              placeholder="Name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="input input-bordered w-full"
-            />
-            <input
-              type="text"
-              placeholder="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="input input-bordered w-full"
-            />
-
-            <div className="modal-action">
-              <button className="btn-primary" type="submit">
-                Register
-              </button>
-            </div>
-          </form>
-        </div>
-        <form method="dialog" className="modal-backdrop">
-          <button>close</button>
-        </form>
-      </dialog>
-
+      {/* Add client UI */}
       <dialog
         ref={clientRef}
-        id="Invite_Modal"
-        className="modal modal-bottom sm:modal-middle z-44"
+        id="Add_Client_Modal"
+        className="modal modal-bottom sm:modal-middle"
       >
-        <input type="checkbox" id="my_modal_1" className="modal-toggle" />
-        <div className="modal-box relative">
-          <h3 className="font-bold text-lg">Register user</h3>
-          <form
-            method="dialog"
-            className="space-y-4 p-4"
-            onSubmit={handleClientSubmit}
-          >
+        {/* backdrop */}
+        <form
+          method="dialog"
+          className="modal-backdrop"
+          onClick={() => clientRef.current?.close()}
+        />
+
+        <div className="modal-box max-w-md p-0">
+          {/* HEADER */}
+          <div className="flex items-center justify-between px-6 py-4 border-b">
+            <h3 className="text-lg font-semibold">Add New Client</h3>
+            <button
+              type="button"
+              className="btn btn-sm btn-circle btn-ghost"
+              onClick={() => clientRef.current?.close()}
+            >
+              ✕
+            </button>
+          </div>
+
+          {/* CONTENT */}
+          <form onSubmit={handleClientSubmit} className="px-6 py-6 space-y-4">
             <input
               type="text"
-              placeholder="Name"
+              placeholder="Client name"
               value={clientName}
               onChange={(e) => setClientname(e.target.value)}
               className="input input-bordered w-full"
             />
-            <div className="modal-action">
-              <button className="btn-primary" type="submit">
-                Make new Client
+
+            {/* ACTION */}
+            <div className="pt-4">
+              <button type="submit" className="btn btn-custom w-full">
+                Create Client
               </button>
             </div>
           </form>
         </div>
-        <form method="dialog" className="modal-backdrop">
-          <button>close</button>
-        </form>
       </dialog>
 
+      {/* Add position UI */}
       <dialog
         ref={PositionRef}
         id="Invite_Modal"
         className="modal modal-bottom sm:modal-middle "
       >
-        <input type="checkbox" id="my_modal_1" className="modal-toggle" />
-        <div className="modal-box  space-y-2 items-center">
-          <h3 className="font-bold text-lg">Add new positions</h3>
+        <form
+          method="dialog"
+          className="modal-backdrop"
+          onClick={() => PositionRef.current?.close()}
+        />
+
+        <div className="modal-box max-w-3xl p-0">
+          <div className="flex items-center justify-between px-6 py-4 border-b">
+            <h3 className="font-semibold text-lg">Add new positions</h3>
+            <button
+              type="button"
+              className="btn btn-sm btn-circle btn-ghost"
+              onClick={() => PositionRef.current?.close()}
+            >
+              ✕
+            </button>
+          </div>
+
           <form
-            method="dialog"
-            className="space-y-2 p-4"
+            className="space-y-8 px-6 py-4 max-h-[70vh] overflow-y-auto"
             onSubmit={handlePositionSubmit}
           >
-            <div className="flex flex-col items-center">
-              <div className="flex gap-5">
-                <div className="flex flex-col w-full">
-                  <h3>Jabatan name :</h3>
-                  <input
-                    type="text"
-                    placeholder="Name"
-                    value={positionName}
-                    onChange={(e) => setPositionName(e.target.value)}
-                    className="input input-bordered w-full"
-                  />
-                </div>
-                <div className="flex flex-col w-full">
-                  <h3>Jabatan name :</h3>
-                  <select
-                    defaultValue={"Staff"}
-                    onChange={(event) => setPositionRole(event.target.value)}
-                    value={positionRole}
-                    className="select appearance-none"
-                  >
-                    <div>
-                      <option hidden={true}>Select Position role</option>
-                      {["Staff", "Leader"].map((role) => (
-                        <option id={role} value={role}>
-                          {role}
-                        </option>
-                      ))}
-                    </div>
-                  </select>
-                </div>
-              </div>
+            <section className="space-y-4">
+              <h4 className="font-medium opacity-70">Nama jabatan</h4>
 
-              <div className="">
-                <fieldset className="fieldset">
-                  <legend className="fieldset-legend">Deskripsi Jabatan</legend>
-                  <textarea
-                    className="textarea w-full h-12"
-                    placeholder="Bio"
-                    value={positionDesc}
-                    onChange={(e) => {
-                      setPositionDesc(e.target.value);
-                    }}
-                  ></textarea>
-                </fieldset>
+              <div className="flex flex-col gap-4">
+                <input
+                  type="text"
+                  placeholder="Jabatan name"
+                  value={positionName}
+                  onChange={(e) => setPositionName(e.target.value)}
+                  className="input input-bordered w-full"
+                />
+
+                <select
+                  onChange={(e) => setPositionRole(e.target.value)}
+                  value={positionRole}
+                  className="select select-bordered w-full"
+                >
+                  <option hidden>Select Position role</option>
+                  {["Staff", "Leader"].map((role) => (
+                    <option key={role} value={role}>
+                      {role}
+                    </option>
+                  ))}
+                </select>
               </div>
+            </section>
+
+            <section className="space-y-2">
+              <h4 className="font-medium opacity-70">Deskripsi Jabatan</h4>
+              <textarea
+                className="textarea textarea-bordered w-full min-h-[80px]"
+                placeholder="Deskripsi singkat jabatan"
+                value={positionDesc}
+                onChange={(e) => setPositionDesc(e.target.value)}
+              />
+            </section>
+
+            <section className="space-y-4">
+              <h4 className="font-medium opacity-70">Aspek Penilaian</h4>
 
               <KostickStandardInput
                 title="Kecerdasan Umum"
@@ -687,7 +722,7 @@ const Modal = () => {
                 setAspect={setKecerdasanUmum}
               />
               <KostickStandardInput
-                title="Daya tangkap"
+                title="Daya Tangkap"
                 aspect={dayaTangkap}
                 setAspect={setDayaTangkap}
               />
@@ -791,9 +826,11 @@ const Modal = () => {
                 aspect={WS}
                 setAspect={setWS}
               />
-            </div>
+            </section>
 
-            <div className="flex flex-col p-4 space-y-6">
+            <section className="space-y-4">
+              <h4 className="font-medium opacity-70">Kondisi</h4>
+
               <ConditionInput
                 title="Kondisi 1"
                 condition="Disarankan"
@@ -835,33 +872,172 @@ const Modal = () => {
                 numCond="sixthCond"
                 handleOnChange={handleOnChange}
               />
+            </section>
 
-              <div className="modal-action">
-                <button className="btn-primary" type="submit">
-                  submit
-                </button>
-              </div>
+            <div className="pt-4">
+              <button type="submit" className="btn btn-custom w-full">
+                Submit jabatan
+              </button>
             </div>
           </form>
         </div>
-        <form method="dialog" className="modal-backdrop">
-          <button>close</button>
-        </form>
       </dialog>
 
+      {/* Upload exel UI */}
       <dialog
         ref={UploadExcelRef}
         id="uploadExcel_Modal"
-        className="modal modal-bottom s"
+        className="modal modal-bottom sm:modal-middle"
       >
-        <div className="modal-box relative sm:modal-middle z-44">
-          <form onSubmit={readExcel}>
-            <input
-              type="file"
-              className="file-input"
-              onChange={handleChangeFile}
-            />
-            <input type="submit" />
+        <form
+          method="dialog"
+          className="modal-backdrop"
+          onClick={() => UploadExcelRef.current?.close()}
+        />
+
+        <div className="modal-box max-w-xl relative">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold">Upload Exel</h3>
+            <button
+              type="button"
+              className="btn btn-sm btn-circle btn-ghost"
+              onClick={() => UploadExcelRef.current?.close()}
+            >
+              ✕
+            </button>
+          </div>
+
+          <form onSubmit={readExcel} className="flex flex-col gap-4">
+            <label
+              htmlFor="exel-upload"
+              onDrop={handleDrop}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              className={`border-2 border-dashed opacity-40 rounded-xl p-8 cursor-pointer flex flex-col items-center justify-center gap-2 hover:bg-base-200 transition
+                  ${dragActive ? "border-primary bg-primary/10" : "hover:bg-base-200"}`}
+            >
+              <div className="text-4xl opacity-60">
+                <img
+                  width="100"
+                  height="100"
+                  src="https://img.icons8.com/papercut/60/upload-to-cloud.png"
+                  alt="upload-to-cloud"
+                />
+              </div>
+              <p className="font-medium">
+                {file ? file.name : "Select an Exel file to upload"}
+              </p>
+
+              <p className="text-sm opacity-60">
+                {file
+                  ? `${(file.size / 1024 / 1024).toFixed(2)} MB`
+                  : "or drag and drop it here"}
+              </p>
+
+              <input
+                id="exel-upload"
+                type="file"
+                accept=".xlsx,.xls"
+                className="hidden"
+                onChange={handleChangeFile}
+              />
+            </label>
+
+            {exelError && (
+              <div className="alert alert-error text-sm">{exelError}</div>
+            )}
+
+            {file && (
+              <div className="flex items-center gap-3 border border-base-300 rounded-lg p-3">
+                <div className="text-xl">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    x="0px"
+                    y="0px"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 48 48"
+                  >
+                    <path
+                      fill="#1b5e20"
+                      d="M9,17.139c0-2.624,2.126-4.75,4.749-4.75H41v27.444C41,41.582,39.583,43,37.834,43H15.332	C11.835,43,9,40.164,9,36.667C9,36.667,9,17.139,9,17.139z"
+                    ></path>
+                    <path
+                      fill="#43a047"
+                      d="M9,22.75C9,20.126,11.126,18,13.749,18h14.418c-1.749,0-3.166,1.418-3.166,3.167v6	c0,1.749-1.417,3.167-3.166,3.167h-6.502c-3.497,0-6.332,2.836-6.332,6.333L9,22.75L9,22.75z"
+                    ></path>
+                    <path
+                      fill="#9ccc65"
+                      d="M9,11.333C9,7.836,11.835,5,15.332,5h12.941v13H15.332C11.835,18,9,20.836,9,24.333	C9,24.333,9,11.333,9,11.333z"
+                    ></path>
+                    <path
+                      fill="#ccff90"
+                      d="M28.166,5h9.668C39.582,5,41,6.418,41,8.166v6.668C41,16.582,39.582,18,37.834,18h-9.668	C26.417,18,25,16.582,25,14.834V8.166C25,6.418,26.417,5,28.166,5z"
+                    ></path>
+                    <path
+                      fill="#2e7d32"
+                      d="M7.5,23h10c1.933,0,3.5,1.567,3.5,3.5v10c0,1.933-1.567,3.5-3.5,3.5h-10C5.567,40,4,38.433,4,36.5	v-10C4,24.567,5.567,23,7.5,23z"
+                    ></path>
+                    <path
+                      fill="#fff"
+                      d="M16.965,36.357h-2.62L12.7,33.261c-0.059-0.109-0.104-0.194-0.135-0.258	c-0.027-0.067-0.057-0.145-0.088-0.23H12.45c-0.041,0.109-0.079,0.197-0.115,0.264c-0.036,0.068-0.079,0.151-0.129,0.251	l-1.706,3.068H8.03l2.965-4.864l-2.762-4.85h2.586l1.462,2.764c0.059,0.113,0.109,0.213,0.149,0.298	c0.045,0.081,0.09,0.178,0.135,0.291h0.027c0.063-0.131,0.112-0.235,0.149-0.311c0.041-0.076,0.095-0.178,0.162-0.304l1.516-2.736	h2.464l-2.802,4.776L16.965,36.357L16.965,36.357z"
+                    ></path>
+                  </svg>
+                </div>
+                <div className="flex-1">
+                  <p className="text-sm font-medium">{file.name}</p>
+
+                  {isLoading && (
+                    <progress
+                      className="progress progress-primary w-full"
+                      value={uploadProgress}
+                      max="100"
+                    />
+                  )}
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-xs btn-ghost"
+                  onClick={() => setFile(null)}
+                >
+                  ✕
+                </button>
+              </div>
+            )}
+
+            <select
+              onChange={(e) => setUserClient(Number(e.target.value))}
+              className="select select-bordered w-full"
+              value={userClient}
+            >
+              <option disabled value="">
+                select client
+              </option>
+              {client.data.map((client: clientType) => (
+                <option key={client.id} value={client.id}>
+                  {client.clientName}
+                </option>
+              ))}
+            </select>
+
+            <select
+              className="select select-bordered w-full"
+              onChange={(e) => setUserPosition(e.target.value)}
+              value={userPosition}
+            >
+              <option disabled value="">
+                Select Position
+              </option>
+              {position.data?.map((position: positionType) => (
+                <option key={position.id} value={position.id}>
+                  {position.positionName}
+                </option>
+              ))}
+            </select>
+
+            <button className="btn btn-custom" type="submit">
+              {isLoading ? "Uploading..." : "Upload exel file"}
+            </button>
           </form>
         </div>
       </dialog>
@@ -896,7 +1072,7 @@ const Modal = () => {
             <select
               defaultValue={"admin"}
               className="select appearance-none"
-              onChange={(event) => changeRole(event.target.value)}
+              onChange={(e) => changeRole(e.target.value)}
               value={role}
             >
               <option hidden={true}>Select Role</option>
@@ -905,28 +1081,25 @@ const Modal = () => {
               <option value="admin">Admin</option>
               <option value="super_admin">Super Admin</option>
             </select>
+
             <select
-              defaultValue={1}
-              onChange={(e) => setClientPersada(Number(e.target.value))}
-              value={clientPersada}
-              className="select appearance-none "
+              onChange={(e) => setUserClient(Number(e.target.value))}
+              value={userClient}
+              className="select select-bordered w-full"
             >
-              <div>
-                <option hidden={true}> select client</option>
-                {client.data.map((client: clientType) => {
-                  return (
-                    <option key={client.id} value={client.id}>
-                      {client.clientName}
-                    </option>
-                  );
-                })}
-              </div>
+              <option disabled value="">
+                select client
+              </option>
+              {client.data.map((client: clientType) => (
+                <option key={client.id} value={client.id}>
+                  {client.clientName}
+                </option>
+              ))}
             </select>
 
             <select
-              defaultValue={"HR"}
               className="select appearance-none"
-              onChange={(event) => setUserPosition(event.target.value)}
+              onChange={(e) => setUserPosition(e.target.value)}
               value={userPosition}
             >
               <div>
@@ -942,7 +1115,11 @@ const Modal = () => {
             </select>
 
             <div className="modal-action">
-              <button className="btn-primary" type="submit">
+              <button
+                className="btn btn-custom"
+                type="submit"
+                onClick={handleSubmit}
+              >
                 Register
               </button>
             </div>

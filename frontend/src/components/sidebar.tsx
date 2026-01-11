@@ -2,14 +2,19 @@ import React, { useState, useLayoutEffect, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { IoAppsOutline, IoLogoBuffer, IoPeopleOutline } from "react-icons/io5";
 
-import { LiaUserCogSolid } from "react-icons/lia";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAlert } from "@/components/alert";
 import { HiOutlineUserGroup } from "react-icons/hi2";
+import { TbFileSettings } from "react-icons/tb";
+import {
+  PiFolderUserDuotone,
+  PiFolderUserLight,
+  PiUserListDuotone,
+} from "react-icons/pi";
 
-import { PiFolderUserDuotone, PiFolderUserLight, PiUserListDuotone } from "react-icons/pi";
 import type { responseType } from "@/interfaces/interfaces";
+import { div } from "framer-motion/client";
 
 interface SidebarProps {
   open: boolean;
@@ -17,11 +22,11 @@ interface SidebarProps {
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
-  const { showAlert } = useAlert();
-  const [userResponse, setUserResponse] = useState<responseType>();
   const [navHeight, setNavHeight] = useState(0);
 
-
+  const [dark, setDark] = useState(
+    localStorage.getItem("theme") === "business"
+  );
 
   useLayoutEffect(() => {
     const navbar = document.querySelector("nav");
@@ -35,7 +40,23 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
     }
   });
 
+  useEffect(() => {
+    document.documentElement.setAttribute(
+      "data-theme",
+      dark ? "business" : "corporate"
+    );
+    localStorage.setItem("theme", dark ? "business" : "corporate");
+  }, [dark]);
 
+  useEffect(() => {
+    const systemDark = window.matchMedia(
+      "(prefers-color-scheme: dark)"
+    ).matches;
+
+    if (!localStorage.getItem("theme")) {
+      setDark(systemDark);
+    }
+  }, []);
 
   const storedRole = localStorage.getItem("role") || "admin";
   const role: "admin" | "super_admin" = storedRole as "admin" | "super_admin";
@@ -84,6 +105,13 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       path: "/super-admin/survey",
       roles: ["admin", "super_admin"],
     },
+    {
+      id: "Reports",
+      icons: <TbFileSettings className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      title: "Modul settings",
+      path: "/super-admin/modul",
+      roles: ["admin", "super_admin"],
+    },
   ];
 
   return (
@@ -126,7 +154,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
                     {isActive && (
                       <motion.div
                         layoutId="sidebar-active-indicator"
-                        className="absolute inset-0 rounded-lg bg-primary/50"
+                        className="absolute inset-0 rounded-4xl bg-primary/50"
                         transition={{
                           type: "spring",
                           stiffness: 400,
@@ -136,11 +164,12 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
                     )}
                     <motion.button
                       key={item.id}
-                      className={`relative z-10 w-full flex items-center gap-3 p-3 rounded-md transition-colors 
-                    ${isActive
-                          ? "text-primary-foreground"
-                          : "hover:bg-hover rounded-lg text-foreground"
-                        }`}
+                      className={`relative z-10 w-full flex items-center gap-3 p-3 rounded-2xl transition-colors 
+                    ${
+                      isActive
+                        ? "text-primary-foreground"
+                        : "hover:bg-hover rounded-4xl text-foreground"
+                    }`}
                       whileHover={{ scale: 1.03 }}
                       whileTap={{ scale: 0.97 }}
                     >
@@ -164,6 +193,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
               </NavLink>
             ))}
         </div>
+
 
       </motion.div>
       {/* Main Content */}

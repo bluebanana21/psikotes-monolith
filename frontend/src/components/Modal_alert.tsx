@@ -7,6 +7,10 @@ import React, {
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Lia500Px } from "react-icons/lia";
+import { CiWarning } from "react-icons/ci";
+import { PiSealWarning } from "react-icons/pi";
+import { IoIosInformationCircle, IoIosInformationCircleOutline, IoMdCheckmarkCircleOutline } from "react-icons/io";
+import { IoWarningOutline } from "react-icons/io5";
 
 type ModalIntent = "danger" | "warning" | "info" | "success";
 
@@ -14,7 +18,7 @@ type ConfirmOptions = {
   title?: string;
   message: string;
   confirmText?: string;
-  cancelText?: string;
+  cancelText?: string | null;
   intent?: ModalIntent;
   icon?: React.ReactNode;
 };
@@ -32,24 +36,24 @@ const intentConfig: Record<
   }
 > = {
   danger: {
-    icon: <Lia500Px />,
+    icon: <IoWarningOutline className="text-red-500" />,
     button: "btn-error",
-    ring: "ring-error/30",
+    ring: "",
   },
   warning: {
-    icon: <Lia500Px />,
-    button: "btn-error",
-    ring: "ring-error/30",
+    icon: <PiSealWarning className="text-yellow-500" />,
+    button: "btn-warning",
+    ring: "",
   },
   info: {
-    icon: <Lia500Px />,
-    button: "btn-error",
-    ring: "ring-error/30",
+    icon: <IoIosInformationCircleOutline className="text-primary" />,
+    button: "btn-primary",
+    ring: "",
   },
   success: {
-    icon: <Lia500Px />,
-    button: "btn-error",
-    ring: "ring-error/30",
+    icon: <IoMdCheckmarkCircleOutline className="text-success" />,
+    button: "btn-success",
+    ring: "",
   },
 };
 
@@ -69,7 +73,7 @@ export const ModalProvider: React.FC<{ children: ReactNode }> = ({
       title: options.title ?? "Confirmation",
       message: options.message,
       confirmText: options.confirmText ?? "Confirm",
-      cancelText: options.cancelText ?? "Cancel",
+      cancelText: options.cancelText,
       intent: options.intent ?? "info",
       icon: options.icon,
     });
@@ -130,7 +134,7 @@ export const ModalProvider: React.FC<{ children: ReactNode }> = ({
               >
                 <div className="flex justify-center mb-3">
                   <div
-                    className={`text-4xl rounded-full ring-8 ${config.ring}`}
+                    className={`text-4xl rounded-full ring-0 ${config.ring}`}
                   >
                     {options.icon ?? config.icon}
                   </div>
@@ -140,12 +144,17 @@ export const ModalProvider: React.FC<{ children: ReactNode }> = ({
 
                 <p className="py-4 text-sm opacity-80">{options.message}</p>
 
-                <div className="modal-action">
-                  <button className="btn btn-ghost min-w-[100px]" onClick={handleCancel}>
-                    {options.cancelText}
-                  </button>
+                <div className="modal-action justify-center">
 
-                  <button className={`btn ${config.button} min-w-[120px]:`} onClick={handleConfirm}>
+                  {
+                    options.cancelText ?
+                      <button className="btn btn-outline rounded-xl min-w-[200px]" onClick={handleCancel}>
+                        {options.cancelText}
+                      </button>
+                      : null
+                  }
+
+                  <button className={`btn ${config.button} rounded-xl min-w-[200px]`} onClick={handleConfirm}>
                     {options.confirmText}
                   </button>
                 </div>

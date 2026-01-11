@@ -1,4 +1,5 @@
-import { databaseService } from "../services/database.service.ts";
+import { dbResultsService } from "../services/database/db.results.service";
+
 
 export class CIFTController {
   static async getCIFTResults(req: any, res: any) {
@@ -7,7 +8,7 @@ export class CIFTController {
 
       if (!reviewId) {
         try {
-          const CIFTReviews = await databaseService.getAllCIFTResults();
+          const CIFTReviews = await dbResultsService.getAllCIFTResults();
 
           return res.status(200).json({
             success: true,
@@ -30,7 +31,7 @@ export class CIFTController {
             });
           }
 
-          const CIFTReviews = await databaseService.getCIFTById(id);
+          const CIFTReviews = await dbResultsService.getCIFTById(id);
 
           return res.status(200).json({
             success: true,
@@ -63,7 +64,7 @@ export class CIFTController {
         });
       }
 
-      const CIFTReviews = await databaseService.getCIFTByUserId(userId);
+      const CIFTReviews = await dbResultsService.getCIFTByUserId(userId);
 
       return res.status(200).json({
         success: true,

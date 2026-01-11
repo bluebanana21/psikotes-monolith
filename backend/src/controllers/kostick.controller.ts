@@ -1,4 +1,5 @@
-import { databaseService } from "../services/database.service.ts";
+import { dbResultsService } from "../services/database/db.results.service";
+
 
 export class kostickController {
   static async getKostickResults(req: any, res: any) {
@@ -7,7 +8,7 @@ export class kostickController {
 
       if (!rawKostickId) {
         try {
-          const kostickResults = await databaseService.getAllKostickResults();
+          const kostickResults = await dbResultsService.getAllKostickResults();
 
           return res.status(200).json({
             success: true,
@@ -31,7 +32,7 @@ export class kostickController {
             });
           }
           const kostickResults =
-            await databaseService.getKostickResultsById(kostickId);
+            await dbResultsService.getKostickResultsById(kostickId);
 
           return res.status(200).json({
             success: true,
@@ -64,7 +65,7 @@ export class kostickController {
         });
       }
 
-      const kostickResults = await databaseService.getKostickByUserId(userId);
+      const kostickResults = await dbResultsService.getKostickByUserId(userId);
 
       return res.status(200).json({
         success: true,

@@ -1,48 +1,54 @@
 import db from "../config/database.conf.ts";
 import type {
   Answer,
-  CIFTResults,
-  kostickResults,
-  results,
+  KostickScores,
   resultsFromDb,
 } from "../interfaces/answer.interface";
+import { evaluateKostcikAnswers } from "../scripts/createKostickResults.ts";
 import { broadcastUpdate } from "../server/index.ts";
-import { databaseService } from "./database.service.ts";
+import { dbMiscService } from "./database/db.misc.service.ts";
+import { dbPositionsService } from "./database/db.positions.service.ts";
+import { dbResultsService } from "./database/db.results.service.ts";
+import { dbSurveyService } from "./database/db.survey.service.ts";
+import { dbUserService } from "./database/db.user.service.ts";
 import { evalService } from "./eval.service.ts";
 
 export class scoringService {
   static async createKostickResults(
     rawResults: resultsFromDb,
-    userId: number,
+    userId: number
   ): Promise<number> {
-    const userData: any = await databaseService.getUserById(userId);
-    const positionData: any = await databaseService.getPositionById(
-      userData.positionId,
+    const userData: any = await dbUserService.getUserById(userId);
+    const positionData: any = await dbPositionsService.getPositionById(
+      userData.positionId
     );
 
     const positionRole = positionData.positionRole;
 
     return new Promise((resolve, reject) => {
-      let G = 0,
-        L = 0,
-        I = 0,
-        T = 0,
-        V = 0,
-        S = 0,
-        R = 0,
-        D = 0,
-        C = 0,
-        E = 0,
-        N = 0,
-        A = 0,
-        P = 0,
-        X = 0,
-        B = 0,
-        O = 0,
-        Z = 0,
-        K = 0,
-        F = 0,
-        W = 0;
+      // Initialize scores object
+      let scores: KostickScores = {
+        G: 0,
+        L: 0,
+        I: 0,
+        T: 0,
+        V: 0,
+        S: 0,
+        R: 0,
+        D: 0,
+        C: 0,
+        E: 0,
+        N: 0,
+        A: 0,
+        P: 0,
+        X: 0,
+        B: 0,
+        O: 0,
+        Z: 0,
+        K: 0,
+        F: 0,
+        W: 0,
+      };
 
       let answerData = rawResults.results;
 
@@ -57,6 +63,7 @@ export class scoringService {
 
       if (!userId || isNaN(userId)) {
         reject(new Error("user id not found"));
+        return;
       }
 
       if (!Array.isArray(answerData)) {
@@ -64,873 +71,75 @@ export class scoringService {
         return;
       }
 
-      // Staff shouldnt get L, P, and I.
-      // those 3 only used for leadership roles
-
       const query = `insert into kostickresults(userId, G, L, I, T, V, S, R, D, C, E, N, A, P, X, B, O, Z, K, F, W) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`;
       const staffQuery = `insert into kostickresults(userId, G, T, V, S, R, D, C, E, N, A, X, B, O, Z, K, F, W) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`;
 
       Promise.all(
         answerData.map(async (answer: Answer) => {
           if (answer.questionChoiceId) {
-            // ini dua-duanya make await karnea functionnya make async
-            // kalo kagak make await nanti undefined
             const noSoal =
-              await databaseService.getNosoalOverallByChoiceQuestionId(
-                answer.questionChoiceId,
+              await dbSurveyService.getNosoalOverallByChoiceQuestionId(
+                answer.questionChoiceId
               );
 
             const questionChoice: any =
-              await databaseService.getQuestionChoiceById(
-                answer.questionChoiceId,
+              await dbSurveyService.getQuestionChoiceById(
+                answer.questionChoiceId
               );
 
             const answerStat = questionChoice.status;
 
             console.log(`noSoal is ${noSoal}`);
 
-            switch (noSoal - 1) {
-              case 1:
-                if (answerStat == 1) {
-                  G++;
-                } else if (answerStat == 0) {
-                  E++;
-                }
-                break;
-
-              case 2:
-                if (answerStat == 1) {
-                  A++;
-                } else if (answerStat == 0) {
-                  N++;
-                }
-                break;
-
-              case 3:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  P++;
-                } else if (answerStat == 0) {
-                  A++;
-                }
-                break;
-
-              case 4:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  X++;
-                } else if (answerStat == 0) {
-                  P++;
-                }
-                break;
-
-              case 5:
-                if (answerStat == 1) {
-                  B++;
-                } else if (answerStat == 0) {
-                  X++;
-                }
-                break;
-
-              case 6:
-                if (answerStat == 1) {
-                  O++;
-                } else if (answerStat == 0) {
-                  B++;
-                }
-                break;
-
-              case 7:
-                if (answerStat == 1) {
-                  Z++;
-                } else if (answerStat == 0) {
-                  O++;
-                }
-                break;
-
-              case 8:
-                if (answerStat == 1) {
-                  K++;
-                } else if (answerStat == 0) {
-                  Z++;
-                }
-                break;
-
-              case 9:
-                if (answerStat == 1) {
-                  F++;
-                } else if (answerStat == 0) {
-                  K++;
-                }
-                break;
-
-              case 10:
-                if (answerStat == 1) {
-                  W++;
-                } else if (answerStat == 0) {
-                  F++;
-                }
-                break;
-
-              case 11:
-                if (answerStat == 1) {
-                  G++;
-                } else if (answerStat == 0) {
-                  C++;
-                }
-                break;
-
-              case 12:
-                if (answerStat == 1) {
-                  L++;
-                } else if (answerStat == 0) {
-                  E++;
-                }
-                break;
-
-              case 13:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  P++;
-                } else if (answerStat == 0) {
-                  N++;
-                }
-                break;
-
-              case 14:
-                if (answerStat == 1) {
-                  X++;
-                } else if (answerStat == 0) {
-                  A++;
-                }
-                break;
-
-              case 15:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  B++;
-                } else if (answerStat == 0) {
-                  P++;
-                }
-                break;
-
-              case 16:
-                if (answerStat == 1) {
-                  O++;
-                } else if (answerStat == 0) {
-                  X++;
-                }
-                break;
-
-              case 17:
-                if (answerStat == 1) {
-                  Z++;
-                } else if (answerStat == 0) {
-                  B++;
-                }
-                break;
-
-              case 18:
-                if (answerStat == 1) {
-                  K++;
-                } else if (answerStat == 0) {
-                  O++;
-                }
-                break;
-
-              case 19:
-                if (answerStat == 1) {
-                  F++;
-                } else if (answerStat == 0) {
-                  Z++;
-                }
-                break;
-
-              case 20:
-                if (answerStat == 1) {
-                  W++;
-                } else if (answerStat == 0) {
-                  K++;
-                }
-                break;
-
-              case 21:
-                if (answerStat == 1) {
-                  G++;
-                } else if (answerStat == 0) {
-                  D++;
-                }
-                break;
-
-              case 22:
-                if (answerStat == 1) {
-                  L++;
-                } else if (answerStat == 0) {
-                  C++;
-                }
-                break;
-
-              case 23:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  I++;
-                } else if (answerStat == 0) {
-                  E++;
-                }
-                break;
-
-              case 24:
-                if (answerStat == 1) {
-                  X++;
-                } else if (answerStat == 0) {
-                  N++;
-                }
-                break;
-
-              case 25:
-                if (answerStat == 1) {
-                  B++;
-                } else if (answerStat == 0) {
-                  A++;
-                }
-                break;
-
-              case 26:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  O++;
-                } else if (answerStat == 0) {
-                  P++;
-                }
-                break;
-
-              case 27:
-                if (answerStat == 1) {
-                  Z++;
-                } else if (answerStat == 0) {
-                  X++;
-                }
-                break;
-
-              case 28:
-                if (answerStat == 1) {
-                  K++;
-                } else if (answerStat == 0) {
-                  B++;
-                }
-                break;
-
-              case 29:
-                if (answerStat == 1) {
-                  F++;
-                } else if (answerStat == 0) {
-                  O++;
-                }
-                break;
-
-              case 30:
-                if (answerStat == 1) {
-                  W++;
-                } else if (answerStat == 0) {
-                  Z++;
-                }
-                break;
-
-              case 31:
-                if (answerStat == 1) {
-                  G++;
-                } else if (answerStat == 0) {
-                  R++;
-                }
-                break;
-
-              case 32:
-                if (answerStat == 1) {
-                  L++;
-                } else if (answerStat == 0) {
-                  D++;
-                }
-                break;
-
-              case 33:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  I++;
-                } else if (answerStat == 0) {
-                  C++;
-                }
-                break;
-
-              case 34:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  T++;
-                } else if (answerStat == 0) {
-                  E++;
-                }
-                break;
-
-              case 35:
-                if (answerStat == 1) {
-                  B++;
-                } else if (answerStat == 0) {
-                  N++;
-                }
-                break;
-
-              case 36:
-                if (answerStat == 1) {
-                  O++;
-                } else if (answerStat == 0) {
-                  A++;
-                }
-                break;
-
-              case 37:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  Z++;
-                } else if (answerStat == 0) {
-                  P++;
-                }
-                break;
-
-              case 38:
-                if (answerStat == 1) {
-                  K++;
-                } else if (answerStat == 0) {
-                  X++;
-                }
-                break;
-
-              case 39:
-                if (answerStat == 1) {
-                  F++;
-                } else if (answerStat == 0) {
-                  B++;
-                }
-                break;
-
-              case 40:
-                if (answerStat == 1) {
-                  W++;
-                } else if (answerStat == 0) {
-                  O++;
-                }
-                break;
-
-              case 41:
-                if (answerStat == 1) {
-                  G++;
-                } else if (answerStat == 0) {
-                  S++;
-                }
-                break;
-
-              case 42:
-                if (answerStat == 1) {
-                  L++;
-                } else if (answerStat == 0) {
-                  R++;
-                }
-                break;
-
-              case 43:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  I++;
-                } else if (answerStat == 0) {
-                  D++;
-                }
-                break;
-
-              case 44:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  T++;
-                } else if (answerStat == 0) {
-                  C++;
-                }
-                break;
-
-              case 45:
-                if (answerStat == 1) {
-                  V++;
-                } else if (answerStat == 0) {
-                  E++;
-                }
-                break;
-
-              case 46:
-                if (answerStat == 1) {
-                  O++;
-                } else if (answerStat == 0) {
-                  N++;
-                }
-                break;
-
-              case 47:
-                if (answerStat == 1) {
-                  Z++;
-                } else if (answerStat == 0) {
-                  A++;
-                }
-                break;
-
-              case 48:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  K++;
-                } else if (answerStat == 0) {
-                  P++;
-                }
-                break;
-
-              case 49:
-                if (answerStat == 1) {
-                  F++;
-                } else if (answerStat == 0) {
-                  X++;
-                }
-                break;
-
-              case 50:
-                if (answerStat == 1) {
-                  W++;
-                } else if (answerStat == 0) {
-                  B++;
-                }
-                break;
-
-              case 51:
-                if (answerStat == 1) {
-                  G++;
-                } else if (answerStat == 0) {
-                  V++;
-                }
-                break;
-
-              case 52:
-                if (answerStat == 1) {
-                  L++;
-                } else if (answerStat == 0) {
-                  S++;
-                }
-                break;
-
-              case 53:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  I++;
-                } else if (answerStat == 0) {
-                  R++;
-                }
-                break;
-
-              case 54:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  T++;
-                } else if (answerStat == 0) {
-                  D++;
-                }
-                break;
-
-              case 55:
-                if (answerStat == 1) {
-                  V++;
-                } else if (answerStat == 0) {
-                  C++;
-                }
-                break;
-
-              case 56:
-                if (answerStat == 1) {
-                  S++;
-                } else if (answerStat == 0) {
-                  E++;
-                }
-                break;
-
-              case 57:
-                if (answerStat == 1) {
-                  Z++;
-                } else if (answerStat == 0) {
-                  N++;
-                }
-                break;
-
-              case 58:
-                if (answerStat == 1) {
-                  K++;
-                } else if (answerStat == 0) {
-                  A++;
-                }
-                break;
-
-              case 59:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  F++;
-                } else if (answerStat == 0) {
-                  P++;
-                }
-                break;
-
-              case 60:
-                if (answerStat == 1) {
-                  W++;
-                } else if (answerStat == 0) {
-                  X++;
-                }
-                break;
-
-              case 61:
-                if (answerStat == 1) {
-                  G++;
-                } else if (answerStat == 0) {
-                  T++;
-                }
-                break;
-
-              case 62:
-                if (answerStat == 1) {
-                  L++;
-                } else if (answerStat == 0) {
-                  V++;
-                }
-                break;
-
-              case 63:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  I++;
-                } else if (answerStat == 0) {
-                  S++;
-                }
-                break;
-
-              case 64:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  T++;
-                } else if (answerStat == 0) {
-                  R++;
-                }
-                break;
-
-              case 65:
-                if (answerStat == 1) {
-                  V++;
-                } else if (answerStat == 0) {
-                  D++;
-                }
-                break;
-
-              case 66:
-                if (answerStat == 1) {
-                  S++;
-                } else if (answerStat == 0) {
-                  C++;
-                }
-                break;
-
-              case 67:
-                if (answerStat == 1) {
-                  R++;
-                } else if (answerStat == 0) {
-                  E++;
-                }
-                break;
-
-              case 68:
-                if (answerStat == 1) {
-                  K++;
-                } else if (answerStat == 0) {
-                  N++;
-                }
-                break;
-
-              case 69:
-                if (answerStat == 1) {
-                  F++;
-                } else if (answerStat == 0) {
-                  A++;
-                }
-                break;
-
-              case 70:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  W++;
-                } else if (answerStat == 0) {
-                  P++;
-                }
-                break;
-
-              case 71:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  G++;
-                } else if (answerStat == 0) {
-                  I++;
-                }
-                break;
-
-              case 72:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  L++;
-                } else if (answerStat == 0) {
-                  T++;
-                }
-                break;
-
-              case 73:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  I++;
-                } else if (answerStat == 0) {
-                  V++;
-                }
-                break;
-
-              case 74:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  T++;
-                } else if (answerStat == 0) {
-                  S++;
-                }
-                break;
-
-              case 75:
-                if (answerStat == 1) {
-                  V++;
-                } else if (answerStat == 0) {
-                  R++;
-                }
-                break;
-
-              case 76:
-                if (answerStat == 1) {
-                  S++;
-                } else if (answerStat == 0) {
-                  D++;
-                }
-                break;
-
-              case 77:
-                if (answerStat == 1) {
-                  R++;
-                } else if (answerStat == 0) {
-                  C++;
-                }
-                break;
-
-              case 78:
-                if (answerStat == 1) {
-                  D++;
-                } else if (answerStat == 0) {
-                  E++;
-                }
-                break;
-
-              case 79:
-                if (answerStat == 1) {
-                  F++;
-                } else if (answerStat == 0) {
-                  N++;
-                }
-                break;
-
-              case 80:
-                if (answerStat == 1) {
-                  W++;
-                } else if (answerStat == 0) {
-                  A++;
-                }
-                break;
-
-              case 81:
-                if (answerStat == 1) {
-                  G++;
-                } else if (answerStat == 0) {
-                  L++;
-                }
-                break;
-
-              case 82:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  L++;
-                } else if (answerStat == 0) {
-                  I++;
-                }
-                break;
-
-              case 83:
-                if (positionRole == "Staff") {
-                  break;
-                }
-
-                if (answerStat == 1) {
-                  I++;
-                } else if (answerStat == 0) {
-                  T++;
-                }
-                break;
-
-              case 84:
-                if (positionRole == "Staff") {
-                  break;
-                }
-                if (answerStat == 1) {
-                  T++;
-                } else if (answerStat == 0) {
-                  V++;
-                }
-                break;
-
-              case 85:
-                if (answerStat == 1) {
-                  V++;
-                } else if (answerStat == 0) {
-                  S++;
-                }
-                break;
-
-              case 86:
-                if (answerStat == 1) {
-                  S++;
-                } else if (answerStat == 0) {
-                  R++;
-                }
-                break;
-
-              case 87:
-                if (answerStat == 1) {
-                  R++;
-                } else if (answerStat == 0) {
-                  D++;
-                }
-                break;
-
-              case 88:
-                if (answerStat == 1) {
-                  D++;
-                } else if (answerStat == 0) {
-                  C++;
-                }
-                break;
-
-              case 89:
-                if (answerStat == 1) {
-                  C++;
-                } else if (answerStat == 0) {
-                  E++;
-                }
-                break;
-
-              case 90:
-                if (answerStat == 1) {
-                  W++;
-                } else if (answerStat == 0) {
-                  N++;
-                }
-                break;
-              default:
-                break;
+            const sum = (obj: any) => {
+              var sum = 0;
+              for (var el in obj) {
+                if (obj.hasOwnProperty(el)) {
+                  sum += parseFloat(obj[el]);
+                }
+              }
+              return sum;
+            };
+
+            scores = evaluateKostcikAnswers(
+              noSoal,
+              answerStat,
+              scores,
+              positionRole
+            );
+
+            console.log(`---------- Sum of scores ${sum(scores)}------------`);
+
+            if (sum(scores) < 64) {
+              reject(new Error("Answer all questions first"));
             }
           }
-        }),
+        })
       )
         .then(() => {
           if (positionRole == "Staff") {
             console.log("evaluating for Staff role");
             db.query(
               staffQuery,
-              [userId, G, T, V, S, R, D, C, E, N, A, X, B, O, Z, K, F, W],
-              (err: any, results: any) => {
-                if (err) {
-                  reject(err);
-                } else {
-                  resolve(results);
-                }
-              },
-            );
-          } else {
-            console.log("evaluating for Leadership role");
-            db.query(
-              query,
               [
                 userId,
-                G,
-                L,
-                I,
-                T,
-                V,
-                S,
-                R,
-                D,
-                C,
-                E,
-                N,
-                A,
-                P,
-                X,
-                B,
-                O,
-                Z,
-                K,
-                F,
-                W,
+                scores.G,
+                scores.T,
+                scores.V,
+                scores.S,
+                scores.R,
+                scores.D,
+                scores.C,
+                scores.E,
+                scores.N,
+                scores.A,
+                scores.X,
+                scores.B,
+                scores.O,
+                scores.Z,
+                scores.K,
+                scores.F,
+                scores.W,
               ],
               (err: any, results: any) => {
                 if (err) {
@@ -938,7 +147,42 @@ export class scoringService {
                 } else {
                   resolve(results);
                 }
-              },
+              }
+            );
+          } else {
+            console.log("evaluating for Leadership role");
+            db.query(
+              query,
+              [
+                userId,
+                scores.G,
+                scores.L,
+                scores.I,
+                scores.T,
+                scores.V,
+                scores.S,
+                scores.R,
+                scores.D,
+                scores.C,
+                scores.E,
+                scores.N,
+                scores.A,
+                scores.P,
+                scores.X,
+                scores.B,
+                scores.O,
+                scores.Z,
+                scores.K,
+                scores.F,
+                scores.W,
+              ],
+              (err: any, results: any) => {
+                if (err) {
+                  reject(err);
+                } else {
+                  resolve(results);
+                }
+              }
             );
           }
         })
@@ -946,14 +190,14 @@ export class scoringService {
           await evalService.getUserAssessment(userId);
           console.info("GOT USER ASSESSMENT");
 
-          const kostickCount = await databaseService.getFinishedKostickCount();
+          const kostickCount = await dbMiscService.getFinishedKostickCount();
           broadcastUpdate("KOSTCIK_COUNT", {
             success: true,
             message: "got kostick count",
             data: kostickCount,
           });
 
-          const userScores = await databaseService.getAllUserScores();
+          const userScores = await dbResultsService.getAllUserScores();
           broadcastUpdate("USER_SCORES", {
             success: true,
             message: "got user scores",
@@ -963,7 +207,6 @@ export class scoringService {
         .catch(reject);
     });
   }
-
   static async createReview(rawResults: resultsFromDb): Promise<number> {
     return new Promise((resolve, reject) => {
       let IQ = 0,
@@ -1006,19 +249,19 @@ export class scoringService {
         answerData.map(async (answer: Answer) => {
           if (answer.questionChoiceId) {
             const question: any =
-              await databaseService.getQuestionByQuestionChoiceId(
-                answer.questionChoiceId,
+              await dbSurveyService.getQuestionByQuestionChoiceId(
+                answer.questionChoiceId
               );
 
             const questionSection = question.sectionId;
 
-            const noSoal = await databaseService.getNosoalByChoiceQuestionId(
-              answer.questionChoiceId,
+            const noSoal = await dbSurveyService.getNosoalByChoiceQuestionId(
+              answer.questionChoiceId
             );
 
             const questionChoice: any =
-              await databaseService.getQuestionChoiceById(
-                answer.questionChoiceId,
+              await dbSurveyService.getQuestionChoiceById(
+                answer.questionChoiceId
               );
 
             const answerStat = questionChoice.status;
@@ -1026,7 +269,7 @@ export class scoringService {
             console.log("---- Checking new question ----");
             console.log(`this question is in section : ${questionSection}`);
             console.log(
-              `correct is 1, false is 0 : ${answerStat} for question number ${noSoal}`,
+              `correct is 1, false is 0 : ${answerStat} for question number ${noSoal}`
             );
 
             console.log(`Hsdadann ${scores[noSoal]}`);
@@ -1057,7 +300,7 @@ export class scoringService {
 
             console.log(`total score right now is ${jumlahBenar}`);
           }
-        }),
+        })
       )
         .then(() => {
           if (jumlahBenar >= 32) {
@@ -1248,11 +491,11 @@ export class scoringService {
               } else {
                 resolve(results);
               }
-            },
+            }
           );
         })
         .then(async () => {
-          const ciftCount = await databaseService.getFinishedCIFTCount();
+          const ciftCount = await dbMiscService.getFinishedCIFTCount();
           broadcastUpdate("CIFT_COUNT", {
             success: true,
             message: "fetched cift count",

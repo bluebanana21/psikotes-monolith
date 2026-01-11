@@ -1,0 +1,53 @@
+meta {
+  name: Create position with condtions
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:3005/api/create-P-C
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "position": "Staff",
+    "role": "Staff",
+    "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    "KU": 4,
+    "DT": 4,
+    "GS": 3,
+    "LS": 3,
+    "IS": 3,
+    "TS": 3,
+    "VS": 3,
+    "SS": 3,
+    "RS": 3,
+    "DS": 3,
+    "CS": 3,
+    "ES": 3,
+    "NS": 3,
+    "AS": 3,
+    "PS": 3,
+    "XS": 3,
+    "BS": 3,
+    "OS": 3,
+    "ZS": 3,
+    "KS": 3,
+    "FS": 3,
+    "WS": 3,
+    
+    "DS1":"userScores.kecerdasanUmum >= KUStandard && userScores.dayaTangkap >= DTStandard ",
+    "DS2":"unmetStandards <= 2 ",
+    "DI1":"userScores.kecerdasanUmum < (KUStandard - 2) || userScores.dayaTangkap < (DTStandard - 2)",
+    "DI2":"unmetStandards >= 3 && unmetStandards <= 5 ",
+    "TD1":"userScores.kecerdasanUmum == 1 || userScores.dayaTangkap == 1",
+    "TD2":"unmetStandards > 5"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

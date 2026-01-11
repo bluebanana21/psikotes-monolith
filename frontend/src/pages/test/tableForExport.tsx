@@ -5,28 +5,34 @@ import ManajerialNPribadian from "../../components/AS_K_table";
 import type { kostickType, responseType } from "@/interfaces/interfaces";
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas-pro';
-import './TableExport.css'; // Import the CSS file
+// import './TableExport.css'; // Import the CSS file
+import { data } from "framer-motion/client";
+
+function getSafe(fn: any, defaultVal: any) {
+  try {
+    return fn();
+  } catch (e) {
+    return defaultVal;
+  }
+}
 
 function TableExport() {
-  const [kostickR, setKostickR] = useState<responseType>()
-  const [ciftR, setCiftR] = useState<responseType>()
-  const [userR, setUserR] = useState<responseType>()
-  const [position, setPosition] = useState<responseType>()
+  const [userR, setUserR] = useState<responseType>();
   const [client, setClient] = useState<responseType>();
-  const [conditionsR, setConditionsR] = useState<responseType>()
+  const [conditionsR, setConditionsR] = useState<responseType>();
+  const [ScoresR, setScoresR] = useState<responseType>();
   const [infoSection, setInfoSection] = useState(false);
+  const [buttonIsVisible, setButtonIsVisible] = useState(true);
   const infoSectionRef = useRef(null);
-
-  var hasil: string = ""
 
   const { userId } = useParams();
 
   useEffect(() => {
     fetch(`http://localhost:3005/api/get-users/${userId}`).then((res) => res.json()).then((data) => { setUserR(data); })
 
-    fetch(`http://localhost:3005/api/kostick-user-results/${userId}`).then((res) => res.json()).then((data) => { setKostickR(data) }).catch(error => console.error(`error fetching results:`, error))
-
-    fetch(`http://localhost:3005/api/CIFT-user-reviews/${userId}`).then((res) => res.json()).then((data) => { setCiftR(data) }).catch(error => console.error(`error fetching conditions:`, error))
+    fetch(`http://localhost:3005/api/get-user-scores/${userId}`).then((res) => res.json()).then((data) => {
+      setScoresR(data)
+    }).catch(error => console.error(`error fetching user socre`, error));
 
     if (!userR) {
       return console.log('UserR not found')
@@ -41,30 +47,17 @@ function TableExport() {
     const userData: any = userR.data
     const positionId: any = userData.positionId;
 
-    fetch(`http://localhost:3005/api/get-positions/${positionId}`).then((res) => res.json()).then((data) => { setPosition(data) }).catch(error => console.error(`error fetching positions`, error))
-
     fetch(`http://localhost:3005/api/get-position-detail/${positionId}`).then((res) => res.json()).then((data) => { setConditionsR(data) }).catch(error => console.error(`error fetching conditions:`, error))
 
     fetch(`http://localhost:3005/api/get-clients/${userData.clientId}`).then((res) => res.json()).then((data) => { setClient(data) }).catch(error => console.error(`error fetching clients`, error))
   }, [userR, userId])
-
-  if (!kostickR) {
-    return <div>Kostick results belonging to user {userId} not found</div>
-  }
-
-  if (!ciftR) {
-    return <div>CIFT results belonging to user {userId} not found</div>
-  }
-
-  if (!position) {
-    return <div>position results belonging to user {userId} not found</div>
-  }
 
   if (!conditionsR) {
     return <div>conditions results belonging to user {userId} not found</div>
   }
 
   const handleOnExport = async () => {
+    setButtonIsVisible(false);
     setInfoSection(true);
     console.log("exporting ...");
     const page1 = document.querySelector('#page1') as HTMLElement;
@@ -72,6 +65,9 @@ function TableExport() {
 
     if (!page1 || !page2) {
       console.error('Pages not found');
+      setInfoSection(false);
+      setButtonIsVisible(true)
+
       return;
     }
 
@@ -106,53 +102,23 @@ function TableExport() {
 
       pdf.addImage(imgData2, 'PNG', 0, 0, imgWidth, imgHeight2);
       pdf.save(`psikogram-${userR?.data.name}.pdf`);
-      setInfoSection(false);
+
       console.log("PDF exported successfully");
+
     } catch (error) {
       console.error('Error generating PDF: ', error)
+    } finally {
+      setButtonIsVisible(true)
+
+      setInfoSection(false);
     }
   };
 
-  var userScores: any = { ...ciftR.data, ...kostickR.data }
-  var scoreStandards: any = position.data
+  var userScores: any = ScoresR?.data
+  var scoreStandards: any = conditionsR.data
+  const positionName = scoreStandards.positionName
 
   const { scale, ...rest } = userScores;
-  const { id, positionName, KUStandard, DTStandard, ...restOfStandards } = scoreStandards
-
-  var staffScores = [];
-
-  let unmetStandards = 0
-
-  for (let [key, value] of Object.entries(rest)) {
-    console.log(key)
-    if (value !== null) {
-      if (value < restOfStandards[`${key}Standard`]) {
-        console.log(`user score of ${value} did not meet the ${key} standard which is ${restOfStandards[`${key}Standard`]}`)
-        unmetStandards++;
-      }
-    }
-  }
-
-  const CFITData: any = ciftR.data
-  const kostickData: kostickType = kostickR.data
-  const conditionsData: any = conditionsR.data
-
-  const firstCond = eval(conditionsData.DS1);
-  const secondCond = eval(conditionsData.DS2);
-  const thirdCond = eval(conditionsData.DI1);
-  const fourthCond = eval(conditionsData.DI2);
-  const fifthCond = eval(conditionsData.TD1);
-  const sixthCond = eval(conditionsData.TD2);
-
-  if (firstCond || secondCond) {
-    hasil = "Disarankan"
-  }
-  if (thirdCond || fourthCond) {
-    hasil = "Dipertimbangkan"
-  }
-  if (fifthCond || sixthCond) {
-    hasil = "Tidak Disarankan"
-  }
 
   const usersBirthDay = new Date(userR?.data.DoB)
   const formattedBirthDay = usersBirthDay.toLocaleDateString('en-GB', {
@@ -168,62 +134,87 @@ function TableExport() {
     year: 'numeric'
   })
 
+  if (!userR && !client && !conditionsR && !ScoresR) {
+    return <> No Data Found</>
+  }
+
   return (
-    <div className="flex flex-col justify-center items-center">
-      <div className="button-container flex justify-between" style={{ marginBottom: '20px' }}>
-        <button onClick={handleOnExport} className="export-button">
-          Export to PDF
-        </button>
+    <div className="justify-center items-center">
 
-        <div className=""></div>
-      </div>
+      <div className="">
+        <div className="p-6 button-container flex justify-between" style={{ marginBottom: '20px' }}>
+          {buttonIsVisible ?
+            <button onClick={handleOnExport} className="export-button">
+              Export to PDF
+            </button>
+            :
+            <div className="text-center">
+              <p>Generating PDF...</p>
+            </div>
+          }
 
-      <div id="page1" className="psikogram-container">
-        <div className="text-center">
-          <h1 className="title">PSIKOGRAM</h1>
         </div>
 
-        <div className="info-section">
-          <table className="info-table">
-            <tbody>
-              <tr>
-                <td className="info-label">Nama</td>
-                <td className="info-value">: {userR?.data.name} ( {userR?.data.jenisKelamin} )</td>
-                <td className="info-label-right">Pendidikan</td>
-                <td className="info-value">: {userR?.data.education}</td>
-              </tr>
-              <tr>
-                <td className="info-label">Tempat/Tgl. Lahir</td>
-                <td className="info-value">: {userR?.data.PoB ? userR?.data.PoB : '-'}, {formattedBirthDay}</td>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <td className="info-label">Tanggal Psikotes</td>
-                <td className="info-value">: {formattedTestDate}</td>
-                <td className="info-label-right">Untuk Klien - Posisi</td>
-                <td className="info-value">: {client?.data.clientName} - {positionName}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <div id="page1" className="psikogram-container">
+          <div className="text-center">
+            <h1 className="title">PSIKOGRAM</h1>
+          </div>
 
-        <div className="tables-section">
-          <div>
-            <h2 className="section-title">A. KEMAMPUAN UMUM & SIKAP KERJA</h2>
-            <table className="data-table">
-              <thead>
-                <tr className="table-header">
-                  <th className="table-cell" rowSpan={2}>ASPEK PSIKOLOGIS</th>
-                  <th className="table-cell" colSpan={7}>SKALA</th>
-                </tr>
-              </thead>
+          <div className="info-section flex justify-between">
+            <table className="info-table">
               <tbody>
-                <KemampuanNSikap userScores={userScores} scoreStandards={scoreStandards} />
+                <tr>
+                  <td className="info-label">Nama</td>
+                  <td className="info-value">: {userR?.data.name} ( {userR?.data.jenisKelamin} )</td>
+                </tr>
+                <tr>
+                  <td className="info-label">Tempat/Tgl. Lahir</td>
+                  <td className="info-value">: {userR?.data.PoB ? userR?.data.PoB : '-'}, {formattedBirthDay}</td>
+                </tr>
+                <tr>
+                  <td className="info-label">Tanggal Psikotes</td>
+                  <td className="info-value">: {formattedTestDate}</td>
+                </tr>
+              </tbody>
+            </table>
+            <table className="info-table">
+              <tbody>
+                <tr>
+                  <td className="info-label">Pendidikan</td>
+                  <td className="info-value">: {userR?.data.education}</td>
+                </tr>
+                <tr>
+                  <td className="info-label">Klien</td>
+                  <td className="info-value">: {getSafe(() => client?.data.clientName, '-')} </td>
+                </tr>
+                <tr>
+                  <td className="info-label">Posisi</td>
+                  <td className="info-value">: {positionName}</td>
+                </tr>
               </tbody>
             </table>
           </div>
+
+
+
+          <div className="tables-section">
+            <div>
+              <h2 className="section-title">A. KEMAMPUAN UMUM & SIKAP KERJA</h2>
+              <table className="data-table">
+                <thead>
+                  <tr className="table-header">
+                    <th className="table-cell" rowSpan={2}>ASPEK PSIKOLOGIS</th>
+                    <th className="table-cell" colSpan={7}>SKALA</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <KemampuanNSikap userScores={userScores} scoreStandards={scoreStandards} />
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
+
       </div>
 
       <div id="page2" className="psikogram-container">
@@ -244,14 +235,14 @@ function TableExport() {
                   <tr>
                     <td className="info-label">Tempat/Tgl. Lahir</td>
                     <td className="info-value">: {userR?.data.PoB ? userR?.data.PoB : '-'}, {formattedBirthDay}</td>
-                    <td></td>
-                    <td></td>
+                    <td className="info-label-right">Klien</td>
+                    <td className="info-value">: {client?.data.clientName ? client.data.clientName : ''}</td>
                   </tr>
                   <tr>
                     <td className="info-label">Tanggal Psikotes</td>
                     <td className="info-value">: {formattedTestDate}</td>
-                    <td className="info-label-right">Untuk Klien - Posisi</td>
-                    <td className="info-value">: {client?.data.clientName} - {positionName}</td>
+                    <td className="info-label-right">Posisi</td>
+                    <td className="info-value">: {positionName}</td>
                   </tr>
                 </tbody>
               </table>
@@ -261,7 +252,7 @@ function TableExport() {
         <div className="tables-section">
           <div >
             <h2 className="section-title">
-              {position.data.positionRole == "Staff" ? "B. KEPRIBADIAN" : "B. ASPEK MANAJERIAL & KEPRIBADIAN"}
+              {conditionsR.data.positionRole == "Staff" ? "B. KEPRIBADIAN" : "B. ASPEK MANAJERIAL & KEPRIBADIAN"}
             </h2>
             <table className="data-table">
               <thead>
@@ -271,7 +262,7 @@ function TableExport() {
                 </tr>
               </thead>
               <tbody>
-                {position.data.positionRole === "Staff" ? (
+                {conditionsR.data.positionRole === "Staff" ? (
                   <ManajerialNPribadian userScores={userScores} scoreStandards={scoreStandards} isLeader={false} />
                 ) : (
                   <ManajerialNPribadian userScores={userScores} scoreStandards={scoreStandards} isLeader={true} />
@@ -286,13 +277,13 @@ function TableExport() {
         </div>
 
         <div className="result-section">
-          <div className={`result-badge result-${hasil.toLowerCase().replace(/\s+/g, '-')}`}>
-            {hasil}
+          <div className={`result-badge result-${userScores.keterangan.toLowerCase().replace(/\s+/g, '-')}`}>
+            {userScores.keterangan}
           </div>
           <div className="spacer"></div>
-          <div className={`result-explanation explanation-${hasil.toLowerCase().replace(/\s+/g, '-')}`}>
+          <div className={`result-explanation explanation-${userScores.keterangan.toLowerCase().replace(/\s+/g, '-')}`}>
             <p>
-              Berdasarkan hasil tes yang dilakukan, {userR?.data.name} <strong>{hasil}</strong> untuk menempati posisi sebagai {positionName} di {client?.data.clientName}.
+              Berdasarkan hasil tes yang dilakukan, {userR?.data.name} <strong>{userScores.keterangan}</strong> untuk menempati posisi sebagai {getSafe(() => positionName, '-')} di {getSafe(() => client?.data.clientName, '-')}.
             </p>
           </div>
         </div>

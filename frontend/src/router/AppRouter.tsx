@@ -25,191 +25,207 @@ import TableExport from "@/pages/test/tableForExport";
 import { QuizProvider } from "@/pages/user/quiz/context/QuizProvider";
 import UploadExcelPage from "@/pages/test/uploadExcelPage";
 import { ModalProvider } from "@/components/Modal_alert";
+import ForgotPassword from "@/pages/auth/forgot-password";
+import Profile from "@/components/profile";
 
 function AppRouter() {
   return (
     <AlertProvider>
       <ModalProvider>
-      <BreadcrumbProvider>
-        <Router>
-          <Routes>
-            {/* Login */}
-            <Route path="/" element={<Login />} />
-            <Route path="user_register" element={<UserRegister />} />
+        <BreadcrumbProvider>
+          <Router>
+            <Routes>
+              {/* Login */}
+              <Route path="/" element={<Login />} />
+              <Route path="user_register" element={<UserRegister />} />
+              <Route path="forgot_password" element={<ForgotPassword />} />
 
-            {/* Admin */}
-            <Route
-              path="/admin"
-              element={
-                <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
-                  <AdminLayout />
-                </ProtectedRoute>
-              }
-            >
+              {/* Admin */}
               <Route
-                path="dashboard"
+                path="/admin"
                 element={
                   <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
-                    <Dashboard />
+                    <AdminLayout />
                   </ProtectedRoute>
                 }
-              />
-            </Route>
+              >
+                <Route
+                  path="dashboard"
+                  element={
+                    <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+                      <Dashboard />
+                    </ProtectedRoute>
+                  }
+                />
+              </Route>
 
-            {/* Super Admin */}
-            <Route
-              path="/super-admin"
-              element={
-                <ProtectedRoute allowedRoles={["super_admin"]}>
-                  <SuperAdminLayout />
-                </ProtectedRoute>
-              }
-            >
+              {/* Super Admin */}
               <Route
-                path="super-dashboard"
+                path="/super-admin"
                 element={
                   <ProtectedRoute allowedRoles={["super_admin"]}>
-                    <SuperDashboard />
+                    <SuperAdminLayout />
                   </ProtectedRoute>
                 }
-              />
+              >
+                <Route
+                  path="super-dashboard"
+                  element={
+                    <ProtectedRoute allowedRoles={["super_admin"]}>
+                      <SuperDashboard />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="super-user"
+                  element={
+                    <ProtectedRoute allowedRoles={["super_admin"]}>
+                      <SuperUser />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="super-client"
+                  element={
+                    <ProtectedRoute allowedRoles={["super_admin"]}>
+                      <SuperClient />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="profile"
+                  element={
+                    <ProtectedRoute allowedRoles={["admin ,super_admin"]}>
+                      <Profile />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="super-position"
+                  element={
+                    <ProtectedRoute allowedRoles={["super_admin"]}>
+                      <SuperPosition />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="position-detail/:positionId"
+                  element={
+                    <ProtectedRoute allowedRoles={["super_admin"]}>
+                      <PositionDetail />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="survey"
+                  element={
+                    <ProtectedRoute allowedRoles={["super_admin"]}>
+                      <Survey />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="survey/:id"
+                  element={
+                    <ProtectedRoute allowedRoles={["super_admin"]}>
+                      <SurveyDetail />
+                    </ProtectedRoute>
+                  }
+                />
+              </Route>
+
+              {/* User */}
+
               <Route
-                path="super-user"
+                path="user"
                 element={
-                  <ProtectedRoute allowedRoles={["super_admin"]}>
-                    <SuperUser />
+                  <ProtectedRoute
+                    allowedRoles={["user", "super_admin", "admin"]}
+                  >
+                    <UserLayout />
+                  </ProtectedRoute>
+                }
+              >
+                <Route
+                  path="/user/modul"
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={["user", "super_admin", "admin"]}
+                    >
+                      <UserModul />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="/user/modul-deskripsi/:id"
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={["user", "super_admin", "admin"]}
+                    >
+                      <ModulDeskripsi />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="/user/modul1"
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={["user", "super_admin", "admin"]}
+                    >
+                      <Modul1 />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="/user/modul2"
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={["user", "super_admin", "admin"]}
+                    >
+                      <Modul2 />
+                    </ProtectedRoute>
+                  }
+                />
+              </Route>
+
+              <Route
+                path="Quiz/:quizId"
+                element={
+                  <ProtectedRoute
+                    allowedRoles={["user", "super_admin", "admin"]}
+                  >
+                    <QuizProvider>
+                      <TakeQuizPage />
+                    </QuizProvider>
                   </ProtectedRoute>
                 }
               />
 
+              {/* Route buat testing */}
               <Route
-                path="super-client"
-                element={
-                  <ProtectedRoute allowedRoles={["super_admin"]}>
-                    <SuperClient />
-                  </ProtectedRoute>
-                }
+                path="/user/register/:token?/:email?/:role?"
+                element={<UserRegister />}
               />
-
-              <Route
-                path="super-position"
-                element={
-                  <ProtectedRoute allowedRoles={["super_admin"]}>
-                    <SuperPosition />
-                  </ProtectedRoute>
-                }
-              />
-
               <Route
                 path="position-detail/:positionId"
-                element={
-                  <ProtectedRoute allowedRoles={["super_admin"]}>
-                    <PositionDetail />
-                  </ProtectedRoute>}
+                element={<PositionDetail />}
               />
+              <Route path="/modul2" element={<Modul2 />} />
 
-              <Route
-                path="survey"
-                element={
-                  <ProtectedRoute allowedRoles={["super_admin"]}>
-                    <Survey />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="survey/:id"
-                element={
-                  <ProtectedRoute allowedRoles={["super_admin"]}>
-                    <SurveyDetail />
-                  </ProtectedRoute>
-                }
-              />
-            </Route>
-
-            {/* User */}
-
-            <Route
-              path="user"
-              element={
-                <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
-                  <UserLayout />
-                </ProtectedRoute>
-              }
-            >
-              <Route
-                path="/user/modul"
-                element={
-                  <ProtectedRoute
-                    allowedRoles={["user", "super_admin", "admin"]}
-                  >
-                    <UserModul />
-                  </ProtectedRoute>
-                }
-              />
-
-              <Route
-                path="/user/modul-deskripsi/:id"
-                element={
-                  <ProtectedRoute
-                    allowedRoles={["user", "super_admin", "admin"]}
-                  >
-                    <ModulDeskripsi />
-                  </ProtectedRoute>
-                }
-              />
-
-              <Route
-                path="/user/modul1"
-                element={
-                  <ProtectedRoute
-                    allowedRoles={["user", "super_admin", "admin"]}
-                  >
-                    <Modul1 />
-                  </ProtectedRoute>
-                }
-              />
-
-              <Route
-                path="/user/modul2"
-                element={
-                  <ProtectedRoute
-                    allowedRoles={["user", "super_admin", "admin"]}
-                  >
-                    <Modul2 />
-                  </ProtectedRoute>
-                }
-              />
-
-
-            </Route>
-
-            <Route
-              path="Quiz/:quizId"
-              element={
-                <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
-                  <QuizProvider>
-                    <TakeQuizPage />
-                  </QuizProvider>
-                </ProtectedRoute>
-              }
-            />
-
-            {/* Route buat testing */}
-            <Route
-              path="/user/register/:token?/:email?"
-              element={<UserRegister />}
-            />
-            <Route
-              path="position-detail/:positionId"
-              element={<PositionDetail />}
-            />
-            <Route path="/modul2" element={<Modul2 />} />
-
-            <Route path="/TableForExp/:userId" element={<TableExport />} />
-            <Route path="/uploadExcel" element={<UploadExcelPage />} />
-          </Routes>
-        </Router>
-      </BreadcrumbProvider>
+              <Route path="/TableForExp/:userId" element={<TableExport />} />
+              <Route path="/uploadExcel" element={<UploadExcelPage />} />
+              <Route path="/super-admin/profile/:userId" element={<Profile />} />
+            </Routes>
+          </Router>
+        </BreadcrumbProvider>
       </ModalProvider>
     </AlertProvider>
   );

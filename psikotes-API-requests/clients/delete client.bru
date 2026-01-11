@@ -1,0 +1,15 @@
+meta {
+  name: delete client
+  type: http
+  seq: 5
+}
+
+delete {
+  url: http://localhost:3005/api/delete-client/1
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

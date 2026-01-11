@@ -5,22 +5,7 @@ import { LiaGraduationCapSolid, LiaKeySolid, LiaUser } from "react-icons/lia";
 import { PiGenderIntersexLight } from "react-icons/pi";
 import StepsProgress from "@/components/stepproggress";
 import { motion } from "framer-motion";
-
-// Define the user data type
-interface UserData {
-  id: number;
-  name: string;
-  email: string;
-  password: string;
-  jenisKelamin: string;
-  education: string;
-  clientId: number | null;
-  positionId: number | null;
-  DoB: string;
-  PoB: string;
-  role: string;
-  status: string;
-}
+import jwt from "jsonwebtoken";
 
 function UserRegister() {
   const [name, setUsername] = useState("");
@@ -29,7 +14,7 @@ function UserRegister() {
   const [DoB, setDoB] = useState("");
   const [pendidikan, setPendidikan] = useState("");
   const [currentStep, setCurrentStep] = useState(1);
-  const { token, email } = useParams();
+  const { token, email, role } = useParams();
   const { showAlert } = useAlert();
   const navigate = useNavigate();
 
@@ -55,9 +40,9 @@ function UserRegister() {
           DoB,
           pendidikan,
           email,
+          role,
         }),
       });
-
 
       if (response.ok) {
         const data = await response.json();
@@ -68,8 +53,13 @@ function UserRegister() {
           localStorage.setItem("token", data.token);
         }
 
-        navigate("/user/modul");
-        setCurrentStep(currentStep + 1);
+        if (role == 'user') {
+          navigate("/user/modul");
+          setCurrentStep(currentStep + 1);
+
+        } else {
+          navigate("/");
+        }
       } else {
         console.log("user failed to register");
         showAlert("Failed to finish registration", "error");
@@ -82,7 +72,7 @@ function UserRegister() {
     }
   };
 
-   return (
+  return (
     <div className="flex flex-col items-center justify-center min-h-screen relative overflow-hidden bg-primary-slate">
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none blur-2xl z-10">
         <svg
@@ -218,10 +208,15 @@ function UserRegister() {
           </button>
         </form>
       </div>
+      {
+        role == "user" ?
+          <div className="w-1/2">
+            <StepsProgress currentStep={currentStep} />
+          </div>
+          :
+          null
+      }
 
-      <div className="w-1/2">
-        <StepsProgress currentStep={currentStep} />
-      </div>
     </div>
   );
 }

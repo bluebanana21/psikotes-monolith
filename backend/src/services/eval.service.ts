@@ -1,18 +1,25 @@
 import type { resultsFromDb } from "../interfaces/answer.interface.ts";
-import { databaseService } from "./database.service.ts";
+import { dbMiscService } from "./database/db.misc.service.ts";
+import { dbPositionsService } from "./database/db.positions.service.ts";
+import { dbResultsService } from "./database/db.results.service.ts";
 import { scoringService } from "./scoring.service.ts";
 
 export class evalService {
   static async evaluateAnswer(
     resultData: resultsFromDb,
-    userId: number,
+    userId: number
   ): Promise<number> {
     try {
       let reviewId;
+
+      if (!resultData || !userId) {
+        throw new Error(`Bad request: results data and userId required`);
+      }
+
       if (resultData.surveyId == 2) {
         const kostickResultsId = await scoringService.createKostickResults(
           resultData,
-          userId,
+          userId
         );
 
         reviewId = kostickResultsId;
@@ -37,22 +44,26 @@ export class evalService {
         throw new Error(`failed to get userId`);
       }
 
-      const userScores: any = await databaseService.getUserScores(userId);
-      let timeData: any = await databaseService.getCombinedTtF(userId);
+      console.log("------Got user scoress------");
+      const userScores: any = await dbResultsService.getUserScores(userId);
+
+      console.log("------Got combined TTF-------");
+      let timeData: any = await dbMiscService.getCombinedTtF(userId);
       const time = timeData.combinedTimeToFinish || 0;
       console.log(time);
 
+      console.log("----------------- user scores -------------------");
       console.log(userScores);
 
-      const position: any = await databaseService.getPositionById(
-        userScores.positionId,
+      const position: any = await dbPositionsService.getPositionById(
+        userScores.positionId
       );
-      const condition: any = await databaseService.getPositionConditionsById(
-        userScores.id,
+      const condition: any = await dbPositionsService.getPositionConditionsById(
+        userScores.positionId
       );
 
-      console.log("Time isssssssss ", time);
-      console.log("Assessment ", assessment);
+      console.log(`--------- Total Time : ${time} ---------`);
+      console.log(`--------- Current Assessment : ${assessment} ---------`);
 
       const { scale, ...rest } = userScores;
       const {
@@ -67,46 +78,57 @@ export class evalService {
       const positionWconditions = { ...position, ...condition };
 
       for (const [key, value] of Object.entries(rest)) {
-        console.log(key);
+        console.log(`${key} = ${value}`);
 
         // only checks scores that arent null i.e L, P, and I
         // If evaluating for Staff position
         if (value !== null) {
           if (value! < restOfStandards[`${key}Standard`]) {
             console.log(
-              `user score of ${key} dit not meet the ${key} standard which is ${restOfStandards[`${key}Standard`]}`,
+              `user score of ${key} dit not meet the ${key} standard which is ${restOfStandards[`${key}Standard`]}`
             );
             unmetStandards++;
           }
         }
       }
 
+      if (!userId || !time || !assessment) {
+        console.log("Invalid data");
+      }
+
       if (eval(positionWconditions.DS1) || eval(positionWconditions.DS2)) {
         assessment = "Disarankan";
+        console.log(assessment);
       }
       if (eval(positionWconditions.DI1) || eval(positionWconditions.DI2)) {
         assessment = "Dipertimbangkan";
+        console.log(assessment);
       }
       if (eval(positionWconditions.TD1) || eval(positionWconditions.TD2)) {
         assessment = "Tidak disarankan";
+        console.log(assessment);
       }
 
-      const finalAssessment = await databaseService.submitUserAssessment(
+      const finalAssessment = await dbResultsService.submitUserAssessment(
         userId,
         time,
-        assessment,
+        assessment
       );
+
       if (finalAssessment) {
-        console.log("This is final Assessment", finalAssessment);
+        console.log(`---------- Final Review ----------`);
+        console.log(finalAssessment);
+        console.log("------------------------------");
       } else {
-        console.log("final assessement isnt hereeeeeee");
+        console.log("final assessement Invalid");
+        throw new Error("Final assessment is Invalid");
       }
 
       console.log(positionWconditions);
 
       return finalAssessment;
     } catch (error) {
-      throw new Error("failed to evaluate keterangan");
+      throw new Error(`failed to evaluate keterangan: ${error}`);
     }
   }
 }

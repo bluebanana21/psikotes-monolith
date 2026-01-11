@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
 import * as XLSX from 'xlsx';
 import type { clientType, responseType } from "@/interfaces/interfaces";
+import { useModal } from "@/components/Modal_alert";
 
 const superClient = () => {
   const { setBreadcrumbs } = useBreadcrumb();
@@ -16,9 +17,22 @@ const superClient = () => {
 
   const openUpdateClientModal = (userId: number) => { setSelectedClient(userId); updateClientRef.current?.showModal(); };
   const { showAlert } = useAlert();
+  const { confirm } = useModal();
 
 
   const handleDelete = async (clientId: number) => {
+    const ok = await confirm({
+      intent: "danger",
+      title: "Delete client",
+      message: "This client will be permanently deleted. This action cannot be undone.",
+      confirmText: "Delete client",
+      cancelText: "Cancel"
+    })
+
+    if (!ok) {
+      return
+    }
+
     try {
       console.log("delete this shit")
       const response = await fetch(`http://localhost:3005/api/delete-client/${clientId}`, {
@@ -29,15 +43,33 @@ const superClient = () => {
       });
 
       if (response.ok) {
-
+        showAlert('Client berhasil dihapus', "success")
         console.log(`DELETED USER !!!`);
+      } else {
+        showAlert("Gagal menghapus client", "error")
       }
     } catch (error) {
+      showAlert("Gagal menghapus client", "error")
       console.error(`CANT DELETE USER: ${error}`);
     }
   }
 
+  const editData = (clientId: number, clientName: string) => {
+    setClientName(clientName)
+    openUpdateClientModal(clientId)
+  }
+
   const handleUpdate = async (userId: number) => {
+    const ok = await confirm({
+      intent: "info",
+      title: "Update Client",
+      message: "This Client will be updated. Are you sure?",
+      confirmText: "Update Client",
+      cancelText: "Cancel"
+    })
+    if (!ok) {
+      return
+    }
     try {
       console.log(`update that shit`);
       const response = await fetch(`http://localhost:3005/api/update-client/${userId}`, {
@@ -48,22 +80,22 @@ const superClient = () => {
         },
         body: JSON.stringify({ clientName: clientName })
       });
-
       if (response.ok) {
-        console.log(`updated User`);
-
+        showAlert("Client berhasil diedit", "success")
+        console.log(`updated User`, "error");
+      } else {
+        showAlert("Client gagal diedit")
       }
     } catch (error) {
       console.error(`User registration error: ${error}`);
-      showAlert("Something went wrong please try again", "success",);
-
+      showAlert("Something went wrong please try again", "error");
     }
   }
 
   const handleExport = () => {
     console.log(clientsData)
     var wb = XLSX.utils.book_new(),
-      ws = XLSX.utils.json_to_sheet(clientsData)
+      ws = XLSX.utils.json_to_sheet(filteredClientsData)
 
     XLSX.utils.book_append_sheet(wb, ws, "MySheet1");
 
@@ -132,7 +164,9 @@ const superClient = () => {
         id="Invite_Modal"
         className="modal modal-bottom sm:modal-middle z-44"
       >
+        <input type="checkbox" id="my_modal_1" className="modal-toggle" />
         <div className="modal-box relative">
+          <h3 className="font-bold text-lg">Update Client</h3>
           <form method="dialog"
             className="space-y-4 p-4"
             onSubmit={() => handleUpdate(selectedClient)}
@@ -142,12 +176,12 @@ const superClient = () => {
               placeholder="client Name"
               value={clientName}
               onChange={(e) => setClientName(e.target.value)}
+              className="input input-bordered w-full"
             />
-            <button className="btn-primary" type="submit">
-              Update client
+            <button className="btn btn-custom" type="submit">
+              Update
             </button>
           </form>
-
         </div>
       </dialog>
 
@@ -167,7 +201,7 @@ const superClient = () => {
 
         rowActions={(row) => (
           <>
-            <button className="btn btn-outline btn-sm btn-info" onClick={() => openUpdateClientModal(row.id)}>Edit</button>
+            <button className="btn btn-outline btn-sm btn-info" onClick={() => editData(row.id, row.clientName)}>Edit</button>
             <button className="btn btn-outline btn-sm btn-error" onClick={() => handleDelete(row.id)}>Delete</button>
           </>
         )}

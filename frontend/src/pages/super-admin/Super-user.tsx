@@ -3,104 +3,82 @@ import { useBreadcrumb } from "@/context/breadcrumbContext";
 import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
 import { useModal } from "@/components/Modal_alert";
-import type { clientType, positionType, responseType, userType } from "@/interfaces/interfaces";
+import * as XLSX from "xlsx";
+import type {
+  clientType,
+  positionType,
+  responseType,
+  userType,
+} from "@/interfaces/interfaces";
 
 const Superuser = () => {
   const { setBreadcrumbs } = useBreadcrumb();
-  const updateUserRef = useRef<any>(null)
-  const [userResponse, setUserResponse] = useState<responseType>()
-  const [position, setPosition] = useState<responseType>();
-  const [client, setClient] = useState<responseType>();
-  const [selectedUser, setSelectedUser] = useState(0)
-  const [newEmail, setNewEmail] = useState("");
-  const [newClient, setNewClient] = useState(0);
-  const [newPosition, setNewPosition] = useState(0);
+  const [userResponse, setUserResponse] = useState<responseType>();
   const [searchQuery, setSearchQuery] = useState("");
   const wsRef = useRef<WebSocket | null>(null);
-
-  const openUpdateUserModal = (userId: number) => { setSelectedUser(userId); updateUserRef.current?.showModal(); };
 
   const { showAlert } = useAlert();
   const { confirm } = useModal();
 
-  const handleDelete = async (userId: number) => {
+  const handleExport = () => {
+    var wb = XLSX.utils.book_new(),
+      ws = XLSX.utils.json_to_sheet(filteredUserArray);
 
+    XLSX.utils.book_append_sheet(wb, ws, "MySheet1");
+
+    XLSX.writeFile(wb, "user-data.xlsx");
+  };
+
+  const handleDelete = async (userId: number) => {
     const ok = await confirm({
       intent: "danger",
       title: "Delete User",
-      message: "This user will be permanently deleted. This action cannot be undone.",
+      message:
+        "This user will be permanently deleted. This action cannot be undone.",
       confirmText: "Delete user",
-      cancelText: "Cancel"
+      cancelText: "Cancel",
     });
 
     if (!ok) return;
 
     try {
-      console.log("delete this shit")
-      const response = await fetch(`http://localhost:3005/api/delete-user/${userId}`, {
-        method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
+      const response = await fetch(
+        `http://localhost:3005/api/delete-user/${userId}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
         }
-      });
+      );
 
       if (response.ok) {
-        showAlert("User berhasil dihapus", "success")
+        showAlert("User berhasil dihapus", "success");
       } else {
-        showAlert("Gagal menghapus user", "error")
+        showAlert("Gagal menghapus user", "error");
       }
     } catch (error) {
+      showAlert("Gagal menghapus user", "error");
       console.error(`CANT DELETE USER: ${error}`);
     }
-  }
-
-  const handleUpdate = async (userId: number) => {
-    try {
-      console.log(`update that shit`);
-      const response = await fetch(`http://localhost:3005/api/update-user/${userId}`, {
-        method: "PATCH",
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email: newEmail, clientId: newClient, positionId: newPosition })
-      });
-
-      if (response.ok) {
-        console.log(`updated User`);
-
-      }
-    } catch (error) {
-      console.error(`User registration error: ${error}`);
-      showAlert("Something went wrong please try again", "success",);
-
-    }
-  }
+  };
 
   useEffect(() => {
-    setBreadcrumbs([
-      { label: "User Data", path: "/super-admin/super-user" }
-    ]);
-    fetch("http://localhost:3005/api/get-users/").then((res) => res.json()).then((data) => { setUserResponse(data); }).catch(error => console.error(`error fetching users ${error}`));
-    fetch(`http://localhost:3005/api/get-positions`)
+    setBreadcrumbs([{ label: "User Data", path: "/super-admin/super-user" }]);
+    fetch("http://localhost:3005/api/get-users/")
       .then((res) => res.json())
       .then((data) => {
-        setPosition(data);
+        setUserResponse(data);
       })
-    fetch(`http://localhost:3005/api/get-clients`)
-      .then((res) => res.json())
-      .then((data) => {
-        setClient(data);
-      })
-      .catch((error) => console.error(`error fetching positions ${error}`));
+      .catch((error) => console.error(`error fetching users ${error}`));
 
     const ws = new WebSocket("ws://localhost:3005");
-    wsRef.current = ws
+    wsRef.current = ws;
 
     ws.onopen = () => {
       console.log("Websocket connecto to user table");
       ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
-    }
+    };
 
     ws.onmessage = (event) => {
       try {
@@ -109,7 +87,7 @@ const Superuser = () => {
         switch (data.type) {
           case "USERS_UPDATED":
             console.log("useers updated");
-            setUserResponse(data.payload)
+            setUserResponse(data.payload);
             break;
           case "INITIAL_DATA":
             setUserResponse(data.payload);
@@ -117,14 +95,13 @@ const Superuser = () => {
           default:
             break;
         }
-      } catch (error) {
-
-      }
-    }
+      } catch (error) {}
+    };
   }, [setBreadcrumbs]);
 
   var userArray: any = userResponse?.data?.map((user: userType) => ({
-    ...user, DoB: user.DoB ? new Date(user.DoB).toLocaleDateString('en-CA') : user.DoB,
+    ...user,
+    DoB: user.DoB ? new Date(user.DoB).toLocaleDateString("CA-en") : user.DoB,
   }));
 
   const filteredUserArray = userArray?.filter((user: userType) => {
@@ -132,80 +109,28 @@ const Superuser = () => {
       return true;
     }
 
-    const query = searchQuery.toLowerCase()
+    const query = searchQuery.toLowerCase();
 
     return (
-      user.name?.toLowerCase().includes(query)
-      || user.email?.toLowerCase().includes(query)
-      || user.role?.toLowerCase().includes(query)
-      || user.DoB?.toLowerCase().includes(query)
-      || user.status?.toLowerCase().includes(query)
-    )
-  })
+      user.name?.toLowerCase().includes(query) ||
+      user.email?.toLowerCase().includes(query) ||
+      user.role?.toLowerCase().includes(query) ||
+      user.DoB?.toLowerCase().includes(query) ||
+      user.status?.toLowerCase().includes(query)
+    );
+  });
 
-  console.log(userArray)
+  console.log(userArray);
 
-  if (!userResponse) return <div>users not found</div>
+  if (!userResponse) return <div>users not found</div>;
   return (
     <div>
-      <dialog
-        ref={updateUserRef}
-        id="Invite_Modal"
-        className="modal modal-bottom sm:modal-middle z-44"
-
+      <button
+        className="btn btn-outline btn-sm btn-info"
+        onClick={handleExport}
       >
-        <div className="modal-box relative">
-          <form method="dialog"
-            className="space-y-4 p-4"
-            onSubmit={() => handleUpdate(selectedUser)}
-          >
-            <input
-              type="email"
-              placeholder="user email"
-              value={newEmail}
-              onChange={(e) => setNewEmail(e.target.value)}
-            />
-            <select value={newClient}
-              onChange={(e) => setNewClient(Number(e.target.value))}
-              className="select appearance-none"
-            >
-              <div>
-                <option hidden={true}> select client</option>
-                {client?.data.map((client: clientType) => {
-                  return (
-                    <option key={client.id} value={client.id}>
-                      {client.clientName}
-                    </option>
-                  );
-                })}
-              </div>
-            </select >
-            <select
-              defaultValue={"HR"}
-              className="select appearance-none"
-              onChange={(event) => setNewPosition(Number(event.target.value))}
-              value={newPosition}
-            >
-              <div>
-                <option hidden={true}>Select Position</option>
-                {
-                  position?.data?.map((position: positionType) => {
-                    return (
-                      <option key={position.id} value={position.id}>
-                        {position.positionName}
-                      </option>
-                    );
-                  })}
-              </div>
-            </select>
-            <button className="btn-primary" type="submit">
-              Update User
-            </button>
-          </form>
-
-        </div>
-      </dialog>
-
+        Export to Excel
+      </button>
       <TableData
         title="User Online"
         searchable
@@ -219,25 +144,31 @@ const Superuser = () => {
           { header: "Place of birth", accessor: "PoB" },
           { header: "Role", accessor: "role" },
           {
-            header: "Status", accessor: "status",
+            header: "Status",
+            accessor: "status",
             render: (row) => (
-              <span className={`badge ${row.status === "verified" ? "badge-success" : "badge-error"
-                }`}>
+              <span
+                className={`badge ${
+                  row.status === "verified" ? "badge-success" : "badge-error"
+                }`}
+              >
                 {row.status}
               </span>
-            )
-          }
+            ),
+          },
         ]}
-
         rowActions={(row) => (
           <>
-
-            <button className="btn btn-outline btn-sm btn-info" onClick={() => openUpdateUserModal(row.id)}>Edit</button>
-            <button className="btn btn-outline btn-sm btn-error" onClick={() => handleDelete(row.id)}>Delete</button>
+            <button
+              className="btn btn-outline btn-sm btn-error"
+              onClick={() => handleDelete(row.id)}
+            >
+              Delete
+            </button>
           </>
-        )} />
+        )}
+      />
     </div>
-
   );
 };
 
