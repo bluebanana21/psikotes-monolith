@@ -1,11 +1,13 @@
 import type { resultsFromDb } from "../interfaces/answer.interface.ts";
-import { databaseService } from "./database.service.ts";
+import { dbMiscService } from "./database/db.misc.service.ts";
+import { dbPositionsService } from "./database/db.positions.service.ts";
+import { dbResultsService } from "./database/db.results.service.ts";
 import { scoringService } from "./scoring.service.ts";
 
 export class evalService {
   static async evaluateAnswer(
     resultData: resultsFromDb,
-    userId: number,
+    userId: number
   ): Promise<number> {
     try {
       let reviewId;
@@ -17,7 +19,7 @@ export class evalService {
       if (resultData.surveyId == 2) {
         const kostickResultsId = await scoringService.createKostickResults(
           resultData,
-          userId,
+          userId
         );
 
         reviewId = kostickResultsId;
@@ -43,21 +45,21 @@ export class evalService {
       }
 
       console.log("------Got user scoress------");
-      const userScores: any = await databaseService.getUserScores(userId);
+      const userScores: any = await dbResultsService.getUserScores(userId);
 
       console.log("------Got combined TTF-------");
-      let timeData: any = await databaseService.getCombinedTtF(userId);
+      let timeData: any = await dbMiscService.getCombinedTtF(userId);
       const time = timeData.combinedTimeToFinish || 0;
       console.log(time);
 
       console.log("----------------- user scores -------------------");
       console.log(userScores);
 
-      const position: any = await databaseService.getPositionById(
-        userScores.positionId,
+      const position: any = await dbPositionsService.getPositionById(
+        userScores.positionId
       );
-      const condition: any = await databaseService.getPositionConditionsById(
-        userScores.positionId,
+      const condition: any = await dbPositionsService.getPositionConditionsById(
+        userScores.positionId
       );
 
       console.log(`--------- Total Time : ${time} ---------`);
@@ -83,7 +85,7 @@ export class evalService {
         if (value !== null) {
           if (value! < restOfStandards[`${key}Standard`]) {
             console.log(
-              `user score of ${key} dit not meet the ${key} standard which is ${restOfStandards[`${key}Standard`]}`,
+              `user score of ${key} dit not meet the ${key} standard which is ${restOfStandards[`${key}Standard`]}`
             );
             unmetStandards++;
           }
@@ -107,10 +109,10 @@ export class evalService {
         console.log(assessment);
       }
 
-      const finalAssessment = await databaseService.submitUserAssessment(
+      const finalAssessment = await dbResultsService.submitUserAssessment(
         userId,
         time,
-        assessment,
+        assessment
       );
 
       if (finalAssessment) {

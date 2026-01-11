@@ -1,12 +1,13 @@
 import type { Answer, results } from "../interfaces/answer.interface.ts";
-import { databaseService } from "./database.service.ts";
+import { dbResultsService } from "./database/db.results.service.ts";
+import { dbSurveyService } from "./database/db.survey.service.ts";
 
 export class AnswerService {
   static async createCompleteResults(
     quizId: number,
     time: number,
     resultData: results,
-    userId: number,
+    userId: number
   ): Promise<number> {
     try {
       const answersData = resultData.answers;
@@ -16,28 +17,28 @@ export class AnswerService {
       await Promise.all(
         answersData.map(async (answer: Answer) => {
           if (answer.answerText) {
-            await databaseService.createAnswer(userId, answer);
+            await dbSurveyService.createAnswer(userId, answer);
             console.log("created an essay answer in db");
           } else {
             const questionId =
-              await databaseService.getQuestionByQuestionChoiceId(
-                answer.questionChoiceId!,
+              await dbSurveyService.getQuestionByQuestionChoiceId(
+                answer.questionChoiceId!
               );
-            await databaseService.createAnswerChoices(
+            await dbSurveyService.createAnswerChoices(
               answer,
               questionId.id,
-              userId,
+              userId
             );
             console.log("created choice answer in db");
           }
-        }),
+        })
       );
 
-      const resultsId = await databaseService.createResults(
+      const resultsId = await dbResultsService.createResults(
         quizId,
         time,
         userId,
-        resultData,
+        resultData
       );
 
       console.log("checkpoint 1 for r");

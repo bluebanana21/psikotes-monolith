@@ -46,6 +46,7 @@ export const legacyQuery = <T = any>(
 };
 
 // Promise version (for new code and migrations)
+// Migrate all code to this func
 export const queryPromise = <T = any>(
   sql: string,
   params?: any[],

@@ -15,6 +15,8 @@ surveyRouter.get(
   surveyController.getSurvey
 );
 
+surveyRouter.get("/quiz-test/:quizId", surveyController.getSurvey);
+
 surveyRouter.get(
   "/get-user-scores/:userId?",
   surveyController.getUserTestScores
@@ -29,6 +31,11 @@ surveyRouter.post("/create-module", surveyController.createModulInfo);
 surveyRouter.patch(
   "/update-module/:modulId",
   surveyController.updateModuleInfo
+);
+
+surveyRouter.get(
+  "/question-instructions/:questionId?",
+  surveyController.getQuestionInstructions
 );
 
 export default surveyRouter;

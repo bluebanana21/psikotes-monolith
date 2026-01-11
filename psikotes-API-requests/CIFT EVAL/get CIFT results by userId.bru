@@ -1,0 +1,16 @@
+meta {
+  name: get CIFT results by userId
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:3005/api/CIFT-user-reviews/3
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

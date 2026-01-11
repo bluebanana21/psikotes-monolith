@@ -1,0 +1,26 @@
+meta {
+  name: Update user (admin-side)
+  type: http
+  seq: 5
+}
+
+patch {
+  url: http://localhost:3005/api/update-user/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name":"Affan",
+    "email":"m.affanfahrozi@gmail.com",
+    "education": "S3",
+    "jenisKelamin": "Laki-laki",
+    "role":"super_admin"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

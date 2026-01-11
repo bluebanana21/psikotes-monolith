@@ -5,7 +5,7 @@ import ManajerialNPribadian from "../../components/AS_K_table";
 import type { kostickType, responseType } from "@/interfaces/interfaces";
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas-pro';
-import './TableExport.css'; // Import the CSS file
+// import './TableExport.css'; // Import the CSS file
 import { data } from "framer-motion/client";
 
 function getSafe(fn: any, defaultVal: any) {

@@ -3,7 +3,7 @@ import React, { useState, useEffect, useLayoutEffect } from "react";
 import type { responseType } from "@/interfaces/interfaces";
 import { useAlert } from "@/components/alert";
 import { NavLink, useNavigate } from "react-router-dom";
-import { IoIosArrowDown } from 'react-icons/io'
+import { IoIosArrowDown } from "react-icons/io";
 import { CiLogout } from "react-icons/ci";
 import { FaRegCircleUser } from "react-icons/fa6";
 import { LuUserCog, LuUserRoundCog } from "react-icons/lu";
@@ -159,9 +159,10 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
               className="dropdown-content z-60 menu p-2 shadow bg-base-100 border border-base-200 rounded-box w-52 mt-4"
             >
               <li>
-                <NavLink 
-                  to="/super-admin/profile"
-                  className="">
+                <NavLink
+                  to={`/super-admin/profile/${userResponse?.data.id}`}
+                  className=""
+                >
                   <HiOutlineUserCircle className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
                   Profile settings
                 </NavLink>
@@ -170,13 +171,12 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
               <li>
                 <button
                   onClick={handleLogout}
-                  className="text-error font-medium">
+                  className="text-error font-medium"
+                >
                   <CiLogout className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
                   Logout
-
                 </button>
               </li>
-
             </ul>
           </div>
         </div>

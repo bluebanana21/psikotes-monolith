@@ -17,11 +17,12 @@ export const excelSchema = {
       type: String,
     },
     position:{
-      Columns: "Jabatan"
+      Columns: "Jabatan",
+      type:String,
     },
     client:{
-      Columns: "Klien"
-
+      Columns: "Klien",
+      type:String,
     },
     email: {
       column: "Alamat Email",

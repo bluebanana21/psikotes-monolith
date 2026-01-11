@@ -1,0 +1,15 @@
+meta {
+  name: get user test scores by id
+  type: http
+  seq: 9
+}
+
+get {
+  url: http://localhost:3005/api/get-user-scores/4
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

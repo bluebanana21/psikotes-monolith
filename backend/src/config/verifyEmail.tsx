@@ -1,4 +1,5 @@
 import { Html } from "@react-email/components";
+import React from "react";
 
 interface VerifyEmailProps {
   verifyUrl?: string;
@@ -7,7 +8,7 @@ interface VerifyEmailProps {
 }
 
 export function VerifyEmail({ verifyUrl, email, role }: VerifyEmailProps) {
-  const verifyLink = `http://localhost:5173/user/register/${verifyUrl}/${email}/${role}`;
+  const verifyLink = `http://localhost:3000/user/register/${verifyUrl}/${email}/${role}`;
 
   const spacer = (h: number) => (
     <tr>
@@ -86,7 +87,8 @@ export function VerifyEmail({ verifyUrl, email, role }: VerifyEmailProps) {
                                     textAlign: "center",
                                   }}
                                 >
-                                  Invitation to Psychological Assessment for [Nama Jabatan]
+                                  Invitation to Psychological Assessment for
+                                  [Nama Jabatan]
                                 </h1>
                               </td>
                             </tr>
@@ -102,7 +104,7 @@ export function VerifyEmail({ verifyUrl, email, role }: VerifyEmailProps) {
                       "Hormat kami,",
                       "Human Resources",
                     ].map((text, i) => (
-                      <>
+                      <React.Fragment key={i}>
                         <tr key={i}>
                           <td align="center">
                             <table width="491">
@@ -129,7 +131,7 @@ export function VerifyEmail({ verifyUrl, email, role }: VerifyEmailProps) {
                           </td>
                         </tr>
                         {spacer(17)}
-                      </>
+                      </React.Fragment>
                     ))}
 
                     {spacer(23)}

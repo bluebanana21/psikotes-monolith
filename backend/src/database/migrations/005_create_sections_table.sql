@@ -1,6 +1,5 @@
 create table if not exists sections(
     id int PRIMARY KEY AUTO_INCREMENT,
-    surveyInstructions TEXT,
     time int,
     stage varchar(255),
     surveyId int,

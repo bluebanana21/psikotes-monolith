@@ -1,42 +1,44 @@
 import type { Survey } from "../interfaces/survey.interface.ts";
-import { databaseService } from "./database.service.ts";
+import { dbSurveyService } from "./database/db.survey.service.ts";
 
 export class surveyService {
   static async createCompleteSurvey(surveyData: Survey): Promise<number> {
     try {
       let noSoal: number = 0;
       let noSoalOverall: number = 0;
-      const surveyId = await databaseService.createSurvey(surveyData);
-      console.info("checkpoint 1");
+      console.info("====== Creating Survey ======");
+      const surveyId = await dbSurveyService.createSurvey(surveyData);
 
       for (const section of surveyData.sections) {
-        noSoal = 0; // resets the noSoal count
-        const sectionId = await databaseService.createSection(
+        const sectionId = await dbSurveyService.createSection(
           surveyId,
           section.time,
-          section.stage,
-          section.surveyInstructions,
+          section.stage
         );
-
-        console.info("checkpoint 2");
+        console.info(`----- Creating Section ${sectionId} -----`);
+        noSoal = 0; // resets the noSoal count
 
         if (section.questions) {
           for (const question of section.questions) {
             noSoal++;
             noSoalOverall++; // dont reset noSoalOverAll count
-            const questionId = await databaseService.createQuestions(
+            const questionId = await dbSurveyService.createQuestions(
               question,
               sectionId,
               noSoal,
-              noSoalOverall,
+              noSoalOverall
             );
 
-            console.info("checkpoint 3");
+            console.info(
+              `====== Creating Question ${noSoal} in ${sectionId} ======`
+            );
 
             if (question.choices) {
-              console.log("checkpoijnt 4");
               for (const choice of question.choices) {
-                await databaseService.createChoice(choice, questionId);
+                await dbSurveyService.createChoice(choice, questionId);
+                console.info(
+                  `----- Creating Question Choice ${questionId} -----`
+                );
               }
             }
           }
