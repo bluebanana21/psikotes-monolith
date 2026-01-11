@@ -17,6 +17,7 @@ function Profile() {
   const { userId } = useParams();
   const { confirm } = useModal();
   const [isLoading, setIsLoading] = useState(false);
+  const wsRef = useRef<WebSocket | null>(null);
 
   useEffect(() => {
     fetch(
@@ -27,6 +28,32 @@ function Profile() {
         setUserResponse(data);
       })
       .catch((error) => console.error(`error fetching data: `, error));
+
+    const ws = new WebSocket("ws://localhost:3005");
+    wsRef.current = ws;
+
+    ws.onopen = () => {
+      console.log("Websocket connecto to user table");
+      ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
+    };
+
+    ws.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+
+        switch (data.type) {
+          case "USERS_UPDATED":
+            console.log("useers updated");
+            setUserResponse(data.payload);
+            break;
+          case "INITIAL_DATA":
+            setUserResponse(data.payload);
+            break;
+          default:
+            break;
+        }
+      } catch (error) {}
+    };
   }, []);
 
   const userData = userResponse?.data;
@@ -35,7 +62,7 @@ function Profile() {
     setName(userData?.name);
     setEmail(userData?.email);
     setRole(userData?.role);
-    setEducation(userData?.pendidikan);
+    setEducation(userData?.education);
     setGender(userData?.jenisKelamin);
   }, [userData]);
 
@@ -84,7 +111,7 @@ function Profile() {
 
       if (response.ok) {
         showAlert("User profile updated successfully", "success");
-        updateUserRef.current.close();
+        updateUserRef?.current?.close();
       } else {
         showAlert("Failed to update profile", "error");
       }

@@ -90,10 +90,8 @@ export class userController {
         jenisKelamin
       );
 
-      await tokenSender.sendEmail(email, role);
-
       // Broadcast user update to all connected clients
-      const allUsers = await dbUserService.getAllUsers();
+      const allUsers = await dbUserService.getUserById(userId);
       broadcastUpdate("USERS_UPDATED", {
         success: true,
         message: "users updated",
