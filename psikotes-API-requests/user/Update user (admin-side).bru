@@ -5,19 +5,22 @@ meta {
 }
 
 patch {
-  url: http://localhost:3005/api/update-user/3
+  url: http://localhost:3005/api/update-user/1
   body: json
   auth: inherit
 }
 
 body:json {
   {
+    "name":"Affan",
     "email":"m.affanfahrozi@gmail.com",
-    "clientId": 1,
-    "positionId": 1
+    "education": "S3",
+    "jenisKelamin": "Laki-laki",
+    "role":"super_admin"
   }
 }
 
 settings {
   encodeUrl: true
+  timeout: 0
 }

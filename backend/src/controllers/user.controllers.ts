@@ -6,6 +6,7 @@ import { dbUserService } from "../services/database/db.user.service";
 import { dbClientsService } from "../services/database/db.clients.service";
 import { dbPositionsService } from "../services/database/db.positions.service";
 import { dbMiscService } from "../services/database/db.misc.service";
+import tokenSender from "../config/tokenSender";
 
 export class userController {
   static async getUser(req: any, res: any) {
@@ -64,7 +65,7 @@ export class userController {
   static async updateUserAdminSide(req: any, res: any) {
     try {
       const { userId } = req.params;
-      const { email, clientId, positionId } = req.body;
+      const { name, email, education, jenisKelamin, role } = req.body;
 
       if (!userId) {
         return res.status(400).json({
@@ -73,19 +74,23 @@ export class userController {
         });
       }
 
-      if (!email || !clientId || !positionId) {
+      if (!name || !email || !education || !jenisKelamin) {
         return res.status(400).json({
           success: false,
           message: `bad request`,
         });
       }
+      console.log("--- Updating user ---");
 
       const response = await dbUserService.updateUser(
         userId,
+        name,
         email,
-        clientId,
-        positionId
+        education,
+        jenisKelamin
       );
+
+      await tokenSender.sendEmail(email, role);
 
       // Broadcast user update to all connected clients
       const allUsers = await dbUserService.getAllUsers();

@@ -19,33 +19,33 @@ export class dbMiscService {
     });
   }
 
-    static async getFinishedCIFTCount() {
-      return new Promise((resolve, reject) => {
-        const query = `select COUNT(*) from reviews;`;
-  
-        legacyQuery(query, "", (err: any, result: any) => {
-          if (err) {
-            reject(err);
-          } else {
-            resolve(result[0]);
-          }
-        });
+  static async getFinishedCIFTCount() {
+    return new Promise((resolve, reject) => {
+      const query = `select COUNT(*) from reviews;`;
+
+      legacyQuery(query, "", (err: any, result: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(result[0]);
+        }
       });
-    }
-  
-    static async getFinishedKostickCount() {
-      return new Promise((resolve, reject) => {
-        const query = `select COUNT(*) from kostickresults;`;
-  
-        legacyQuery(query, "", (err: any, result: any) => {
-          if (err) {
-            reject(err);
-          } else {
-            resolve(result[0]);
-          }
-        });
+    });
+  }
+
+  static async getFinishedKostickCount() {
+    return new Promise((resolve, reject) => {
+      const query = `select COUNT(*) from kostickresults;`;
+
+      legacyQuery(query, "", (err: any, result: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(result[0]);
+        }
       });
-    }
+    });
+  }
 
   static async getCombinedTtF(userId: number) {
     return new Promise((resolve, reject) => {

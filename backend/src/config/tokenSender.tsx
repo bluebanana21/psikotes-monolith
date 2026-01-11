@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 import nodemailer from "nodemailer";
 import dotenv from "dotenv";
-import { Html, render } from '@react-email/components';
+import { Html, render } from "@react-email/components";
 import VerifyEmail from "./verifyEmail";
 import OtpMail from "./OTPMail";
 
@@ -22,11 +22,13 @@ export class tokenSender {
     const token = jwt.sign(
       { email: email, role: role },
       process.env.JWT_SECRET || "ourSecretKey",
-      { expiresIn: "24h" },
+      { expiresIn: "24h" }
     );
 
     console.info("created JWT...");
-    const emailHtml = await render(<VerifyEmail verifyUrl={token} email={email} role={role} />)
+    const emailHtml = await render(
+      <VerifyEmail verifyUrl={token} email={email} role={role} />
+    );
 
     const mailConfiguration = {
       from: process.env.SMTP_USER || '"Persada" <no-reply@persada.com>',
@@ -63,7 +65,7 @@ export class tokenSender {
       from: process.env.SMTP_USER || '"Persada" <no-reply@persada.com>',
       to: email,
       subject: "OTP request",
-      html: emailHtml
+      html: emailHtml,
     };
 
     try {

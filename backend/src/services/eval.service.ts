@@ -1,5 +1,7 @@
 import type { resultsFromDb } from "../interfaces/answer.interface.ts";
-import { databaseService } from "./database/db.misc.service.ts";
+import { dbMiscService } from "./database/db.misc.service.ts";
+import { dbPositionsService } from "./database/db.positions.service.ts";
+import { dbResultsService } from "./database/db.results.service.ts";
 import { scoringService } from "./scoring.service.ts";
 
 export class evalService {
@@ -43,20 +45,20 @@ export class evalService {
       }
 
       console.log("------Got user scoress------");
-      const userScores: any = await databaseService.getUserScores(userId);
+      const userScores: any = await dbResultsService.getUserScores(userId);
 
       console.log("------Got combined TTF-------");
-      let timeData: any = await databaseService.getCombinedTtF(userId);
+      let timeData: any = await dbMiscService.getCombinedTtF(userId);
       const time = timeData.combinedTimeToFinish || 0;
       console.log(time);
 
       console.log("----------------- user scores -------------------");
       console.log(userScores);
 
-      const position: any = await databaseService.getPositionById(
+      const position: any = await dbPositionsService.getPositionById(
         userScores.positionId
       );
-      const condition: any = await databaseService.getPositionConditionsById(
+      const condition: any = await dbPositionsService.getPositionConditionsById(
         userScores.positionId
       );
 
@@ -107,7 +109,7 @@ export class evalService {
         console.log(assessment);
       }
 
-      const finalAssessment = await databaseService.submitUserAssessment(
+      const finalAssessment = await dbResultsService.submitUserAssessment(
         userId,
         time,
         assessment

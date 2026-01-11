@@ -97,9 +97,10 @@ function AppRouter() {
                 <Route
                   path="profile"
                   element={
-                  <ProtectedRoute allowedRoles={["admin ,super_admin"]}>
-                    <Profile/>
-                  </ProtectedRoute>}
+                    <ProtectedRoute allowedRoles={["admin ,super_admin"]}>
+                      <Profile />
+                    </ProtectedRoute>
+                  }
                 />
 
                 <Route
@@ -116,7 +117,8 @@ function AppRouter() {
                   element={
                     <ProtectedRoute allowedRoles={["super_admin"]}>
                       <PositionDetail />
-                    </ProtectedRoute>}
+                    </ProtectedRoute>
+                  }
                 />
 
                 <Route
@@ -142,7 +144,9 @@ function AppRouter() {
               <Route
                 path="user"
                 element={
-                  <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <ProtectedRoute
+                    allowedRoles={["user", "super_admin", "admin"]}
+                  >
                     <UserLayout />
                   </ProtectedRoute>
                 }
@@ -190,14 +194,14 @@ function AppRouter() {
                     </ProtectedRoute>
                   }
                 />
-
-
               </Route>
 
               <Route
                 path="Quiz/:quizId"
                 element={
-                  <ProtectedRoute allowedRoles={["user", "super_admin", "admin"]}>
+                  <ProtectedRoute
+                    allowedRoles={["user", "super_admin", "admin"]}
+                  >
                     <QuizProvider>
                       <TakeQuizPage />
                     </QuizProvider>
@@ -218,13 +222,7 @@ function AppRouter() {
 
               <Route path="/TableForExp/:userId" element={<TableExport />} />
               <Route path="/uploadExcel" element={<UploadExcelPage />} />
-                              <Route
-                  path="profile"
-                  element={
-                  
-                    <Profile/>
-                  }
-                />
+              <Route path="/super-admin/profile/:userId" element={<Profile />} />
             </Routes>
           </Router>
         </BreadcrumbProvider>

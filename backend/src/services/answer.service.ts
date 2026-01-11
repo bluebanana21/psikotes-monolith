@@ -1,5 +1,6 @@
 import type { Answer, results } from "../interfaces/answer.interface.ts";
-import { databaseService } from "./database/db.misc.service.ts";
+import { dbResultsService } from "./database/db.results.service.ts";
+import { dbSurveyService } from "./database/db.survey.service.ts";
 
 export class AnswerService {
   static async createCompleteResults(
@@ -16,14 +17,14 @@ export class AnswerService {
       await Promise.all(
         answersData.map(async (answer: Answer) => {
           if (answer.answerText) {
-            await databaseService.createAnswer(userId, answer);
+            await dbSurveyService.createAnswer(userId, answer);
             console.log("created an essay answer in db");
           } else {
             const questionId =
-              await databaseService.getQuestionByQuestionChoiceId(
+              await dbSurveyService.getQuestionByQuestionChoiceId(
                 answer.questionChoiceId!
               );
-            await databaseService.createAnswerChoices(
+            await dbSurveyService.createAnswerChoices(
               answer,
               questionId.id,
               userId
@@ -33,7 +34,7 @@ export class AnswerService {
         })
       );
 
-      const resultsId = await databaseService.createResults(
+      const resultsId = await dbResultsService.createResults(
         quizId,
         time,
         userId,

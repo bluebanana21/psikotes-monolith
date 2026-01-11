@@ -1,9 +1,12 @@
 import { legacyQuery } from "../../config/database.conf";
-import type { results, resultsFromDb, kostickResults, CIFTResults } from "../../interfaces/answer.interface";
+import type {
+  results,
+  resultsFromDb,
+  kostickResults,
+  CIFTResults,
+} from "../../interfaces/answer.interface";
 
-export class dbResultsService{
-
-
+export class dbResultsService {
   //########################
   //## RESULTS OPERATIONS ##
   //########################
@@ -46,8 +49,6 @@ export class dbResultsService{
       });
     });
   }
-
-
 
   static async getKostickResultsById(
     kostickResultId: number
@@ -232,5 +233,4 @@ LIMIT 1;
       );
     });
   }
-
 }
