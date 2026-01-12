@@ -19,7 +19,7 @@ function Login() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email: email, password }),
+        body: JSON.stringify({ email, password }),
       });
 
       if (response.ok) {
@@ -40,7 +40,8 @@ function Login() {
         }
       } else {
         const message = await response.text();
-        showAlert("Email or password invalid", "error");
+        console.log(message);
+        showAlert("Account details invalid.", "error");
       }
     } catch (error) {
       console.error("Login error:", error);
@@ -171,9 +172,10 @@ function Login() {
                 title="Must be more than 8 characters, including number, lowercase letter, uppercase letter"
               />
             </div>
-            <a href="/forgot_password" target="_blank">Forgot your password?</a>
+            <a href="/forgot_password" target="_blank">
+              Forgot your password?
+            </a>
           </fieldset>
-
 
           <button type="submit" className="btn btn-primary w-1/2 rounded-3xl">
             Login
