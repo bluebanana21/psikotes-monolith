@@ -12,7 +12,12 @@ export class tokenSender {
     console.info("sending email to:", email);
 
     const transporter = nodemailer.createTransport({
-      service: "gmail",
+      host: "smtp.gmail.com",
+      port: 587,
+      secure: false,
+      requireTLS: true,
+      logger: true,
+      debug: true,
       auth: {
         user: process.env.SMTP_USER || "m.affanfahrozi@gmail.com",
         pass: process.env.SMTP_PASS || "lquf hequ itai rniy",
@@ -52,7 +57,12 @@ export class tokenSender {
     console.info("sending OTP to", email);
 
     const transporter = nodemailer.createTransport({
-      service: "gmail",
+      host: "smtp.gmail.com",
+      port: 587,
+      secure: false,
+      requireTLS: true,
+      logger: true,
+      debug: true,
       auth: {
         user: process.env.SMTP_USER || "m.affanfahrozi@gmail.com",
         pass: process.env.SMTP_PASS || "lquf hequ itai rniy",
