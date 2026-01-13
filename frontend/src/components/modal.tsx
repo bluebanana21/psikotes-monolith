@@ -1042,36 +1042,57 @@ const Modal = () => {
         </div>
       </dialog>
 
+      {/* Invite user */}
       <dialog
         ref={AddUserRef}
         id="AddUser_Modal"
         className="modal modal-bottom sm:modal-middle z-44"
       >
-        <input type="checkbox" id="my_modal_1" className="modal-toggle" />
         <div className="modal-box relative">
-          <h3 className="font-bold text-lg">Add new user</h3>
+          <div className="flex items-center justify-between px-6 py-4 border-b">
+            <h3 className="font-bold text-lg">Add new user</h3>
+            <button
+              onClick={() => AddUserRef.current?.close()}
+              className="btn btn-sm btn-ghost"
+            >
+              ✕
+            </button>
+          </div>
+
           <form
             method="dialog"
-            className="space-y-4 p-4"
+            className="space-y-8 px-6 py-4 max-h-[70vh] overflow-y-auto"
             onSubmit={handleSubmit}
           >
-            <input
-              type="text"
-              placeholder="Name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="input input-bordered w-full"
-            />
-            <input
-              type="text"
-              placeholder="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="input input-bordered w-full"
-            />
+            <div className="space-y-4">
+              <h4 className="font-medium opacity-70 border-b pb-2">
+                Basic Information
+              </h4>
+
+              <input
+                type="text"
+                placeholder="Name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="input input-bordered w-full"
+              />
+              <input
+                type="text"
+                placeholder="Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="input input-bordered w-full"
+              />
+            </div>
+
+            <div className="space-y-4">
+              <h4 className="font-medium opacity-70 border-b pb-2">
+                User Access
+              </h4>
+            
             <select
               defaultValue={"admin"}
-              className="select appearance-none"
+              className="select select-bordered w-full"
               onChange={(e) => changeRole(e.target.value)}
               value={role}
             >
@@ -1098,7 +1119,7 @@ const Modal = () => {
             </select>
 
             <select
-              className="select appearance-none"
+              className="select select-bordered w-full"
               onChange={(e) => setUserPosition(e.target.value)}
               value={userPosition}
             >
@@ -1113,18 +1134,17 @@ const Modal = () => {
                 })}
               </div>
             </select>
+            </div>
 
-            <div className="modal-action">
               <button
-                className="btn btn-custom"
+                className="btn btn-custom w-full"
                 type="submit"
-                onClick={handleSubmit}
               >
                 Register
               </button>
-            </div>
           </form>
         </div>
+
         <form method="dialog" className="modal-backdrop">
           <button>close</button>
         </form>
