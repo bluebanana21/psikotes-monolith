@@ -25,9 +25,11 @@ import { QuizProvider } from "@/pages/user/quiz/context/QuizProvider";
 import UploadExcelPage from "@/pages/test/uploadExcelPage";
 import { ModalProvider } from "@/components/Modal_alert";
 import ForgotPassword from "@/pages/auth/forgot-password";
-import Profile from "@/components/profile";
+import Profile from "@/components/ProfileView";
+import ProfileEdit from "@/components/ProfileEdit"; 
 import SuperModul from "@/pages/super-admin/super-modul";
 import ModulDetail from "@/pages/super-admin/modul-detail";
+
 
 function AppRouter() {
   return (
@@ -96,10 +98,19 @@ function AppRouter() {
                 />
 
                 <Route
-                  path="profile"
+                  path="profile/:userId"
                   element={
-                    <ProtectedRoute allowedRoles={["admin ,super_admin"]}>
+                    <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
                       <Profile />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="profileEdit/:userId"
+                  element={
+                    <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+                      <ProfileEdit />
                     </ProtectedRoute>
                   }
                 />
@@ -223,6 +234,7 @@ function AppRouter() {
 
               <Route path="/TableForExp/:userId" element={<TableExport />} />
               <Route path="/uploadExcel" element={<UploadExcelPage />} />
+              {/* <Route path="/super-admin/profile/:userId" element={<Profile />} /> */}
               <Route
                 path="/super-admin/profile/:userId"
                 element={<Profile />}

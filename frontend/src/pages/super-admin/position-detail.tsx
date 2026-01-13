@@ -130,7 +130,7 @@ const positionDetail = () => {
 
   return (
     <div className="flex bg-primary-slate min-h-screen justify-center">
-      <div className="flex flex-col max-w-6xl bg-base-100 rounded-2xl shadow-xl p-10 gap-4">
+      <div className="flex flex-col max-w-5xl bg-base-100 rounded-2xl shadow-xl p-10 gap-4">
         <h3 className="text-2xl font-semibold text-base-content text-center">
           Informasi Posisi {positionData.positionName}
         </h3>
@@ -145,8 +145,8 @@ const positionDetail = () => {
           </p>
         </div>
 
-        <div className="overflow-x-auto">
-          <div className="prose border-1 border-info/60 bg-info/20 rounded-2xl max-w-none mt-5 p-2">
+        <div className="overflow-x-auto ">
+          <div className="flex flex-col justify-between items-center prose border-1 border-info/60 bg-info/20 rounded-2xl max-w-none mt-5 p-2">
             <thead>
               <tr>
                 {standards.map((item) => (
