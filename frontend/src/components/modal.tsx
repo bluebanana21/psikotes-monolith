@@ -430,7 +430,7 @@ const Modal = () => {
         }),
       });
 
-      console.log(response.body);
+      console.log(`body is :`, response.body);
 
       if (response.ok) {
         showAlert(`Register berhasil dikirim kepada ${email}`, "success");
@@ -1046,7 +1046,7 @@ const Modal = () => {
       <dialog
         ref={AddUserRef}
         id="AddUser_Modal"
-        className="modal modal-bottom sm:modal-middle z-44"
+        className="modal modal-bottom sm:modal-middle"
       >
         <div className="modal-box relative">
           <div className="flex items-center justify-between px-6 py-4 border-b">
@@ -1108,7 +1108,7 @@ const Modal = () => {
               value={userClient}
               className="select select-bordered w-full"
             >
-              <option disabled value="">
+              <option hidden={true}>
                 select client
               </option>
               {client.data.map((client: clientType) => (
@@ -1143,13 +1143,14 @@ const Modal = () => {
                 Register
               </button>
           </form>
+
         </div>
 
         <form method="dialog" className="modal-backdrop">
           <button>close</button>
         </form>
       </dialog>
-    </div>
+    </div >
   );
 };
 
