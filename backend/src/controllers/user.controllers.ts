@@ -201,6 +201,7 @@ export class userController {
         success: true,
         message: `user successfully update`,
         token: token,
+        userId: userData.id,
         data: response,
       });
     } catch (error) {

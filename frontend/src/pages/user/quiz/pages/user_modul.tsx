@@ -33,6 +33,8 @@ function UserModul() {
   }, []);
   // -----------------------
 
+  useEffect
+
   useEffect(() => {
     const updateProgress = () => {
       setProgress({
@@ -73,9 +75,12 @@ function UserModul() {
             <LiaUser size={32} />
           </div>
           <div>
-            <h2 className="text-xl font-semibold">Selamat Datang, {username}!</h2>
+            <h2 className="text-xl font-semibold">
+              Selamat Datang, {username}!
+            </h2>
             <p>
-              Silahkan pilih modul psikotes yang tersedia di bawah untuk memulai.
+              Silahkan pilih modul psikotes yang tersedia di bawah untuk
+              memulai.
             </p>
           </div>
         </div>
@@ -83,11 +88,13 @@ function UserModul() {
 
       {/* MIDDLE */}
       <div className="flex flex-wrap w-full max-w-5xl justify-center items-stretch gap-10">
-
         <div className="card w-full sm:w-80 bg-base-100 rounded-xl shadow-sm">
           <div className="card-body">
             <h2 className="card-title text-lg font-semibold">Modul 1</h2>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </p>
           </div>
           <div className="w-full rounded-b-xl bg-base-100 flex items-center justify-end px-4 py-4">
             <button
@@ -103,10 +110,12 @@ function UserModul() {
         <div className="card w-full sm:w-80 bg-base-100 rounded-xl shadow-sm">
           <div className="card-body">
             <h2 className="card-title text-lg font-semibold">Modul 2</h2>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </p>
           </div>
           <div className="w-full rounded-b-xl bg-base-100 flex items-center justify-end px-4 py-4">
-
             <button
               className="btn btn-outline btn-accent"
               onClick={() => {
@@ -123,20 +132,13 @@ function UserModul() {
             </button>
           </div>
         </div>
-
       </div>
 
       {/* MIDDLE */}
 
       <div className="w-full max-w-5xlh">
         <StepsProgress
-          currentStep={
-            progress.modul2Done
-              ? 3
-              : progress.modul1Done
-                ? 2
-                : 1
-          }
+          currentStep={progress.modul2Done ? 3 : progress.modul1Done ? 2 : 1}
         />
       </div>
 

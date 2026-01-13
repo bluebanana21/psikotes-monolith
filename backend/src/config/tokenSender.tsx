@@ -8,7 +8,12 @@ import OtpMail from "./OTPMail";
 dotenv.config();
 
 export class tokenSender {
-  static async sendEmail(email: string, role: string): Promise<void> {
+  static async sendEmail(
+    name: string,
+    email: string,
+    role: string,
+    position: string
+  ): Promise<void> {
     console.info("sending email to:", email);
 
     const transporter = nodemailer.createTransport({
@@ -32,7 +37,13 @@ export class tokenSender {
 
     console.info("created JWT...");
     const emailHtml = await render(
-      <VerifyEmail verifyUrl={token} email={email} role={role} />
+      <VerifyEmail
+        verifyUrl={token}
+        name={name}
+        email={email}
+        role={role}
+        position={position}
+      />
     );
 
     const mailConfiguration = {
