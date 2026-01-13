@@ -430,7 +430,7 @@ const Modal = () => {
         }),
       });
 
-      console.log(response.body);
+      console.log(`body is :`, response.body);
 
       if (response.ok) {
         showAlert(`Register berhasil dikirim kepada ${email}`, "success");
@@ -1045,16 +1045,29 @@ const Modal = () => {
       <dialog
         ref={AddUserRef}
         id="AddUser_Modal"
-        className="modal modal-bottom sm:modal-middle z-44"
+        className="modal modal-bottom sm:modal-middle"
       >
-        <input type="checkbox" id="my_modal_1" className="modal-toggle" />
-        <div className="modal-box relative">
-          <h3 className="font-bold text-lg">Add new user</h3>
-          <form
-            method="dialog"
-            className="space-y-4 p-4"
-            onSubmit={handleSubmit}
-          >
+        <form
+          method="dialog"
+          className="modal-backdrop"
+          onClick={() => AddUserRef.current?.close()}
+        />
+
+        <div className="modal-box max-w-md p-0">
+          {/* HEADER */}
+          <div className="flex items-center justify-between px-6 py-4 border-b">
+            <h3 className="text-lg font-semibold">Register New User</h3>
+            <button
+              type="button"
+              className="btn btn-sm btn-circle btn-ghost"
+              onClick={() => AddUserRef.current?.close()}
+            >
+              ✕
+            </button>
+          </div>
+
+          {/* CONTENT */}
+          <form onSubmit={handleSubmit} className="px-6 py-6 space-y-4">
             <input
               type="text"
               placeholder="Name"
@@ -1070,8 +1083,7 @@ const Modal = () => {
               className="input input-bordered w-full"
             />
             <select
-              defaultValue={"admin"}
-              className="select appearance-none"
+              className="select select-bordered w-full"
               onChange={(e) => changeRole(e.target.value)}
               value={role}
             >
@@ -1087,7 +1099,7 @@ const Modal = () => {
               value={userClient}
               className="select select-bordered w-full"
             >
-              <option disabled value="">
+              <option hidden={true}>
                 select client
               </option>
               {client.data.map((client: clientType) => (
@@ -1098,7 +1110,7 @@ const Modal = () => {
             </select>
 
             <select
-              className="select appearance-none"
+              className="select select-bordered w-full"
               onChange={(e) => setUserPosition(e.target.value)}
               value={userPosition}
             >
@@ -1114,22 +1126,17 @@ const Modal = () => {
               </div>
             </select>
 
-            <div className="modal-action">
-              <button
-                className="btn btn-custom"
-                type="submit"
-                onClick={handleSubmit}
-              >
-                Register
+            {/* ACTION */}
+            <div className="pt-4">
+              <button type="submit" className="btn btn-custom w-full">
+                Register User
               </button>
             </div>
           </form>
+
         </div>
-        <form method="dialog" className="modal-backdrop">
-          <button>close</button>
-        </form>
       </dialog>
-    </div>
+    </div >
   );
 };
 
