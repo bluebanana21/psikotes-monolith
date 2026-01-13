@@ -112,3 +112,15 @@ interface fuck {
   IQscore: number;
   scale: number;
 }
+
+export interface modulType {
+  id: number;
+  title: string;
+  description: string;
+  tujuanAssessment: string;
+  elemOfMeasurement: string;
+  measuredCapabilities: string;
+  waktuPengerjaan: number;
+  jumlahSoal: number;
+  quizId: number;
+}

@@ -2,7 +2,7 @@ create table if not exists modulInfo (
     id int PRIMARY KEY AUTO_INCREMENT,
     title varchar(255),
     description varchar(255),
-    tujuanAsessment varchar(255),
+    tujuanAssessment LONGTEXT,
     elemOfMeasurement LONGTEXT,
     measuredCapabilities LONGTEXT,
     waktuPengerjaan int,

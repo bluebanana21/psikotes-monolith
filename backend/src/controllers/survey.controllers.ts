@@ -1,5 +1,6 @@
 import db, { legacyQuery } from "../config/database.conf.ts";
 import type { Survey } from "../interfaces/survey.interface.ts";
+import { broadcastUpdate } from "../server/index.ts";
 import { dbModulesService } from "../services/database/db.modules.service.ts";
 import { dbResultsService } from "../services/database/db.results.service.ts";
 import { dbSurveyService } from "../services/database/db.survey.service.ts";
@@ -354,7 +355,6 @@ export class surveyController {
         measuredCapabilities,
         waktuPengerjaan,
         jumlahSoal,
-        quizId,
       } = req.body;
 
       const { modulId } = req.params;
@@ -367,7 +367,6 @@ export class surveyController {
         !measuredCapabilities ||
         !waktuPengerjaan ||
         !jumlahSoal ||
-        !quizId ||
         !modulId
       ) {
         return res.status(400).json({
@@ -384,9 +383,15 @@ export class surveyController {
         measuredCapabilities,
         waktuPengerjaan,
         jumlahSoal,
-        quizId,
-        modulId
+        Number(modulId)
       );
+
+      const moduleData = await dbModulesService.getModulInfoById(modulId);
+      broadcastUpdate("MODULE_UPDATED", {
+        success: true,
+        message: "module updated",
+        data: moduleData,
+      });
 
       return res.status(201).json({
         success: true,

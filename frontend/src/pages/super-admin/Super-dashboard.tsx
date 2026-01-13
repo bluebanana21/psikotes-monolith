@@ -3,7 +3,14 @@ import { motion } from "framer-motion";
 import { useBreadcrumb } from "@/context/breadcrumbContext";
 import { useEffect, useState, useRef } from "react";
 import type { responseType } from "@/interfaces/interfaces";
-import { PiCheckCircleLight, PiClipboardTextLight, PiUserCheckLight, PiUserFocusLight, PiUserMinusLight, PiUserPlusLight } from "react-icons/pi";
+import {
+  PiCheckCircleLight,
+  PiClipboardTextLight,
+  PiUserCheckLight,
+  PiUserFocusLight,
+  PiUserMinusLight,
+  PiUserPlusLight,
+} from "react-icons/pi";
 
 type DateFilter = "all" | "week" | "month" | "3months" | "6months";
 
@@ -20,11 +27,14 @@ const SuperDashboard = () => {
   const wsRef = useRef<WebSocket | null>(null);
 
   const secondsToTime = (e: number) => {
-    const
-      m = Math.floor(e % 3600 / 60).toString().padStart(2, '0'),
-      s = Math.floor(e % 60).toString().padStart(2, '0');
+    const m = Math.floor((e % 3600) / 60)
+        .toString()
+        .padStart(2, "0"),
+      s = Math.floor(e % 60)
+        .toString()
+        .padStart(2, "0");
 
-    return m + ':' + s;
+    return m + ":" + s;
   };
 
   // Function to filter data based on date range
@@ -160,36 +170,41 @@ const SuperDashboard = () => {
         <div className="flex gap-2">
           <button
             onClick={() => setDateFilter("all")}
-            className={`btn btn-sm ${dateFilter === "all" ? "btn-primary" : "btn-outline"
-              }`}
+            className={`btn btn-sm ${
+              dateFilter === "all" ? "btn-primary" : "btn-outline"
+            }`}
           >
             All Time
           </button>
           <button
             onClick={() => setDateFilter("week")}
-            className={`btn btn-sm ${dateFilter === "week" ? "btn-primary" : "btn-outline"
-              }`}
+            className={`btn btn-sm ${
+              dateFilter === "week" ? "btn-primary" : "btn-outline"
+            }`}
           >
             This Week
           </button>
           <button
             onClick={() => setDateFilter("month")}
-            className={`btn btn-sm ${dateFilter === "month" ? "btn-primary" : "btn-outline"
-              }`}
+            className={`btn btn-sm ${
+              dateFilter === "month" ? "btn-primary" : "btn-outline"
+            }`}
           >
             This Month
           </button>
           <button
             onClick={() => setDateFilter("3months")}
-            className={`btn btn-sm ${dateFilter === "3months" ? "btn-primary" : "btn-outline"
-              }`}
+            className={`btn btn-sm ${
+              dateFilter === "3months" ? "btn-primary" : "btn-outline"
+            }`}
           >
             3 Months
           </button>
           <button
             onClick={() => setDateFilter("6months")}
-            className={`btn btn-sm ${dateFilter === "6months" ? "btn-primary" : "btn-outline"
-              }`}
+            className={`btn btn-sm ${
+              dateFilter === "6months" ? "btn-primary" : "btn-outline"
+            }`}
           >
             6 Months
           </button>
