@@ -285,18 +285,17 @@ const modulDetail = () => {
                 <h2 className="card-title text-lg font-semibold">
                   Measured Capabilites
                 </h2>
-                <ul className="list-disc list-inside text-sm text-base-content space-y-1">
-                  {
-                    <div
-                      className="module"
-                      dangerouslySetInnerHTML={{
-                        __html: DOMPurify.sanitize(
-                          modulData.measuredCapabilities
-                        ),
-                      }}
-                    />
-                  }
-                </ul>
+
+                {
+                  <div
+                    className="module"
+                    dangerouslySetInnerHTML={{
+                      __html: DOMPurify.sanitize(
+                        modulData.measuredCapabilities
+                      ),
+                    }}
+                  />
+                }
               </div>
             </>
           }

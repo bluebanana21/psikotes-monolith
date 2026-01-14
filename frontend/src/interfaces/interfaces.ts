@@ -73,46 +73,6 @@ export interface kostickType {
   W: number;
 }
 
-interface fuck {
-  id: number;
-  name: string;
-  email: string;
-  password: string;
-  jenisKelamin: string;
-  education: string;
-  DoB: Date;
-  PoB: string;
-  role: string;
-  status: string;
-  userId: number;
-  G: number;
-  L: number;
-  I: number;
-  T: number;
-  V: number;
-  S: number;
-  R: number;
-  D: number;
-  C: number;
-  E: number;
-  N: number;
-  A: number;
-  P: number;
-  X: number;
-  B: number;
-  O: number;
-  Z: number;
-  K: number;
-  F: number;
-  W: number;
-  resultId: number;
-  testDate: Date;
-  jumlahBenar: number;
-  description: string;
-  IQscore: number;
-  scale: number;
-}
-
 export interface modulType {
   id: number;
   title: string;
