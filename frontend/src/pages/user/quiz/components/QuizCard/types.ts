@@ -42,6 +42,7 @@ export interface QuestionType {
   info: string;
   image?: string;
   choices: ChoiceType[];
+  questionInstructions?: string;
 }
 
 export interface QuizMainProps {
