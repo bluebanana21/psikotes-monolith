@@ -4,6 +4,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useModal } from "./Modal_alert";
 import { useBreadcrumb } from "@/context/breadcrumbContext";
+import { url } from "inspector";
+import { div } from "framer-motion/client";
 
 function Profile() {
   const [userResponse, setUserResponse] = useState<responseType>();
@@ -13,13 +15,27 @@ function Profile() {
   const [role, setRole] = useState("");
   const [education, setEducation] = useState("");
   const [gender, setGender] = useState("");
+  const [avatar, setAvatar] = useState("");
+  const [selectedAvatar, setSelectedAvatar] = useState<string | null>(null);
   const { showAlert } = useAlert();
   const navigate = useNavigate();
   const updateUserRef = useRef<any>(null);
+  const avatarModalRef = useRef<HTMLDialogElement | null>(null);
   const { userId } = useParams();
   const { confirm } = useModal();
   const [isLoading, setIsLoading] = useState(false);
   const wsRef = useRef<WebSocket | null>(null);
+
+  const AVATAR_LIST = [
+    "https://placehold.co/100x100?text=A",
+    "https://placehold.co/100x100?text=B",
+    "https://placehold.co/100x100?text=C",
+    "https://placehold.co/100x100?text=D",
+    "https://placehold.co/100x100?text=E",
+    "https://placehold.co/100x100?text=F",    
+  ]
+
+  const [avatarList] = useState<string[]>(AVATAR_LIST);
 
   useEffect(() => {
     fetch(
@@ -28,6 +44,10 @@ function Profile() {
       .then((res) => res.json())
       .then((data) => {
         setUserResponse(data);
+
+        if (data?.data?.avatar) {
+          setAvatar(data.data.avatar);
+        }
       })
       .catch((error) => console.error(`error fetching data: `, error));
 
@@ -70,6 +90,10 @@ function Profile() {
     setRole(userData?.role);
     setEducation(userData?.education);
     setGender(userData?.jenisKelamin);
+
+    if (userData?.avatar) {
+      setAvatar(userData.avatar);
+    }
   }, [userData]);
 
   console.log("Test for profile");
@@ -129,6 +153,24 @@ function Profile() {
     }
   };
 
+  const openAvatarModal = () => {
+    setSelectedAvatar(avatar);
+    avatarModalRef.current?.showModal();
+  };
+
+  const handleSelectedAcatar = (url: string) => {
+    setSelectedAvatar(url);
+  }
+
+  const applyAvatar = async () => {
+    avatarModalRef.current?.close();
+
+    setAvatar(selectedAvatar);
+
+        // TODO: jika perlu simpan ke server, panggil API di sini
+
+    showAlert("Avatar updated", "success")
+  }
   if (!userData) {
     return (
       <div className="">
@@ -165,9 +207,21 @@ function Profile() {
         <div className="flex bg-primary-slate justify-center">
           <div className="flex flex-col rounded-xl border w-5xl border-base-300 shadow-xl bg-base-100">
             <div className="p-6 border-b border-base-300 flex items-center gap-4">
-              <div className="avatar">
-                <div className="w-16 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
-                  <img src="https://placehold.co/100x100" alt="profile" />
+
+              <div className="flex items-center gap-4">
+                <div className="avatar">
+                  <div className="w-16 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
+                    <img src={avatar ?? "https://placehold.co/100x100"} alt="profile" />
+                  </div>
+                </div>
+
+                <div className="flex flex-col">
+                  <button
+                    className="btn btn-xs btn-custom"
+                    onClick={openAvatarModal}
+                  >
+                      Change avatar
+                  </button>
                 </div>
               </div>
 
@@ -304,7 +358,7 @@ function Profile() {
               </div>
               <div className="items-center justify-center">
                 <p className="text-xs uppercase tracking-wide opacity-0 mb-2 font-base-content">
-                  1
+                  s
                 </p>
                 <button
                   className="btn btn-custom rounded-lg btn-sm w-1/4"
@@ -317,6 +371,71 @@ function Profile() {
           </div>
         </div>
       </div>
+
+      <dialog ref={avatarModalRef} className="modal modal-bottom sm:modal-middle z-50">
+        <div className="modal-box w-11/12 max-w-md">
+        <div className="flex items-center justify-between px-2 py-2 border-b md-4">
+          <h3 className="font-bold text-lg">Select an Image</h3>
+          <button className="btn btn-ghost btn-sm" onClick={() => avatarModalRef.current?.close()}>
+            ✕
+          </button>
+        </div>
+
+        <div className="space-y-4">
+          <div className="grid grid-cols-3 gap-3">
+              {avatarList.map((url) => {
+                const isSelected = selectedAvatar === url;
+                return (
+                  <button
+                    key={url}
+                    type="button"
+                    onClick={() => handleSelectedAcatar(url)}
+                    className={`rounded-full p-0 border-2 ${isSelected ? "ring ring-primary ring-offset-base-100" : "border-transparent"}`}
+                  >
+                    <div className="avatar">
+                      <div className="w-20 h-20 rounded-full overflow-hidden">
+                        <img src={url} alt="avatar option" />
+                      </div>
+                    </div>
+                  </button>
+                )
+              })}
+          </div>
+
+          <div>
+            <p className="text-sm opacity-70 mb-2">Recent Avatars</p>
+            <div className="flex gap-3">
+              {avatarList.slice(0, 6).map((url) => (
+                <div key={`r-${url}`} className="avatar">
+                  <div className="w-12 h-12 rounded-full overflow-hidden">
+                    <img src={url} alt="recent" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="modal-action mt-6 justify-between">
+          <button className="link" onClick={""}>
+            Reset
+          </button>
+
+          <div className="flex gap-2">
+            <button className="btn btn-ghost" onClick={() => avatarModalRef.current?.close()}>
+              Cancel
+            </button>
+            <button 
+              className="btn-primary"
+              onClick={applyAvatar}
+              disabled={!selectedAvatar}
+            >
+              Apply
+            </button>
+          </div>
+        </div>
+        </div>
+      </dialog>
     </>
   );
 }
