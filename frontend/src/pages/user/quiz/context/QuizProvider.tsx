@@ -1,16 +1,6 @@
-import React, {
-  useEffect,
-  useState,
-  createContext,
-  useContext,
-  useRef,
-} from "react";
+import React, { useEffect, useState, createContext, useContext, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import {
-  useQuizEngine,
-  type MultiAnswers,
-  type SingleAnswers,
-} from "../types/QuizEngine";
+import { useQuizEngine, type MultiAnswers, type SingleAnswers } from "../types/QuizEngine";
 import { useModal } from "@/components/Modal_alert";
 
 type QuizView = "instruction" | "quiz";
@@ -38,6 +28,7 @@ type QuizContextType = {
 export const QuizContext = createContext<QuizContextType | null>(null);
 
 export function QuizProvider({ children }: { children: React.ReactNode }) {
+
   //------------ No Back Button ------------
   useEffect(() => {
     // Push a state to prevent back navigation
@@ -58,7 +49,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
   const navigate = useNavigate();
   const { quizId } = useParams<{ quizId?: string }>();
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false)
 
   const hasSubmitted = useRef(false);
   const timerRef = useRef<number | null>(null);
@@ -75,41 +66,40 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
       const stored = localStorage.getItem(getStorageKey(key));
       return stored ? JSON.parse(stored) : defaultValue;
     } catch (error) {
-      console.error("Error loading ${key} from localStorage:", error);
+      console.error('Error loading ${key} from localStorage:', error);
       return defaultValue;
     }
   };
 
   const [selectedAnswers, setSelectedAnswers] = useState<SingleAnswers>(() =>
-    loadFromStorage("selectedAnswers", {})
+    loadFromStorage('selectedAnswers', {})
   );
 
-  const [selectedCheckboxes, setSelectedCheckboxes] = useState<MultiAnswers>(
-    () => loadFromStorage("selectedCheckboxes", {})
+  const [selectedCheckboxes, setSelectedCheckboxes] = useState<MultiAnswers>(() =>
+    loadFromStorage('selectedCheckboxes', {})
   );
 
   const [currentStep, setCurrentStep] = useState<number>(() =>
-    loadFromStorage("currentStep", 0)
+    loadFromStorage('currentStep', 0)
   );
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState<number>(() =>
-    loadFromStorage("currentQuestionIndex", 0)
+    loadFromStorage('currentQuestionIndex', 0)
   );
 
   const [time, setTime] = useState<any>(null);
 
-  let timeToFinish = useRef(loadFromStorage("timeToFinish", 0));
+  let timeToFinish = useRef(loadFromStorage('timeToFinish', 0));
   const instructionSections = [0, 2, 4, 6];
 
   const totalSections = quiz ? quiz.sections.length : 0;
-  const progressValue =
-    totalSections > 0 ? (currentStep / totalSections) * 100 : 0;
+  const progressValue = totalSections > 0 ? (currentStep / totalSections) * 100 : 0;
 
   // Save selectedAnswers to localStorage whenever it changes
   useEffect(() => {
     if (quizId) {
       localStorage.setItem(
-        getStorageKey("selectedAnswers"),
+        getStorageKey('selectedAnswers'),
         JSON.stringify(selectedAnswers)
       );
     }
@@ -119,7 +109,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (quizId) {
       localStorage.setItem(
-        getStorageKey("selectedCheckboxes"),
+        getStorageKey('selectedCheckboxes'),
         JSON.stringify(selectedCheckboxes)
       );
     }
@@ -129,7 +119,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (quizId) {
       localStorage.setItem(
-        getStorageKey("currentStep"),
+        getStorageKey('currentStep'),
         JSON.stringify(currentStep)
       );
     }
@@ -139,7 +129,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (quizId) {
       localStorage.setItem(
-        getStorageKey("currentQuestionIndex"),
+        getStorageKey('currentQuestionIndex'),
         JSON.stringify(currentQuestionIndex)
       );
     }
@@ -149,7 +139,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (quizId) {
       localStorage.setItem(
-        getStorageKey("timeToFinish"),
+        getStorageKey('timeToFinish'),
         JSON.stringify(timeToFinish.current)
       );
     }
@@ -189,28 +179,28 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
       message: "Waktu anda tersisa 30 detik",
       intent: "danger",
       confirmText: "Ok",
-      cancelText: null,
-    });
+      cancelText: null
+    })
 
     if (ok) {
-      startTimer();
+      startTimer()
       return;
-    }
-  };
+    };
+  }
 
   const timeWarning = (time: any) => {
     if (time == 30) {
       console.log("--------------------------");
       console.log("Time has reached 30 seconds");
       console.log("--------------------------");
-      pauseTimer();
-      handleTimeWarning();
+      pauseTimer()
+      handleTimeWarning()
     } else {
       console.log("--------------------------");
       console.log("Plenty of time");
       console.log("--------------------------");
     }
-  };
+  }
 
   const startTimer = () => {
     if (timerRef.current != null) {
@@ -223,7 +213,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
       // Save timeToFinish every second
       if (quizId) {
         localStorage.setItem(
-          getStorageKey("timeToFinish"),
+          getStorageKey('timeToFinish'),
           JSON.stringify(timeToFinish.current)
         );
       }
@@ -246,7 +236,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
             void submitQuiz();
           } else {
-            setCurrentStep((prev) => prev + 1);
+            setCurrentStep(prev => prev + 1);
             setCurrentQuestionIndex(0);
           }
           return 0;
@@ -264,7 +254,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
-    if (currentView == "instruction") {
+    if (currentView == 'instruction') {
       pauseTimer();
     } else {
       startTimer();
@@ -277,11 +267,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     setSelectedAnswers((prev) => engine.handleChoice(prev, q, choice));
   };
 
-  const handleCheckboxChange = (
-    q: number,
-    choice: number,
-    checked: boolean
-  ) => {
+  const handleCheckboxChange = (q: number, choice: number, checked: boolean) => {
     setSelectedCheckboxes((prev) => engine.handleCheckbox(prev, q, choice, 2)); // Pass max value
   };
 
@@ -292,9 +278,9 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     const questionsInSection = currentSection.questions.length;
 
     if (currentQuestionIndex < questionsInSection - 1) {
-      setCurrentQuestionIndex((prev) => prev + 1);
+      setCurrentQuestionIndex(prev => prev + 1);
     } else {
-      setCurrentStep((prev) => engine.nextStep(prev));
+      setCurrentStep(prev => engine.nextStep(prev));
       setCurrentQuestionIndex(0);
     }
   };
@@ -303,7 +289,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     if (!quiz) return;
 
     if (currentQuestionIndex > 0) {
-      setCurrentQuestionIndex((prev) => prev - 1);
+      setCurrentQuestionIndex(prev => prev - 1);
     } else if (currentStep > 0) {
       const prevStep = engine.prevStep(currentStep);
       setCurrentStep(prevStep);
@@ -326,14 +312,14 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     if (!quizId) return;
 
     const keys = [
-      "selectedAnswers",
-      "selectedCheckboxes",
-      "currentStep",
-      "currentQuestionIndex",
-      "timeToFinish",
+      'selectedAnswers',
+      'selectedCheckboxes',
+      'currentStep',
+      'currentQuestionIndex',
+      'timeToFinish'
     ];
 
-    keys.forEach((key) => {
+    keys.forEach(key => {
       localStorage.removeItem(getStorageKey(key));
     });
 
@@ -341,19 +327,19 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   };
 
   const submitQuiz = async () => {
-    setIsLoading(true);
+    setIsLoading(true)
     if (hasSubmitted.current) return;
     hasSubmitted.current = true;
 
     const radioAnswers = Object.entries(selectedAnswers).map(
       ([_, choiceId]) => ({
         questionChoiceId: choiceId,
-      })
+      }),
     );
 
     const checkboxAnswers = Object.entries(selectedCheckboxes).flatMap(
       ([_, choiceIds]) =>
-        choiceIds.map((choiceId) => ({ questionChoiceId: choiceId }))
+        choiceIds.map((choiceId) => ({ questionChoiceId: choiceId })),
     );
 
     const combinedAnswers = [...radioAnswers, ...checkboxAnswers];
@@ -367,7 +353,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
         quizId,
         time: timeToFinish.current,
         answerData: { answers: combinedAnswers },
-        token: localStorage.getItem("token"),
+        token: localStorage.getItem("token")
       });
 
       const response = await fetch(
@@ -384,7 +370,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
               answers: combinedAnswers,
             },
           }),
-        }
+        },
       );
 
       if (response.ok) {
@@ -395,8 +381,8 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
         const data = await response.json();
         if (data.token) {
-          console.log("--------------- setting new token -------------------");
-          localStorage.setItem("token", data.token);
+          console.log('--------------- setting new token -------------------')
+          localStorage.setItem("token", data.token)
         }
         navigate("/user/modul");
       } else {
@@ -404,36 +390,35 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
         navigate("/user/modul");
 
         Object.keys(localStorage)
-          .filter((x) => x.includes(`quiz_${quizId}`))
-          .forEach((x) => localStorage.removeItem(x));
+          .filter(x =>
+            x.includes(`quiz_${quizId}`))
+          .forEach(x =>
+            localStorage.removeItem(x));
 
         Object.keys(localStorage)
-          .filter((x) => x.includes(`timer_modul_${quizId}`))
-          .forEach((x) => localStorage.removeItem(x));
+          .filter(x =>
+            x.includes(`timer_modul_${quizId}`))
+          .forEach(x =>
+            localStorage.removeItem(x));
+
       }
     } catch (error) {
       console.error("Survey sending error:", error);
     }
   };
 
-  let isInstructionStep =
-    instructionSections.includes(currentStep) && Number(quizId) % 2 == 1;
+  let isInstructionStep = instructionSections.includes(currentStep) && Number(quizId) % 2 == 1;
 
-  if (isInstructionStep) {
-    console.log("Instruction step");
-  } else {
-    console.log("not instruction step");
-  }
-
-  const currentView: QuizView =
-    isInstructionStep || currentStep == 0 ? "instruction" : "quiz";
+  const currentView: QuizView = isInstructionStep || (currentStep == 0)
+    ? "instruction"
+    : "quiz";
 
   if (isLoading) {
     return (
       <div className="flex justify-center items-center">
         <span className="loading loading-spinner loading-xl"></span>
       </div>
-    );
+    )
   }
 
   return (
