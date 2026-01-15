@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useAlert } from "./alert";
-import { IoMailOpenOutline } from "react-icons/io5";
+import { IoAdd, IoMailOpenOutline } from "react-icons/io5";
 import KostickStandardInput from "./Kostick-standard-input";
 import ConditionInput from "./conditionInput";
 import readXlsxFile from "read-excel-file";
@@ -19,6 +19,7 @@ import {
   initialUser,
   excelSchema,
 } from "@/interfaces/inistialState";
+import { IoMdAdd, IoMdClose } from "react-icons/io";
 
 const Modal = () => {
   const InviteRef = useRef<any>(null);
@@ -430,7 +431,7 @@ const Modal = () => {
         }),
       });
 
-      console.log(`body is :`, response.body);
+      console.log(response.body);
 
       if (response.ok) {
         showAlert(`Register berhasil dikirim kepada ${email}`, "success");
@@ -548,12 +549,12 @@ const Modal = () => {
           role="button"
           className="btn btn-lg btn-circle bg-info/60"
         >
-          <SlPlus />
+          <IoMdAdd className="text-white" />
         </div>
         <div className="fab-close">
           Close{" "}
           <span className="btn btn-circle btn-lg btn-error bg-red-700/70">
-            ✕
+            <IoMdClose className="text-white"/>
           </span>
         </div>
 
@@ -615,7 +616,7 @@ const Modal = () => {
           onClick={() => clientRef.current?.close()}
         />
 
-        <div className="modal-box max-w-md p-0">
+        <div className="modal-box relative">
           {/* HEADER */}
           <div className="flex items-center justify-between px-6 py-4 border-b">
             <h3 className="text-lg font-semibold">Add New Client</h3>
@@ -660,7 +661,7 @@ const Modal = () => {
           onClick={() => PositionRef.current?.close()}
         />
 
-        <div className="modal-box max-w-3xl p-0">
+        <div className="modal-box relative">
           <div className="flex items-center justify-between px-6 py-4 border-b">
             <h3 className="font-semibold text-lg">Add new positions</h3>
             <button
@@ -673,7 +674,7 @@ const Modal = () => {
           </div>
 
           <form
-            className="space-y-8 px-6 py-4 max-h-[70vh] overflow-y-auto"
+            className="space-y-8 px-6 py-4 max-h-[70vh] overflow-y-auto "
             onSubmit={handlePositionSubmit}
           >
             <section className="space-y-4">
@@ -685,7 +686,7 @@ const Modal = () => {
                   placeholder="Jabatan name"
                   value={positionName}
                   onChange={(e) => setPositionName(e.target.value)}
-                  className="input input-bordered w-full"
+                  className="input input-bordered w-full "
                 />
 
                 <select
@@ -1046,7 +1047,7 @@ const Modal = () => {
       <dialog
         ref={AddUserRef}
         id="AddUser_Modal"
-        className="modal modal-bottom sm:modal-middle"
+        className="modal modal-bottom sm:modal-middle z-44"
       >
         <div className="modal-box relative">
           <div className="flex items-center justify-between px-6 py-4 border-b">
@@ -1065,7 +1066,7 @@ const Modal = () => {
             onSubmit={handleSubmit}
           >
             <div className="space-y-4">
-              <h4 className="font-medium opacity-70 border-b pb-2">
+              <h4 className="font-medium opacity-70 border-b border-dashed pb-2">
                 Basic Information
               </h4>
 
@@ -1081,12 +1082,12 @@ const Modal = () => {
                 placeholder="Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="input input-bordered w-full"
+                className="input input-bordered border-dashed w-full"
               />
             </div>
 
             <div className="space-y-4">
-              <h4 className="font-medium opacity-70 border-b pb-2">
+              <h4 className="font-medium opacity-70 border-b border-dashed pb-2">
                 User Access
               </h4>
             
@@ -1108,7 +1109,7 @@ const Modal = () => {
               value={userClient}
               className="select select-bordered w-full"
             >
-              <option hidden={true}>
+              <option disabled value="">
                 select client
               </option>
               {client.data.map((client: clientType) => (
@@ -1143,14 +1144,13 @@ const Modal = () => {
                 Register
               </button>
           </form>
-
         </div>
 
         <form method="dialog" className="modal-backdrop">
           <button>close</button>
         </form>
       </dialog>
-    </div >
+    </div>
   );
 };
 

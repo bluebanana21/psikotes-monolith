@@ -149,6 +149,16 @@
   background-color: var(--color-range);
 }
 
+.rsw-ce ul {
+  list-style: disc;
+  padding-left: 2rem;
+}
+
+.rsw-ce ol {
+  list-style: decimal;
+  padding-left: 2rem;
+}
+
 .module {
   ol {
     list-style-type: decimal;
@@ -164,6 +174,10 @@
     color: #2563eb; /* or use your primary color */
     text-decoration: underline;
     cursor: pointer;
+  }
+
+  p {
+    
   }
 
   a:hover {

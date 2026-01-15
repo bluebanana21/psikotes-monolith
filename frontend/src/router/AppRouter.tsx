@@ -26,10 +26,9 @@ import UploadExcelPage from "@/pages/test/uploadExcelPage";
 import { ModalProvider } from "@/components/Modal_alert";
 import ForgotPassword from "@/pages/auth/forgot-password";
 import Profile from "@/components/ProfileView";
-import ProfileEdit from "@/components/ProfileEdit"; 
+import ProfileEdit from "@/components/ProfileEdit";
 import SuperModul from "@/pages/super-admin/super-modul";
 import ModulDetail from "@/pages/super-admin/modul-detail";
-
 
 function AppRouter() {
   return (
@@ -93,6 +92,24 @@ function AppRouter() {
                   element={
                     <ProtectedRoute allowedRoles={["super_admin"]}>
                       <SuperClient />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="super-modul"
+                  element={
+                    <ProtectedRoute allowedRoles={["super_admin", "admin"]}>
+                      <SuperModul />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="super-modul/:modulId"
+                  element={
+                    <ProtectedRoute allowedRoles={["super_admin", "admin"]}>
+                      <ModulDetail />
                     </ProtectedRoute>
                   }
                 />
@@ -238,11 +255,6 @@ function AppRouter() {
               <Route
                 path="/super-admin/profile/:userId"
                 element={<Profile />}
-              />
-              <Route path="/super-admin/modul" element={<SuperModul />} />
-              <Route
-                path="/super-admin/modul/:modulId"
-                element={<ModulDetail />}
               />
             </Routes>
           </Router>
