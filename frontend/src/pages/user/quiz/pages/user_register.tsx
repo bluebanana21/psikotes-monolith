@@ -22,7 +22,7 @@ function UserRegister() {
     fetch("http://localhost:3005/verify/" + token + "/" + email);
     console.log(token);
     localStorage.clear();
-    localStorage.setItem("token", token!)
+    localStorage.setItem("token", token!);
   }, [token, email]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -51,12 +51,12 @@ function UserRegister() {
         // The backend should return the JWT token
         if (data.token) {
           localStorage.setItem("token", data.token);
+          localStorage.setItem("userId", data.userId);
         }
 
-        if (role == 'user') {
+        if (role == "user") {
           navigate("/user/modul");
           setCurrentStep(currentStep + 1);
-
         } else {
           navigate("/");
         }
@@ -106,7 +106,8 @@ function UserRegister() {
         </svg>
       </div>
       <div className="card w-1/3 bg-base-100 text-center shadow-xl rounded-3xl p-10 z-20">
-        <h2 className="text-2xl font-bold text-center p-4">Register form
+        <h2 className="text-2xl font-bold text-center p-4">
+          Register form
           <p className="text-sm font-light">
             Welcome back! Access your dashboard below
           </p>
@@ -208,15 +209,11 @@ function UserRegister() {
           </button>
         </form>
       </div>
-      {
-        role == "user" ?
-          <div className="w-1/2">
-            <StepsProgress currentStep={currentStep} />
-          </div>
-          :
-          null
-      }
-
+      {role == "user" ? (
+        <div className="w-1/2">
+          <StepsProgress currentStep={currentStep} />
+        </div>
+      ) : null}
     </div>
   );
 }

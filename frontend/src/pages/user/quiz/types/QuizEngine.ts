@@ -1,6 +1,3 @@
-import { pre } from "framer-motion/client";
-import { ScatterChart } from "recharts";
-
 export type SingleAnswers = Record<number, number>;
 export type MultiAnswers = Record<number, number[]>;
 
@@ -46,7 +43,7 @@ export function useQuizEngine(quizId: string, quiz: any | null) {
     handleChoice(
       prev: SingleAnswers,
       questionId: number,
-      choice: number,
+      choice: number
     ): SingleAnswers {
       return { ...prev, [questionId]: choice };
     },
@@ -55,7 +52,7 @@ export function useQuizEngine(quizId: string, quiz: any | null) {
       prev: MultiAnswers,
       questionId: number,
       questionChoiceId: number,
-      max: number = 2,
+      max: number = 2
     ): MultiAnswers {
       const current = prev[questionId] ?? [];
       const exists = current.includes(questionChoiceId);
@@ -157,12 +154,12 @@ export function useQuizEngine(quizId: string, quiz: any | null) {
 
     formatAnswers(
       selectedAnswers: SingleAnswers,
-      selectedCheckboxes: MultiAnswers,
+      selectedCheckboxes: MultiAnswers
     ) {
       const formatted: Array<{ questionChoiceId: number }> = [];
 
       Object.values(selectedAnswers).forEach((choiceId) =>
-        formatted.push({ questionChoiceId: choiceId }),
+        formatted.push({ questionChoiceId: choiceId })
       );
 
       Object.entries(selectedCheckboxes).forEach((q, a) => {

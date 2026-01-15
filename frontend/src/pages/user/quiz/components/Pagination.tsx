@@ -16,8 +16,7 @@ const Pagination: React.FC<PaginationProps> = ({
   completedQuestions = [],
   onQuestionChange,
 }) => {
-
-    const prevStatus = useRef<Record<number, string>>({});
+  const prevStatus = useRef<Record<number, string>>({});
 
   const getStatus = (num: number) => {
     if (num === currentQuestion) return "current";
@@ -52,61 +51,58 @@ const Pagination: React.FC<PaginationProps> = ({
       {Array.from({ length: totalQuestions }, (_, i) => i + 1).map((num) => {
         const status = getStatus(num);
         const previous = prevStatus.current[num];
-        prevStatus.current[num] = status
+        prevStatus.current[num] = status;
 
         //Rules
         const isCurrentToNot = previous === "current" && status === "not";
         const isNotToCurrent = previous === "not" && status === "current";
-        const isCurrentToAnswered = previous === "current" && status === "answered";
+        const isCurrentToAnswered =
+          previous === "current" && status === "answered";
 
-        let anim = { scale: 1, opacity: 1}
-        let initial : any = false
-        let transition: any = { duration: 0.2, ease: "easeOut"}
+        let anim = { scale: 1, opacity: 1 };
+        let initial: any = false;
+        let transition: any = { duration: 0.2, ease: "easeOut" };
 
         if (isCurrentToNot) {
           initial = false;
-          transition = { duration: 0}
+          transition = { duration: 0 };
         } else if (isNotToCurrent) {
-          initial = { scale: 0.8, opacity: 0}
+          initial = { scale: 0.8, opacity: 0 };
           anim = { scale: 1, opacity: 1 };
         } else if (isCurrentToAnswered) {
-          initial = { scale: 0.6, opacity: 0}
-          anim = { scale: 0.6, opacity: 1 }
-          transition = { duration: 0.25, ease: "easeOut"}
+          initial = { scale: 0.6, opacity: 0 };
+          anim = { scale: 0.6, opacity: 1 };
+          transition = { duration: 0.25, ease: "easeOut" };
         } else {
-          initial = { scale: 0.9, opacity: 0}
-          anim = { scale: 1, opacity: 1}
+          initial = { scale: 0.9, opacity: 0 };
+          anim = { scale: 1, opacity: 1 };
         }
 
         return (
-
-          
           <motion.button
             key={num}
             onClick={() => onQuestionChange(num)}
             className={`w-full flex items-center gap-2 px-4 py-2 rounded-md text-left transition-all duration-200 ${getClass(
-              status)} hover:shadow-lg hover:-traslate-y-[2px]
+              status
+            )} hover:shadow-lg hover:-traslate-y-[2px]
               `}
-            whileHover={{ scale: 1.02, y:-2 }}
-            transition={{ type: "spring", stiffness: 20000, damping: 100}}
+            whileHover={{ scale: 1.02, y: -2 }}
+            transition={{ type: "spring", stiffness: 20000, damping: 100 }}
           >
             <AnimatePresence mode="wait" initial={false}>
-              <motion.span 
+              <motion.span
                 key={status}
-                initial={initial} 
+                initial={initial}
                 animate={anim}
-                exit={{ opacity: 0}} 
+                exit={{ opacity: 0 }}
                 transition={transition}
                 className="inline-block"
-                >
-                
-                {getIcon(status)} 
+              >
+                {getIcon(status)}
               </motion.span>
             </AnimatePresence>
             <span>Question {num}</span>
-            
           </motion.button>
-          
         );
       })}
     </div>

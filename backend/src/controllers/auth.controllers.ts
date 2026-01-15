@@ -6,6 +6,7 @@ import tokenSender from "../config/tokenSender.tsx";
 import { resolve } from "path";
 import { broadcastUpdate } from "../server/index.ts";
 import { dbUserService } from "../services/database/db.user.service.ts";
+import { dbPositionsService } from "../services/database/db.positions.service.ts";
 
 // email validation
 const validateEmail = (email: string) => {
@@ -52,9 +53,13 @@ export class authController {
         });
       }
 
+      const position: any =
+        await dbPositionsService.getPositionById(positionId);
+      const positionName = position.positionName;
+
       // send email
       try {
-        await tokenSender.sendEmail(trimmedEmail, role);
+        await tokenSender.sendEmail(name, trimmedEmail, role, positionName);
 
         const insertQuery = `insert into users (name, email, role, status, positionId, clientId) values (?, ?, ?, ?, ?, ?)`;
 
@@ -127,72 +132,72 @@ export class authController {
     }
   }
 
-  static async sendEmail(req: any, res: any) {
-    try {
-      const { userId } = req.params;
+  // static async sendEmail(req: any, res: any) {
+  //   try {
+  //     const { userId } = req.params;
 
-      if (!userId) {
-        return res.status(400).json({
-          success: false,
-          message: `bad request, userId is required`,
-        });
-      }
+  //     if (!userId) {
+  //       return res.status(400).json({
+  //         success: false,
+  //         message: `bad request, userId is required`,
+  //       });
+  //     }
 
-      const query = `select * from users where id = ?`;
+  //     const query = `select * from users where id = ?`;
 
-      const results: RowDataPacket[] = await new Promise<RowDataPacket[]>(
-        (resolve, reject) => {
-          legacyQuery(query, [userId], (err: any, results: any) => {
-            if (err) reject(err);
-            else resolve(results);
-          });
-        }
-      );
+  //     const results: RowDataPacket[] = await new Promise<RowDataPacket[]>(
+  //       (resolve, reject) => {
+  //         legacyQuery(query, [userId], (err: any, results: any) => {
+  //           if (err) reject(err);
+  //           else resolve(results);
+  //         });
+  //       }
+  //     );
 
-      // check if user exists in database
-      if (results.length === 0) {
-        return res.status(401).json({
-          success: false,
-          message: "invalid credentials",
-        });
-      }
+  //     // check if user exists in database
+  //     if (results.length === 0) {
+  //       return res.status(401).json({
+  //         success: false,
+  //         message: "invalid credentials",
+  //       });
+  //     }
 
-      const user = results[0] as RowDataPacket & {
-        password: string;
-        email: string;
-        status: string;
-        role: string;
-        position: string;
-      };
+  //     const user = results[0] as RowDataPacket & {
+  //       password: string;
+  //       email: string;
+  //       status: string;
+  //       role: string;
+  //       position: string;
+  //     };
 
-      // check user verification
-      if (user.status === "verified") {
-        return res.status(403).json({
-          success: false,
-          message: "Account is already verified.",
-        });
-      }
+  //     // check user verification
+  //     if (user.status === "verified") {
+  //       return res.status(403).json({
+  //         success: false,
+  //         message: "Account is already verified.",
+  //       });
+  //     }
 
-      try {
-        await tokenSender.sendEmail(user.email, user.role);
+  //     try {
+  //       await tokenSender.sendEmail(user.email, user.role);
 
-        return res.status(200).json({
-          success: true,
-          message: `successfully sent email`,
-        });
-      } catch (error) {
-        return res.status(500).json({
-          success: false,
-          message: `Failed to send email ${error}`,
-        });
-      }
-    } catch (error) {
-      return res.status(500).json({
-        success: false,
-        message: `Failed to send email ${error}`,
-      });
-    }
-  }
+  //       return res.status(200).json({
+  //         success: true,
+  //         message: `successfully sent email`,
+  //       });
+  //     } catch (error) {
+  //       return res.status(500).json({
+  //         success: false,
+  //         message: `Failed to send email ${error}`,
+  //       });
+  //     }
+  //   } catch (error) {
+  //     return res.status(500).json({
+  //       success: false,
+  //       message: `Failed to send email ${error}`,
+  //     });
+  //   }
+  // }
 
   static async login(req: any, res: any) {
     try {

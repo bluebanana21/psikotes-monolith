@@ -3,12 +3,14 @@ import { useNavigate } from "react-router-dom";
 import { useAlert } from "@/components/alert";
 import StepsProgress from "@/components/stepproggress";
 import { LiaUser } from "react-icons/lia";
+import type { modulType, responseType } from "@/interfaces/interfaces";
 
 function UserModul() {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
+  const [userResponse, setUserResponse] = useState<responseType>();
+  const [modulResponse, setModulResponse] = useState<responseType>();
   const { showAlert } = useAlert();
   const navigate = useNavigate();
+  const userId = localStorage.getItem("userId");
 
   const [progress, setProgress] = useState({
     modul1Done: localStorage.getItem("modul1Done") === "true",
@@ -32,6 +34,22 @@ function UserModul() {
     };
   }, []);
   // -----------------------
+
+  useEffect(() => {
+    fetch("http://localhost:3005/api/get-module/")
+      .then((res) => res.json())
+      .then((data) => {
+        setModulResponse(data);
+      })
+      .catch((error) => console.error(`error fetching modules ${error}`));
+
+    fetch(`http://localhost:3005/api/get-users/${userId}`)
+      .then((res) => res.json())
+      .then((data) => {
+        setUserResponse(data);
+      })
+      .catch((error) => console.error(`error fetching modules ${error}`));
+  });
 
   useEffect(() => {
     const updateProgress = () => {
@@ -73,9 +91,12 @@ function UserModul() {
             <LiaUser size={32} />
           </div>
           <div>
-            <h2 className="text-xl font-semibold">Selamat Datang, {username}!</h2>
+            <h2 className="text-xl font-semibold">
+              Selamat Datang, {userResponse?.data.name}!
+            </h2>
             <p>
-              Silahkan pilih modul psikotes yang tersedia di bawah untuk memulai.
+              Silahkan pilih modul psikotes yang tersedia di bawah untuk
+              memulai.
             </p>
           </div>
         </div>
@@ -83,60 +104,47 @@ function UserModul() {
 
       {/* MIDDLE */}
       <div className="flex flex-wrap w-full max-w-5xl justify-center items-stretch gap-10">
-
-        <div className="card w-full sm:w-80 bg-base-100 rounded-xl shadow-sm">
-          <div className="card-body">
-            <h2 className="card-title text-lg font-semibold">Modul 1</h2>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        {modulResponse?.data.map((modul: modulType) => (
+          <div
+            id={modul.id.toString()}
+            className="card w-full sm:w-80 bg-base-100 rounded-xl shadow-sm"
+          >
+            <div className="card-body">
+              <h2 className="card-title text-lg font-semibold">
+                {modul.title}
+              </h2>
+              <p>{modul.description}</p>
+            </div>
+            <div className="w-full rounded-b-xl bg-base-100 flex items-center justify-end px-4 py-4">
+              <button
+                className="btn btn-outline btn-accent"
+                onClick={() => navigate(`/user/modul-deskripsi/${modul.id}`)}
+                disabled={
+                  modul.id == 1
+                    ? progress.modul1Done
+                    : !progress.modul1Done || progress.modul2Done
+                }
+              >
+                {modul.id == 1
+                  ? progress.modul1Done
+                    ? "selesai"
+                    : "Lihat Detail"
+                  : !progress.modul1Done
+                    ? "Locked"
+                    : progress.modul2Done
+                      ? "selesai"
+                      : "Lihat Detail"}
+              </button>
+            </div>
           </div>
-          <div className="w-full rounded-b-xl bg-base-100 flex items-center justify-end px-4 py-4">
-            <button
-              className="btn btn-outline btn-accent"
-              onClick={() => navigate("/user/modul-deskripsi/1")}
-              disabled={progress.modul1Done}
-            >
-              {progress.modul1Done ? "selesai" : "Lihat Detail"}
-            </button>
-          </div>
-        </div>
-
-        <div className="card w-full sm:w-80 bg-base-100 rounded-xl shadow-sm">
-          <div className="card-body">
-            <h2 className="card-title text-lg font-semibold">Modul 2</h2>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-          </div>
-          <div className="w-full rounded-b-xl bg-base-100 flex items-center justify-end px-4 py-4">
-
-            <button
-              className="btn btn-outline btn-accent"
-              onClick={() => {
-                if (progress.modul1Done && !progress.modul2Done)
-                  navigate("/user/modul-deskripsi/2");
-              }}
-              disabled={!progress.modul1Done || progress.modul2Done}
-            >
-              {!progress.modul1Done
-                ? "Locked"
-                : progress.modul2Done
-                  ? "selesai"
-                  : "Lihat Detail"}
-            </button>
-          </div>
-        </div>
-
+        ))}
       </div>
 
       {/* MIDDLE */}
 
       <div className="w-full max-w-5xlh">
         <StepsProgress
-          currentStep={
-            progress.modul2Done
-              ? 3
-              : progress.modul1Done
-                ? 2
-                : 1
-          }
+          currentStep={progress.modul2Done ? 3 : progress.modul1Done ? 2 : 1}
         />
       </div>
 

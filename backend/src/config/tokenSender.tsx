@@ -8,11 +8,21 @@ import OtpMail from "./OTPMail";
 dotenv.config();
 
 export class tokenSender {
-  static async sendEmail(email: string, role: string): Promise<void> {
+  static async sendEmail(
+    name: string,
+    email: string,
+    role: string,
+    position: string
+  ): Promise<void> {
     console.info("sending email to:", email);
 
     const transporter = nodemailer.createTransport({
-      service: "gmail",
+      host: "smtp.gmail.com",
+      port: 587,
+      secure: false,
+      requireTLS: true,
+      logger: true,
+      debug: true,
       auth: {
         user: process.env.SMTP_USER || "m.affanfahrozi@gmail.com",
         pass: process.env.SMTP_PASS || "lquf hequ itai rniy",
@@ -27,7 +37,13 @@ export class tokenSender {
 
     console.info("created JWT...");
     const emailHtml = await render(
-      <VerifyEmail verifyUrl={token} email={email} role={role} />
+      <VerifyEmail
+        verifyUrl={token}
+        name={name}
+        email={email}
+        role={role}
+        position={position}
+      />
     );
 
     const mailConfiguration = {
@@ -52,7 +68,12 @@ export class tokenSender {
     console.info("sending OTP to", email);
 
     const transporter = nodemailer.createTransport({
-      service: "gmail",
+      host: "smtp.gmail.com",
+      port: 587,
+      secure: false,
+      requireTLS: true,
+      logger: true,
+      debug: true,
       auth: {
         user: process.env.SMTP_USER || "m.affanfahrozi@gmail.com",
         pass: process.env.SMTP_PASS || "lquf hequ itai rniy",
