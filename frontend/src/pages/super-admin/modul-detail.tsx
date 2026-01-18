@@ -39,10 +39,9 @@ const modulDetail = () => {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Position Data", path: "/super-admin/modul/pp" },
       {
-        label: `Posision-detail/${modulId}`,
-        path: "/super-admin/modul/pp",
+        label: `modul/super-modul/${modulId}`,
+        path: `/super-admin/super-modul/${modulId}`,
       },
     ]);
 

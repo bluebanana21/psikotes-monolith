@@ -7,9 +7,14 @@ meta {
 get {
   url: http://localhost:3005/api/quiz/1
   body: none
-  auth: inherit
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjYsImVtYWlsIjoibS5hZmZhbmZhaHJvemlAZ21haWwuY29tIiwicm9sZSI6InVzZXIiLCJtb2R1bDFBdXRoIjoxLCJtb2R1bDJBdXRoIjowLCJpYXQiOjE3NjgzNjQ0ODEsImV4cCI6MTc2ODQ1MDg4MX0.D4lhYX05zjWWa64SemDBMl8gqy7Nm41wxjOX36qtFjU
 }
 
 settings {
   encodeUrl: true
+  timeout: 0
 }

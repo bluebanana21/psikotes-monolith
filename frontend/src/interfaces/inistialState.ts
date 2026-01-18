@@ -12,27 +12,27 @@ export const initialUser = {
 };
 
 export const excelSchema = {
-    name: {
-      column: "Nama",
-      type: String,
-    },
-    position:{
-      Columns: "Jabatan",
-      type:String,
-    },
-    client:{
-      Columns: "Klien",
-      type:String,
-    },
-    email: {
-      column: "Alamat Email",
-      type: String,
-    },
-    role: {
-      column: "Role",
-      type: String,
-    },
-  };
+  name: {
+    column: "Nama",
+    type: String,
+  },
+  position: {
+    column: "Jabatan",
+    type: String,
+  },
+  client: {
+    column: "Klien",
+    type: String,
+  },
+  email: {
+    column: "Alamat Email",
+    type: String,
+  },
+  role: {
+    column: "Role",
+    type: String,
+  },
+};
 
 export const initialFile = [{ file: null }];
 
