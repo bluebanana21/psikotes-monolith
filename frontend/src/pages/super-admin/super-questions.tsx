@@ -21,7 +21,7 @@ const superQuestions = () => {
   var questionData: any = questionResponse?.data?.map((question: any) => ({
     id: question.id,
     text: question.questionText,
-    imagePath: question.imagePath img,
+    imagePath: question.imagePath,
   }));
 
   const editData = () => {

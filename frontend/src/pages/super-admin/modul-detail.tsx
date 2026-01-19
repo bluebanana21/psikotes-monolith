@@ -1,7 +1,7 @@
 import { useBreadcrumb } from "@/context/breadcrumbContext";
 import type { modulType, responseType } from "@/interfaces/interfaces";
 import { useEffect, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import ModulDeskripsiLayout from "@/layout/ModulDeskripsiLayout";
 import { LiaChartBar, LiaClock } from "react-icons/lia";
 import { useAlert } from "@/components/alert";
@@ -22,6 +22,7 @@ const modulDetail = () => {
   const { modulId } = useParams();
   const updateModulRef = useRef<any>(null);
   const wsRef = useRef<WebSocket | null>(null);
+  const navigate = useNavigate();
 
   const openUpdateModulModal = () => {
     setTitle(modulData.title);
@@ -43,9 +44,6 @@ const modulDetail = () => {
       {
         label: `Modul-detail/${modulId}`,
         path: "/super-admin/modul/",
-      {
-        label: `modul/super-modul/${modulId}`,
-        path: `/super-admin/super-modul/${modulId}`,
       },
     ]);
 
@@ -133,7 +131,7 @@ const modulDetail = () => {
             waktuPengerjaan,
             jumlahSoal,
           }),
-        }
+        },
       );
       if (response.ok) {
         showAlert("Modul berhasil di updated", "success");
@@ -234,7 +232,9 @@ const modulDetail = () => {
               </h4>
 
               <fieldset className="fieldset">
-                <legend className="fieldset-legend">Waktu Pengerjaan (menit)</legend>
+                <legend className="fieldset-legend">
+                  Waktu Pengerjaan (menit)
+                </legend>
                 <input
                   type="number"
                   placeholder="modul descirption"
@@ -322,7 +322,7 @@ const modulDetail = () => {
                     className="module"
                     dangerouslySetInnerHTML={{
                       __html: DOMPurify.sanitize(
-                        modulData.measuredCapabilities
+                        modulData.measuredCapabilities,
                       ),
                     }}
                   />
@@ -349,7 +349,9 @@ const modulDetail = () => {
                       src="https://img.icons8.com/color/48/story-time.png"
                       alt="story-time"
                     />{" "}
-                    <span>Waktu pengerjaan: {modulData?.waktuPengerjaan} menit</span>
+                    <span>
+                      Waktu pengerjaan: {modulData?.waktuPengerjaan} menit
+                    </span>
                   </div>
 
                   <div className="flex items-center gap-2">
@@ -364,9 +366,12 @@ const modulDetail = () => {
                 </div>
               </div>
 
-              <button 
+              <button
                 className="btn btn-custom w-full"
-                >
+                onClick={() => {
+                  navigate("questions");
+                }}
+              >
                 View Quiz Instructions
               </button>
             </>
