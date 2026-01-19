@@ -69,7 +69,7 @@ const TableData = <T extends Object>({
                   </tr>
                 ) : (
                   data.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-base-100">
+                    <tr key={idx} className="">
                       {columns.map((col, i) => (
                         <td key={i}>
                           {col.render

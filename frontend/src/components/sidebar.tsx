@@ -6,7 +6,7 @@ import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAlert } from "@/components/alert";
 import { HiOutlineUserGroup } from "react-icons/hi2";
-import { TbFileSettings } from "react-icons/tb";
+import { TbFileSettings, TbForms } from "react-icons/tb";
 import {
   PiFolderUserDuotone,
   PiFolderUserLight,
@@ -107,7 +107,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
     },
     {
       id: "Reports",
-      icons: <TbFileSettings className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      icons: <TbForms className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
       title: "Modul settings",
       path: `/super-admin/super-modul/`,
       roles: ["admin", "super_admin"],

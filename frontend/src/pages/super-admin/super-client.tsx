@@ -44,7 +44,7 @@ const superClient = () => {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
-        }
+        },
       );
 
       if (response.ok) {
@@ -85,7 +85,7 @@ const superClient = () => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({ clientName: clientName }),
-        }
+        },
       );
       if (response.ok) {
         showAlert("Client berhasil diedit", "success");
@@ -174,15 +174,29 @@ const superClient = () => {
     <div>
       <dialog
         ref={updateClientRef}
-        id="Invite_Modal"
-        className="modal modal-bottom sm:modal-middle z-44"
+        id="Edit_Client_Modal"
+        className="modal modal-bottom sm:modal-middle"
       >
-        <input type="checkbox" id="my_modal_1" className="modal-toggle" />
+        <form
+          method="dialog"
+          className="modal-backdrop"
+          onClick={() => updateClientRef.current?.close()}
+        />
+
         <div className="modal-box relative">
-          <h3 className="font-bold text-lg">Update Client</h3>
+          <div className="flex items-center justify-between px-6 py-4 border-b">
+            <h3 className="font-bold text-lg">Update Client</h3>
+            <button 
+              type="button" 
+              className="btn btn-sm btn-circle btn-ghost"
+              onClick={() => updateClientRef.current?.close()}
+            >
+              ✕
+            </button>
+          </div>
           <form
             method="dialog"
-            className="space-y-4 p-4"
+            className="px-6 py-6 space-y-4"
             onSubmit={() => handleUpdate(selectedClient)}
           >
             <input
@@ -192,9 +206,11 @@ const superClient = () => {
               onChange={(e) => setClientName(e.target.value)}
               className="input input-bordered w-full"
             />
-            <button className="btn btn-custom" type="submit">
-              Update
-            </button>
+            <div className="pt-4">
+              <button className="btn btn-custom w-full" type="submit">
+                Update Client
+              </button>
+            </div>
           </form>
         </div>
       </dialog>
