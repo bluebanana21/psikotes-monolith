@@ -88,7 +88,7 @@ const Modal = () => {
   const handleOnChange = (
     text: string,
     conditionName: string,
-    partName: string
+    partName: string,
   ) => {
     setConditions((prev: any) => ({
       ...prev,
@@ -185,6 +185,28 @@ const Modal = () => {
       for (let i = 0; i < total; i++) {
         const userData = data[i];
 
+        const userClient = client?.data.find(
+          ({ clientName }) =>
+            clientName.trim().toLowerCase() ===
+            userData?.client.trim().toLowerCase(),
+        );
+
+        const userPosition = position?.data.find(
+          ({ positionName }) =>
+            positionName.trim().toLowerCase() ===
+            userData?.position.trim().toLowerCase(),
+        );
+
+        if (!userClient || !userPosition) {
+          throw new Error("Undefined position or client");
+        }
+
+        console.log("name is ", userData?.name);
+        console.log("EMAIL is ", userData?.email);
+        console.log("client is ", userClient.id);
+        console.log("position is ", userPosition.id);
+        console.log("role is ", userData?.role);
+
         const response = await fetch("http://localhost:3005/api/register", {
           method: "POST",
           headers: {
@@ -195,8 +217,8 @@ const Modal = () => {
             name: userData?.name,
             email: userData?.email,
             role: userData?.role,
-            clientId: userData?.client,
-            positionId: userData?.position,
+            clientId: userClient.id,
+            positionId: userPosition.id,
           }),
         });
 
@@ -204,15 +226,15 @@ const Modal = () => {
           showAlert(
             `Error occured ${response.status} ${response.statusText}`,
             "error",
-            InviteRef.current!
+            InviteRef.current!,
           );
           return;
         }
 
-        const percent = Math.round(((i + 1) / total) * 100);
-        setUploadProgress(percent);
+        // const percent = Math.round(((i + 1) / total) * 100);
+        // setUploadProgress(percent);
 
-        await new Promise((r) => setTimeout(r, 0)); // ⬅️ PENTING
+        // await new Promise((r) => setTimeout(r, 0)); // ⬅️ PENTING
       }
 
       showAlert("Successfully sent emails to users", "success");
@@ -262,7 +284,7 @@ const Modal = () => {
       xhr.open("POST", "http://localhost:3005/api/register");
       xhr.setRequestHeader(
         "Authorization",
-        `Bearer ${localStorage.getItem("token")}`
+        `Bearer ${localStorage.getItem("token")}`,
       );
       xhr.setRequestHeader("Content-Type", "application/json");
 
@@ -350,7 +372,7 @@ const Modal = () => {
       if (response.ok) {
         showAlert(
           `Jabatan ${allPositionData.position} berhasil diregistrasi`,
-          "success"
+          "success",
         );
         if (PositionRef.current) {
           PositionRef.current.close();
@@ -358,7 +380,7 @@ const Modal = () => {
       } else {
         showAlert(
           `Fail bro ${response.status} ${response.statusText}`,
-          "error"
+          "error",
         );
       }
 
@@ -399,7 +421,7 @@ const Modal = () => {
       } else {
         showAlert(
           `Error occured: ${response.status} ${response.statusText}`,
-          "error"
+          "error",
         );
       }
     } catch (error) {
@@ -441,7 +463,7 @@ const Modal = () => {
       } else {
         showAlert(
           `Error occured: ${response.status} ${response.statusText}`,
-          "error"
+          "error",
         );
       }
     } catch (error) {
@@ -486,7 +508,6 @@ const Modal = () => {
       try {
         const data = JSON.parse(e.data);
 
-        // Handle different message types from server
         switch (data.type) {
           case "POSITIONS_UPDATED":
             console.log("Positions updated:", data.payload);
@@ -497,7 +518,6 @@ const Modal = () => {
             setClient(data.payload);
             break;
           case "INITIAL_DATA":
-            // Handle initial data if needed
             if (data.payload.positions) {
               setPosition(data.payload.positions);
             }
@@ -1006,36 +1026,6 @@ const Modal = () => {
               </div>
             )}
 
-            <select
-              onChange={(e) => setUserClient(Number(e.target.value))}
-              className="select select-bordered w-full"
-              value={userClient}
-            >
-              <option disabled value="">
-                select client
-              </option>
-              {client.data.map((client: clientType) => (
-                <option key={client.id} value={client.id}>
-                  {client.clientName}
-                </option>
-              ))}
-            </select>
-
-            <select
-              className="select select-bordered w-full"
-              onChange={(e) => setUserPosition(e.target.value)}
-              value={userPosition}
-            >
-              <option disabled value="">
-                Select Position
-              </option>
-              {position.data?.map((position: positionType) => (
-                <option key={position.id} value={position.id}>
-                  {position.positionName}
-                </option>
-              ))}
-            </select>
-
             <button className="btn btn-custom" type="submit">
               {isLoading ? "Uploading..." : "Upload exel file"}
             </button>
@@ -1090,59 +1080,54 @@ const Modal = () => {
               <h4 className="font-medium opacity-70 border-b border-dashed pb-2">
                 User Access
               </h4>
-            
-            <select
-              defaultValue={"admin"}
-              className="select select-bordered w-full"
-              onChange={(e) => changeRole(e.target.value)}
-              value={role}
-            >
-              <option hidden={true}>Select Role</option>
-              <option value="user">User</option>
 
-              <option value="admin">Admin</option>
-              <option value="super_admin">Super Admin</option>
-            </select>
+              <select
+                defaultValue={"admin"}
+                className="select select-bordered w-full"
+                onChange={(e) => changeRole(e.target.value)}
+                value={role}
+              >
+                <option hidden={true}>Select Role</option>
+                <option value="user">User</option>
 
-            <select
-              onChange={(e) => setUserClient(Number(e.target.value))}
-              value={userClient}
-              className="select select-bordered w-full"
-            >
-              <option disabled value="">
-                select client
-              </option>
-              {client.data.map((client: clientType) => (
-                <option key={client.id} value={client.id}>
-                  {client.clientName}
-                </option>
-              ))}
-            </select>
+                <option value="admin">Admin</option>
+                <option value="super_admin">Super Admin</option>
+              </select>
 
-            <select
-              className="select select-bordered w-full"
-              onChange={(e) => setUserPosition(e.target.value)}
-              value={userPosition}
-            >
-              <div>
-                <option hidden={true}>Select Position</option>
-                {position.data?.map((position: positionType) => {
-                  return (
-                    <option key={position.id} value={position.id}>
-                      {position.positionName}
-                    </option>
-                  );
-                })}
-              </div>
-            </select>
+              <select
+                onChange={(e) => setUserClient(Number(e.target.value))}
+                value={userClient}
+                className="select select-bordered w-full"
+              >
+                <option hidden={true}>select client</option>
+                {client.data.map((client: clientType) => (
+                  <option key={client.id} value={client.id}>
+                    {client.clientName}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                className="select select-bordered w-full"
+                onChange={(e) => setUserPosition(e.target.value)}
+                value={userPosition}
+              >
+                <div>
+                  <option hidden={true}>Select Position</option>
+                  {position.data?.map((position: positionType) => {
+                    return (
+                      <option key={position.id} value={position.id}>
+                        {position.positionName}
+                      </option>
+                    );
+                  })}
+                </div>
+              </select>
             </div>
 
-              <button
-                className="btn btn-custom w-full"
-                type="submit"
-              >
-                Register
-              </button>
+            <button className="btn btn-custom w-full" type="submit">
+              Register
+            </button>
           </form>
         </div>
 

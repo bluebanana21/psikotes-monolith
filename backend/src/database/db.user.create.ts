@@ -8,13 +8,13 @@ bcrypt.hash(plainPassword, saltRounds, (error, hashedPassword) => {
   if (error) throw error;
 
   const insertUsers = `
-  INSERT INTO users (name, email, password, jenisKelamin, education, DoB, PoB, status, role)
-  SELECT 'test', 'test@gmail.com', '${hashedPassword}', "Laki-laki", "S1" ,DATE('2013-02-12'), 'Jakarta', 'verified', 'super_admin'
+  INSERT INTO users (name, email, password, jenisKelamin, education, DoB, PoB, status, role, profileImage)
+  SELECT 'test', 'test@gmail.com', '${hashedPassword}', "Laki-laki", "S1" ,DATE('2013-02-12'), 'Jakarta', 'verified', 'super_admin', ''
   FROM dual
   WHERE NOT EXISTS (SELECT 1 FROM users WHERE name = 'test' OR email = 'test@gmail.com');
 
-  INSERT INTO users (name, email, password, jenisKelamin, education, DoB, PoB, status, role)
-  SELECT 'testadmin', 'admin@gmail.com', '${hashedPassword}', "Perempuan", "S2", DATE('2013-02-12'), 'Jakarta', 'verified', 'admin'
+  INSERT INTO users (name, email, password, jenisKelamin, education, DoB, PoB, status, role, profileImage)
+  SELECT 'testadmin', 'admin@gmail.com', '${hashedPassword}', "Perempuan", "S2", DATE('2013-02-12'), 'Jakarta', 'verified', 'admin', ''
   FROM dual
   WHERE NOT EXISTS (SELECT 1 FROM users WHERE name = 'testadmin' OR email = 'admin@gmail.com');
 `;
