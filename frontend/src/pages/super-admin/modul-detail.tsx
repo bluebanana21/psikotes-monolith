@@ -231,7 +231,7 @@ const modulDetail = () => {
               </h4>
 
               <fieldset className="fieldset">
-                <legend className="fieldset-legend">Waktu Pengerjaan</legend>
+                <legend className="fieldset-legend">Waktu Pengerjaan (menit)</legend>
                 <input
                   type="number"
                   placeholder="modul descirption"
@@ -329,7 +329,7 @@ const modulDetail = () => {
           }
           rightContent={
             <>
-              <div className="card bg-base-100 rounded-xl shadow-sm p-6  space-y-4">
+              <div className="card bg-base-100 rounded-xl shadow-sm p-6 space-y-4">
                 <h2 className="card-title text-lg font-semibold">
                   {modulData.title}
                 </h2>
@@ -360,6 +360,12 @@ const modulDetail = () => {
                   </div>
                 </div>
               </div>
+
+              <button 
+                className="btn btn-custom w-full"
+                >
+                View Quiz Instructions
+              </button>
             </>
           }
         />
