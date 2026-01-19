@@ -37,6 +37,7 @@ export interface QuizControllerProps {
 export interface QuestionType {
   id: number | string;
   noSoal: number;
+  noSoalOverAll:number;
   question_text: string;
   question_type?: string;
   info: string;

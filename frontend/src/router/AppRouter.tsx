@@ -7,6 +7,7 @@ import SuperDashboard from "@/pages/super-admin/Super-dashboard";
 import SuperUser from "@/pages/super-admin/Super-user";
 import SuperClient from "@/pages/super-admin/super-client";
 import PositionDetail from "@/pages/super-admin/position-detail";
+import SuperQuestion from "@/pages/super-admin/super-questions";
 import SuperPosition from "@/pages/super-admin/super-position";
 import Survey from "@/pages/super-admin/Survey";
 import SurveyDetail from "@/pages/super-admin/survey_detail";
@@ -97,6 +98,15 @@ function AppRouter() {
                 />
 
                 <Route
+                  path="super-question"
+                  element={
+                    <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+                      <SuperQuestion />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
                   path="super-modul"
                   element={
                     <ProtectedRoute allowedRoles={["super_admin", "admin"]}>
@@ -158,6 +168,7 @@ function AppRouter() {
                     </ProtectedRoute>
                   }
                 />
+
                 <Route
                   path="survey/:id"
                   element={

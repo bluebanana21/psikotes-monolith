@@ -44,7 +44,7 @@ const superClient = () => {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
-        }
+        },
       );
 
       if (response.ok) {
@@ -85,7 +85,7 @@ const superClient = () => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({ clientName: clientName }),
-        }
+        },
       );
       if (response.ok) {
         showAlert("Client berhasil diedit", "success");
