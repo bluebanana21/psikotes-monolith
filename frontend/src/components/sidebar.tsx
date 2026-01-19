@@ -6,7 +6,7 @@ import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAlert } from "@/components/alert";
 import { HiOutlineUserGroup } from "react-icons/hi2";
-import { TbFileSettings } from "react-icons/tb";
+import { TbFileSettings, TbForms } from "react-icons/tb";
 import {
   PiFolderUserDuotone,
   PiFolderUserLight,

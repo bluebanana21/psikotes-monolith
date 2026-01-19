@@ -103,7 +103,7 @@ const superPosition = () => {
   const handleOnChange = (
     text: string,
     conditionName: string,
-    partName: string
+    partName: string,
   ) => {
     setConditions((prev) => ({
       ...prev,
@@ -134,7 +134,7 @@ const superPosition = () => {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
-        }
+        },
       );
 
       if (response.ok) {
@@ -197,7 +197,7 @@ const superPosition = () => {
             TD1: combineConditionParts(conditions.fifthCond),
             TD2: combineConditionParts(conditions.sixthCond),
           }),
-        }
+        },
       );
 
       if (response.ok) {
@@ -239,7 +239,7 @@ const superPosition = () => {
         norma_K: position.KStandard,
         norma_F: position.FStandard,
         norma_W: position.WStandard,
-      })
+      }),
     );
 
     const wb = XLSX.utils.book_new();
@@ -275,7 +275,9 @@ const superPosition = () => {
 
         if (data.type === "POSITIONS_UPDATED" || data.type === "INITIAL_DATA") {
           setPositionResponse(
-            data.type === "INITIAL_DATA" ? data.payload.positions : data.payload
+            data.type === "INITIAL_DATA"
+              ? data.payload.positions
+              : data.payload,
           );
         }
       } catch (error) {
@@ -301,7 +303,7 @@ const superPosition = () => {
         position.id?.toString().includes(query) ||
         position.positionName?.toLowerCase().includes(query)
       );
-    }
+    },
   );
 
   if (!positionResponse) {
@@ -315,81 +317,92 @@ const superPosition = () => {
         id="Invite_Modal"
         className="modal modal-bottom sm:modal-middle z-44"
       >
+        <form
+          method="dialog"
+          className="modal-backdrop"
+          onClick={() => updatePositionRef.current?.close()}
+        />
+
         <div className="modal-box relative">
+          <div className="flex items-center justify-between px-6 py-4 border-b">
+            <h3 className="font-semibold text-lg">Update position</h3>
+            <button
+              type="button"
+              className="btn btn-sm btn-circle btn-ghost"
+              onClick={() => updatePositionRef.current?.close()}
+            >
+              ✕
+            </button>
+          </div>
+
           <form
-            method="dialog"
-            className="space-y-4 p-4"
+            className="space-y-8 px-6 py-4 max-h-[70vh] overflow-y-auto "
             onSubmit={() => handleUpdate(selectedPosition)}
           >
-            <div className="flex flex-col items-center">
-              <div className="flex gap-5">
-                <div className="flex flex-col w-full">
-                  <h3>Jabatan name:</h3>
+              <section className="space-y-4">
+                <h4 className="font-medium opacity-70">Nama jabatan</h4>
+
+                <div className="flex flex-col gap-4">
                   <input
                     type="text"
-                    placeholder="Name"
+                    placeholder="Jabatan name"
                     value={positionName}
                     onChange={(e) => setPositionName(e.target.value)}
-                    className="input input-bordered w-full"
+                    className="input input-bordered w-full "
                   />
-                </div>
-                <div className="flex flex-col w-full">
-                  <h3>Jenis jabatan:</h3>
+
                   <select
-                    onChange={(event) => setPositionRole(event.target.value)}
-                    value={positionRole || "Staff"} // Add fallback to "Staff" if positionRole is empty
-                    className="select appearance-none"
+                    onChange={(e) => setPositionRole(e.target.value)}
+                    value={positionRole}
+                    className="select select-bordered w-full"
                   >
-                    <option value="" disabled>
-                      Select Position role
-                    </option>
+                    <option hidden>Select Position role</option>
                     {["Staff", "Leader"].map((role) => (
                       <option key={role} value={role}>
                         {role}
                       </option>
                     ))}
                   </select>
-                </div>{" "}
-              </div>
+                </div>
+              </section>
 
-              <div className="">
-                <fieldset className="fieldset">
-                  <legend className="fieldset-legend">Deskripsi Jabatan</legend>
-                  <textarea
-                    className="textarea w-full h-12"
-                    placeholder="Bio"
-                    value={positionDesc}
-                    onChange={(e) => {
-                      setPositionDesc(e.target.value);
-                    }}
-                  ></textarea>
-                </fieldset>
-              </div>
-
-              <KostickStandardInput
-                title="Kecerdasan Umum"
-                aspect={kecerdasanUmum}
-                setAspect={setKecerdasanUmum}
-              />
-              <KostickStandardInput
-                title="Daya tangkap"
-                aspect={dayaTangkap}
-                setAspect={setDayaTangkap}
-              />
-
-              {aspectStandard.map((aspect, index) => (
-                <KostickStandardInput
-                  key={aspect.aspect}
-                  title={`Aspek ${aspect.aspect.replace("S", "")}`}
-                  aspect={aspect.Standard}
-                  setAspect={(value: number) =>
-                    updateAspectStandard(index, value)
-                  }
+              <section className="space-y-2">
+                <h4 className="font-medium opacity-70">Deskripsi Jabatan</h4>
+                <textarea
+                  className="textarea textarea-bordered w-full min-h-[80px]"
+                  placeholder="Deskripsi singkat jabatan"
+                  value={positionDesc}
+                  onChange={(e) => setPositionDesc(e.target.value)}
                 />
-              ))}
-            </div>
+              </section>
 
-            <div className="flex flex-col p-4 space-y-6">
+              <section className="space-y-4">
+                <h4 className="font-medium opacity-70">Aspek Penilaian</h4>
+                <KostickStandardInput
+                  title="Kecerdasan Umum"
+                  aspect={kecerdasanUmum}
+                  setAspect={setKecerdasanUmum}
+                />
+                <KostickStandardInput
+                  title="Daya tangkap"
+                  aspect={dayaTangkap}
+                  setAspect={setDayaTangkap}
+                />
+
+                {aspectStandard.map((aspect, index) => (
+                  <KostickStandardInput
+                    key={aspect.aspect}
+                    title={`Aspek ${aspect.aspect.replace("S", "")}`}
+                    aspect={aspect.Standard}
+                    setAspect={(value: number) =>
+                      updateAspectStandard(index, value)
+                    }
+                  />
+                ))}
+              </section>
+
+            <section className="space-y-4">
+              <h4 className="font-medium opacity-70">Kondisi</h4>
               {conditionsConfig.map((config) => (
                 <ConditionInput
                   key={config.key}
@@ -401,12 +414,11 @@ const superPosition = () => {
               ))}
 
               <div className="modal-action">
-                <h1 className="justify-center"> Click "esc" to close </h1>
-                <button className="btn btn-custom" type="submit">
-                  Edit
+                <button className="btn btn-custom w-full" type="submit">
+                  Submit Edit
                 </button>
               </div>
-            </div>
+            </section>
           </form>
         </div>
       </dialog>
@@ -431,7 +443,7 @@ const superPosition = () => {
           <>
             <button className="btn btn-outline btn-sm btn-warning">
               <a
-                href={`http://localhost:3000/super-admin/position-detail/${row.id}`}
+                href={`http://localhost:/super-admin/position-detail/${row.id}`}
               >
                 View
               </a>
@@ -440,7 +452,7 @@ const superPosition = () => {
               className="btn btn-outline btn-sm btn-info"
               onClick={() => {
                 const position = positionResponse?.data?.find(
-                  (p: positionType) => p.id === row.id
+                  (p: positionType) => p.id === row.id,
                 );
                 if (position) editData(row.id, position);
               }}

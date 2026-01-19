@@ -8,6 +8,9 @@ import { useAlert } from "@/components/alert";
 import { useModal } from "@/components/Modal_alert";
 import DOMPurify from "dompurify";
 import Editor from "react-simple-wysiwyg";
+import { GrEdit } from "react-icons/gr";
+import { MdRateReview } from "react-icons/md";
+import { FaArrowRightLong } from "react-icons/fa6";
 
 const modulDetail = () => {
   const { setBreadcrumbs } = useBreadcrumb();
@@ -272,12 +275,6 @@ const modulDetail = () => {
           <h1 className="text-3xl font-bold">
             Deskripsi Modul {modulData.title}
           </h1>
-          <button
-            className="btn btn-primary mt-4 w-1/4"
-            onClick={() => editData()}
-          >
-            Edit data
-          </button>
         </div>
 
         <ModulDeskripsiLayout
@@ -368,11 +365,12 @@ const modulDetail = () => {
 
               <button
                 className="btn btn-custom w-full"
-                onClick={() => {
-                  navigate("questions");
-                }}
+                onClick={() => editData()}
               >
-                View Quiz Instructions
+                Edit data <GrEdit/>
+              </button>
+              <button className="btn btn-custom w-full">
+                View Quiz Instructions <FaArrowRightLong/>
               </button>
             </>
           }
