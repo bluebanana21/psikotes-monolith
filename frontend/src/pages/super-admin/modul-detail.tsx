@@ -3,7 +3,7 @@ import type { modulType, responseType } from "@/interfaces/interfaces";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import ModulDeskripsiLayout from "@/layout/ModulDeskripsiLayout";
-import { LiaChartBar, LiaClock, LiaSuitcaseSolid } from "react-icons/lia";
+import { LiaChartBar, LiaClock } from "react-icons/lia";
 import { useAlert } from "@/components/alert";
 import { useModal } from "@/components/Modal_alert";
 import DOMPurify from "dompurify";
@@ -39,6 +39,10 @@ const modulDetail = () => {
 
   useEffect(() => {
     setBreadcrumbs([
+      { label: "Modul", path: "/super-admin/super-modul" },
+      {
+        label: `Modul-detail/${modulId}`,
+        path: "/super-admin/modul/",
       {
         label: `modul/super-modul/${modulId}`,
         path: `/super-admin/super-modul/${modulId}`,
@@ -146,86 +150,114 @@ const modulDetail = () => {
     <>
       <dialog
         ref={updateModulRef}
-        id="Invite_Modal"
+        id="Update_Modal_Modal"
         className="modal modal-bottom sm:modal-middle z-44"
       >
-        <input type="checkbox" id="my_modal_1" className="modal-toggle" />
         <div className="modal-box relative">
-          <h3 className="font-bold text-lg">Update Title</h3>
+          <div className="flex items-center justify-between px-6 py-4 border-b">
+            <h3 className="font-bold text-lg">Update Module</h3>
+            <button
+              onClick={() => updateModulRef.current?.close()}
+              className="btn btn-sm btn-ghost"
+            >
+              ✕
+            </button>
+          </div>
+
           <form
             method="dialog"
-            className="space-y-4 p-4"
-            onSubmit={() => console.log("test")}
+            className="space-y-8 px-6 py-4 max-h-[70vh] overflow-y-auto"
+            onSubmit={updateData}
           >
-            <fieldset className="fieldset">
-              <legend className="fieldset-legend">Judul modul</legend>
-              <input
-                type="text"
-                placeholder="judul modul"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                className="input input-bordered w-full"
-              />
-            </fieldset>
+            <div className="space-y-4">
+              <h4 className="font-medium opacity-70 border-b border-dashed pb-2">
+                Basic Information
+              </h4>
 
-            <fieldset className="fieldset">
-              <legend className="fieldset-legend">Judul modul</legend>
-              <textarea
-                placeholder="modul descirption"
-                value={desc}
-                onChange={(e) => setDesc(e.target.value)}
-                rows={6}
-                className="textarea textarea-bordered w-full"
-              />
-            </fieldset>
+              <fieldset className="fieldset">
+                <legend className="fieldset-legend">Judul Modul</legend>
+                <input
+                  type="text"
+                  placeholder="judul modul"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  className="input input-bordered w-full"
+                />
+              </fieldset>
 
-            <fieldset className="fieldset">
-              <legend className="fieldset-legend">Judul modul</legend>
-              <Editor
-                value={tujuanAssessment}
-                onChange={(e) => setTujuanAssessment(e.target.value)}
-              />
-            </fieldset>
+              <fieldset className="fieldset">
+                <legend className="fieldset-legend">Deskripsi</legend>
+                <textarea
+                  placeholder="modul descirption"
+                  value={desc}
+                  onChange={(e) => setDesc(e.target.value)}
+                  rows={4}
+                  className="textarea textarea-bordered w-full"
+                />
+              </fieldset>
+            </div>
 
-            <fieldset className="fieldset">
-              <legend className="fieldset-legend">Judul modul</legend>
-              <Editor
-                value={elemOfMeasurement}
-                onChange={(e) => setElemOfMeasurement(e.target.value)}
-              />
-            </fieldset>
-            <fieldset className="fieldset">
-              <legend className="fieldset-legend">Judul modul</legend>
-              <Editor
-                value={measuredCapabilities}
-                onChange={(e) => setMeasuredCapabilities(e.target.value)}
-              />
-            </fieldset>
+            <div className="space-y-4">
+              <h4 className="font-medium opacity-70 border-b border-dashed pb-2">
+                Assessment Content
+              </h4>
 
-            <fieldset className="fieldset">
-              <legend className="fieldset-legend">Judul modul</legend>
-              <input
-                type="number"
-                placeholder="modul descirption"
-                value={waktuPengerjaan}
-                onChange={(e) => setWaktuPengerjaan(Number(e.target.value))}
-                className="input input-bordered w-full"
-              />
-            </fieldset>
+              <fieldset className="fieldset">
+                <legend className="fieldset-legend">Tujuan Assesment</legend>
+                <Editor
+                  value={tujuanAssessment}
+                  onChange={(e) => setTujuanAssessment(e.target.value)}
+                />
+              </fieldset>
 
-            <fieldset className="fieldset">
-              <legend className="fieldset-legend">Judul modul</legend>
-              <input
-                type="number"
-                placeholder="modul descirption"
-                value={jumlahSoal}
-                onChange={(e) => setJumlahSoal(Number(e.target.value))}
-                className="input input-bordered w-full"
-              />
-            </fieldset>
+              <fieldset className="fieldset">
+                <legend className="fieldset-legend">Elemen Pengukuran</legend>
+                <Editor
+                  value={elemOfMeasurement}
+                  onChange={(e) => setElemOfMeasurement(e.target.value)}
+                />
+              </fieldset>
+              <fieldset className="fieldset">
+                <legend className="fieldset-legend">
+                  Kapabilitas yang diukur
+                </legend>
+                <Editor
+                  value={measuredCapabilities}
+                  onChange={(e) => setMeasuredCapabilities(e.target.value)}
+                />
+              </fieldset>
+            </div>
+
+            <div className="space-y-4">
+              <h4 className="font-medium opacity-70 border-b border-dashed pb-2">
+                Configuration
+              </h4>
+
+              <fieldset className="fieldset">
+                <legend className="fieldset-legend">Waktu Pengerjaan (menit)</legend>
+                <input
+                  type="number"
+                  placeholder="modul descirption"
+                  value={waktuPengerjaan}
+                  onChange={(e) => setWaktuPengerjaan(Number(e.target.value))}
+                  className="input input-bordered w-full"
+                />
+              </fieldset>
+
+              <fieldset className="fieldset">
+                <legend className="fieldset-legend">Jumlah Soal</legend>
+                <input
+                  type="number"
+                  placeholder="modul descirption"
+                  value={jumlahSoal}
+                  onChange={(e) => setJumlahSoal(Number(e.target.value))}
+                  className="input input-bordered w-full"
+                />
+              </fieldset>
+            </div>
 
             <button
-              className="btn btn-custom"
+              className="btn btn-custom w-full"
               type="submit"
               onClick={updateData}
             >
@@ -258,7 +290,7 @@ const modulDetail = () => {
 
                 {
                   <div
-                    className="module"
+                    className="module prose prose-sm max-w-none leading-relaxed text-base-content"
                     dangerouslySetInnerHTML={{
                       __html: DOMPurify.sanitize(modulData.tujuanAssessment),
                     }}
@@ -300,24 +332,43 @@ const modulDetail = () => {
           }
           rightContent={
             <>
-              <div className="card bg-base-100 rounded-xl shadow-sm p-6">
+              <div className="card bg-base-100 rounded-xl shadow-sm p-6 space-y-4">
                 <h2 className="card-title text-lg font-semibold">
                   {modulData.title}
                 </h2>
-                <div className="flex flex-col text-sm text-base-content p-1 space-y-2">
-                  <span className="flex items-center gap-2">
-                    {modulData.description}
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <LiaChartBar size="24" /> waktu pengerjaan:{" "}
-                    {modulData?.waktuPengerjaan}
-                  </span>
 
-                  <span className="flex items-center gap-2">
-                    <LiaClock size="24" /> jumlah soal: {modulData?.jumlahSoal}
-                  </span>
+                <p className="text-sm text-base-content leading-relaxed">
+                  {modulData.description}
+                </p>
+
+                <div className="flex flex-col text-sm gap-2">
+                  <div className="flex items-center gap-2">
+                    <img
+                      width="20"
+                      height="20"
+                      src="https://img.icons8.com/color/48/story-time.png"
+                      alt="story-time"
+                    />{" "}
+                    <span>Waktu pengerjaan: {modulData?.waktuPengerjaan} menit</span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <img
+                      width="20"
+                      height="20"
+                      src="https://img.icons8.com/dusk/64/chart.png"
+                      alt="chart"
+                    />{" "}
+                    <span>Jumlah soal: {modulData?.jumlahSoal}</span>
+                  </div>
                 </div>
               </div>
+
+              <button 
+                className="btn btn-custom w-full"
+                >
+                View Quiz Instructions
+              </button>
             </>
           }
         />

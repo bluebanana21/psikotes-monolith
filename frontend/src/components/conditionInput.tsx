@@ -11,9 +11,9 @@ interface ConditionInputProps {
 export default function ConditionInput({ title, condition, numCond, handleOnChange }: ConditionInputProps) {
 
   const conditionStyles: Record<ConditionType, string> = {
-    Disarankan: 'bg-green-50 border-green-200',
-    Dipertimbangkan: 'bg-yellow-50 border-yellow-200',
-    "Tidak disarankan": 'bg-red-50 border-red-200'
+    Disarankan: 'card-ds',
+    Dipertimbangkan: 'card-di',
+    "Tidak disarankan": 'card-td'
   };
 
   const [mediaValue, setMediaValue] = useState("")
