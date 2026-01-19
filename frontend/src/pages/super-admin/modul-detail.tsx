@@ -8,6 +8,9 @@ import { useAlert } from "@/components/alert";
 import { useModal } from "@/components/Modal_alert";
 import DOMPurify from "dompurify";
 import Editor from "react-simple-wysiwyg";
+import { GrEdit } from "react-icons/gr";
+import { MdRateReview } from "react-icons/md";
+import { FaArrowRightLong } from "react-icons/fa6";
 
 const modulDetail = () => {
   const { setBreadcrumbs } = useBreadcrumb();
@@ -130,7 +133,7 @@ const modulDetail = () => {
             waktuPengerjaan,
             jumlahSoal,
           }),
-        }
+        },
       );
       if (response.ok) {
         showAlert("Modul berhasil di updated", "success");
@@ -231,7 +234,9 @@ const modulDetail = () => {
               </h4>
 
               <fieldset className="fieldset">
-                <legend className="fieldset-legend">Waktu Pengerjaan (menit)</legend>
+                <legend className="fieldset-legend">
+                  Waktu Pengerjaan (menit)
+                </legend>
                 <input
                   type="number"
                   placeholder="modul descirption"
@@ -269,12 +274,6 @@ const modulDetail = () => {
           <h1 className="text-3xl font-bold">
             Deskripsi Modul {modulData.title}
           </h1>
-          <button
-            className="btn btn-primary mt-4 w-1/4"
-            onClick={() => editData()}
-          >
-            Edit data
-          </button>
         </div>
 
         <ModulDeskripsiLayout
@@ -319,7 +318,7 @@ const modulDetail = () => {
                     className="module"
                     dangerouslySetInnerHTML={{
                       __html: DOMPurify.sanitize(
-                        modulData.measuredCapabilities
+                        modulData.measuredCapabilities,
                       ),
                     }}
                   />
@@ -346,7 +345,9 @@ const modulDetail = () => {
                       src="https://img.icons8.com/color/48/story-time.png"
                       alt="story-time"
                     />{" "}
-                    <span>Waktu pengerjaan: {modulData?.waktuPengerjaan} menit</span>
+                    <span>
+                      Waktu pengerjaan: {modulData?.waktuPengerjaan} menit
+                    </span>
                   </div>
 
                   <div className="flex items-center gap-2">
@@ -361,10 +362,14 @@ const modulDetail = () => {
                 </div>
               </div>
 
-              <button 
+              <button
                 className="btn btn-custom w-full"
-                >
-                View Quiz Instructions
+                onClick={() => editData()}
+              >
+                Edit data <GrEdit/>
+              </button>
+              <button className="btn btn-custom w-full">
+                View Quiz Instructions <FaArrowRightLong/>
               </button>
             </>
           }
