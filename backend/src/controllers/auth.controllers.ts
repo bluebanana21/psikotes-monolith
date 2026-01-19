@@ -11,7 +11,7 @@ import { dbPositionsService } from "../services/database/db.positions.service.ts
 // email validation
 const validateEmail = (email: string) => {
   return email.match(
-    /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+    /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,
   );
 };
 
@@ -61,7 +61,7 @@ export class authController {
       try {
         await tokenSender.sendEmail(name, trimmedEmail, role, positionName);
 
-        const insertQuery = `insert into users (name, email, role, status, positionId, clientId) values (?, ?, ?, ?, ?, ?)`;
+        const insertQuery = `insert into users (name, email, role, status, positionId, clientId, profileImage) values (?, ?, ?, ?, ?, ?, ?)`;
 
         // promise database insert
         const insertResults: ResultSetHeader =
@@ -75,11 +75,12 @@ export class authController {
                 "unverified",
                 positionId,
                 clientId,
+                "",
               ],
               (err: any, results: any) => {
                 if (err) reject(err);
                 else resolve(results);
-              }
+              },
             );
           });
 
@@ -276,7 +277,7 @@ export class authController {
         process.env.JWT_SECRET || "ourSecretKey",
         {
           expiresIn: "24h",
-        }
+        },
       );
 
       console.log(`successful login for user: ${user.email}`);
@@ -327,7 +328,7 @@ export class authController {
 
       const userExists = await queryPromise(
         `Select id from users where email = ?`,
-        [trimmedMail]
+        [trimmedMail],
       );
 
       if (userExists.length == 0) {
@@ -346,7 +347,7 @@ export class authController {
 
       await queryPromise(
         "insert into otpCodes (email, otpCode, expires_at) values (?, ?, ?)",
-        [trimmedMail, otp.toString(), expiresAt]
+        [trimmedMail, otp.toString(), expiresAt],
       );
 
       const response = await tokenSender.sendOTPMail(trimmedMail, otp);
@@ -381,7 +382,7 @@ export class authController {
 
       const otpRecord: any = await queryPromise(
         "select * from otpCodes where email = ? and otpCode = ? and expires_at > NOW() and is_verified = false order by created_at desc limit 1",
-        [trimmedEmail, otpCode]
+        [trimmedEmail, otpCode],
       );
 
       if (otpRecord.length == 0) {
@@ -395,7 +396,7 @@ export class authController {
 
       await queryPromise(
         "update otpCodes set is_verified = true where id = ?",
-        [otpRecord[0].id]
+        [otpRecord[0].id],
       );
 
       return res.status(200).json({
@@ -434,7 +435,7 @@ export class authController {
 
       const verifiedOTP = await queryPromise(
         "select * from otpCodes where email = ? and is_verified = true and expires_at > NOW() order by created_at desc limit 1",
-        [trimmedEmail]
+        [trimmedEmail],
       );
 
       if (verifiedOTP.length == 0) {
@@ -452,7 +453,7 @@ export class authController {
             if (err) reject(err);
             else resolve(results);
           });
-        }
+        },
       );
 
       if (queryResults.length === 0) {

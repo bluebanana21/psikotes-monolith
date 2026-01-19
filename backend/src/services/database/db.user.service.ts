@@ -1,4 +1,4 @@
-import { legacyQuery } from "../../config/database.conf";
+import { legacyQuery, queryPromise } from "../../config/database.conf";
 import type { User } from "../../interfaces/user.interface";
 
 export class dbUserService {
@@ -113,16 +113,16 @@ export class dbUserService {
   static async updateUser(
     userId: number,
     name: string,
-    email: string,
     education: string,
-    jenisKelamin: string
+    jenisKelamin: string,
+    profileImage: string
   ) {
     return new Promise((resolve, reject) => {
-      const query = `update users set name = ?, email = ?, education = ?, jenisKelamin = ? where id = ?`;
+      const query = `update users set name = ?, education = ?, jenisKelamin = ?, profileImage = ? where id = ?`;
 
       legacyQuery(
         query,
-        [name, email, education, jenisKelamin, userId],
+        [name, education, jenisKelamin, profileImage, userId],
         (err: any, results: any) => {
           if (err) {
             reject(err);
@@ -162,5 +162,15 @@ export class dbUserService {
         }
       );
     });
+  }
+
+  static async updateProfileImage(userId: number, profileImage: string) {
+    const query = `update users set profileImage = ? where id = ?`;
+    const results = await queryPromise(query, [profileImage, userId]);
+
+    if (!results || results.length == 0) {
+      throw new Error("Failed to get data");
+    }
+    return results;
   }
 }

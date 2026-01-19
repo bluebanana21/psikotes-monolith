@@ -11,6 +11,7 @@ create table if not exists users (
     PoB varchar(255),
     role ENUM('admin', 'super_admin', 'user'),
     status ENUM('unverified','verified'),
+    profileImage varchar(255),
     CONSTRAINT FK_userPosition FOREIGN KEY (positionId) REFERENCES positionrules(id) ON DELETE SET NULL ,
     CONSTRAINT FK_positionClient FOREIGN KEY (clientId) REFERENCES clientpersada(id) ON DELETE SET NULL 
 );

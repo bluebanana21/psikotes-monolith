@@ -46,6 +46,9 @@ const modulDetail = () => {
       {
         label: `Modul-detail/${modulId}`,
         path: "/super-admin/modul/",
+      {
+        label: `modul/super-modul/${modulId}`,
+        path: `/super-admin/super-modul/${modulId}`,
       },
     ]);
 
