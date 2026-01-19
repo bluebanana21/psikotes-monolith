@@ -1,7 +1,7 @@
 import { useBreadcrumb } from "@/context/breadcrumbContext";
 import type { modulType, responseType } from "@/interfaces/interfaces";
 import { useEffect, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import ModulDeskripsiLayout from "@/layout/ModulDeskripsiLayout";
 import { LiaChartBar, LiaClock } from "react-icons/lia";
 import { useAlert } from "@/components/alert";
@@ -25,6 +25,7 @@ const modulDetail = () => {
   const { modulId } = useParams();
   const updateModulRef = useRef<any>(null);
   const wsRef = useRef<WebSocket | null>(null);
+  const navigate = useNavigate();
 
   const openUpdateModulModal = () => {
     setTitle(modulData.title);
@@ -46,9 +47,6 @@ const modulDetail = () => {
       {
         label: `Modul-detail/${modulId}`,
         path: "/super-admin/modul/",
-      {
-        label: `modul/super-modul/${modulId}`,
-        path: `/super-admin/super-modul/${modulId}`,
       },
     ]);
 

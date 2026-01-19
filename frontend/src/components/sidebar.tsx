@@ -25,7 +25,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
   const [navHeight, setNavHeight] = useState(0);
 
   const [dark, setDark] = useState(
-    localStorage.getItem("theme") === "business"
+    localStorage.getItem("theme") === "business",
   );
 
   useLayoutEffect(() => {
@@ -43,14 +43,14 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
   useEffect(() => {
     document.documentElement.setAttribute(
       "data-theme",
-      dark ? "business" : "corporate"
+      dark ? "business" : "corporate",
     );
     localStorage.setItem("theme", dark ? "business" : "corporate");
   }, [dark]);
 
   useEffect(() => {
     const systemDark = window.matchMedia(
-      "(prefers-color-scheme: dark)"
+      "(prefers-color-scheme: dark)",
     ).matches;
 
     if (!localStorage.getItem("theme")) {
@@ -106,10 +106,17 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       roles: ["admin", "super_admin"],
     },
     {
-      id: "Reports",
-      icons: <TbForms className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      id: "Modul Settings",
+      icons: <TbFileSettings className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
       title: "Modul settings",
       path: "/super-admin/super-modul/",
+      roles: ["admin", "super_admin"],
+    },
+    {
+      id: "Questions",
+      icons: <TbFileSettings className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      title: "Instruction Questions",
+      path: "/super-admin/super-question",
       roles: ["admin", "super_admin"],
     },
   ];
@@ -193,8 +200,6 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
               </NavLink>
             ))}
         </div>
-
-
       </motion.div>
       {/* Main Content */}
       <motion.div
