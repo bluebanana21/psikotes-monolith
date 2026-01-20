@@ -1,7 +1,7 @@
 import React, { useState, useLayoutEffect, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { IoAppsOutline, IoLogoBuffer, IoPeopleOutline } from "react-icons/io5";
-
+import { RiListSettingsLine } from "react-icons/ri";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAlert } from "@/components/alert";
@@ -106,19 +106,13 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       roles: ["admin", "super_admin"],
     },
     {
-      id: "Modul Settings",
-      icons: <TbFileSettings className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
-      title: "Modul settings",
+      id: "Quiz Settings",
+      icons: <RiListSettingsLine className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      title: "quiz settings",
       path: "/super-admin/super-modul/",
       roles: ["admin", "super_admin"],
     },
-    {
-      id: "Questions",
-      icons: <TbFileSettings className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
-      title: "Instruction Questions",
-      path: "/super-admin/super-question",
-      roles: ["admin", "super_admin"],
-    },
+
   ];
 
   return (

@@ -372,7 +372,7 @@ const modulDetail = () => {
               <button
                 className="btn btn-custom w-full"
                 onClick={() => {
-                  navigate(`quzInstructions/${modulData.quizId}`);
+                  navigate(`quizInstructions/${modulData.quizId}`);
                 }}
               >
                 View Quiz Instructions <FaArrowRightLong />

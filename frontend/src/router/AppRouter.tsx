@@ -99,7 +99,7 @@ function AppRouter() {
                 />
 
                 <Route
-                  path="super-modul/:moduleId/quzInstructions/:quizId"
+                  path="super-modul/:modulId/quizInstructions/:quizId"
                   element={
                     <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
                       <SuperQuestion />
@@ -108,7 +108,7 @@ function AppRouter() {
                 />
 
                 <Route
-                  path="super-modul/:moduleId/quzInstructions/:quizId/question/:questionId"
+                  path="super-modul/:modulId/quizInstructions/:quizId/question/:questionId"
                   element={
                     <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
                       <QuestionDetail />
