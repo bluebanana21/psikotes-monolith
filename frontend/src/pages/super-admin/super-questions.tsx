@@ -3,16 +3,19 @@ import type { responseType } from "@/interfaces/interfaces";
 import { useEffect, useRef, useState } from "react";
 import type { QuestionType } from "../user/quiz/components/QuizCard/types";
 import TableData from "@/components/tables";
+import { useNavigate, useParams } from "react-router-dom";
 
 const superQuestions = () => {
   const { setBreadcrumbs } = useBreadcrumb();
   const [questionResponse, setQuestionResponse] = useState<responseType>();
+  const { modulId, quizId } = useParams();
   const wsRef = useRef<WebSocket | null>(null);
+  const navigate = useNavigate();
 
   console.log("test for question");
 
   useEffect(() => {
-    fetch("http://localhost:3005/api/question-instructions")
+    fetch(`http://localhost:3005/api/question-instructions-by-quiz/${quizId}`)
       .then((res) => res.json())
       .then((data) => setQuestionResponse(data))
       .catch((error) => console.error(`error fetching clients${error}`));
@@ -42,7 +45,6 @@ const superQuestions = () => {
 
   return (
     <div>
-      test
       <TableData
         title="Clients"
         searchable
@@ -57,7 +59,7 @@ const superQuestions = () => {
           <>
             <button
               className="btn btn-outline btn-sm btn-info"
-              onClick={() => editData()}
+              onClick={() => navigate(`question/${row.id}`)}
             >
               Edit
             </button>

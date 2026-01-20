@@ -128,7 +128,7 @@ export class surveyController {
               }
 
               return questionData;
-            })
+            }),
           );
 
           return {
@@ -139,7 +139,7 @@ export class surveyController {
             surveyInstructions: section.surveyInstructions,
             questions: questionsWithChoices,
           };
-        })
+        }),
       );
 
       const response = {
@@ -200,7 +200,7 @@ export class surveyController {
         }
 
         return questionData;
-      })
+      }),
     );
 
     return res.status(200).json({
@@ -329,7 +329,7 @@ export class surveyController {
         measuredCapabilities,
         waktuPengerjaan,
         jumlahSoal,
-        quizId
+        quizId,
       );
 
       return res.status(201).json({
@@ -383,7 +383,7 @@ export class surveyController {
         measuredCapabilities,
         waktuPengerjaan,
         jumlahSoal,
-        Number(modulId)
+        Number(modulId),
       );
 
       const moduleData = await dbModulesService.getModulInfoById(modulId);
@@ -427,15 +427,79 @@ export class surveyController {
 
         const question =
           await dbSurveyService.getInstructionByQuestionId(questionId);
+        const choices = await dbSurveyService.getChoiceByQuestion(question.id);
 
         return res.status(200).json({
           success: true,
           message: "successfully got question instructions",
-          data: question,
+          data: { ...question, choices },
+          // choices: choices,
         });
       }
     } catch (error) {
       return 0;
+    }
+  }
+
+  static async getQuestionInstructionsByQuizId(req: any, res: any) {
+    const { quizId } = req.params;
+    try {
+      if (!quizId) {
+        return res.status(400).json({
+          success: false,
+          message: "Bad request",
+        });
+      }
+
+      const questions = await dbSurveyService.getInstructionByQuizId(quizId);
+
+      return res.status(200).json({
+        success: true,
+        message: "got data",
+        data: questions,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: "Internal server error",
+      });
+    }
+  }
+
+  static async updateInstructions(req: any, res: any) {
+    const { instructions } = req.body;
+    const { questionId } = req.params;
+    try {
+      if (!instructions || !questionId) {
+        return res.status(400).json({
+          success: false,
+          message: "Bad request",
+        });
+      }
+
+      const response = await dbSurveyService.updateInstruction(
+        instructions,
+        questionId,
+      );
+
+      const question =
+        await dbSurveyService.getInstructionByQuestionId(questionId);
+      broadcastUpdate("QUESTION_UPDATED", {
+        success: true,
+        message: "question updated",
+        data: question,
+      });
+
+      return res.status(200).json({
+        success: true,
+        message: "successfully updated data ",
+        data: response,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `Internal server error ${error}`,
+      });
     }
   }
 }

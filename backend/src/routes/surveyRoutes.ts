@@ -12,14 +12,14 @@ surveyRouter.post("/create-quiz", surveyController.createSurvey);
 surveyRouter.get(
   "/quiz/:quizId",
   authorizeQuizDynamic,
-  surveyController.getSurvey
+  surveyController.getSurvey,
 );
 
 surveyRouter.get("/quiz-test/:quizId", surveyController.getSurvey);
 
 surveyRouter.get(
   "/get-user-scores/:userId?",
-  surveyController.getUserTestScores
+  surveyController.getUserTestScores,
 );
 
 surveyRouter.post("/get-user-ass/:userId", surveyController.getAss);
@@ -30,12 +30,24 @@ surveyRouter.post("/create-module", surveyController.createModulInfo);
 
 surveyRouter.patch(
   "/update-module/:modulId",
-  surveyController.updateModuleInfo
+  surveyController.updateModuleInfo,
 );
 
+// Get instruction question per survey
 surveyRouter.get(
   "/question-instructions/:questionId?",
-  surveyController.getQuestionInstructions
+  surveyController.getQuestionInstructions,
+);
+
+// Get specific instruction question
+surveyRouter.get(
+  "/question-instructions-by-quiz/:quizId",
+  surveyController.getQuestionInstructionsByQuizId,
+);
+
+surveyRouter.patch(
+  "/question-instructions/:questionId",
+  surveyController.updateInstructions,
 );
 
 export default surveyRouter;
