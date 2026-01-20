@@ -186,8 +186,8 @@ const superClient = () => {
         <div className="modal-box relative">
           <div className="flex items-center justify-between px-6 py-4 border-b">
             <h3 className="font-bold text-lg">Update Client</h3>
-            <button 
-              type="button" 
+            <button
+              type="button"
               className="btn btn-sm btn-circle btn-ghost"
               onClick={() => updateClientRef.current?.close()}
             >

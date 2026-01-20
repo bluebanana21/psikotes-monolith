@@ -367,10 +367,15 @@ const modulDetail = () => {
                 className="btn btn-custom w-full"
                 onClick={() => editData()}
               >
-                Edit data <GrEdit/>
+                Edit data <GrEdit />
               </button>
-              <button className="btn btn-custom w-full">
-                View Quiz Instructions <FaArrowRightLong/>
+              <button
+                className="btn btn-custom w-full"
+                onClick={() => {
+                  navigate(`quzInstructions/${modulData.quizId}`);
+                }}
+              >
+                View Quiz Instructions <FaArrowRightLong />
               </button>
             </>
           }

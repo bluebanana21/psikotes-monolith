@@ -11,6 +11,7 @@ import SuperQuestion from "@/pages/super-admin/super-questions";
 import SuperPosition from "@/pages/super-admin/super-position";
 import Survey from "@/pages/super-admin/Survey";
 import SurveyDetail from "@/pages/super-admin/survey_detail";
+import QuestionDetail from "@/pages/super-admin/question-detail";
 import ProtectedRoute from "./ProtectedRoute";
 import { AlertProvider } from "@/components/alert";
 import TakeQuizPage from "@/pages/user/quiz/pages/TakeQuizPage";
@@ -98,10 +99,19 @@ function AppRouter() {
                 />
 
                 <Route
-                  path="super-question"
+                  path="super-modul/:moduleId/quzInstructions/:quizId"
                   element={
                     <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
                       <SuperQuestion />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="super-modul/:moduleId/quzInstructions/:quizId/question/:questionId"
+                  element={
+                    <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+                      <QuestionDetail />
                     </ProtectedRoute>
                   }
                 />
