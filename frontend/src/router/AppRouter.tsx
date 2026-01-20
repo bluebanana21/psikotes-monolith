@@ -9,8 +9,8 @@ import SuperClient from "@/pages/super-admin/super-client";
 import PositionDetail from "@/pages/super-admin/position-detail";
 import SuperQuestion from "@/pages/super-admin/super-questions";
 import SuperPosition from "@/pages/super-admin/super-position";
-import Survey from "@/pages/super-admin/Survey";
-import SurveyDetail from "@/pages/super-admin/survey_detail";
+import Survey from "@/pages/super-admin/Report";
+import SurveyDetail from "@/pages/super-admin/report-detail";
 import QuestionDetail from "@/pages/super-admin/question-detail";
 import ProtectedRoute from "./ProtectedRoute";
 import { AlertProvider } from "@/components/alert";
@@ -29,8 +29,8 @@ import { ModalProvider } from "@/components/Modal_alert";
 import ForgotPassword from "@/pages/auth/forgot-password";
 import Profile from "@/components/ProfileView";
 import ProfileEdit from "@/components/ProfileEdit";
-import SuperModul from "@/pages/super-admin/super-modul";
-import ModulDetail from "@/pages/super-admin/modul-detail";
+import SuperModul from "@/pages/super-admin/super-quiz";
+import ModulDetail from "@/pages/super-admin/quiz-detail";
 
 function AppRouter() {
   return (
@@ -171,7 +171,7 @@ function AppRouter() {
                 />
 
                 <Route
-                  path="survey"
+                  path="report"
                   element={
                     <ProtectedRoute allowedRoles={["super_admin"]}>
                       <Survey />
@@ -180,7 +180,7 @@ function AppRouter() {
                 />
 
                 <Route
-                  path="survey/:id"
+                  path="report/:id"
                   element={
                     <ProtectedRoute allowedRoles={["super_admin"]}>
                       <SurveyDetail />

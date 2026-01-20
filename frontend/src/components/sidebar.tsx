@@ -102,7 +102,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
         <PiFolderUserDuotone className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
       ),
       title: "Report",
-      path: "/super-admin/survey",
+      path: "/super-admin/report",
       roles: ["admin", "super_admin"],
     },
     {

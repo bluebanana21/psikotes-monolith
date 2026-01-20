@@ -21,10 +21,10 @@ const questionDetail = () => {
 
     useEffect(() => {
     setBreadcrumbs([
-      { label: "modul", path: "/super-admin/super-modul" },
-      { label: `modul-deskripsi/${modulId}`, path: `/super-admin/super-modul/${modulId}`},
+      { label: "quiz", path: "/super-admin/super-modul" },
+      { label: `quiz-deskripsi/${modulId}`, path: `/super-admin/super-modul/${modulId}`},
       { label: `quiz-instruksi`, path: `/super-admin/super-modul/${modulId}/quizInstructions/${quizId}`},
-      { label: `instruksi ${modulId}`, path: `/super-admin/super-modul/${modulId}/quizInstructions/${quizId}/question/${questionId}`},
+      { label: `Instruksi ${modulId}`, path: `/super-admin/super-modul/${modulId}/quizInstructions/${quizId}/question/${questionId}`},
 
     ]);
   }, [setBreadcrumbs]);
