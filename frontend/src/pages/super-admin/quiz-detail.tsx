@@ -12,7 +12,7 @@ import { GrEdit } from "react-icons/gr";
 import { MdRateReview } from "react-icons/md";
 import { FaArrowRightLong } from "react-icons/fa6";
 
-const modulDetail = () => {
+const quizDetail = () => {
   const { setBreadcrumbs } = useBreadcrumb();
   const [modulResponse, setModulResponse] = useState<responseType>();
   const [title, setTitle] = useState("");
@@ -43,9 +43,9 @@ const modulDetail = () => {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Modul", path: "/super-admin/super-modul" },
+      { label: "quiz", path: "/super-admin/super-modul" },
       {
-        label: `Modul-detail/${modulId}`,
+        label: `Quiz-detail/${modulId}`,
         path: "/super-admin/modul/",
       },
     ]);
@@ -137,9 +137,9 @@ const modulDetail = () => {
         },
       );
       if (response.ok) {
-        showAlert("Modul berhasil di updated", "success");
+        showAlert("quiz berhasil di updated", "success");
       } else {
-        showAlert("Modul gagl di update", "error");
+        showAlert("quiz gagl di update", "error");
       }
     } catch (error) {
       console.error(`update error: ${error}`);
@@ -176,7 +176,7 @@ const modulDetail = () => {
               </h4>
 
               <fieldset className="fieldset">
-                <legend className="fieldset-legend">Judul Modul</legend>
+                <legend className="fieldset-legend">Judul quiz</legend>
                 <input
                   type="text"
                   placeholder="judul modul"
@@ -273,7 +273,7 @@ const modulDetail = () => {
       <div className="px-6 md:px-20 py-10">
         <div id="header" className="text-center mb-8">
           <h1 className="text-3xl font-bold">
-            Deskripsi Modul {modulData.title}
+            Deskripsi quiz {modulData.title}
           </h1>
         </div>
 
@@ -372,7 +372,7 @@ const modulDetail = () => {
               <button
                 className="btn btn-custom w-full"
                 onClick={() => {
-                  navigate(`quzInstructions/${modulData.quizId}`);
+                  navigate(`quizInstructions/${modulData.quizId}`);
                 }}
               >
                 View Quiz Instructions <FaArrowRightLong />
@@ -385,4 +385,4 @@ const modulDetail = () => {
   );
 };
 
-export default modulDetail;
+export default quizDetail;

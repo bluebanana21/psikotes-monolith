@@ -5,6 +5,8 @@ import QuizCardBase from "../user/quiz/components/QuizCard/QuizCardBase";
 import { useModal } from "@/components/Modal_alert";
 import { useParams } from "react-router-dom";
 import { useAlert } from "@/components/alert";
+import { useBreadcrumb } from "@/context/breadcrumbContext";
+import { GrEdit } from "react-icons/gr";
 
 const questionDetail = () => {
   const [questionResponse, setQuestionResponse] = useState<responseType>();
@@ -13,7 +15,19 @@ const questionDetail = () => {
   const wsRef = useRef<WebSocket | null>(null);
   const { confirm } = useModal();
   const { showAlert } = useAlert();
+  const { setBreadcrumbs } = useBreadcrumb();
   const { questionId } = useParams();
+  const { modulId, quizId } = useParams();
+
+    useEffect(() => {
+    setBreadcrumbs([
+      { label: "quiz", path: "/super-admin/super-modul" },
+      { label: `quiz-deskripsi/${modulId}`, path: `/super-admin/super-modul/${modulId}`},
+      { label: `quiz-instruksi`, path: `/super-admin/super-modul/${modulId}/quizInstructions/${quizId}`},
+      { label: `Instruksi ${modulId}`, path: `/super-admin/super-modul/${modulId}/quizInstructions/${quizId}/question/${questionId}`},
+
+    ]);
+  }, [setBreadcrumbs]);
 
   useEffect(() => {
     fetch(`http://localhost:3005/api/question-instructions/${questionId}`)
@@ -150,9 +164,9 @@ const questionDetail = () => {
             grid grid-cols-1
             lg:grid-cols-[1fr_230px]
             w-full 
-            gap-20"
+            gap-5"
         >
-          <div className="w-full min-h-[75vh]">
+          <div className="w-full min-h-[70vh]">
             <QuizCardBase
               title={""}
               description={""}
@@ -246,7 +260,7 @@ const questionDetail = () => {
                 openUpdateInstructionModal();
               }}
             >
-              Edit Instruction
+              Edit Instruction text <GrEdit />
             </button>
           </aside>
         </div>

@@ -5,51 +5,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import * as XLSX from "xlsx";
 import type { responseType } from "@/interfaces/interfaces";
 
-interface fuck {
-  id: number;
-  name: string;
-  email: string;
-  password: string;
-  jenisKelamin: string;
-  education: string;
-  DoB: Date;
-  PoB: string;
-  role: string;
-  status: string;
-  positionId: number;
-  clientId: number;
-  userId: number;
-  G: number;
-  L: number;
-  I: number;
-  T: number;
-  V: number;
-  S: number;
-  R: number;
-  D: number;
-  C: number;
-  E: number;
-  N: number;
-  A: number;
-  P: number;
-  X: number;
-  B: number;
-  O: number;
-  Z: number;
-  K: number;
-  F: number;
-  W: number;
-  keterangan: string;
-  resultId: number;
-  testDate: Date;
-  jumlahBenar: number;
-  description: string;
-  IQscore: number;
-  scale: number;
-  timeToFinish: number;
-}
-
-const Survey = () => {
+const Report = () => {
   const [scoresResponse, setScoresResponse] = useState<responseType>();
   const [clientResponse, setClientResponse] = useState<responseType>();
   const [positionResponse, setPositionResponse] = useState<responseType>();
@@ -59,7 +15,7 @@ const Survey = () => {
   const { setBreadcrumbs } = useBreadcrumb();
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Survey", path: "/super-admin/super-survey" }]);
+    setBreadcrumbs([{ label: "Report", path: "/super-admin/super-report" }]);
 
     fetch(`http://localhost:3005/api/get-user-scores`)
       .then((res) => res.json())
@@ -168,7 +124,7 @@ const Survey = () => {
         Export to Excel
       </button>
       <TableData
-        title="Survey Data"
+        title="Report Data"
         searchable
         onSearch={(query) => setSearchQuery(query)}
         data={filteredUserData}
@@ -223,4 +179,4 @@ const Survey = () => {
   );
 };
 
-export default Survey;
+export default Report;

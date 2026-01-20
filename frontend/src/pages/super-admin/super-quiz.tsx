@@ -4,13 +4,13 @@ import type { modulType, responseType } from "@/interfaces/interfaces";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const superModul = () => {
+const superQuiz = () => {
   const { setBreadcrumbs } = useBreadcrumb();
   const [modulResponse, setModulResponse] = useState<responseType>();
   const navigate = useNavigate();
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Modul Data", path: "/super-admin/super-modul" }]);
+    setBreadcrumbs([{ label: "Quiz Data", path: "/super-admin/super-quiz" }]);
 
     fetch("http://localhost:3005/api/get-module/")
       .then((res) => res.json())
@@ -33,13 +33,13 @@ const superModul = () => {
   }));
 
   if (!modulResponse) {
-    return <div>Modules not found</div>;
+    return <div>Quiz not found</div>;
   }
 
   return (
     <div>
       <TableData
-        title="Modul"
+        title="Quiz"
         data={modulData}
         columns={[
           { header: "id", accessor: "id" },
@@ -67,4 +67,4 @@ const superModul = () => {
   );
 };
 
-export default superModul;
+export default superQuiz;
