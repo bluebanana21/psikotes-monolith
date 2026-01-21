@@ -20,7 +20,7 @@ const superQuestions = () => {
   useEffect(() => {
     setBreadcrumbs([
       { label: "quiz", path: "/super-admin/super-quiz" },
-      { label: `quiz-deskripsi/${modulId}`, path: `/super-admin/super-quiz/${modulId}`},
+      { label: `quiz-deskripsi/${quizId}`, path: `/super-admin/super-quiz/${quizId}`},
       { label: `Quiz-instruksi`, path: `/super-admin/super-quiz/${modulId}/quizInstructions/${quizId}`},
 
     ]);

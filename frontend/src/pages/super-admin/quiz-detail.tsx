@@ -43,7 +43,7 @@ const quizDetail = () => {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "quiz", path: "/super-admin/super-modul" },
+      { label: "quiz", path: "/super-admin/super-quiz" },
       {
         label: `Quiz-detail/${modulId}`,
         path: "/super-admin/modul/",

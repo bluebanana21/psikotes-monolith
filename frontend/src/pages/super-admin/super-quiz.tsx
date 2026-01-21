@@ -20,16 +20,16 @@ const superQuiz = () => {
       .catch((error) => console.error(`error fetching clients${error}`));
   }, []);
 
-  var modulData = modulResponse?.data?.map((modul: modulType) => ({
-    id: modul.id,
-    title: modul.title,
-    desc: modul.description,
-    tujuanAssessment: modul.tujuanAssessment,
-    elemOFMeasurement: modul.elemOfMeasurement,
-    measuredCapabilities: modul.measuredCapabilities,
-    waktuPengerjaan: modul.waktuPengerjaan,
-    jumlahSoal: modul.jumlahSoal,
-    quizId: modul.quizId,
+  var quizData = modulResponse?.data?.map((quiz: modulType) => ({
+    id: quiz.id,
+    title: quiz.title,
+    desc: quiz.description,
+    tujuanAssessment: quiz.tujuanAssessment,
+    elemOFMeasurement: quiz.elemOfMeasurement,
+    measuredCapabilities: quiz.measuredCapabilities,
+    waktuPengerjaan: quiz.waktuPengerjaan,
+    jumlahSoal: quiz.jumlahSoal,
+    quizId: quiz.quizId,
   }));
 
   if (!modulResponse) {
@@ -40,7 +40,7 @@ const superQuiz = () => {
     <div>
       <TableData
         title="Quiz"
-        data={modulData}
+        data={quizData}
         columns={[
           { header: "id", accessor: "id" },
           { header: "title", accessor: "title" },

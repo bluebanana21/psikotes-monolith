@@ -29,7 +29,7 @@ import { ModalProvider } from "@/components/Modal_alert";
 import ForgotPassword from "@/pages/auth/forgot-password";
 import Profile from "@/components/ProfileView";
 import ProfileEdit from "@/components/ProfileEdit";
-import SuperModul from "@/pages/super-admin/super-quiz";
+import SuperQuiz from "@/pages/super-admin/super-quiz";
 import ModulDetail from "@/pages/super-admin/quiz-detail";
 
 function AppRouter() {
@@ -99,7 +99,7 @@ function AppRouter() {
                 />
 
                 <Route
-                  path="super-modul/:modulId/quizInstructions/:quizId"
+                  path="super-quiz/:modulId/quizInstructions/:quizId"
                   element={
                     <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
                       <SuperQuestion />
@@ -108,7 +108,7 @@ function AppRouter() {
                 />
 
                 <Route
-                  path="super-modul/:modulId/quizInstructions/:quizId/question/:questionId"
+                  path="super-quiz/:modulId/quizInstructions/:quizId/question/:questionId"
                   element={
                     <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
                       <QuestionDetail />
@@ -117,16 +117,16 @@ function AppRouter() {
                 />
 
                 <Route
-                  path="super-modul"
+                  path="super-quiz"
                   element={
                     <ProtectedRoute allowedRoles={["super_admin", "admin"]}>
-                      <SuperModul />
+                      <SuperQuiz />
                     </ProtectedRoute>
                   }
                 />
 
                 <Route
-                  path="super-modul/:modulId"
+                  path="super-quiz/:modulId"
                   element={
                     <ProtectedRoute allowedRoles={["super_admin", "admin"]}>
                       <ModulDetail />
@@ -202,7 +202,7 @@ function AppRouter() {
                 }
               >
                 <Route
-                  path="/user/modul"
+                  path="/user/quiz"
                   element={
                     <ProtectedRoute
                       allowedRoles={["user", "super_admin", "admin"]}
@@ -213,7 +213,7 @@ function AppRouter() {
                 />
 
                 <Route
-                  path="/user/modul-deskripsi/:id"
+                  path="/user/quiz-deskripsi/:id"
                   element={
                     <ProtectedRoute
                       allowedRoles={["user", "super_admin", "admin"]}
