@@ -63,7 +63,6 @@ export class authController {
 
         const insertQuery = `insert into users (name, email, role, status, positionId, clientId, profileImage) values (?, ?, ?, ?, ?, ?, ?)`;
 
-        // promise database insert
         const insertResults: ResultSetHeader =
           await new Promise<ResultSetHeader>((resolve, reject) => {
             legacyQuery(
@@ -75,7 +74,7 @@ export class authController {
                 "unverified",
                 positionId,
                 clientId,
-                "",
+                "https://placehold.co/100x100",
               ],
               (err: any, results: any) => {
                 if (err) reject(err);

@@ -14,6 +14,23 @@ const AVATAR_LIST = [
   "https://placehold.co/100x100?text=F",
 ];
 
+const formatFirstName = (fullName: string) => {
+  const firstName = fullName.split(" ").slice(0, -1).join(" ");
+  return firstName;
+};
+
+const formatLastName = (fullName: string) => {
+  const lastName = fullName.split(" ").slice(-1).join(" ");
+  return lastName;
+};
+
+const formatDate = (givenDate: Date) => {
+  const date = new Date(givenDate);
+  date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+
+  return date.toISOString().split("T")[0];
+};
+
 function ProfileEdit() {
   const [userResponse, setUserResponse] = useState<responseType>();
   const [avatarList] = useState<string[]>(AVATAR_LIST);
@@ -80,21 +97,31 @@ function ProfileEdit() {
   }, []);
 
   const userData = userResponse?.data;
-  const formattedDate = userData?.DoB ? userData.DoB.split("T")[0] : "";
+
+  // new Date(userData.DoB).setMinutes(
+  //   userData.DoB.getMinutes() + userData.DoB.getTimeZoneOffset(),
+  // );
 
   useEffect(() => {
+    if (!userData?.name) return;
+
     setBreadcrumbs([
       { label: "Dashboard", path: "/super-admin/super-dashboard" },
       { label: "Profile", path: `/super-admin/profile/${userId}` },
       { label: "ProfileEdit", path: `/super-admin/profileEdit/${userId}` },
     ]);
+
+    console.log("date is ", formatDate(userData?.DoB));
+
+    setFirstName(formatFirstName(userResponse?.data.name));
+    setLastName(formatLastName(userResponse?.data.name));
     setRole(userData?.role);
     setEducation(userData?.education);
     setGender(userData?.jenisKelamin);
     setPlaceOfBirth(userData?.PoB);
-    setDateOfBirth(formattedDate);
-    setAvatar("");
-  }, [userData, formattedDate]);
+    setDateOfBirth(formatDate(userData?.DoB));
+    setAvatar(userData?.profileImage);
+  }, [userData]);
 
   const openAvatarModal = () => {
     setSelectedAvatar(avatar);

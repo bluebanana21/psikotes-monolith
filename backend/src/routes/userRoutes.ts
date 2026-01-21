@@ -50,9 +50,9 @@ userRouter.get(
   userController.getKeteranganCount
 );
 
-userRouter.patch(
-  "/update-image-profile/:userId",
-  userController.updateProfileImage
-);
+// userRouter.patch(
+//   "/update-image-profile/:userId",
+//   userController.updateProfileImage
+// );
 
 export default userRouter;

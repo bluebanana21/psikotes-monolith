@@ -39,7 +39,7 @@ function Profile() {
 
   useEffect(() => {
     fetch(
-      `http://localhost:3005/api/get-users/${localStorage.getItem("userId")}`
+      `http://localhost:3005/api/get-users/${localStorage.getItem("userId")}`,
     )
       .then((res) => res.json())
       .then((data) => {
@@ -91,8 +91,8 @@ function Profile() {
     setEducation(userData?.education);
     setGender(userData?.jenisKelamin);
 
-    if (userData?.avatar) {
-      setAvatar(userData.avatar);
+    if (userData?.profileImage) {
+      setAvatar(userData.profileImage);
     }
   }, [userData]);
 
@@ -136,7 +136,7 @@ function Profile() {
             jenisKelamin: gender,
             role: role,
           }),
-        }
+        },
       );
 
       if (response.ok) {
@@ -151,15 +151,6 @@ function Profile() {
     } finally {
       setIsLoading(false);
     }
-  };
-
-  const openAvatarModal = () => {
-    setSelectedAvatar(avatar);
-    avatarModalRef.current?.showModal();
-  };
-
-  const handleSelectedAcatar = (url: string) => {
-    setSelectedAvatar(url);
   };
 
   if (!userData) {
@@ -179,7 +170,7 @@ function Profile() {
   }
 
   console.log(
-    `UserId from params: ${userId} \nUserId from token:${Number(localStorage.getItem("userId"))}`
+    `UserId from params: ${userId} \nUserId from token:${Number(localStorage.getItem("userId"))}`,
   );
 
   if (Number(userId) != Number(localStorage.getItem("userId"))) {
