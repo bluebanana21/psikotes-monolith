@@ -65,7 +65,8 @@ export class userController {
   static async updateUserAdminSide(req: any, res: any) {
     try {
       const { userId } = req.params;
-      const { name, email, education, jenisKelamin, role } = req.body;
+      const { name, education, jenisKelamin, PoB, DoB, profileImage } =
+        req.body;
 
       if (!userId) {
         return res.status(400).json({
@@ -74,7 +75,14 @@ export class userController {
         });
       }
 
-      if (!name || !email || !education || !jenisKelamin) {
+      if (
+        !name ||
+        !education ||
+        !jenisKelamin ||
+        !PoB ||
+        !DoB ||
+        !profileImage
+      ) {
         return res.status(400).json({
           success: false,
           message: `bad request`,
@@ -85,9 +93,11 @@ export class userController {
       const response = await dbUserService.updateUser(
         userId,
         name,
-        email,
         education,
-        jenisKelamin
+        jenisKelamin,
+        PoB,
+        DoB,
+        profileImage,
       );
 
       // Broadcast user update to all connected clients
@@ -174,7 +184,7 @@ export class userController {
         DoB,
         pendidikan,
         email,
-        role
+        role,
       );
 
       const token = jwt.sign(
@@ -186,7 +196,7 @@ export class userController {
           modul2Auth: 0,
         },
         process.env.JWT_SECRET || "ourSecretKey",
-        { expiresIn: "24h" }
+        { expiresIn: "24h" },
       );
 
       // Broadcast new user registration to all connected clients
@@ -201,6 +211,7 @@ export class userController {
         success: true,
         message: `user successfully update`,
         token: token,
+        userId: userData.id,
         data: response,
       });
     } catch (error) {
@@ -208,483 +219,6 @@ export class userController {
         success: false,
         message: `error: ${error}`,
       });
-    }
-  }
-
-  static async getPosition(req: any, res: any) {
-    const { pId } = req.params;
-    try {
-      if (pId) {
-        if (isNaN(pId)) {
-          return res.status(400).json({
-            success: false,
-            message: `bad request`,
-          });
-        }
-
-        const results = await dbPositionsService.getPositionById(pId);
-
-        return res.status(200).json({
-          success: true,
-          message: "fetched a position",
-          data: results,
-        });
-      } else {
-        const results = await dbPositionsService.getPosition();
-
-        return res.status(200).json({
-          success: true,
-          message: "fetched all positions",
-          data: results,
-        });
-      }
-    } catch (error) {
-      return res.status(500).json({
-        success: false,
-        message: `internal server error`,
-      });
-    }
-  }
-
-  static async getPositionWConditions(req: any, res: any) {
-    const { positionId } = req.params;
-    try {
-      if (!positionId || isNaN(positionId)) {
-        return res.status(400).json({
-          success: false,
-          message: `bad request`,
-        });
-      }
-
-      const position: any =
-        await dbPositionsService.getPositionById(positionId);
-      const conditions: any =
-        await dbPositionsService.getPositionConditionsById(positionId);
-
-      const fullData = { ...position, ...conditions };
-
-      return res.status(200).json({
-        success: true,
-        message: `successfully fetched data`,
-        data: fullData,
-      });
-    } catch (error) {
-      return res.status(500).json({
-        success: false,
-        message: `internal server error`,
-      });
-    }
-  }
-
-  static async deletePosition(req: any, res: any) {
-    const { positionId } = req.params;
-    try {
-      if (!positionId) {
-        return res.status(400).json({
-          success: false,
-          message: `bad request`,
-        });
-      }
-
-      await dbPositionsService.deletePositionCond(positionId);
-      await dbPositionsService.deletePosition(positionId);
-
-      // Broadcast position deletion
-      const allPositions = await dbPositionsService.getPosition();
-      broadcastUpdate("POSITIONS_UPDATED", {
-        success: true,
-        message: "position deleted",
-        data: allPositions,
-      });
-
-      return res.status(204).json({
-        success: true,
-        message: `successfully deleted position`,
-      });
-    } catch (error) {
-      return res.status(500).json({
-        success: false,
-        message: `internal server error`,
-      });
-    }
-  }
-
-  static async updatePosition(req: any, res: any) {
-    const { positionId } = req.params;
-    try {
-      if (!positionId) {
-        return res.status(400).json({
-          success: false,
-          message: `bad request`,
-        });
-      }
-      const positionData = req.body;
-      console.log(positionData);
-
-      const requiredFields = [
-        "position",
-        "role",
-        "desc",
-        "KU",
-        "DT",
-        "GS",
-        "LS",
-        "IS",
-        "TS",
-        "VS",
-        "SS",
-        "RS",
-        "DS",
-        "CS",
-        "ES",
-        "NS",
-        "AS",
-        "PS",
-        "XS",
-        "BS",
-        "OS",
-        "ZS",
-        "KS",
-        "FS",
-        "WS",
-        "DS1",
-        "DS2",
-        "DI1",
-        "DI2",
-        "TD1",
-        "TD2",
-      ];
-
-      const isInvalid = requiredFields.some((field) => !positionData[field]);
-
-      if (isInvalid) {
-        return res.status(400).json({
-          success: false,
-          message: "bad request",
-        });
-      }
-
-      let positionFields: any = {};
-      let conditionsFields: any = {};
-      let i = 0;
-
-      for (const [key, value] of Object.entries(positionData)) {
-        i++;
-        if (i < 26) {
-          Object.assign(positionFields, { [key]: value });
-        } else {
-          Object.assign(conditionsFields, { [key]: value });
-        }
-      }
-
-      console.log(positionFields);
-      console.log(conditionsFields);
-
-      const position = await dbPositionsService.updatePosition(
-        positionId,
-        positionFields
-      );
-
-      console.log(position);
-      if (!position) {
-        return res.status(400).json({
-          success: false,
-          message: "bad request",
-        });
-      }
-
-      const conditions = await dbPositionsService.updatePositionCond(
-        positionId,
-        conditionsFields
-      );
-
-      // Broadcast position update
-      const allPositions = await dbPositionsService.getPosition();
-      broadcastUpdate("POSITIONS_UPDATED", {
-        success: true,
-        message: "position updated",
-        data: allPositions,
-      });
-
-      return res.status(201).json({
-        success: true,
-        message: `successfully created position with conditions`,
-        position: position,
-        conditions: conditions,
-      });
-    } catch (error) {
-      return res.status(500).json({
-        success: false,
-        message: `couldnt update position condition`,
-      });
-    }
-  }
-
-  static async createClient(req: any, res: any) {
-    try {
-      const clientData = req.body;
-      if (!clientData) {
-        return res.status(400).json({
-          success: false,
-          message: `bad request`,
-        });
-      }
-
-      const response = await dbClientsService.createClient(
-        clientData.clientName
-      );
-
-      // Broadcast client creation
-      const allClients = await dbClientsService.getAllClients();
-      broadcastUpdate("CLIENTS_UPDATED", {
-        success: true,
-        message: "new client created",
-        data: allClients,
-      });
-
-      return res.status(201).json({
-        success: true,
-        message: `client successfully created`,
-        data: response,
-      });
-    } catch (error) {
-      return res.status(500).json({
-        success: false,
-        message: `internal server error`,
-      });
-    }
-  }
-
-  static async deleteClient(req: any, res: any) {
-    try {
-      const { clientId } = req.params;
-      if (!clientId) {
-        return res.status(400).json({
-          success: false,
-          message: `bad request`,
-        });
-      }
-
-      await dbClientsService.deleteClient(clientId);
-
-      // Broadcast client deletion
-      const allClients = await dbClientsService.getAllClients();
-      broadcastUpdate("CLIENTS_UPDATED", {
-        success: true,
-        message: "client deleted",
-        data: allClients,
-      });
-
-      return res.status(204).json({
-        success: true,
-        message: `successfully deleted client`,
-      });
-    } catch (error) {
-      return res.status(500).json({
-        success: false,
-        message: `internal server error`,
-      });
-    }
-  }
-
-  static async updateClient(req: any, res: any) {
-    try {
-      const { clientId } = req.params;
-      const clientData = req.body;
-      if (!clientId || !clientData) {
-        return res.status(400).json({
-          success: false,
-          message: `bad request`,
-        });
-      }
-
-      const response = await dbClientsService.updateClient(
-        clientId,
-        clientData
-      );
-
-      // Broadcast client update
-      const allClients = await dbClientsService.getAllClients();
-      broadcastUpdate("CLIENTS_UPDATED", {
-        success: true,
-        message: "client updated",
-        data: allClients,
-      });
-
-      return res.status(200).json({
-        success: true,
-        message: `updated client`,
-        data: response,
-      });
-    } catch (error) {
-      return res.status(500).json({
-        success: false,
-        message: `internal server error`,
-      });
-    }
-  }
-
-  static async getPositionCondition(req: any, res: any) {
-    try {
-      const { id } = req.params;
-      if (!id || isNaN(id)) {
-        return res.status(400).json({
-          success: false,
-          message: "Bad request",
-        });
-      }
-
-      const results = await dbPositionsService.getPositionConditionsById(id);
-
-      return res.status(200).json({
-        success: true,
-        message: "fetched position conditions",
-        data: results,
-      });
-    } catch (error) {
-      return res.status(500).json({
-        success: false,
-        message: `error: ${error}`,
-      });
-    }
-  }
-
-  static async createPositionWConditions(req: any, res: any) {
-    try {
-      const positionData = req.body;
-      console.log(positionData);
-
-      const requiredFields = [
-        "position",
-        "role",
-        "desc",
-        "KU",
-        "DT",
-        "GS",
-        "LS",
-        "IS",
-        "TS",
-        "VS",
-        "SS",
-        "RS",
-        "DS",
-        "CS",
-        "ES",
-        "NS",
-        "AS",
-        "PS",
-        "XS",
-        "BS",
-        "OS",
-        "ZS",
-        "KS",
-        "FS",
-        "WS",
-        "DS1",
-        "DS2",
-        "DI1",
-        "DI2",
-        "TD1",
-        "TD2",
-      ];
-
-      const isInvalid = requiredFields.some((field) => !positionData[field]);
-
-      if (isInvalid) {
-        return res.status(400).json({
-          success: false,
-          message: "bad request",
-        });
-      }
-
-      let positionFields: any = {};
-      let conditionsFields: any = {};
-      let i = 0;
-
-      for (const [key, value] of Object.entries(positionData)) {
-        i++;
-        if (i < 26) {
-          Object.assign(positionFields, { [key]: value });
-        } else {
-          Object.assign(conditionsFields, { [key]: value });
-        }
-      }
-
-      console.log(positionFields);
-      console.log(conditionsFields);
-
-      const position: any =
-        await dbPositionsService.createPosition(positionFields);
-
-      console.log(position);
-      if (!position) {
-        return res.status(400).json({
-          success: false,
-          message: "bad request",
-        });
-      }
-
-      const conditions = await dbPositionsService.createConditions(
-        position,
-        conditionsFields
-      );
-
-      // Broadcast position creation
-      const allPositions = await dbPositionsService.getPosition();
-      broadcastUpdate("POSITIONS_UPDATED", {
-        success: true,
-        message: "new position with conditions created",
-        data: allPositions,
-      });
-
-      return res.status(201).json({
-        success: true,
-        message: `successfully created position with conditions`,
-        position: position,
-        conditions: conditions,
-      });
-    } catch (error) {
-      return res.status(500).json({
-        success: false,
-        message: `internal server error: ${error}`,
-      });
-    }
-  }
-
-  static async getClient(req: any, res: any) {
-    const { clientId } = req.params;
-    try {
-      if (!clientId) {
-        const response = await dbClientsService.getAllClients();
-
-        return res.status(200).json({
-          success: true,
-          message: `successfully fetched data`,
-          data: response,
-        });
-      } else {
-        if (isNaN(clientId)) {
-          return res.status(400).json({
-            success: false,
-            message: `bad request`,
-          });
-        }
-
-        const response = await dbClientsService.getClientById(clientId);
-
-        return res.status(200).json({
-          success: true,
-          message: `successfully fetched data`,
-          data: response,
-        });
-      }
-    } catch (error) {
-      if (isNaN(clientId)) {
-        return res.status(500).json({
-          success: false,
-          message: `Internal server error`,
-        });
-      }
     }
   }
 
@@ -760,4 +294,41 @@ export class userController {
       });
     }
   }
+
+  // static async updateProfileImage(req: any, res: any) {
+  //   const { userId } = req.params;
+  //   const { profileImage } = req.body;
+  //   try {
+  //     if (!userId || !profileImage) {
+  //       return res.status(400).json({
+  //         success: false,
+  //         message: "bad request",
+  //       });
+  //     }
+
+  //     const results = await dbUserService.updateProfileImage(
+  //       userId,
+  //       profileImage
+  //     );
+
+  //     // Broadcast user deletion to all connected clients
+  //     const user = await dbUserService.getUserById(userId);
+  //     broadcastUpdate("USERS_UPDATED", {
+  //       success: true,
+  //       message: "user updated",
+  //       data: user,
+  //     });
+
+  //     return res.status(200).json({
+  //       success: true,
+  //       message: "profile updated",
+  //       data: results,
+  //     });
+  //   } catch (error) {
+  //     return res.status(400).json({
+  //       success: false,
+  //       message: "bad request",
+  //     });
+  //   }
+  // }
 }

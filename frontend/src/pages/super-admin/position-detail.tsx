@@ -20,7 +20,6 @@ const positionDetail = () => {
   }, [setBreadcrumbs]);
 
   useEffect(() => {
-    console.log("bitches be crazy");
     fetch(`http://localhost:3005/api/get-position-detail/${positionId}`)
       .then((res) => res.json())
       .then((data) => {
@@ -112,21 +111,26 @@ const positionDetail = () => {
 
   const convertReadable = (value: string) => {
     value = value
-      .replaceAll(/&&/gi, "dan ").replaceAll("||", "atau ")
+      .replaceAll(/&&/gi, "dan ")
+      .replaceAll("||", "atau ")
       .replaceAll(/userScores./gi, "nilai aspek ")
-      .replaceAll(/kecerdasanUmum/gi, "kecerdasan umum ").replaceAll(/KUStandard/gi, "nilai standar kecerdasan umum ")
-      .replaceAll(/dayaTangkap/gi, "daya tangkap ").replaceAll(/DTStandard/gi, "nilai standar daya tangkap ")
+      .replaceAll(/kecerdasanUmum/gi, "kecerdasan umum ")
+      .replaceAll(/KUStandard/gi, "nilai standar kecerdasan umum ")
+      .replaceAll(/dayaTangkap/gi, "daya tangkap ")
+      .replaceAll(/DTStandard/gi, "nilai standar daya tangkap ")
       .replaceAll(/unmetStandards/gi, "angka dibawah standar ")
-      .replaceAll(/>=/gi, "lebih dari atau sama dengan ").replaceAll(/>/gi, "lebih dari ")
-      .replaceAll(/<=/gi, "kurang dari atau sama dengan ").replaceAll(/</gi, "kurang dari ")
-      .replaceAll(/==/gi, "sama dengan ")
+      .replaceAll(/>=/gi, "lebih dari atau sama dengan ")
+      .replaceAll(/>/gi, "lebih dari ")
+      .replaceAll(/<=/gi, "kurang dari atau sama dengan ")
+      .replaceAll(/</gi, "kurang dari ")
+      .replaceAll(/==/gi, "sama dengan ");
 
     return value;
-  }
+  };
 
   return (
     <div className="flex bg-primary-slate min-h-screen justify-center">
-      <div className="flex flex-col max-w-6xl bg-base-100 rounded-2xl shadow-xl p-10 gap-4">
+      <div className="flex flex-col max-w-5xl bg-base-100 rounded-2xl shadow-xl p-10 gap-4">
         <h3 className="text-2xl font-semibold text-base-content text-center">
           Informasi Posisi {positionData.positionName}
         </h3>
@@ -141,8 +145,8 @@ const positionDetail = () => {
           </p>
         </div>
 
-        <div className="overflow-x-auto">
-          <div className="prose border-1 border-info/60 bg-info/20 rounded-2xl max-w-none mt-5 p-2">
+        <div className="overflow-x-auto ">
+          <div className="flex flex-col justify-between items-center prose border-1 border-info/60 bg-info/20 rounded-2xl max-w-none mt-5 p-2">
             <thead>
               <tr>
                 {standards.map((item) => (
@@ -168,9 +172,7 @@ const positionDetail = () => {
         </div>
 
         <div className="mt-6">
-          <h4 className="text-sm font-semibold text-base-content">
-            Kondisi
-          </h4>
+          <h4 className="text-sm font-semibold text-base-content">Kondisi</h4>
           <p className="text-xs text-base-content/60">
             Nilai standar kondisi yang telah dibuat
           </p>
@@ -190,15 +192,15 @@ const positionDetail = () => {
                     {item.label}
                   </p>
                   <span
-                    className={`badge badge-outline text-xs ${ConditionBadge[item.type]
-                      }`}
+                    className={`badge badge-outline text-xs ${
+                      ConditionBadge[item.type]
+                    }`}
                   >
                     {item.type}
                   </span>
                 </div>
-                <p className="text-base-content break-words">{
-                  convertReadable(item.value)
-                }
+                <p className="text-base-content break-words">
+                  {convertReadable(item.value)}
                 </p>
               </div>
             );
@@ -211,9 +213,8 @@ const positionDetail = () => {
             KU = Kecerdasan umum <br />
             DT = Daya tangkap
           </p>
-        </div >
+        </div>
       </div>
-
     </div>
   );
 };

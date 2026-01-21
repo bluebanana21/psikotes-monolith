@@ -4,9 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
 import KostickStandardInput from "../../components/Kostick-standard-input";
 import ConditionInput from "../../components/conditionInput";
-import * as XLSX from 'xlsx';
+import * as XLSX from "xlsx";
 import type { positionType, responseType } from "@/interfaces/interfaces";
 import { useModal } from "@/components/Modal_alert";
+import { MdDelete, MdEditSquare } from "react-icons/md";
+import { IoMdEye } from "react-icons/io";
+import { Navigate, useNavigate } from "react-router-dom";
 
 const initialAspect = [
   { aspect: "GS", Standard: 0 },
@@ -28,7 +31,7 @@ const initialAspect = [
   { aspect: "ZS", Standard: 0 },
   { aspect: "KS", Standard: 0 },
   { aspect: "FS", Standard: 0 },
-  { aspect: "WS", Standard: 0 }
+  { aspect: "WS", Standard: 0 },
 ];
 
 const conditionsConfig = [
@@ -82,24 +85,30 @@ const superPosition = () => {
         condition.aspekValues2,
         condition.operator2,
         condition.value2,
-      ].filter(part => part !== "").join("");
+      ]
+        .filter((part) => part !== "")
+        .join("");
     }
 
     return [condition.aspekValues, condition.operator, condition.value]
-      .filter(part => part !== "")
+      .filter((part) => part !== "")
       .join("");
   };
 
   const updateAspectStandard = (index: number, value: number) => {
-    setAspectStandard(prev => {
+    setAspectStandard((prev) => {
       const newArr = [...prev];
       newArr[index] = { ...newArr[index], Standard: value };
       return newArr;
     });
   };
 
-  const handleOnChange = (text: string, conditionName: string, partName: string) => {
-    setConditions(prev => ({
+  const handleOnChange = (
+    text: string,
+    conditionName: string,
+    partName: string,
+  ) => {
+    setConditions((prev) => ({
       ...prev,
       [conditionName]: {
         ...prev[conditionName],
@@ -108,13 +117,16 @@ const superPosition = () => {
     }));
   };
 
+    const navigate = useNavigate();
+
   const handleDelete = async (positionId: number) => {
     const ok = await confirm({
       intent: "danger",
       title: "Delete Position",
-      message: "This position will be permanently deleted. This action cannot be undone.",
+      message:
+        "This position will be permanently deleted. This action cannot be undone.",
       confirmText: "Delete position",
-      cancelText: "Cancel"
+      cancelText: "Cancel",
     });
 
     if (!ok) return;
@@ -126,8 +138,8 @@ const superPosition = () => {
           method: "DELETE",
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
-          }
-        }
+          },
+        },
       );
 
       if (response.ok) {
@@ -144,27 +156,27 @@ const superPosition = () => {
   const editData = (positionId: number, position: positionType) => {
     setPositionName(position.positionName);
     setPositionRole(position.positionDesc);
-    setPositionDesc(position.positionDesc)
+    setPositionDesc(position.positionDesc);
     setKecerdasanUmum(position.KUStandard);
     setDayaTangkap(position.DTStandard);
 
-    const updatedAspects = initialAspect.map(aspect => {
-      const aspectKey = aspect.aspect.replace('S', '') + 'Standard';
+    const updatedAspects = initialAspect.map((aspect) => {
+      const aspectKey = aspect.aspect.replace("S", "") + "Standard";
       return {
         aspect: aspect.aspect,
-        Standard: position[aspectKey as keyof positionType] as number || 0
+        Standard: (position[aspectKey as keyof positionType] as number) || 0,
       };
     });
 
     setAspectStandard(updatedAspects);
-    setSelectedPosition(positionId)
+    setSelectedPosition(positionId);
     updatePositionRef.current?.showModal();
   };
 
   const handleUpdate = async (userId: number) => {
     try {
       const aspectsData: any = {};
-      aspectStandard.forEach(aspect => {
+      aspectStandard.forEach((aspect) => {
         aspectsData[aspect.aspect] = aspect.Standard;
       });
 
@@ -189,8 +201,8 @@ const superPosition = () => {
             DI2: combineConditionParts(conditions.fourthCond),
             TD1: combineConditionParts(conditions.fifthCond),
             TD2: combineConditionParts(conditions.sixthCond),
-          })
-        }
+          }),
+        },
       );
 
       if (response.ok) {
@@ -206,32 +218,34 @@ const superPosition = () => {
   };
 
   const handleExport = () => {
-    const exportData = positionResponse?.data?.map((position: positionType) => ({
-      id: position.id,
-      positionName: position.positionName,
-      norma_Kecerdasan_Umum: position.KUStandard,
-      norma_daya_tangkap: position.DTStandard,
-      norma_G: position.GStandard,
-      norma_L: position.LStandard,
-      norma_I: position.IStandard,
-      norma_T: position.TStandard,
-      norma_V: position.VStandard,
-      norma_S: position.SStandard,
-      norma_R: position.RStandard,
-      norma_D: position.DStandard,
-      norma_C: position.CStandard,
-      norma_E: position.EStandard,
-      norma_N: position.NStandard,
-      norma_A: position.AStandard,
-      norma_P: position.PStandard,
-      norma_X: position.XStandard,
-      norma_B: position.BStandard,
-      norma_O: position.OStandard,
-      norma_Z: position.ZStandard,
-      norma_K: position.KStandard,
-      norma_F: position.FStandard,
-      norma_W: position.WStandard
-    }));
+    const exportData = positionResponse?.data?.map(
+      (position: positionType) => ({
+        id: position.id,
+        positionName: position.positionName,
+        norma_Kecerdasan_Umum: position.KUStandard,
+        norma_daya_tangkap: position.DTStandard,
+        norma_G: position.GStandard,
+        norma_L: position.LStandard,
+        norma_I: position.IStandard,
+        norma_T: position.TStandard,
+        norma_V: position.VStandard,
+        norma_S: position.SStandard,
+        norma_R: position.RStandard,
+        norma_D: position.DStandard,
+        norma_C: position.CStandard,
+        norma_E: position.EStandard,
+        norma_N: position.NStandard,
+        norma_A: position.AStandard,
+        norma_P: position.PStandard,
+        norma_X: position.XStandard,
+        norma_B: position.BStandard,
+        norma_O: position.OStandard,
+        norma_Z: position.ZStandard,
+        norma_K: position.KStandard,
+        norma_F: position.FStandard,
+        norma_W: position.WStandard,
+      }),
+    );
 
     const wb = XLSX.utils.book_new();
     const ws = XLSX.utils.json_to_sheet(exportData || []);
@@ -240,15 +254,17 @@ const superPosition = () => {
   };
 
   useEffect(() => {
-    setBreadcrumbs([{
-      label: "Position Data",
-      path: "/super-admin/super-position"
-    }]);
+    setBreadcrumbs([
+      {
+        label: "Position Data",
+        path: "/super-admin/super-position",
+      },
+    ]);
 
     fetch("http://localhost:3005/api/get-positions/")
-      .then(res => res.json())
-      .then(data => setPositionResponse(data))
-      .catch(error => console.error(`Error fetching positions: ${error}`));
+      .then((res) => res.json())
+      .then((data) => setPositionResponse(data))
+      .catch((error) => console.error(`Error fetching positions: ${error}`));
 
     const ws = new WebSocket("ws://localhost:3005");
     wsRef.current = ws;
@@ -266,7 +282,7 @@ const superPosition = () => {
           setPositionResponse(
             data.type === "INITIAL_DATA"
               ? data.payload.positions
-              : data.payload
+              : data.payload,
           );
         }
       } catch (error) {
@@ -283,15 +299,17 @@ const superPosition = () => {
     };
   }, [setBreadcrumbs]);
 
-  const filteredPositionData = positionResponse?.data?.filter((position: positionType) => {
-    if (!searchQuery) return true;
+  const filteredPositionData = positionResponse?.data?.filter(
+    (position: positionType) => {
+      if (!searchQuery) return true;
 
-    const query = searchQuery.toLowerCase();
-    return (
-      position.id?.toString().includes(query) ||
-      position.positionName?.toLowerCase().includes(query)
-    );
-  });
+      const query = searchQuery.toLowerCase();
+      return (
+        position.id?.toString().includes(query) ||
+        position.positionName?.toLowerCase().includes(query)
+      );
+    },
+  );
 
   if (!positionResponse) {
     return <div>Loading positions...</div>;
@@ -304,78 +322,92 @@ const superPosition = () => {
         id="Invite_Modal"
         className="modal modal-bottom sm:modal-middle z-44"
       >
+        <form
+          method="dialog"
+          className="modal-backdrop"
+          onClick={() => updatePositionRef.current?.close()}
+        />
+
         <div className="modal-box relative">
+          <div className="flex items-center justify-between px-6 py-4 border-b">
+            <h3 className="font-semibold text-lg">Update position</h3>
+            <button
+              type="button"
+              className="btn btn-sm btn-circle btn-ghost"
+              onClick={() => updatePositionRef.current?.close()}
+            >
+              ✕
+            </button>
+          </div>
+
           <form
-            method="dialog"
-            className="space-y-4 p-4"
+            className="space-y-8 px-6 py-4 max-h-[70vh] overflow-y-auto "
             onSubmit={() => handleUpdate(selectedPosition)}
           >
-            <div className="flex flex-col items-center">
-              <div className="flex gap-5">
-                <div className="flex flex-col w-full">
-                  <h3>Jabatan name:</h3>
+              <section className="space-y-4">
+                <h4 className="font-medium opacity-70">Nama jabatan</h4>
+
+                <div className="flex flex-col gap-4">
                   <input
                     type="text"
-                    placeholder="Name"
+                    placeholder="Jabatan name"
                     value={positionName}
                     onChange={(e) => setPositionName(e.target.value)}
-                    className="input input-bordered w-full"
+                    className="input input-bordered w-full "
                   />
-                </div>
 
-                <div className="flex flex-col w-full">
-                  <h3>Jenis jabatan:</h3>
                   <select
-                    onChange={(event) => setPositionRole(event.target.value)}
-                    value={positionRole || "Staff"} // Add fallback to "Staff" if positionRole is empty
-                    className="select appearance-none"
+                    onChange={(e) => setPositionRole(e.target.value)}
+                    value={positionRole}
+                    className="select select-bordered w-full"
                   >
-                    <option value="" disabled>Select Position role</option>
+                    <option hidden>Select Position role</option>
                     {["Staff", "Leader"].map((role) => (
                       <option key={role} value={role}>
                         {role}
                       </option>
                     ))}
                   </select>
-                </div>              </div>
+                </div>
+              </section>
 
-              <div className="">
-                <fieldset className="fieldset">
-                  <legend className="fieldset-legend">Deskripsi Jabatan</legend>
-                  <textarea
-                    className="textarea w-full h-12"
-                    placeholder="Bio"
-                    value={positionDesc}
-                    onChange={(e) => {
-                      setPositionDesc(e.target.value);
-                    }}
-                  ></textarea>
-                </fieldset>
-              </div>
-
-
-              <KostickStandardInput
-                title="Kecerdasan Umum"
-                aspect={kecerdasanUmum}
-                setAspect={setKecerdasanUmum}
-              />
-              <KostickStandardInput
-                title="Daya tangkap"
-                aspect={dayaTangkap}
-                setAspect={setDayaTangkap}
-              />
-
-              {aspectStandard.map((aspect, index) => (
-                <KostickStandardInput
-                  key={aspect.aspect}
-                  title={`Aspek ${aspect.aspect.replace("S", "")}`}
-                  aspect={aspect.Standard}
-                  setAspect={(value: number) => updateAspectStandard(index, value)}
+              <section className="space-y-2">
+                <h4 className="font-medium opacity-70">Deskripsi Jabatan</h4>
+                <textarea
+                  className="textarea textarea-bordered w-full min-h-[80px]"
+                  placeholder="Deskripsi singkat jabatan"
+                  value={positionDesc}
+                  onChange={(e) => setPositionDesc(e.target.value)}
                 />
-              ))}
-            </div>
+              </section>
 
-            <div className="flex flex-col p-4 space-y-6">
+              <section className="space-y-4">
+                <h4 className="font-medium opacity-70">Aspek Penilaian</h4>
+                <KostickStandardInput
+                  title="Kecerdasan Umum"
+                  aspect={kecerdasanUmum}
+                  setAspect={setKecerdasanUmum}
+                />
+                <KostickStandardInput
+                  title="Daya tangkap"
+                  aspect={dayaTangkap}
+                  setAspect={setDayaTangkap}
+                />
+
+                {aspectStandard.map((aspect, index) => (
+                  <KostickStandardInput
+                    key={aspect.aspect}
+                    title={`Aspek ${aspect.aspect.replace("S", "")}`}
+                    aspect={aspect.Standard}
+                    setAspect={(value: number) =>
+                      updateAspectStandard(index, value)
+                    }
+                  />
+                ))}
+              </section>
+
+            <section className="space-y-4">
+              <h4 className="font-medium opacity-70">Kondisi</h4>
               {conditionsConfig.map((config) => (
                 <ConditionInput
                   key={config.key}
@@ -387,12 +419,11 @@ const superPosition = () => {
               ))}
 
               <div className="modal-action">
-                <h1 className="justify-center"> Click "esc" to close </h1>
-                <button className="btn btn-custom" type="submit">
-                  Edit
+                <button className="btn btn-custom w-full" type="submit">
+                  Submit Edit
                 </button>
               </div>
-            </div>
+            </section>
           </form>
         </div>
       </dialog>
@@ -411,31 +442,31 @@ const superPosition = () => {
         data={filteredPositionData}
         columns={[
           { header: "Id", accessor: "id" },
-          { header: "Position Name", accessor: "positionName" }
+          { header: "Position Name", accessor: "positionName" },
         ]}
         rowActions={(row) => (
           <>
-            <button className="btn btn-outline btn-sm btn-warning">
-              <a href={`http://localhost:3000/super-admin/position-detail/${row.id}`}>
-                View
-              </a>
+            <button className="btn btn-outline btn-sm btn-warning" onClick={()=>{navigate(`http://localhost:/super-admin/position-detail/${row.id}`)}}>
+            
+                View 
+              <IoMdEye/>
             </button>
             <button
               className="btn btn-outline btn-sm btn-info"
               onClick={() => {
                 const position = positionResponse?.data?.find(
-                  (p: positionType) => p.id === row.id
+                  (p: positionType) => p.id === row.id,
                 );
                 if (position) editData(row.id, position);
               }}
             >
-              Edit
+              Edit <MdEditSquare/>
             </button>
             <button
               className="btn btn-outline btn-sm btn-error"
               onClick={() => handleDelete(row.id)}
             >
-              Delete
+              Delete <MdDelete/>
             </button>
           </>
         )}

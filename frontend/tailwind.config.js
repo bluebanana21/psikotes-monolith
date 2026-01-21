@@ -12,7 +12,8 @@ export default {
       },
     },
   },
-  plugins: [daisyui],
+  
+  plugins: [daisyui, require('@tailwindcss/typography')],
   daisyui: {
     themes: [
       {
@@ -22,7 +23,6 @@ export default {
         "base-100" : "#ffffff",
         "base-200" : "#f9fafb",
         "base-300" : "#f3f4f6",
-        
       },
     },
     {

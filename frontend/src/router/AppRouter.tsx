@@ -7,10 +7,11 @@ import SuperDashboard from "@/pages/super-admin/Super-dashboard";
 import SuperUser from "@/pages/super-admin/Super-user";
 import SuperClient from "@/pages/super-admin/super-client";
 import PositionDetail from "@/pages/super-admin/position-detail";
+import SuperQuestion from "@/pages/super-admin/super-questions";
 import SuperPosition from "@/pages/super-admin/super-position";
-import Modul from "@/pages/super-admin/Modul";
-import Survey from "@/pages/super-admin/Survey";
-import SurveyDetail from "@/pages/super-admin/survey_detail";
+import Survey from "@/pages/super-admin/Report";
+import SurveyDetail from "@/pages/super-admin/report-detail";
+import QuestionDetail from "@/pages/super-admin/question-detail";
 import ProtectedRoute from "./ProtectedRoute";
 import { AlertProvider } from "@/components/alert";
 import TakeQuizPage from "@/pages/user/quiz/pages/TakeQuizPage";
@@ -26,7 +27,10 @@ import { QuizProvider } from "@/pages/user/quiz/context/QuizProvider";
 import UploadExcelPage from "@/pages/test/uploadExcelPage";
 import { ModalProvider } from "@/components/Modal_alert";
 import ForgotPassword from "@/pages/auth/forgot-password";
-import Profile from "@/components/profile";
+import Profile from "@/components/ProfileView";
+import ProfileEdit from "@/components/ProfileEdit";
+import SuperQuiz from "@/pages/super-admin/super-quiz";
+import ModulDetail from "@/pages/super-admin/quiz-detail";
 
 function AppRouter() {
   return (
@@ -95,10 +99,55 @@ function AppRouter() {
                 />
 
                 <Route
-                  path="profile"
+                  path="super-quiz/:modulId/quizInstructions/:quizId"
                   element={
-                    <ProtectedRoute allowedRoles={["admin ,super_admin"]}>
+                    <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+                      <SuperQuestion />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="super-quiz/:modulId/quizInstructions/:quizId/question/:questionId"
+                  element={
+                    <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+                      <QuestionDetail />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="super-quiz"
+                  element={
+                    <ProtectedRoute allowedRoles={["super_admin", "admin"]}>
+                      <SuperQuiz />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="super-quiz/:modulId"
+                  element={
+                    <ProtectedRoute allowedRoles={["super_admin", "admin"]}>
+                      <ModulDetail />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="profile/:userId"
+                  element={
+                    <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
                       <Profile />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="profileEdit/:userId"
+                  element={
+                    <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+                      <ProfileEdit />
                     </ProtectedRoute>
                   }
                 />
@@ -122,15 +171,16 @@ function AppRouter() {
                 />
 
                 <Route
-                  path="survey"
+                  path="report"
                   element={
                     <ProtectedRoute allowedRoles={["super_admin"]}>
                       <Survey />
                     </ProtectedRoute>
                   }
                 />
+
                 <Route
-                  path="survey/:id"
+                  path="report/:id"
                   element={
                     <ProtectedRoute allowedRoles={["super_admin"]}>
                       <SurveyDetail />
@@ -152,7 +202,7 @@ function AppRouter() {
                 }
               >
                 <Route
-                  path="/user/modul"
+                  path="/user/quiz"
                   element={
                     <ProtectedRoute
                       allowedRoles={["user", "super_admin", "admin"]}
@@ -163,7 +213,7 @@ function AppRouter() {
                 />
 
                 <Route
-                  path="/user/modul-deskripsi/:id"
+                  path="/user/quiz-deskripsi/:id"
                   element={
                     <ProtectedRoute
                       allowedRoles={["user", "super_admin", "admin"]}
@@ -222,7 +272,11 @@ function AppRouter() {
 
               <Route path="/TableForExp/:userId" element={<TableExport />} />
               <Route path="/uploadExcel" element={<UploadExcelPage />} />
-              <Route path="/super-admin/profile/:userId" element={<Profile />} />
+              {/* <Route path="/super-admin/profile/:userId" element={<Profile />} /> */}
+              <Route
+                path="/super-admin/profile/:userId"
+                element={<Profile />}
+              />
             </Routes>
           </Router>
         </BreadcrumbProvider>

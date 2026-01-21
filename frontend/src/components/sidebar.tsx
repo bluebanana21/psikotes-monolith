@@ -1,12 +1,12 @@
 import React, { useState, useLayoutEffect, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { IoAppsOutline, IoLogoBuffer, IoPeopleOutline } from "react-icons/io5";
-
+import { RiListSettingsLine } from "react-icons/ri";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAlert } from "@/components/alert";
 import { HiOutlineUserGroup } from "react-icons/hi2";
-import { TbFileSettings } from "react-icons/tb";
+import { TbFileSettings, TbForms } from "react-icons/tb";
 import {
   PiFolderUserDuotone,
   PiFolderUserLight,
@@ -25,7 +25,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
   const [navHeight, setNavHeight] = useState(0);
 
   const [dark, setDark] = useState(
-    localStorage.getItem("theme") === "business"
+    localStorage.getItem("theme") === "business",
   );
 
   useLayoutEffect(() => {
@@ -43,14 +43,14 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
   useEffect(() => {
     document.documentElement.setAttribute(
       "data-theme",
-      dark ? "business" : "corporate"
+      dark ? "business" : "corporate",
     );
     localStorage.setItem("theme", dark ? "business" : "corporate");
   }, [dark]);
 
   useEffect(() => {
     const systemDark = window.matchMedia(
-      "(prefers-color-scheme: dark)"
+      "(prefers-color-scheme: dark)",
     ).matches;
 
     if (!localStorage.getItem("theme")) {
@@ -102,16 +102,17 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
         <PiFolderUserDuotone className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
       ),
       title: "Report",
-      path: "/super-admin/survey",
+      path: "/super-admin/report",
       roles: ["admin", "super_admin"],
     },
     {
-      id: "Reports",
-      icons: <TbFileSettings className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
-      title: "Modul settings",
-      path: "/super-admin/modul",
+      id: "Quiz Settings",
+      icons: <RiListSettingsLine className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      title: "quiz settings",
+      path: "/super-admin/super-quiz/",
       roles: ["admin", "super_admin"],
     },
+
   ];
 
   return (
@@ -154,7 +155,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
                     {isActive && (
                       <motion.div
                         layoutId="sidebar-active-indicator"
-                        className="absolute inset-0 rounded-4xl bg-primary/50"
+                        className="absolute inset-0 rounded-4xl bg-primary/70"
                         transition={{
                           type: "spring",
                           stiffness: 400,
@@ -167,7 +168,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
                       className={`relative z-10 w-full flex items-center gap-3 p-3 rounded-2xl transition-colors 
                     ${
                       isActive
-                        ? "text-primary-foreground"
+                        ? "text-white"
                         : "hover:bg-hover rounded-4xl text-foreground"
                     }`}
                       whileHover={{ scale: 1.03 }}
@@ -193,8 +194,6 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
               </NavLink>
             ))}
         </div>
-
-
       </motion.div>
       {/* Main Content */}
       <motion.div

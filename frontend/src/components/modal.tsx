@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useAlert } from "./alert";
-import { IoMailOpenOutline } from "react-icons/io5";
+import { IoAdd, IoMailOpenOutline } from "react-icons/io5";
 import KostickStandardInput from "./Kostick-standard-input";
 import ConditionInput from "./conditionInput";
 import readXlsxFile from "read-excel-file";
@@ -19,6 +19,7 @@ import {
   initialUser,
   excelSchema,
 } from "@/interfaces/inistialState";
+import { IoMdAdd, IoMdClose } from "react-icons/io";
 
 const Modal = () => {
   const InviteRef = useRef<any>(null);
@@ -87,7 +88,7 @@ const Modal = () => {
   const handleOnChange = (
     text: string,
     conditionName: string,
-    partName: string
+    partName: string,
   ) => {
     setConditions((prev: any) => ({
       ...prev,
@@ -184,6 +185,28 @@ const Modal = () => {
       for (let i = 0; i < total; i++) {
         const userData = data[i];
 
+        const userClient = client?.data.find(
+          ({ clientName }) =>
+            clientName.trim().toLowerCase() ===
+            userData?.client.trim().toLowerCase(),
+        );
+
+        const userPosition = position?.data.find(
+          ({ positionName }) =>
+            positionName.trim().toLowerCase() ===
+            userData?.position.trim().toLowerCase(),
+        );
+
+        if (!userClient || !userPosition) {
+          throw new Error("Undefined position or client");
+        }
+
+        console.log("name is ", userData?.name);
+        console.log("EMAIL is ", userData?.email);
+        console.log("client is ", userClient.id);
+        console.log("position is ", userPosition.id);
+        console.log("role is ", userData?.role);
+
         const response = await fetch("http://localhost:3005/api/register", {
           method: "POST",
           headers: {
@@ -194,8 +217,8 @@ const Modal = () => {
             name: userData?.name,
             email: userData?.email,
             role: userData?.role,
-            clientId: userData?.client,
-            positionId: userData?.position,
+            clientId: userClient.id,
+            positionId: userPosition.id,
           }),
         });
 
@@ -203,15 +226,15 @@ const Modal = () => {
           showAlert(
             `Error occured ${response.status} ${response.statusText}`,
             "error",
-            InviteRef.current!
+            InviteRef.current!,
           );
           return;
         }
 
-        const percent = Math.round(((i + 1) / total) * 100);
-        setUploadProgress(percent);
+        // const percent = Math.round(((i + 1) / total) * 100);
+        // setUploadProgress(percent);
 
-        await new Promise((r) => setTimeout(r, 0)); // ⬅️ PENTING
+        // await new Promise((r) => setTimeout(r, 0)); // ⬅️ PENTING
       }
 
       showAlert("Successfully sent emails to users", "success");
@@ -261,7 +284,7 @@ const Modal = () => {
       xhr.open("POST", "http://localhost:3005/api/register");
       xhr.setRequestHeader(
         "Authorization",
-        `Bearer ${localStorage.getItem("token")}`
+        `Bearer ${localStorage.getItem("token")}`,
       );
       xhr.setRequestHeader("Content-Type", "application/json");
 
@@ -349,7 +372,7 @@ const Modal = () => {
       if (response.ok) {
         showAlert(
           `Jabatan ${allPositionData.position} berhasil diregistrasi`,
-          "success"
+          "success",
         );
         if (PositionRef.current) {
           PositionRef.current.close();
@@ -357,7 +380,7 @@ const Modal = () => {
       } else {
         showAlert(
           `Fail bro ${response.status} ${response.statusText}`,
-          "error"
+          "error",
         );
       }
 
@@ -398,7 +421,7 @@ const Modal = () => {
       } else {
         showAlert(
           `Error occured: ${response.status} ${response.statusText}`,
-          "error"
+          "error",
         );
       }
     } catch (error) {
@@ -440,7 +463,7 @@ const Modal = () => {
       } else {
         showAlert(
           `Error occured: ${response.status} ${response.statusText}`,
-          "error"
+          "error",
         );
       }
     } catch (error) {
@@ -485,7 +508,6 @@ const Modal = () => {
       try {
         const data = JSON.parse(e.data);
 
-        // Handle different message types from server
         switch (data.type) {
           case "POSITIONS_UPDATED":
             console.log("Positions updated:", data.payload);
@@ -496,7 +518,6 @@ const Modal = () => {
             setClient(data.payload);
             break;
           case "INITIAL_DATA":
-            // Handle initial data if needed
             if (data.payload.positions) {
               setPosition(data.payload.positions);
             }
@@ -548,12 +569,12 @@ const Modal = () => {
           role="button"
           className="btn btn-lg btn-circle bg-info/60"
         >
-          <SlPlus />
+          <IoMdAdd className="text-white" />
         </div>
         <div className="fab-close">
           Close{" "}
           <span className="btn btn-circle btn-lg btn-error bg-red-700/70">
-            ✕
+            <IoMdClose className="text-white"/>
           </span>
         </div>
 
@@ -615,7 +636,7 @@ const Modal = () => {
           onClick={() => clientRef.current?.close()}
         />
 
-        <div className="modal-box max-w-md p-0">
+        <div className="modal-box relative">
           {/* HEADER */}
           <div className="flex items-center justify-between px-6 py-4 border-b">
             <h3 className="text-lg font-semibold">Add New Client</h3>
@@ -660,7 +681,7 @@ const Modal = () => {
           onClick={() => PositionRef.current?.close()}
         />
 
-        <div className="modal-box max-w-3xl p-0">
+        <div className="modal-box relative">
           <div className="flex items-center justify-between px-6 py-4 border-b">
             <h3 className="font-semibold text-lg">Add new positions</h3>
             <button
@@ -673,7 +694,7 @@ const Modal = () => {
           </div>
 
           <form
-            className="space-y-8 px-6 py-4 max-h-[70vh] overflow-y-auto"
+            className="space-y-8 px-6 py-4 max-h-[70vh] overflow-y-auto "
             onSubmit={handlePositionSubmit}
           >
             <section className="space-y-4">
@@ -685,7 +706,7 @@ const Modal = () => {
                   placeholder="Jabatan name"
                   value={positionName}
                   onChange={(e) => setPositionName(e.target.value)}
-                  className="input input-bordered w-full"
+                  className="input input-bordered w-full "
                 />
 
                 <select
@@ -1005,36 +1026,6 @@ const Modal = () => {
               </div>
             )}
 
-            <select
-              onChange={(e) => setUserClient(Number(e.target.value))}
-              className="select select-bordered w-full"
-              value={userClient}
-            >
-              <option disabled value="">
-                select client
-              </option>
-              {client.data.map((client: clientType) => (
-                <option key={client.id} value={client.id}>
-                  {client.clientName}
-                </option>
-              ))}
-            </select>
-
-            <select
-              className="select select-bordered w-full"
-              onChange={(e) => setUserPosition(e.target.value)}
-              value={userPosition}
-            >
-              <option disabled value="">
-                Select Position
-              </option>
-              {position.data?.map((position: positionType) => (
-                <option key={position.id} value={position.id}>
-                  {position.positionName}
-                </option>
-              ))}
-            </select>
-
             <button className="btn btn-custom" type="submit">
               {isLoading ? "Uploading..." : "Upload exel file"}
             </button>
@@ -1042,89 +1033,104 @@ const Modal = () => {
         </div>
       </dialog>
 
+      {/* Invite user */}
       <dialog
         ref={AddUserRef}
         id="AddUser_Modal"
         className="modal modal-bottom sm:modal-middle z-44"
       >
-        <input type="checkbox" id="my_modal_1" className="modal-toggle" />
         <div className="modal-box relative">
-          <h3 className="font-bold text-lg">Add new user</h3>
+          <div className="flex items-center justify-between px-6 py-4 border-b">
+            <h3 className="font-bold text-lg">Add new user</h3>
+            <button
+              onClick={() => AddUserRef.current?.close()}
+              className="btn btn-sm btn-ghost"
+            >
+              ✕
+            </button>
+          </div>
+
           <form
             method="dialog"
-            className="space-y-4 p-4"
+            className="space-y-8 px-6 py-4 max-h-[70vh] overflow-y-auto"
             onSubmit={handleSubmit}
           >
-            <input
-              type="text"
-              placeholder="Name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="input input-bordered w-full"
-            />
-            <input
-              type="text"
-              placeholder="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="input input-bordered w-full"
-            />
-            <select
-              defaultValue={"admin"}
-              className="select appearance-none"
-              onChange={(e) => changeRole(e.target.value)}
-              value={role}
-            >
-              <option hidden={true}>Select Role</option>
-              <option value="user">User</option>
+            <div className="space-y-4">
+              <h4 className="font-medium opacity-70 border-b border-dashed pb-2">
+                Basic Information
+              </h4>
 
-              <option value="admin">Admin</option>
-              <option value="super_admin">Super Admin</option>
-            </select>
-
-            <select
-              onChange={(e) => setUserClient(Number(e.target.value))}
-              value={userClient}
-              className="select select-bordered w-full"
-            >
-              <option disabled value="">
-                select client
-              </option>
-              {client.data.map((client: clientType) => (
-                <option key={client.id} value={client.id}>
-                  {client.clientName}
-                </option>
-              ))}
-            </select>
-
-            <select
-              className="select appearance-none"
-              onChange={(e) => setUserPosition(e.target.value)}
-              value={userPosition}
-            >
-              <div>
-                <option hidden={true}>Select Position</option>
-                {position.data?.map((position: positionType) => {
-                  return (
-                    <option key={position.id} value={position.id}>
-                      {position.positionName}
-                    </option>
-                  );
-                })}
-              </div>
-            </select>
-
-            <div className="modal-action">
-              <button
-                className="btn btn-custom"
-                type="submit"
-                onClick={handleSubmit}
-              >
-                Register
-              </button>
+              <input
+                type="text"
+                placeholder="Name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="input input-bordered w-full"
+              />
+              <input
+                type="text"
+                placeholder="Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="input input-bordered border-dashed w-full"
+              />
             </div>
+
+            <div className="space-y-4">
+              <h4 className="font-medium opacity-70 border-b border-dashed pb-2">
+                User Access
+              </h4>
+
+              <select
+                defaultValue={"admin"}
+                className="select select-bordered w-full"
+                onChange={(e) => changeRole(e.target.value)}
+                value={role}
+              >
+                <option hidden={true}>Select Role</option>
+                <option value="user">User</option>
+
+                <option value="admin">Admin</option>
+                <option value="super_admin">Super Admin</option>
+              </select>
+
+              <select
+                onChange={(e) => setUserClient(Number(e.target.value))}
+                value={userClient}
+                className="select select-bordered w-full"
+              >
+                <option hidden={true}>select client</option>
+                {client.data.map((client: clientType) => (
+                  <option key={client.id} value={client.id}>
+                    {client.clientName}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                className="select select-bordered w-full"
+                onChange={(e) => setUserPosition(e.target.value)}
+                value={userPosition}
+              >
+                <div>
+                  <option hidden={true}>Select Position</option>
+                  {position.data?.map((position: positionType) => {
+                    return (
+                      <option key={position.id} value={position.id}>
+                        {position.positionName}
+                      </option>
+                    );
+                  })}
+                </div>
+              </select>
+            </div>
+
+            <button className="btn btn-custom w-full" type="submit">
+              Register
+            </button>
           </form>
         </div>
+
         <form method="dialog" className="modal-backdrop">
           <button>close</button>
         </form>

@@ -10,6 +10,7 @@ import type {
   responseType,
   userType,
 } from "@/interfaces/interfaces";
+import { AiTwotoneDelete } from "react-icons/ai";
 
 const Superuser = () => {
   const { setBreadcrumbs } = useBreadcrumb();
@@ -49,7 +50,7 @@ const Superuser = () => {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
-        }
+        },
       );
 
       if (response.ok) {
@@ -163,7 +164,7 @@ const Superuser = () => {
               className="btn btn-outline btn-sm btn-error"
               onClick={() => handleDelete(row.id)}
             >
-              Delete
+              Delete <AiTwotoneDelete />
             </button>
           </>
         )}

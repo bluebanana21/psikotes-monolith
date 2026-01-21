@@ -1,4 +1,3 @@
-import QuizCard from "../components/QuizCard/Quizmain";
 import QuizInstructionCard from "../components/QuizCard/QuizInstructionMain";
 import QuizLayout from "@/pages/user/quiz/components/QuizCard/Layout/QuizLayout";
 import QuizLayoutController from "../components/QuizCard/Layout/QuizLayoutController";
@@ -26,7 +25,7 @@ export default function TakeQuizPage() {
     progressValue,
     progressLabel,
     currentView,
-    isInstructionStep
+    isInstructionStep,
   } = useQuiz();
 
   if (!quiz) return <div>Loading...</div>;
@@ -44,10 +43,11 @@ export default function TakeQuizPage() {
     if (currentView === "instruction") {
       const ok = await confirm({
         title: "Mulai section",
-        message: "Waktu akan langsung berjalan. Anda tidak bisa kembali ke instruksi",
+        message:
+          "Waktu akan langsung berjalan. Anda tidak bisa kembali ke instruksi",
         intent: "warning",
         confirmText: "Mulai mengerjakan",
-        cancelText: "Lihat instruksi"
+        cancelText: "Lihat instruksi",
       });
 
       if (!ok) return;
@@ -62,17 +62,17 @@ export default function TakeQuizPage() {
       message: "Jawaban quiz akan langsung tersimpan setelah disubmit",
       intent: "danger",
       confirmText: "Submit",
-      cancelText: "Tinjau ulang"
+      cancelText: "Tinjau ulang",
     });
 
     if (!ok) return;
 
     await submitQuiz();
-  }
+  };
 
   const handleNextInstruction = () => {
     if (!isLastInstruction) {
-      setInstructonIndex(prev => prev + 1);
+      setInstructonIndex((prev) => prev + 1);
     }
   };
 
@@ -83,43 +83,44 @@ export default function TakeQuizPage() {
   const handleStartQuiz = async () => {
     const ok = await confirm({
       title: "Mulai Quiz",
-      message: "Jika anda menekan tombol mulai Timer akan berjalan dan instruksi tidak bisa diakses lagi.",
+      message:
+        "Jika anda menekan tombol mulai Timer akan berjalan dan instruksi tidak bisa diakses lagi.",
       intent: "warning",
       confirmText: "Mulai quiz",
-      cancelText: "Lihat instruksi"
+      cancelText: "Lihat instruksi",
     });
 
     if (!ok) return;
 
     handleNext();
-  }
+  };
 
   const handleNextSection = async () => {
     const ok = await confirm({
       title: "Lanjut ke Section Berikutnya",
-      message: "Jika anda lanjut ke section berikutnya maka anda tidak bisa kembali ke section ini.",
+      message:
+        "Jika anda lanjut ke section berikutnya maka anda tidak bisa kembali ke section ini.",
       intent: "info",
       confirmText: "Lanjut Section",
-      cancelText: "Tinjau ulang"
+      cancelText: "Tinjau ulang",
     });
 
     if (!ok) return;
-    handleNext()
-  }
+    handleNext();
+  };
 
-
-  //ambigu disini
-  const isLastInstruction =
-    instructionIndex === instructionCount - 1;
+  const isLastInstruction = instructionIndex === instructionCount - 1;
 
   const isLastStep = currentStep === quiz.sections.length - 1;
 
-  const isLastQuestion =
-    currentQuestionIndex === currentQuestions.length - 1;
+  const isLastQuestion = currentQuestionIndex === currentQuestions.length - 1;
 
   const isCurrentQuestionAnswered =
-    selectedAnswers[currentQuestion.id] !== undefined ||
-    (selectedCheckboxes[currentQuestion.id]?.length ?? 0) > 0;
+    selectedAnswers[currentQuestion.id] !== undefined || // Kosong jawabannya
+    (selectedCheckboxes[currentQuestion.id]?.length ?? 0) > 0; // Ada jawaban
+
+  const bothOptionsSelected =
+    (selectedCheckboxes[currentQuestion.id]?.length ?? 0) >= 2;
 
   const isSectionComplete = currentQuestions.every(
     (question: any) =>
@@ -141,9 +142,10 @@ export default function TakeQuizPage() {
     })
     .filter((v: number | null): v is number => v !== null);
 
-  const instructionNode = currentInstructions ? (
-    currentInstructions
-  ) : null;
+  const instructionNode = currentInstructions ? currentInstructions : null;
+
+  let isCheckbox =
+    currentQuestion.question_type == "multi-choice" ? true : false;
 
   const questionNode = (
     <QuizInstructionCard
@@ -153,8 +155,9 @@ export default function TakeQuizPage() {
       selectedAnswers={selectedAnswers}
       selectedCheckboxes={selectedCheckboxes}
       onRadioChange={handleChoiceChange}
-      onCheckboxChange={handleCheckboxChange} />
-  )
+      onCheckboxChange={handleCheckboxChange}
+    />
+  );
 
   return (
     <QuizLayoutController
@@ -163,11 +166,8 @@ export default function TakeQuizPage() {
       description={quiz.description}
       progressValue={progressValue}
       progressLabel={progressLabel}
-
       instruction={instructionNode}
-
       leftContent={questionNode}
-
       rightContent={
         <Pagination
           totalQuestions={questionsInCurrentSection}
@@ -177,70 +177,119 @@ export default function TakeQuizPage() {
           onSectionChange={handleSectionChange}
         />
       }
-
       navigation={
         <div className="flex justify-end gap-4">
           <button
             type="button"
             className="btn btn-outline"
             onClick={handlePrevious}
-            disabled={(currentStep === 0 && currentQuestionIndex == 0) || currentQuestionIndex === 0}
+            disabled={
+              (currentStep === 0 && currentQuestionIndex == 0) ||
+              currentQuestionIndex === 0
+            }
           >
             Previous
           </button>
 
-          {currentView === "instruction" && isLastQuestion && (
+          {currentView === "instruction" && !isCheckbox && isLastQuestion && (
+            <button className="btn btn-primary" onClick={handleStartQuiz}>
+              Start Quiz
+            </button>
+          )}
+
+          {currentView === "instruction" && !isCheckbox && !isLastQuestion && (
             <button
-              className="btn btn-primary"
-              onClick={handleStartQuiz}
+              type="button"
+              className="btn btn-outline"
+              onClick={handleNext}
+              disabled={!isCurrentQuestionAnswered}
+            >
+              Next
+            </button>
+          )}
+
+          {currentView == "instruction" && isCheckbox && isLastQuestion && (
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={handleNext}
+              disabled={!bothOptionsSelected}
             >
               Start Quiz
             </button>
           )}
 
-          {currentView === "instruction" && !isLastQuestion && (
+          {currentView == "instruction" && isCheckbox && !isLastQuestion && (
             <button
               type="button"
               className="btn btn-outline"
               onClick={handleNext}
-              disabled={!isCurrentQuestionAnswered}
+              disabled={!bothOptionsSelected}
             >
               Next
             </button>
           )}
 
-          {currentView === "quiz" && !isLastQuestion && (
+          {currentView == "quiz" && isCheckbox && isLastQuestion && (
             <button
               type="button"
               className="btn btn-outline"
               onClick={handleNext}
-              disabled={!isCurrentQuestionAnswered}
-            >
-              Next
-            </button>
-          )}
-
-          {currentView === "quiz" && isLastQuestion && !isLastSection && (
-            <button
-              type="button"
-              className="btn btn-outline"
-              onClick={handleNextSection}
-              disabled={!isSectionComplete}
+              disabled={!bothOptionsSelected}
             >
               Next Section
             </button>
           )}
 
-          {currentView === "quiz" && isLastQuestion && isLastSection && (
+          {currentView == "quiz" && isCheckbox && !isLastQuestion && (
             <button
               type="button"
               className="btn btn-outline"
-              onClick={handleSubmitWithConfirm}
-              disabled={!isSectionComplete}
+              onClick={handleNext}
+              disabled={!bothOptionsSelected}
             >
-              Submit
+              Next
             </button>
           )}
+
+          {currentView === "quiz" && !isCheckbox && !isLastQuestion && (
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={handleNext}
+              disabled={!isCurrentQuestionAnswered}
+            >
+              Next
+            </button>
+          )}
+
+          {currentView === "quiz" &&
+            isLastQuestion &&
+            !isCheckbox &&
+            !isLastSection && (
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={handleNextSection}
+                disabled={!isSectionComplete}
+              >
+                Next Section
+              </button>
+            )}
+
+          {currentView === "quiz" &&
+            isLastQuestion &&
+            !isCheckbox &&
+            isLastSection && (
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={handleSubmitWithConfirm}
+                disabled={!isSectionComplete}
+              >
+                Submit
+              </button>
+            )}
         </div>
       }
     />

@@ -14,7 +14,7 @@ const ModulDeskripsiLayout: React.FC<ModulDeskripsiLayoutProp> = ({
       <div className="flex-1 flex flex-col gap-6">{leftContent}</div>
 
       {rightContent && (
-        <div className="flex flex-col gap-10 w-full md:w-1/3 ">
+        <div className="flex flex-col gap-5 w-full md:w-1/3 ">
           {rightContent}
         </div>
       )}

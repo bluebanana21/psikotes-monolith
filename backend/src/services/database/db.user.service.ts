@@ -1,4 +1,4 @@
-import { legacyQuery } from "../../config/database.conf";
+import { legacyQuery, queryPromise } from "../../config/database.conf";
 import type { User } from "../../interfaces/user.interface";
 
 export class dbUserService {
@@ -24,7 +24,7 @@ export class dbUserService {
 
   static async getUserById(userId: number): Promise<User> {
     return new Promise((resolve, reject) => {
-      const query = `select id, name, email, jenisKelamin, education, clientId, positionId, DoB, PoB, role, status from users where id = ?`;
+      const query = `select id, name, email, jenisKelamin, education, clientId, positionId, DoB, PoB, role, status, profileImage from users where id = ?`;
 
       legacyQuery(query, userId, (err: any, results: any) => {
         if (err) {
@@ -113,16 +113,18 @@ export class dbUserService {
   static async updateUser(
     userId: number,
     name: string,
-    email: string,
     education: string,
-    jenisKelamin: string
+    jenisKelamin: string,
+    PoB: string,
+    DoB: any,
+    profileImage: string,
   ) {
     return new Promise((resolve, reject) => {
-      const query = `update users set name = ?, email = ?, education = ?, jenisKelamin = ? , status = ? where id = ?`;
+      const query = `update users set name = ?, education = ?, jenisKelamin = ?, PoB= ?, DoB= ?, profileImage = ? where id = ?`;
 
       legacyQuery(
         query,
-        [name, email, education, jenisKelamin, "unverified", userId],
+        [name, education, jenisKelamin, PoB, DoB, profileImage, userId],
         (err: any, results: any) => {
           if (err) {
             reject(err);
@@ -131,7 +133,7 @@ export class dbUserService {
           } else {
             resolve(results);
           }
-        }
+        },
       );
     });
   }
@@ -143,7 +145,7 @@ export class dbUserService {
     DoB: any,
     pendidikan: string,
     email: string,
-    role: string
+    role: string,
   ) {
     return new Promise((resolve, reject) => {
       const query = `update users set name = ?, password = ?, jenisKelamin = ?, DoB= ?, education=? where email = ? and role = ?`;
@@ -159,8 +161,18 @@ export class dbUserService {
           } else {
             resolve(results);
           }
-        }
+        },
       );
     });
   }
+
+  // static async updateProfileImage(userId: number, profileImage: string) {
+  //   const query = `update users set profileImage = ? where id = ?`;
+  //   const results = await queryPromise(query, [profileImage, userId]);
+
+  //   if (!results || results.length == 0) {
+  //     throw new Error("Failed to get data");
+  //   }
+  //   return results;
+  // }
 }

@@ -1,7 +1,9 @@
 @import "tailwindcss";
 @plugin "daisyui";
 @plugin "daisyui" {
-  themes: corporate --default, business --prefersdark;
+  themes:
+    corporate --default,
+    business --prefersdark;
 }
 
 @theme {
@@ -12,9 +14,9 @@
 @plugin "daisyui/theme" {
   name: "corporate";
   --color-primary-slate: #f8fafc;
-  --color-primary-custom: #5B85D8;
-  --color-primary-custom-hover: #6C94E6;
-  
+  --color-primary-custom: #5b85d8;
+  --color-primary-custom-hover: #6c94e6;
+
   --color-recommended: #f2fdf5;
   --color-recommended-border: #c2f6d2;
   --color-consider: #fefcea;
@@ -24,7 +26,6 @@
 
   --color-glass: #ffffff;
   --color-glass-border: #ffffff;
-
 
   --color-hover: #f0f0f0;
   --color-option-base: #f5f9ff;
@@ -57,9 +58,8 @@
   --color-nonconsider: #3a1e1d;
   --color-nonconsider-border: #c46a65;
 
-  --color-glass: #1A1A1A;
+  --color-glass: #1a1a1a;
   --color-glass-border: #1b1b1b;
-
 
   --color-hover: "#1D1D1D";
   --color-my-gradient: linear-gradient(to right, #1e3a8a, #1e1a78, #3730a3);
@@ -72,8 +72,6 @@
   );
 }
 
-
-
 .bg-my-gradient {
   background: var(--color-my-gradient);
 }
@@ -83,24 +81,15 @@
 }
 
 .bg-liquidglass {
-  background: color-mix(
-    in srgb,
-    var(--color-glass, white) 25%,
-    transparent
-  );
+  background: color-mix(in srgb, var(--color-glass, white) 25%, transparent);
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16ppx) saturate(160%);
 
-  border: 1px solid color-mix(
-    in srgb,
-    var(--color-glass-border, white) 30%,
-    transparent
-  );
+  border: 1px solid
+    color-mix(in srgb, var(--color-glass-border, white) 30%, transparent);
   box-shadow:
-    rgba(0,0,0,0.08),
+    rgba(0, 0, 0, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
-
-
 }
 
 .btn-custom {
@@ -158,4 +147,40 @@
   height: 8px;
   border-radius: 6px;
   background-color: var(--color-range);
+}
+
+.rsw-ce ul {
+  list-style: disc;
+  padding-left: 2rem;
+}
+
+.rsw-ce ol {
+  list-style: decimal;
+  padding-left: 2rem;
+}
+
+.module {
+  ol {
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+  }
+
+  ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+  }
+
+  a {
+    color: #2563eb; /* or use your primary color */
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  p {
+    
+  }
+
+  a:hover {
+    opacity: 0.8;
+  }
 }

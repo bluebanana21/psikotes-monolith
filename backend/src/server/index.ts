@@ -129,7 +129,7 @@ async function startServer() {
     console.log("Database initialized successfully");
 
     server.listen(Number(PORT), "0.0.0.0", () => {
-      console.log(`Server is running at http://10.9.0.226:${PORT}`);
+      console.log(`Server is running at Port: ${PORT}`);
       console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
       console.log(`WebSocket server is running`);
     });

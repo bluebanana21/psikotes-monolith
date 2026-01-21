@@ -1,0 +1,22 @@
+meta {
+  name: Update instructions
+  type: http
+  seq: 13
+}
+
+patch {
+  url: http://localhost:3005/api/question-instructions/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "instructions":"Test"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

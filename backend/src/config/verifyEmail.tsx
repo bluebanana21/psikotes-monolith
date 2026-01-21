@@ -3,11 +3,19 @@ import React from "react";
 
 interface VerifyEmailProps {
   verifyUrl?: string;
+  name: string;
   email: string;
   role: string;
+  position: string;
 }
 
-export function VerifyEmail({ verifyUrl, email, role }: VerifyEmailProps) {
+export function VerifyEmail({
+  verifyUrl,
+  name,
+  email,
+  role,
+  position,
+}: VerifyEmailProps) {
   const verifyLink = `http://localhost:3000/user/register/${verifyUrl}/${email}/${role}`;
 
   const spacer = (h: number) => (
@@ -87,8 +95,8 @@ export function VerifyEmail({ verifyUrl, email, role }: VerifyEmailProps) {
                                     textAlign: "center",
                                   }}
                                 >
-                                  Invitation to Psychological Assessment for
-                                  [Nama Jabatan]
+                                  Invitation to Psychological Assessment for{" "}
+                                  {position}
                                 </h1>
                               </td>
                             </tr>
@@ -99,8 +107,8 @@ export function VerifyEmail({ verifyUrl, email, role }: VerifyEmailProps) {
 
                     {spacer(40)}
                     {[
-                      "Yth. Bapak/Ibu [Nama],",
-                      "Dalam rangka proses seleksi karyawan di PT Personel Alih Daya Tbk (PERSADA), kami mengundang Saudara/i untuk mengikuti psychological assessment (psikotes) untuk posisi [Nama Jabatan].",
+                      `Yth. Bapak/Ibu ${name},`,
+                      `Dalam rangka proses seleksi karyawan di PT Personel Alih Daya Tbk (PERSADA), kami mengundang Saudara/i untuk mengikuti psychological assessment (psikotes) untuk posisi ${position}.`,
                       "Hormat kami,",
                       "Human Resources",
                     ].map((text, i) => (

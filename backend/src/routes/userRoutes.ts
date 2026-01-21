@@ -1,32 +1,37 @@
 import { Router } from "express";
 import { userController } from "../controllers/user.controllers";
 import { surveyController } from "../controllers/survey.controllers";
+import { clientController } from "../controllers/client.controller";
+import { positionController } from "../controllers/position.controller";
 
 const userRouter = Router();
 
-userRouter.post("/create-client", userController.createClient);
+userRouter.post("/create-client", clientController.createClient);
 
-userRouter.get("/get-clients/:clientId?", userController.getClient);
+userRouter.get("/get-clients/:clientId?", clientController.getClient);
 
-userRouter.delete("/delete-client/:clientId", userController.deleteClient);
+userRouter.delete("/delete-client/:clientId", clientController.deleteClient);
 
-userRouter.patch("/update-client/:clientId", userController.updateClient);
+userRouter.patch("/update-client/:clientId", clientController.updateClient);
 
-userRouter.post("/create-P-C", userController.createPositionWConditions);
+userRouter.post("/create-P-C", positionController.createPositionWConditions);
 
-userRouter.get("/get-positions/:pId?", userController.getPosition);
+userRouter.get("/get-positions/:pId?", positionController.getPosition);
 
 userRouter.get(
   "/get-position-detail/:positionId",
-  userController.getPositionWConditions,
+  positionController.getPositionWConditions
 );
 
 userRouter.delete(
   "/delete-position/:positionId",
-  userController.deletePosition,
+  positionController.deletePosition
 );
 
-userRouter.patch("/update-position/:positionId", userController.updatePosition);
+userRouter.patch(
+  "/update-position/:positionId",
+  positionController.updatePosition
+);
 
 userRouter.get("/get-users/:userId?", userController.getUser);
 
@@ -42,7 +47,12 @@ userRouter.get("/get-kostick-count", userController.getKostickCount);
 
 userRouter.get(
   "/get-total-keterangan/:keterangan",
-  userController.getKeteranganCount,
+  userController.getKeteranganCount
 );
+
+// userRouter.patch(
+//   "/update-image-profile/:userId",
+//   userController.updateProfileImage
+// );
 
 export default userRouter;
