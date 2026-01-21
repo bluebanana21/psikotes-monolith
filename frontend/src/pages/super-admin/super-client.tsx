@@ -215,16 +215,11 @@ const superClient = () => {
         </div>
       </dialog>
 
-      <button
-        className="btn btn-outline btn-sm btn-info"
-        onClick={handleExport}
-      >
-        Export to Excel
-      </button>
       <TableData
         title="Clients"
         searchable
         onSearch={(query) => setSearchQuery(query)}
+        onExport={handleExport}
         data={filteredClientsData}
         columns={[
           { header: "Id", accessor: "id" },
