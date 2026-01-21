@@ -109,7 +109,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       id: "Quiz Settings",
       icons: <RiListSettingsLine className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
       title: "quiz settings",
-      path: "/super-admin/super-modul/",
+      path: "/super-admin/super-quiz/",
       roles: ["admin", "super_admin"],
     },
 
@@ -155,7 +155,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
                     {isActive && (
                       <motion.div
                         layoutId="sidebar-active-indicator"
-                        className="absolute inset-0 rounded-4xl bg-primary/50"
+                        className="absolute inset-0 rounded-4xl bg-primary/70"
                         transition={{
                           type: "spring",
                           stiffness: 400,
@@ -168,7 +168,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
                       className={`relative z-10 w-full flex items-center gap-3 p-3 rounded-2xl transition-colors 
                     ${
                       isActive
-                        ? "text-primary-foreground"
+                        ? "text-white"
                         : "hover:bg-hover rounded-4xl text-foreground"
                     }`}
                       whileHover={{ scale: 1.03 }}
