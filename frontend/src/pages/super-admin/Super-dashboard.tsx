@@ -356,7 +356,7 @@ const SuperDashboard = () => {
 
         <motion.div
           layout
-          className="card card-border bg-base-100 flex-[1] w-1/2 overflow-hidden"
+          className="card card-border bg-base-100 flex-1 w-1/2 overflow-hidden"
           transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
         >
           <div className="card-body overflow-x-auto">

@@ -7,6 +7,9 @@ import ConditionInput from "../../components/conditionInput";
 import * as XLSX from "xlsx";
 import type { positionType, responseType } from "@/interfaces/interfaces";
 import { useModal } from "@/components/Modal_alert";
+import { MdDelete, MdEditSquare } from "react-icons/md";
+import { IoMdEye } from "react-icons/io";
+import { Navigate, useNavigate } from "react-router-dom";
 
 const initialAspect = [
   { aspect: "GS", Standard: 0 },
@@ -113,6 +116,8 @@ const superPosition = () => {
       },
     }));
   };
+
+    const navigate = useNavigate();
 
   const handleDelete = async (positionId: number) => {
     const ok = await confirm({
@@ -441,12 +446,10 @@ const superPosition = () => {
         ]}
         rowActions={(row) => (
           <>
-            <button className="btn btn-outline btn-sm btn-warning">
-              <a
-                href={`http://localhost:/super-admin/position-detail/${row.id}`}
-              >
-                View
-              </a>
+            <button className="btn btn-outline btn-sm btn-warning" onClick={()=>{navigate(`http://localhost:/super-admin/position-detail/${row.id}`)}}>
+            
+                View 
+              <IoMdEye/>
             </button>
             <button
               className="btn btn-outline btn-sm btn-info"
@@ -457,13 +460,13 @@ const superPosition = () => {
                 if (position) editData(row.id, position);
               }}
             >
-              Edit
+              Edit <MdEditSquare/>
             </button>
             <button
               className="btn btn-outline btn-sm btn-error"
               onClick={() => handleDelete(row.id)}
             >
-              Delete
+              Delete <MdDelete/>
             </button>
           </>
         )}

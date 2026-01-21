@@ -83,7 +83,7 @@ const TableData = <T extends Object>({
 
             <button
               type="button"
-              className="flex bg-primary/70 text-white rounded-full w-10 h-10 items-center justify-center"
+              className="flex bg-primary/70 text-white rounded-full w-9 h-9 items-center justify-center"
             >
               <IoSearchOutline className="w-5 h-5 " />
             </button>
