@@ -126,16 +126,11 @@ const Superuser = () => {
   if (!userResponse) return <div>users not found</div>;
   return (
     <div>
-      <button
-        className="btn btn-outline btn-sm btn-info"
-        onClick={handleExport}
-      >
-        Export to Excel
-      </button>
       <TableData
         title="User Online"
         searchable
         onSearch={(query) => setSearchQuery(query)}
+        onExport={handleExport}
         data={filteredUserArray}
         columns={[
           { header: "Id", accessor: "id" },

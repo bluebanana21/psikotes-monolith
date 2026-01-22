@@ -1,50 +1,108 @@
 import CustomTableColumn from "./custom_table_column";
 
 interface tableComponents {
-  scoreStandards: any,
-  userScores: any
+  scoreStandards: any;
+  userScores: any;
 }
 
-export default function KemampuanNSikap({ scoreStandards, userScores }: tableComponents) {
-  return (<>
-
-    <tr className="hover:bg-gray-50 bg-gray-50/40">
-      <td className="border border-black bg-gray-200 font-bold px-2 py-2">
-        KECERDASAN
-      </td>
-      {[1, 2, 3, 4, 5, 6, 7].map(scale => (
-        <td className="px-2 py-2 text-center border border-black font-medium">
-          {scale}
+export default function KemampuanNSikap({
+  scoreStandards,
+  userScores,
+}: tableComponents) {
+  return (
+    <>
+      <tr className="hover:bg-gray-50 bg-gray-50/40">
+        <td className="border border-black bg-gray-200 font-bold px-2 py-2">
+          KECERDASAN
         </td>
-      ))}
-    </tr>
-
-    <CustomTableColumn title="Kecerdasan umum" desc={"Taraf kecerdasan yang dimiliki pelamar"} minScore={scoreStandards.KUStandard} userScore={userScores.scale} />
-
-    <CustomTableColumn title="Daya Tangkap" desc={"Kemampuan menangkap informasi yang diperlukan  yang disampaikan oleh orang lain serta mengolah informasi verbal"} minScore={scoreStandards.KUStandard} userScore={userScores.scale} />
-
-
-    <tr className="hover:bg-gray-50 bg-gray-50/40">
-      <td className="border border-black bg-gray-200 font-bold px-2 py-2">
-        SIKAP KERJA
-      </td>
-      {[1, 2, 3, 4, 5, 6, 7].map(scale => (
-        <td className="px-2 py-2 text-center border border-black font-medium">
-          {scale}
+        <td className="border border-black bg-gray-200 font-bold px-2 py-2">
+          Deskripsi
         </td>
-      ))}
-    </tr>
+        {[1, 2, 3, 4, 5, 6, 7].map((scale) => (
+          <td className="px-2 py-2 text-center border border-black font-medium">
+            {scale}
+          </td>
+        ))}
+      </tr>
 
-    <CustomTableColumn title="Sistematika kerja" desc={"Menunjukkan cara bekerja yang metodis dan sistematis"} minScore={scoreStandards.CStandard} userScore={userScores.C} />
+      <CustomTableColumn
+        title="Kecerdasan umum"
+        desc={"Taraf kecerdasan yang dimiliki pelamar"}
+        minScore={scoreStandards.KUStandard}
+        userScore={userScores.scale}
+      />
 
-    <CustomTableColumn title="Motivasi Berprestasi" desc={"Dorongan, kemauan dan kesanggupan  untuk melaksanakan tugas secara optimal"} minScore={scoreStandards.AStandard} userScore={userScores.A} />
-    <CustomTableColumn title="Kepekaan" desc={"Kemampuan untuk menghayati perasaan, kebutuhan dan keadaan orang lain"} minScore={scoreStandards.ZStandard} userScore={userScores.Z} />
+      <CustomTableColumn
+        title="Daya Tangkap"
+        desc={
+          "Kemampuan menangkap informasi yang diperlukan  yang disampaikan oleh orang lain serta mengolah informasi verbal"
+        }
+        minScore={scoreStandards.KUStandard}
+        userScore={userScores.scale}
+      />
 
-    <CustomTableColumn title="Mobilitas" desc={"Kesanggupan untuk bekerja secara mobile, outdoors, moving area"} minScore={scoreStandards.XStandard} userScore={userScores.X} />
+      <tr className="hover:bg-gray-50 bg-gray-50/40">
+        <td className="border border-black bg-gray-200 font-bold px-2 py-2">
+          SIKAP KERJA
+        </td>
+        <td className="border border-black bg-gray-200 font-bold px-2 py-2">
+          Deskripsi
+        </td>
+        {[1, 2, 3, 4, 5, 6, 7].map((scale) => (
+          <td className="px-2 py-2 text-center border border-black font-medium">
+            {scale}
+          </td>
+        ))}
+      </tr>
 
-    <CustomTableColumn title="Kepercayaan diri" desc={"Kesanggupan untuk tampil di muka umum dengan percaya diri, bersikap terbuka dan representatif"} minScore={scoreStandards.DStandard} userScore={userScores.D} />
+      <CustomTableColumn
+        title="Sistematika kerja"
+        desc={"Menunjukkan cara bekerja yang metodis dan sistematis"}
+        minScore={scoreStandards.CStandard}
+        userScore={userScores.C}
+      />
 
-    <CustomTableColumn title="Ketelitiian dan detail" desc={"Menunjukkan ketelitian kerja, kesanggupan mengerjakan tugas-tugas yang membutuhkan ketelitian"} minScore={scoreStandards.DStandard} userScore={userScores.D} />
-  </>
-  )
+      <CustomTableColumn
+        title="Motivasi Berprestasi"
+        desc={
+          "Dorongan, kemauan dan kesanggupan  untuk melaksanakan tugas secara optimal"
+        }
+        minScore={scoreStandards.AStandard}
+        userScore={userScores.A}
+      />
+      <CustomTableColumn
+        title="Kepekaan"
+        desc={
+          "Kemampuan untuk menghayati perasaan, kebutuhan dan keadaan orang lain"
+        }
+        minScore={scoreStandards.ZStandard}
+        userScore={userScores.Z}
+      />
+
+      <CustomTableColumn
+        title="Mobilitas"
+        desc={"Kesanggupan untuk bekerja secara mobile, outdoors, moving area"}
+        minScore={scoreStandards.XStandard}
+        userScore={userScores.X}
+      />
+
+      <CustomTableColumn
+        title="Kepercayaan diri"
+        desc={
+          "Kesanggupan untuk tampil di muka umum dengan percaya diri, bersikap terbuka dan representatif"
+        }
+        minScore={scoreStandards.DStandard}
+        userScore={userScores.D}
+      />
+
+      <CustomTableColumn
+        title="Ketelitiian dan detail"
+        desc={
+          "Menunjukkan ketelitian kerja, kesanggupan mengerjakan tugas-tugas yang membutuhkan ketelitian"
+        }
+        minScore={scoreStandards.DStandard}
+        userScore={userScores.D}
+      />
+    </>
+  );
 }
