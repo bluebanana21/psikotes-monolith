@@ -35,97 +35,6 @@ export default function ForgotPassword() {
 
   const navigate = useNavigate();
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    try {
-      const response = await fetch("http://localhost:3005/api/send-OTP", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email: email }),
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        console.info(data);
-        setEmailSent(true);
-        setVerifyOTP(true);
-      } else {
-        const message = await response.text();
-        showAlert("Email or password invalid", "error");
-      }
-    } catch (error) {
-      console.error("Login error:", error);
-      showAlert("Something went wrong. Please try again.", "error");
-    }
-  };
-
-  const verifyOTP = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    try {
-      const response = await fetch("http://localhost:3005/api/verify-OTP", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: email,
-          otpCode: otp,
-        }),
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        setVerifyOTP(false);
-        setPasswordUpdate(true);
-        console.info(data);
-      } else {
-        const message = await response.text();
-        showAlert("Invalid or Expired OTP", "error");
-      }
-    } catch (error) {
-      showAlert("Something went wrong", "error");
-    }
-  };
-
-  const changePassword = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    try {
-      if (newPassword != confirmPassword) {
-        showAlert("Not the same Password");
-        return;
-      }
-
-      const response = await fetch(
-        "http://localhost:3005/api/change-password",
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            email: email,
-            password: newPassword,
-          }),
-        },
-      );
-
-      if (response.ok) {
-        showAlert("Password successfully changed", "success");
-        setTimeout(() => navigate("/"), 3000);
-      } else {
-        showAlert("Error occured, pleasy try again", "error");
-      }
-    } catch (error) {
-      console.error("Login error:", error);
-      showAlert("Something went wrong. Please try again.", "error");
-    }
-  };
-
   // Animation variants for the cards
   const cardVariants: any = {
     initial: { opacity: 0, x: 80, scale: 0.98 },
@@ -247,7 +156,7 @@ export default function ForgotPassword() {
     }
     setLoading(true);
     try {
-      const response = await fetch("http://localhost:3005/api/resend-OTP", {
+      const response = await fetch("http://localhost:3005/api/send-OTP", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
@@ -443,19 +352,32 @@ export default function ForgotPassword() {
                         type="button"
                         className="btn btn-ghost text-sm"
                         onClick={handleResendOTP}
-                        disabled={resendTimer > 0 || resendCount >= resendLimit || loading}
-                        aria-disabled={resendTimer > 0 || resendCount >= resendLimit || loading}
+                        disabled={
+                          resendTimer > 0 ||
+                          resendCount >= resendLimit ||
+                          loading
+                        }
+                        aria-disabled={
+                          resendTimer > 0 ||
+                          resendCount >= resendLimit ||
+                          loading
+                        }
                       >
-                        {resendTimer > 0 ? `Resend in ${resendTimer}s` : `Resend`}
+                        {resendTimer > 0
+                          ? `Resend in ${resendTimer}s`
+                          : `Resend`}
                       </motion.button>
-                        <span className="text-sm text-gray-400">
-                          {resendCount > 0 && `Ressend ${resendCount}/${resendLimit}`}
-                        </span>
+                      <span className="text-sm text-gray-400">
+                        {resendCount > 0 &&
+                          `Ressend ${resendCount}/${resendLimit}`}
+                      </span>
                     </motion.div>
                   </motion.div>
 
                   <motion.div className="text-sm text-gray-500 text-center">
-                    <p>Didn't receive email? Check spam folder or try resend.</p>
+                    <p>
+                      Didn't receive email? Check spam folder or try resend.
+                    </p>
                   </motion.div>
                 </form>
               </div>
