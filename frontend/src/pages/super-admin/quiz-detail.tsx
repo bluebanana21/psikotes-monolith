@@ -272,9 +272,7 @@ const quizDetail = () => {
 
       <div className="px-6 md:px-20 py-10">
         <div id="header" className="text-center mb-8">
-          <h1 className="text-3xl font-bold">
-            Deskripsi quiz {modulData.title}
-          </h1>
+          <h1 className="text-3xl font-bold">{modulData.title}</h1>
         </div>
 
         <ModulDeskripsiLayout

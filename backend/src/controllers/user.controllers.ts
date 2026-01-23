@@ -65,7 +65,8 @@ export class userController {
   static async updateUserAdminSide(req: any, res: any) {
     try {
       const { userId } = req.params;
-      const { name, education, jenisKelamin, profileImage } = req.body;
+      const { name, education, jenisKelamin, PoB, DoB, profileImage } =
+        req.body;
 
       if (!userId) {
         return res.status(400).json({
@@ -74,7 +75,14 @@ export class userController {
         });
       }
 
-      if (!name || !education || !jenisKelamin || !profileImage) {
+      if (
+        !name ||
+        !education ||
+        !jenisKelamin ||
+        !PoB ||
+        !DoB ||
+        !profileImage
+      ) {
         return res.status(400).json({
           success: false,
           message: `bad request`,
@@ -87,7 +95,9 @@ export class userController {
         name,
         education,
         jenisKelamin,
-        profileImage
+        PoB,
+        DoB,
+        profileImage,
       );
 
       // Broadcast user update to all connected clients
@@ -174,7 +184,7 @@ export class userController {
         DoB,
         pendidikan,
         email,
-        role
+        role,
       );
 
       const token = jwt.sign(
@@ -186,7 +196,7 @@ export class userController {
           modul2Auth: 0,
         },
         process.env.JWT_SECRET || "ourSecretKey",
-        { expiresIn: "24h" }
+        { expiresIn: "24h" },
       );
 
       // Broadcast new user registration to all connected clients
@@ -285,40 +295,40 @@ export class userController {
     }
   }
 
-  static async updateProfileImage(req: any, res: any) {
-    const { userId } = req.params;
-    const { profileImage } = req.body;
-    try {
-      if (!userId || !profileImage) {
-        return res.status(400).json({
-          success: false,
-          message: "bad request",
-        });
-      }
+  // static async updateProfileImage(req: any, res: any) {
+  //   const { userId } = req.params;
+  //   const { profileImage } = req.body;
+  //   try {
+  //     if (!userId || !profileImage) {
+  //       return res.status(400).json({
+  //         success: false,
+  //         message: "bad request",
+  //       });
+  //     }
 
-      const results = await dbUserService.updateProfileImage(
-        userId,
-        profileImage
-      );
+  //     const results = await dbUserService.updateProfileImage(
+  //       userId,
+  //       profileImage
+  //     );
 
-      // Broadcast user deletion to all connected clients
-      const user = await dbUserService.getUserById(userId);
-      broadcastUpdate("USERS_UPDATED", {
-        success: true,
-        message: "user updated",
-        data: user,
-      });
+  //     // Broadcast user deletion to all connected clients
+  //     const user = await dbUserService.getUserById(userId);
+  //     broadcastUpdate("USERS_UPDATED", {
+  //       success: true,
+  //       message: "user updated",
+  //       data: user,
+  //     });
 
-      return res.status(200).json({
-        success: true,
-        message: "profile updated",
-        data: results,
-      });
-    } catch (error) {
-      return res.status(400).json({
-        success: false,
-        message: "bad request",
-      });
-    }
-  }
+  //     return res.status(200).json({
+  //       success: true,
+  //       message: "profile updated",
+  //       data: results,
+  //     });
+  //   } catch (error) {
+  //     return res.status(400).json({
+  //       success: false,
+  //       message: "bad request",
+  //     });
+  //   }
+  // }
 }

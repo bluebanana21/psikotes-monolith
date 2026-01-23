@@ -171,8 +171,10 @@ function TableExport() {
             </div>
           )}
         </div>
-
         <div id="page1" className="psikogram-container">
+          <div className="mb-4 flex border-8 border-solid border-violet-300 items-center justify-center font-extrabold rounded-2xl p-4 text-violet-300">
+            RAHASIA
+          </div>
           <div className="text-center">
             <h1 className="title">PSIKOGRAM</h1>
           </div>
@@ -225,7 +227,7 @@ function TableExport() {
               <table className="data-table">
                 <thead>
                   <tr className="table-header">
-                    <th className="table-cell" rowSpan={2}>
+                    <th className="table-cell" rowSpan={2} colSpan={2}>
                       ASPEK PSIKOLOGIS
                     </th>
                     <th className="table-cell" colSpan={7}>
@@ -294,7 +296,7 @@ function TableExport() {
             <table className="data-table">
               <thead>
                 <tr className="table-header">
-                  <th className="table-cell" rowSpan={2}>
+                  <th className="table-cell" rowSpan={2} colSpan={2}>
                     ASPEK PSIKOLOGIS
                   </th>
                   <th className="table-cell" colSpan={7}>
@@ -324,6 +326,10 @@ function TableExport() {
             (1 = Jauh dibawah rata-rata; 2 = Dibawah rata-rata; 3 = Rata-rata
             batas bawah; 4 = Rata-rata; 5 = Rata-rata batas atas; 6 = Diatas
             rata-rata; 7 = Jauh diatas rata-rata)
+          </p>
+
+          <p>
+            IQ Score: <strong>{userScores.IQscore}</strong>
           </p>
         </div>
 

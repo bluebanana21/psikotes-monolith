@@ -7,7 +7,7 @@ create table if not exists users (
     education varchar(255),
     clientId int,
     positionId int,
-    DoB date,
+    DoB DATE,
     PoB varchar(255),
     role ENUM('admin', 'super_admin', 'user'),
     status ENUM('unverified','verified'),

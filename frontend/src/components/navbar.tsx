@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import React, { useState, useEffect, useLayoutEffect } from "react";
+import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
 import type { responseType } from "@/interfaces/interfaces";
 import { useAlert } from "@/components/alert";
 import { NavLink, useNavigate } from "react-router-dom";
@@ -16,35 +16,63 @@ interface NavbarProps {
 
 const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
   const [dark, setDark] = useState(
-    localStorage.getItem("theme") === "business"
+    localStorage.getItem("theme") === "business",
   );
 
   const [userResponse, setUserResponse] = useState<responseType>();
   const { showAlert } = useAlert();
   const navigate = useNavigate();
 
+  const wsRef = useRef<WebSocket | null>(null);
+
   useEffect(() => {
     fetch(
-      `http://localhost:3005/api/get-users/${localStorage.getItem("userId")}`
+      `http://localhost:3005/api/get-users/${localStorage.getItem("userId")}`,
     )
       .then((res) => res.json())
       .then((data) => {
         setUserResponse(data);
       })
       .catch((error) => console.error(`error fetching data: `, error));
+
+    const ws = new WebSocket("ws://localhost:3005");
+    wsRef.current = ws;
+
+    ws.onopen = () => {
+      console.log("Websocket connecto to user table");
+      ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
+    };
+
+    ws.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+
+        switch (data.type) {
+          case "USERS_UPDATED":
+            console.log("useers updated");
+            setUserResponse(data.payload);
+            break;
+          case "INITIAL_DATA":
+            setUserResponse(data.payload);
+            break;
+          default:
+            break;
+        }
+      } catch (error) {}
+    };
   }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute(
       "data-theme",
-      dark ? "business" : "corporate"
+      dark ? "business" : "corporate",
     );
     localStorage.setItem("theme", dark ? "business" : "corporate");
   }, [dark]);
 
   useEffect(() => {
     const systemDark = window.matchMedia(
-      "(prefers-color-scheme: dark)"
+      "(prefers-color-scheme: dark)",
     ).matches;
 
     if (!localStorage.getItem("theme")) {
@@ -135,9 +163,10 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
             >
               <div className="avatar">
                 <div className="w-8 rounded-full bg-neutral text-neutral-content flex items-centers justify-between">
-                  <span className="text-sm font-bold">
+                  <img src={`${userResponse?.data.profileImage}`} alt="" />
+                  {/* <span className="text-sm font-bold">
                     {userResponse?.data?.name?.[0]}
-                  </span>
+                  </span> */}
                 </div>
               </div>
 
@@ -154,6 +183,7 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
                 <IoIosArrowDown className="w-2 h-2 lg:w-3 lg:h-3 xl:w-4 xl:h-4" />
               </div>
             </label>
+
             <ul
               tabIndex={0}
               className="dropdown-content z-60 menu p-2 shadow bg-base-100 border border-base-200 rounded-box w-52 mt-4"
