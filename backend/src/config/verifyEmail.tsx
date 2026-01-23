@@ -32,7 +32,7 @@ export function VerifyEmail({
         style={{
           margin: 0,
           padding: 0,
-          background: "#F9F9F9",
+          background: "#ffffff",
           fontFamily:
             "Inter, BlinkMacSystemFont, Segoe UI, Arial, Helvetica Neue, sans-serif",
         }}
