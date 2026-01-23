@@ -5,7 +5,7 @@ import { queryPromise } from "../config/database.conf.ts";
 class OperationRunner {
   private operationPath: string;
 
-  constructor(operationsPath: string = "./operations/") {
+  constructor(operationsPath: string = "./backend/src/database/operations/") {
     this.operationPath = path.resolve(operationsPath);
     console.log(`operation path resolved to: ${this.operationPath}`);
   }
@@ -44,7 +44,7 @@ class OperationRunner {
     }
   }
 
-  async runOperation(fileName: string) {
+  async runOperation(fileName: string | any) {
     try {
       console.log("\n=== Starting Migration Process ===\n");
 
@@ -52,7 +52,7 @@ class OperationRunner {
 
       if (!fs.existsSync(this.operationPath)) {
         console.error(
-          `ERROR: Operations directory does not exist: ${this.operationPath}`
+          `ERROR: Operations directory does not exist: ${this.operationPath}`,
         );
         return;
       }
@@ -73,3 +73,5 @@ class OperationRunner {
     }
   }
 }
+
+export default OperationRunner;

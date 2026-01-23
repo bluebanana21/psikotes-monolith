@@ -6,6 +6,7 @@
     "dev": "concurrently \"bun backend/src/server/index.ts\" \"npm run dev:frontend\"",
     "abhi": "concurrently \"cd backend && npx tsx src/server/index.ts\" \"npm run dev:frontend\"",
     "migrate": "bun run backend/src/scripts/migrate.ts",
+    "db:fresh": "bun run backend/src/scripts/delete.ts",
     "dev:backend": "cd backend && npm run dev",
     "dev:frontend": "cd frontend && npm run dev",
     "build": "npm run build:backend && npm run build:frontend",
@@ -17,7 +18,6 @@
     "test": "npm run test:backend && npm run test:frontend",
     "test:backend": "cd backend && npm test",
     "test:frontend": "cd frontend && npm test",
-    "db:fresh": "concurrently \" npx ts-node backend/src/server/index.ts\" \"cd backend/src/database && node db.delete.ts \" ",
     "excel": "npx ts-node frontend/src/pages/test/uploadExcel.ts"
   },
   "browser": {

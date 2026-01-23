@@ -10,7 +10,7 @@ export default function QuizCheckboxList({
   const selectedCount = selectedCheckboxes[question.id]?.length || 0;
 
   console.log(
-    `Question ${question.id}: selectedCount = ${selectedCount}, isDisabled calculation for choices`
+    `Question ${question.id}: selectedCount = ${selectedCount}, isDisabled calculation for choices`,
   );
 
   return (
@@ -21,7 +21,7 @@ export default function QuizCheckboxList({
       <div className="grid auto-cols-fr grid-flow-col w-full gap-3">
         {question.choices.map((choice) => {
           const isChecked = selectedCheckboxes[question.id]?.includes(
-            choice.id
+            choice.id,
           );
           const isDisabled = !isChecked && selectedCount >= max;
 

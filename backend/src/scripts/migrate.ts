@@ -3,7 +3,7 @@ import { connection } from "../config/database.conf";
 import path from "path";
 
 const runMigrations = async () => {
-  // Try these paths in order
+  // Try possible file paths
   const possiblePaths = [
     "backend/src/database/migrations",
     "./backend/src/database/migrations",
