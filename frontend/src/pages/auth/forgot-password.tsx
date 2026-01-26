@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAlert } from "@/components/alert";
 import { motion, AnimatePresence } from "framer-motion";
 import bgImage from "@/pic/persada.jpg";
 import { use } from "framer-motion/client";
+import { verify } from "crypto";
 
 type Step = "email" | "verify" | "reset";
 
@@ -11,8 +12,18 @@ function maskEmail(email: string) {
   if (!email) return "";
   const [local, domain] = email.split("@");
   if (!domain) return email;
-  if (local?.length <= 2) return `${local[0]}***@${domain}`;
+  if ((local || "").length <= 2) return `${local[0]}***@${domain}`;
   return `${local?.slice(0, 2)}***@${domain}`;
+}
+
+function passwordStrength(password: string) {
+  let score = 0;
+  if (password.length >= 8) score++;
+  if (/[A-Z]/.test(password)) score++;
+  if (/[a-a]/.test(password)) score++;
+  if (/\d/.test(password)) score++;
+  if (/[\W_]/.test(password)) score++;
+  return Math.min(score, 5);
 }
 
 export default function ForgotPassword() {
@@ -23,17 +34,26 @@ export default function ForgotPassword() {
   const [step, setStep] = useState<Step>("email");
 
   const [loading, setLoading] = useState(false);
+
   const [resendTimer, setResendTimer] = useState(0);
-  const [resendLimit, setResendLimit] = useState(3);
+  const [otpExpiry, setOtpExpiry] = useState(0);
   const [resendCount, setResendCount] = useState(0);
+  const resendLimit = 3;
+
+  const [attemptsUsed, setAttemptsUsed] = useState(0);
+  const attemptsLimit = 5;
+
   const [serverMaskedEmail, setServerMaskedEmail] = useState("");
 
-  const [emailSent, setEmailSent] = useState(false);
-  const [verifyOTPPage, setVerifyOTP] = useState(false);
-  const [updatePassword, setPasswordUpdate] = useState(false);
-  const { showAlert } = useAlert();
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
+  const { showAlert } = useAlert();
   const navigate = useNavigate();
+
+  const autoVerifyRef = useRef(false);
+  const OTP_LENGTH = 6;
+  const otpRefs = useRef<Array<HTMLInputElement | null>>([]);
 
   // Animation variants for the cards
   const cardVariants: any = {
@@ -45,16 +65,44 @@ export default function ForgotPassword() {
   useEffect(() => {
     if (resendTimer <= 0) return;
     const t = setInterval(() => {
-      setResendTimer((s) => {
-        if (s <= 1) {
-          clearInterval(t);
-          return 0;
-        }
-        return s - 1;
-      });
+      setResendTimer((s) => (s <= 1 ? 0 : s - 1));
     }, 1000);
     return () => clearInterval(t);
   }, [resendTimer]);
+
+  useEffect(() => {
+    if (otpExpiry <= 0) return;
+    const t = setInterval(() => {
+      setOtpExpiry((s) => (s <= 1 ? 0 : s - 1));
+    }, 1000);
+    return () => clearInterval(t);
+  }, [otpExpiry]);
+
+  useEffect(() => {
+    if (
+      otp.length === 6 &&
+      !loading &&
+      step === "verify" &&
+      !autoVerifyRef.current
+    ) {
+      autoVerifyRef.current = true;
+      const id = setTimeout(() => {
+        verifyOTPRequest();
+      }, 200);
+      return () => {
+        clearTimeout(id);
+        autoVerifyRef.current = false;
+      };
+    }
+  }, [otp]);
+
+  const formatSec = (s: number) => {
+    const m = Math.floor(s / 60)
+      .toString()
+      .padStart(2, "0");
+    const sec = (s % 60).toString().padStart(2, "0");
+    return `${m}:${sec}`;
+  };
 
   const handleSendOTP = async (e?: React.FormEvent) => {
     e?.preventDefault();
@@ -80,6 +128,43 @@ export default function ForgotPassword() {
     } catch (err) {
       console.error(err);
       showAlert("Something went wrong. Please try again.", "error");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const verifyOTPRequest = async () => {
+    if (!/^\d{6}$/.test(otp)) {
+      showAlert("Enter a valid 6-digit code", "error");
+      return;
+    }
+    if (attemptsUsed >= attemptsLimit) {
+      showAlert(
+        "Too many attempst. Please request a new code or contact support",
+        "error",
+      );
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const response = await fetch("http://localhost:3005/api/verify-OTP", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, otpCode: otp }),
+      });
+      if (response.ok) {
+        showAlert("OTP verified - you can set a new password", "success");
+        setStep("reset");
+        setOtpExpiry(0);
+      } else {
+        setAttemptsUsed((a) => a + 1);
+        const txt = await response.text();
+        showAlert(txt || "Invalid or expired OTP", "error");
+      }
+    } catch (err) {
+      console.error(err);
+      showAlert("Something went wrong", "error");
     } finally {
       setLoading(false);
     }
@@ -206,7 +291,7 @@ export default function ForgotPassword() {
                   transition={{ delay: 0.2 }}
                 >
                   Reset Password
-                  <p className="text-sm font-light text-gray-600 mt-2 text-center">
+                  <p className="text-sm text-gray-600 mt-2 text-center">
                     Masukkan email yang terdaftar. Kami akan mengirim kode
                     verifikasi.
                   </p>
@@ -241,7 +326,7 @@ export default function ForgotPassword() {
                       placeholder="you@example.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className=" input input-bordered w-full px-4 py-3 borderborder-gray-300 rounded-md transition-all"
+                      className=" input input-bordered w-full  rounded-md"
                       required
                       aria-label="email"
                       minLength={5}
@@ -317,20 +402,70 @@ export default function ForgotPassword() {
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       OTP Code
                     </label>
-                    <input
-                      type="text"
-                      placeholder="Enter 6-digit code"
-                      value={otp}
-                      onChange={(e) =>
-                        setOTP(e.target.value.replace(/\D/g, "").slice(0, 6))
-                      }
-                      className="input input-bordered w-full  px-4 py-3 border border-gray-300 text-center text-2xl tracking-widest"
-                      inputMode="numeric"
-                      required
-                      maxLength={6}
-                      autoFocus
-                      aria-label="otp code"
-                    />
+
+                    <div className="flex gap-3 justify-center">
+                      {Array.from({ length: OTP_LENGTH }).map((_, i) => (
+                        <input
+                          key={i}
+                          type="text"
+                          value={otp}
+                          inputMode="numeric"
+                          required
+                          maxLength={1}
+                          aria-label="otp code"
+                          className={`
+                            w-12 h-14 text-center text-2xl font-semibold
+                            rounded-xl border
+                            ${otp[i] ? "border-primary" : "border-base-300"}
+                            focus:outline-none focus:ring-2 focus:ring-primary/30
+                            transition
+                          `}
+                          value={otp[i] || ""}
+                          autoFocus={i === 0}
+                          onChange={(e) => {
+                            const v = e.target.value.replace(/\D/g, "");
+                            if (!v) return;
+
+                            const next = otp.split("");
+                            next[i] = v;
+                            setOTP(next.join("").slice(0, OTP_LENGTH));
+
+                            if (i < OTP_LENGTH - 1) {
+                              otpRefs.current[i + 1]?.focus();
+                            }
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === "Backspace") {
+                              if (otp[i]) {
+                                const next = otp.split("");
+                                next[i] = "";
+                                setOTP(next.join(""));
+                              } else if (i > 0) {
+                                otpRefs.current[i - 1]?.focus();
+                              }
+                            }
+                          }}
+                          onPaste={(e) => {
+                            const paste = e.clipboardData
+                              .getData("text")
+                              .replace(/\D/g, "")
+                              .slice(0, OTP_LENGTH);
+
+                            if (!paste) return;
+
+                            setOTP(paste);
+                            paste.split("").forEach((char, idx) => {
+                              if (otpRefs.current[idx]) {
+                                otpRefs.current[idx]!.value = char;
+                              }
+                            });
+
+                            otpRefs.current[paste.length - 1]?.focus();
+                            e.preventDefault();
+                          }}
+                        />
+                      ))}
+                    </div>
                   </motion.div>
 
                   <motion.div className="flex items-center justify-between gap-3">
@@ -350,7 +485,7 @@ export default function ForgotPassword() {
                     <motion.div className="flex flex-col items-end">
                       <motion.button
                         type="button"
-                        className="btn btn-ghost text-sm"
+                        className="btn btn-ghost rounded-full text-sm"
                         onClick={handleResendOTP}
                         disabled={
                           resendTimer > 0 ||
@@ -420,10 +555,7 @@ export default function ForgotPassword() {
                   />
                 </motion.div>
 
-                <form
-                  onSubmit={handleChangePassword}
-                  className="space-y-4 gap-2 flex flex-col justify-center items-center"
-                >
+                <form onSubmit={handleChangePassword} className="space-y-4">
                   <motion.div
                     initial={{ x: -50, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
@@ -437,7 +569,7 @@ export default function ForgotPassword() {
                       placeholder="Enter new password"
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
-                      className="input input-bordered w-full border border-gray-300 "
+                      className="input input-bordered w-full"
                       required
                       minLength={8}
                       pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
@@ -458,7 +590,7 @@ export default function ForgotPassword() {
                       placeholder="Confirm password"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
-                      className=" input input-bordered w-full border border-gray-300"
+                      className=" input input-bordered w-full"
                       required
                       minLength={8}
                       pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
@@ -468,7 +600,7 @@ export default function ForgotPassword() {
 
                   <motion.button
                     type="submit"
-                    className={`btn btn-primary w-1/2 rounded-full ${loading ? "loading" : ""}`}
+                    className={`btn btn-primary w-full rounded-full ${loading ? "loading" : ""}`}
                     disabled={loading}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
@@ -476,7 +608,7 @@ export default function ForgotPassword() {
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.6 }}
                   >
-                    Set New Password
+                    {loading ? "Saving..." : "Set New Password"}
                   </motion.button>
                 </form>
               </div>
