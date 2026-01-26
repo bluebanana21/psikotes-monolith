@@ -1,9 +1,15 @@
 import MigrationRunner from "../database/migrationRunner";
 import { connection } from "../config/database.conf";
 import path from "path";
+import { fileURLToPath } from "url";
+import { dirname } from "path";
+import fs from "fs";
 
 const runMigrations = async () => {
-  // Try possible file paths
+  const __filename = fileURLToPath(import.meta.url);
+  const __dirname = dirname(__filename);
+
+  // possible file paths
   const possiblePaths = [
     "backend/src/database/migrations",
     "./backend/src/database/migrations",
@@ -17,7 +23,7 @@ const runMigrations = async () => {
   let migrationsPath = possiblePaths[0];
 
   // Find the first path that exists
-  const fs = require("fs");
+
   for (const p of possiblePaths) {
     const resolved = path.resolve(p);
     console.log(`Checking: ${resolved}`);
