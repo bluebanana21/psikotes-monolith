@@ -26,6 +26,8 @@ const wss = new WebSocketServer({ server });
 // Store connected WS clients
 const clients = new Set<WebSocket>();
 
+const __dirname = path.resolve();
+
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

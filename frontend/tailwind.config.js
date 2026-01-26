@@ -1,5 +1,3 @@
-import Dashboard from "@/pages/admin/dashboard";
-import { color } from "bun";
 import daisyui from "daisyui";
 
 /** @type {import('tailwindcss').Config} */

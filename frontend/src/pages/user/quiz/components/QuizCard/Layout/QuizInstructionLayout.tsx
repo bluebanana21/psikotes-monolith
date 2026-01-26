@@ -1,5 +1,5 @@
 import React from "react";
-import Timer from "@/pages/user/quiz/components/Timer";
+import Timer from "../../../components/Timer";
 import ProgressBar from "../../progresbar";
 import Pagination from "../../Pagination";
 import { useQuiz } from "../../../context/QuizProvider";

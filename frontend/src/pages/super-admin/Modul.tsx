@@ -1,4 +1,4 @@
-import AdminLayout from "@/layout/AdminLayout";
+import AdminLayout from "../../layout/AdminLayout";
 import { div } from "framer-motion/client"
 
     const Modul = () => {
@@ -8,3 +8,5 @@ import { div } from "framer-motion/client"
     };
 
 export default Modul;
+
+// DELETE THIS

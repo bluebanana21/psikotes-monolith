@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAlert } from "@/components/alert";
+import { useAlert } from "../../components/alert";
 import { motion } from "framer-motion";
-import bgImage from "@/pic/persada.jpg";
+import bgImage from "../../pic/persada.jpg";
 
 function Login() {
   const [email, setEmail] = useState("");

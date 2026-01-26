@@ -1,11 +1,11 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { useBreadcrumb } from "@/context/breadcrumbContext";
-import AdminLayout from "@/layout/AdminLayout";
-import TableData from "@/components/tables";
-import DetailList from "@/components/detail_list";
+import { useBreadcrumb } from "../../context/breadcrumbContext";
+import AdminLayout from "../../layout/AdminLayout";
+import TableData from "../../components/tables";
+import DetailList from "../../components/detail_list";
 import { span } from "framer-motion/client";
-import type { responseType } from "@/interfaces/interfaces";
+import type { responseType } from "../../interfaces/interfaces";
 
 
 const SurveyDetail = () => {

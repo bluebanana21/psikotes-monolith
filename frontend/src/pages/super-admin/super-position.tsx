@@ -1,12 +1,12 @@
-import TableData from "@/components/tables";
-import { useBreadcrumb } from "@/context/breadcrumbContext";
+import TableData from "../../components/tables";
+import { useBreadcrumb } from "../../context/breadcrumbContext";
 import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
 import KostickStandardInput from "../../components/Kostick-standard-input";
 import ConditionInput from "../../components/conditionInput";
 import * as XLSX from "xlsx";
-import type { positionType, responseType } from "@/interfaces/interfaces";
-import { useModal } from "@/components/Modal_alert";
+import type { positionType, responseType } from "../../interfaces/interfaces";
+import { useModal } from "../../components/Modal_alert";
 import { MdDelete, MdEditSquare } from "react-icons/md";
 import { IoMdEye } from "react-icons/io";
 import { Navigate, useNavigate } from "react-router-dom";
@@ -108,7 +108,7 @@ const superPosition = () => {
     conditionName: string,
     partName: string,
   ) => {
-    setConditions((prev) => ({
+    setConditions((prev: { [x: string]: any; }) => ({
       ...prev,
       [conditionName]: {
         ...prev[conditionName],

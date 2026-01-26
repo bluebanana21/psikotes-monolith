@@ -11,7 +11,7 @@ import {
   type MultiAnswers,
   type SingleAnswers,
 } from "../types/QuizEngine";
-import { useModal } from "@/components/Modal_alert";
+import { useModal } from "../../../../components/Modal_alert";
 
 type QuizView = "instruction" | "quiz";
 type QuizContextType = {

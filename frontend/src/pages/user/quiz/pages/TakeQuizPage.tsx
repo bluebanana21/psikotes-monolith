@@ -1,12 +1,9 @@
 import QuizInstructionCard from "../components/QuizCard/QuizInstructionMain";
-import QuizLayout from "@/pages/user/quiz/components/QuizCard/Layout/QuizLayout";
 import QuizLayoutController from "../components/QuizCard/Layout/QuizLayoutController";
-import QuizInstructionLayout from "../components/QuizCard/Layout/QuizInstructionLayout";
 import { useQuiz } from "../context/QuizProvider";
-import { useModal } from "@/components/Modal_alert";
+import { useModal } from "../../../../components/Modal_alert";
 import Pagination from "../components/Pagination";
 import { useEffect, useState } from "react";
-import { button } from "framer-motion/client";
 
 export default function TakeQuizPage() {
   const {

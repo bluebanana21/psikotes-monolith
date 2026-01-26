@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import KemampuanNSikap from "../../components/KU_SK_table";
 import ManajerialNPribadian from "../../components/AS_K_table";
-import type { kostickType, responseType } from "@/interfaces/interfaces";
+import type { kostickType, responseType } from "../../interfaces/interfaces";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas-pro";
 import "./TableExport.css"; // Import the CSS file

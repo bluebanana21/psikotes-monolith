@@ -1,11 +1,10 @@
 import Navbar from "../components/navbar";
 import Sidebar from "../components/sidebar";
 import { Outlet } from "react-router-dom";
-import Breadcrums from "@/components/breadcrumbs";
-import { useAlert } from "@/components/alert";
-import Modal from "@/components/modal";
+import Breadcrums from "../components/breadcrumbs";
+import { useAlert } from "../components/alert";
+import Modal from "../components/modal";
 import React, { useState, useRef } from "react";
-import { IoMail } from "react-icons/io5";
 
 const SuperAdminLayout = () => {
   const [open, setOpen] = useState(true);

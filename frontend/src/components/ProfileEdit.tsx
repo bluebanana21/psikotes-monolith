@@ -1,9 +1,9 @@
-import type { responseType } from "@/interfaces/interfaces";
+import type { responseType } from "../interfaces/interfaces";
 import { useAlert } from "./alert";
 import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useModal } from "./Modal_alert";
-import { useBreadcrumb } from "@/context/breadcrumbContext";
+import { useBreadcrumb } from "../context/breadcrumbContext";
 
 const AVATAR_LIST = [
   "https://placehold.co/100x100?text=A",

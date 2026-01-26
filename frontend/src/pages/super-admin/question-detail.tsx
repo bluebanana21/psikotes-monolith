@@ -1,11 +1,11 @@
-import type { responseType } from "@/interfaces/interfaces";
+import type { responseType } from "../../interfaces/interfaces";
 import { useEffect, useRef, useState } from "react";
 import QuizImage from "../user/quiz/components/QuizCard/QuestionsType/QuizImage";
 import QuizCardBase from "../user/quiz/components/QuizCard/QuizCardBase";
-import { useModal } from "@/components/Modal_alert";
+import { useModal } from "../../components/Modal_alert";
 import { useParams } from "react-router-dom";
-import { useAlert } from "@/components/alert";
-import { useBreadcrumb } from "@/context/breadcrumbContext";
+import { useAlert } from "../../components/alert";
+import { useBreadcrumb } from "../../context/breadcrumbContext";
 import { GrEdit } from "react-icons/gr";
 
 const questionDetail = () => {

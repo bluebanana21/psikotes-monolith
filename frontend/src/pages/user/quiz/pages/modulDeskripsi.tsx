@@ -1,6 +1,5 @@
-import type { modulType, responseType } from "@/interfaces/interfaces";
-import ModulDeskripsiLayout from "@/layout/ModulDeskripsiLayout";
-import { div } from "framer-motion/client";
+import type { modulType, responseType } from "../../../../interfaces/interfaces";
+import ModulDeskripsiLayout from "../../../../layout/ModulDeskripsiLayout";
 import { useEffect, useState } from "react";
 import { LiaChartBar, LiaClock, LiaSuitcaseSolid } from "react-icons/lia";
 import { useParams, useNavigate } from "react-router-dom";
