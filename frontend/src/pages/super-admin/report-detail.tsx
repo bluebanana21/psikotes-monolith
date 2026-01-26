@@ -1,16 +1,12 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useBreadcrumb } from "../../context/breadcrumbContext";
-import AdminLayout from "../../layout/AdminLayout";
-import TableData from "../../components/tables";
 import DetailList from "../../components/detail_list";
-import { span } from "framer-motion/client";
 import type { responseType } from "../../interfaces/interfaces";
-
 
 const SurveyDetail = () => {
   const { id } = useParams();
-  const [userData, setUserData] = useState<responseType>()
+  const [userData, setUserData] = useState<responseType>();
   const { setBreadcrumbs } = useBreadcrumb();
 
   const getAge = (DoB: Date) => {
@@ -22,8 +18,7 @@ const SurveyDetail = () => {
       age--;
     }
     return age;
-  }
-
+  };
 
   useEffect(() => {
     setBreadcrumbs([
@@ -31,30 +26,47 @@ const SurveyDetail = () => {
       { label: `User ${id}`, path: `/super-admin/Survey/${id}` },
     ]);
 
-    fetch(`http://localhost:3005/api/get-user-scores/${id}`).then((res) => res.json()).then((data) => { setUserData(data); }).catch(error => console.error(`error fetching results: ${error}`))
+    fetch(`http://localhost:3005/api/get-user-scores/${id}`)
+      .then((res) => res.json())
+      .then((data) => {
+        setUserData(data);
+      })
+      .catch((error) => console.error(`error fetching results: ${error}`));
   }, [id, setBreadcrumbs]);
 
-  if (!userData || !userData.data) return <div>User results data not found</div>
+  if (!userData || !userData.data)
+    return <div>User results data not found</div>;
 
   const userInfo = userData.data;
 
-  const age = getAge(userInfo.DoB)
+  const age = getAge(userInfo.DoB);
   const items = [
-    { key: "Nama :", value: <span className="uppercase">{userInfo.name || '-'}</span> },
-    { key: "Email :", value: <span>{userInfo.email || '-'}</span> },
-    { key: "Usia: :", value: <span>{age || '-'}</span> },
-    { key: "Gender :", value: <span>{userInfo.jenisKelamin || '-'}</span> },
-    { key: "Pendidikan :", value: <span>{userInfo.education || userInfo.education || '-'}</span> },
-    { key: "Tanggal tes :", value: <span>{userInfo.testDate.toString().slice(0, 19).replace('T', ' ')}</span> },
-    { key: "Nilai IQ :", value: <span>{userInfo.IQscore || '-'}</span> }
+    {
+      key: "Nama :",
+      value: <span className="uppercase">{userInfo.name || "-"}</span>,
+    },
+    { key: "Email :", value: <span>{userInfo.email || "-"}</span> },
+    { key: "Usia: :", value: <span>{age || "-"}</span> },
+    { key: "Gender :", value: <span>{userInfo.jenisKelamin || "-"}</span> },
+    {
+      key: "Pendidikan :",
+      value: <span>{userInfo.education || userInfo.education || "-"}</span>,
+    },
+    {
+      key: "Tanggal tes :",
+      value: (
+        <span>
+          {userInfo.testDate.toString().slice(0, 19).replace("T", " ")}
+        </span>
+      ),
+    },
+    { key: "Nilai IQ :", value: <span>{userInfo.IQscore || "-"}</span> },
   ];
-
 
   return (
     <div className="h-auto w-full p-6 px-40 justify-center">
       <div className="card card-border rounded-xl bg-base-100 h-200 w-full">
-        <div className="w-full h-40 rounded-t-xl bg-my-gradient">
-        </div>
+        <div className="w-full h-40 rounded-t-xl bg-my-gradient"></div>
 
         <div className=" p-6">
           <div className="h-full flex flex-col p-1 ">
@@ -62,14 +74,12 @@ const SurveyDetail = () => {
               <div className="inline-block">
                 <DetailList title="Detail Peserta" items={items} />
               </div>
-
-
             </div>
           </div>
         </div>
       </div>
     </div>
   );
-}
+};
 
 export default SurveyDetail;

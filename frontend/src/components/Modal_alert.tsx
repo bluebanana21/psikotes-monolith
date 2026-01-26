@@ -148,7 +148,7 @@ export const ModalProvider: React.FC<{ children: ReactNode }> = ({
                 <div className="modal-action justify-center">
                   {options.cancelText ? (
                     <button
-                      className="btn btn-outline rounded-xl min-w-[200px]"
+                      className="btn btn-outline rounded-xl min-w-50"
                       onClick={handleCancel}
                     >
                       {options.cancelText}
@@ -156,7 +156,7 @@ export const ModalProvider: React.FC<{ children: ReactNode }> = ({
                   ) : null}
 
                   <button
-                    className={`btn ${config.button} rounded-xl min-w-[200px]`}
+                    className={`btn ${config.button} rounded-xl min-w-50`}
                     onClick={handleConfirm}
                   >
                     {options.confirmText}

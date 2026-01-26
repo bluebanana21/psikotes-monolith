@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { useBreadcrumb } from "../context/breadcrumbContext";
-import { div, span } from "framer-motion/client";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
@@ -47,7 +46,7 @@ const Breadcrums = () => {
     <motion.div
       className="sticky bg-liquidglass z-35 px-6 breadcrumbs text-sm"
       style={{ top: navHeight }}
-      initial={{ y: 0, opacity: 1}}
+      initial={{ y: 0, opacity: 1 }}
       animate={{
         y: visible ? 0 : -20,
         opacity: visible ? 1 : 0,
