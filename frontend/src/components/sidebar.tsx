@@ -4,17 +4,8 @@ import { IoAppsOutline, IoLogoBuffer, IoPeopleOutline } from "react-icons/io5";
 import { RiListSettingsLine } from "react-icons/ri";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
-import { useAlert } from "@/components/alert";
 import { HiOutlineUserGroup } from "react-icons/hi2";
-import { TbFileSettings, TbForms } from "react-icons/tb";
-import {
-  PiFolderUserDuotone,
-  PiFolderUserLight,
-  PiUserListDuotone,
-} from "react-icons/pi";
-
-import type { responseType } from "@/interfaces/interfaces";
-import { div } from "framer-motion/client";
+import { PiFolderUserDuotone, PiUserListDuotone } from "react-icons/pi";
 
 interface SidebarProps {
   open: boolean;
@@ -107,12 +98,13 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
     },
     {
       id: "Quiz Settings",
-      icons: <RiListSettingsLine className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />,
+      icons: (
+        <RiListSettingsLine className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
+      ),
       title: "quiz settings",
       path: "/super-admin/super-quiz/",
       roles: ["admin", "super_admin"],
     },
-
   ];
 
   return (

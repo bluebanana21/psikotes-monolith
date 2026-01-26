@@ -1,12 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
-import * as XLSX from "xlsx";
+
 import { IoSearchOutline } from "react-icons/io5";
-import type {
-  clientType,
-  positionType,
-  responseType,
-  userType,
-} from "@/interfaces/interfaces";
 
 type Column<T> = {
   header: string;

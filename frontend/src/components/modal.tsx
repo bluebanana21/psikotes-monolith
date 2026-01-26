@@ -6,19 +6,17 @@ import ConditionInput from "./conditionInput";
 import readXlsxFile from "read-excel-file";
 import { HiOutlineUserPlus } from "react-icons/hi2";
 import { PiUploadDuotone, PiUserPlusDuotone } from "react-icons/pi";
-import { SlPlus } from "react-icons/sl";
-import { X } from "react-feather";
 import type {
   clientType,
   positionType,
   responseType,
-} from "@/interfaces/interfaces";
+} from "../interfaces/interfaces";
 import {
   initialClient,
   initialConditions,
   initialUser,
   excelSchema,
-} from "@/interfaces/inistialState";
+} from "../interfaces/inistialState";
 import { IoMdAdd, IoMdClose } from "react-icons/io";
 
 const Modal = () => {
@@ -574,7 +572,7 @@ const Modal = () => {
         <div className="fab-close">
           Close{" "}
           <span className="btn btn-circle btn-lg btn-error bg-red-700/70">
-            <IoMdClose className="text-white"/>
+            <IoMdClose className="text-white" />
           </span>
         </div>
 

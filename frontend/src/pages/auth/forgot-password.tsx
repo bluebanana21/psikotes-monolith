@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAlert } from "@/components/alert";
+import { useAlert } from "../../components/alert";
 import { motion, AnimatePresence } from "framer-motion";
-import bgImage from "@/pic/persada.jpg";
+import bgImage from "../../pic/persada.jpg";
 import { use } from "framer-motion/client";
 
 type Step = "email" | "verify" | "reset";
@@ -11,6 +11,9 @@ function maskEmail(email: string) {
   if (!email) return "";
   const [local, domain] = email.split("@");
   if (!domain) return email;
+  if (!local) {
+    return;
+  }
   if (local?.length <= 2) return `${local[0]}***@${domain}`;
   return `${local?.slice(0, 2)}***@${domain}`;
 }

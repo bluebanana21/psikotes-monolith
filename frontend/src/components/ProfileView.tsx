@@ -1,11 +1,9 @@
-import type { responseType } from "@/interfaces/interfaces";
+import type { responseType } from "../interfaces/interfaces";
 import { useAlert } from "./alert";
 import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useModal } from "./Modal_alert";
-import { useBreadcrumb } from "@/context/breadcrumbContext";
-import { url } from "inspector";
-import { div } from "framer-motion/client";
+import { useBreadcrumb } from "../context/breadcrumbContext";
 
 function Profile() {
   const [userResponse, setUserResponse] = useState<responseType>();

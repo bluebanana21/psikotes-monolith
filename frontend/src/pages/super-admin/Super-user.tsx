@@ -1,8 +1,8 @@
-import TableData from "@/components/tables";
-import { useBreadcrumb } from "@/context/breadcrumbContext";
+import TableData from "../../components/tables";
+import { useBreadcrumb } from "../../context/breadcrumbContext";
 import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
-import { useModal } from "@/components/Modal_alert";
+import { useModal } from "../../components/Modal_alert";
 import * as XLSX from "xlsx";
 import type {
   clientType,

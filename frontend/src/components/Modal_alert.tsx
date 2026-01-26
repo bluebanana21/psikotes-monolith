@@ -6,10 +6,11 @@ import React, {
 } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Lia500Px } from "react-icons/lia";
-import { CiWarning } from "react-icons/ci";
 import { PiSealWarning } from "react-icons/pi";
-import { IoIosInformationCircle, IoIosInformationCircleOutline, IoMdCheckmarkCircleOutline } from "react-icons/io";
+import {
+  IoIosInformationCircleOutline,
+  IoMdCheckmarkCircleOutline,
+} from "react-icons/io";
 import { IoWarningOutline } from "react-icons/io5";
 
 type ModalIntent = "danger" | "warning" | "info" | "success";
@@ -65,7 +66,7 @@ export const ModalProvider: React.FC<{ children: ReactNode }> = ({
   const [open, setOpen] = useState(false);
   const [options, setOptions] = useState<ConfirmOptions | null>(null);
   const [resolver, setResolver] = useState<((value: boolean) => void) | null>(
-    null
+    null,
   );
 
   const confirm = (options: ConfirmOptions): Promise<boolean> => {
@@ -145,16 +146,19 @@ export const ModalProvider: React.FC<{ children: ReactNode }> = ({
                 <p className="py-4 text-sm opacity-80">{options.message}</p>
 
                 <div className="modal-action justify-center">
+                  {options.cancelText ? (
+                    <button
+                      className="btn btn-outline rounded-xl min-w-[200px]"
+                      onClick={handleCancel}
+                    >
+                      {options.cancelText}
+                    </button>
+                  ) : null}
 
-                  {
-                    options.cancelText ?
-                      <button className="btn btn-outline rounded-xl min-w-[200px]" onClick={handleCancel}>
-                        {options.cancelText}
-                      </button>
-                      : null
-                  }
-
-                  <button className={`btn ${config.button} rounded-xl min-w-[200px]`} onClick={handleConfirm}>
+                  <button
+                    className={`btn ${config.button} rounded-xl min-w-[200px]`}
+                    onClick={handleConfirm}
+                  >
                     {options.confirmText}
                   </button>
                 </div>
@@ -170,7 +174,7 @@ export const ModalProvider: React.FC<{ children: ReactNode }> = ({
             </motion.dialog>
           )}
         </AnimatePresence>,
-        document.body
+        document.body,
       )}
     </ModalContext.Provider>
   );

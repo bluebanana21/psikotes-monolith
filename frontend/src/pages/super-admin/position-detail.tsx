@@ -1,8 +1,8 @@
 import { div, label } from "framer-motion/client";
-import type { responseType } from "@/interfaces/interfaces";
+import type { responseType } from "../../interfaces/interfaces";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { useBreadcrumb } from "@/context/breadcrumbContext";
+import { useBreadcrumb } from "../../context/breadcrumbContext";
 
 const positionDetail = () => {
   const { setBreadcrumbs } = useBreadcrumb();

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useBreadcrumb } from "@/context/breadcrumbContext";
+import { useBreadcrumb } from "../context/breadcrumbContext";
 import { div, span } from "framer-motion/client";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";

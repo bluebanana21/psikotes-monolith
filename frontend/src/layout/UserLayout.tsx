@@ -1,10 +1,10 @@
 import Navbar from "../components/navbar";
 import { Outlet, useLocation } from "react-router-dom";
-import { useAlert } from "@/components/alert";
+import { useAlert } from "../components/alert";
 import React, { useState, useRef } from "react";
-import StepsProgress from "@/components/stepproggress";
+import StepsProgress from "../components/stepproggress";
 import { steps } from "framer-motion";
-import Footer from "@/components/footer";
+import Footer from "../components/footer";
 
 const UserLayout = () => {
   const [open, setOpen] = useState(true);
@@ -28,10 +28,8 @@ const UserLayout = () => {
       <main className="flex flex-col flex-1 p-6 mt-16 bg-primary-slate text-base-content min-h-screen">
         <Outlet />
         {currentStep > 0 && <StepsProgress currentStep={currentStep} />}
-
       </main>
       <Footer />
-
     </div>
   );
 };
