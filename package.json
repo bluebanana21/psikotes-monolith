@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
     "abhi": "concurrently \"cd backend && npx tsx src/server/index.ts\" \"npm run dev:frontend\"",
-    "migrate": "npm run backend/src/scripts/migrate.ts",
-    "db:fresh": "npm run backend/src/scripts/delete.ts",
+    "migrate": "npx tsx backend/src/scripts/migrate.ts",
+    "db:fresh": "npx tsx backend/src/scripts/delete.ts",
     "dev:backend": "cd backend && npm run dev",
     "dev:frontend": "cd frontend && npm run dev",
     "build": "npm run build:backend && npm run build:frontend",
