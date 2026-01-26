@@ -1,6 +1,6 @@
-import TableData from "@/components/tables";
-import { useBreadcrumb } from "@/context/breadcrumbContext";
-import type { modulType, responseType } from "@/interfaces/interfaces";
+import TableData from "../../components/tables";
+import { useBreadcrumb } from "../../context/breadcrumbContext";
+import type { modulType, responseType } from "../../interfaces/interfaces";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -41,6 +41,7 @@ const superQuiz = () => {
       <TableData
         title="Quiz"
         data={quizData}
+        onExport={() => {}}
         columns={[
           { header: "id", accessor: "id" },
           { header: "title", accessor: "title" },

@@ -1,36 +1,36 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Login from "@/pages/auth/login";
-import AdminLayout from "@/layout/AdminLayout";
-import SuperAdminLayout from "@/layout/SuperAdminLayout";
-import Dashboard from "@/pages/admin/dashboard";
-import SuperDashboard from "@/pages/super-admin/Super-dashboard";
-import SuperUser from "@/pages/super-admin/Super-user";
-import SuperClient from "@/pages/super-admin/super-client";
-import PositionDetail from "@/pages/super-admin/position-detail";
-import SuperQuestion from "@/pages/super-admin/super-questions";
-import SuperPosition from "@/pages/super-admin/super-position";
-import Survey from "@/pages/super-admin/Report";
-import SurveyDetail from "@/pages/super-admin/report-detail";
-import QuestionDetail from "@/pages/super-admin/question-detail";
+import Login from "../pages/auth/login";
+import AdminLayout from "../layout/AdminLayout";
+import SuperAdminLayout from "../layout/SuperAdminLayout";
+// import Dashboard from "../pages/admin/dashboard";
+import SuperDashboard from "../pages/super-admin/Super-dashboard";
+import SuperUser from "../pages/super-admin/Super-user";
+import SuperClient from "../pages/super-admin/super-client";
+import PositionDetail from "../pages/super-admin/position-detail";
+import SuperQuestion from "../pages/super-admin/super-questions";
+import SuperPosition from "../pages/super-admin/super-position";
+import Survey from "../pages/super-admin/Report";
+import SurveyDetail from "../pages/super-admin/report-detail";
+import QuestionDetail from "../pages/super-admin/question-detail";
 import ProtectedRoute from "./ProtectedRoute";
-import { AlertProvider } from "@/components/alert";
-import TakeQuizPage from "@/pages/user/quiz/pages/TakeQuizPage";
-import { BreadcrumbProvider } from "@/context/breadcrumbContext";
-import UserRegister from "@/pages/user/quiz/pages/user_register";
-import UserModul from "@/pages/user/quiz/pages/user_modul";
-import UserLayout from "@/layout/UserLayout";
-import Modul1 from "@/pages/user/quiz/pages/modul1";
-import Modul2 from "@/pages/user/quiz/pages/modul2";
-import ModulDeskripsi from "@/pages/user/quiz/pages/modulDeskripsi";
-import TableExport from "@/pages/test/tableForExport";
-import { QuizProvider } from "@/pages/user/quiz/context/QuizProvider";
-import UploadExcelPage from "@/pages/test/uploadExcelPage";
-import { ModalProvider } from "@/components/Modal_alert";
-import ForgotPassword from "@/pages/auth/forgot-password";
-import Profile from "@/components/ProfileView";
-import ProfileEdit from "@/components/ProfileEdit";
-import SuperQuiz from "@/pages/super-admin/super-quiz";
-import ModulDetail from "@/pages/super-admin/quiz-detail";
+import { AlertProvider } from "../components/alert";
+import TakeQuizPage from "../pages/user/quiz/pages/TakeQuizPage";
+import { BreadcrumbProvider } from "../context/breadcrumbContext";
+import UserRegister from "../pages/user/quiz/pages/user_register";
+import UserModul from "../pages/user/quiz/pages/user_modul";
+import UserLayout from "../layout/UserLayout";
+import Modul1 from "../pages/user/quiz/pages/modul1";
+import Modul2 from "../pages/user/quiz/pages/modul2";
+import ModulDeskripsi from "../pages/user/quiz/pages/modulDeskripsi";
+import TableExport from "../pages/test/tableForExport";
+import { QuizProvider } from "../pages/user/quiz/context/QuizProvider";
+import UploadExcelPage from "../pages/test/uploadExcelPage";
+import { ModalProvider } from "../components/Modal_alert";
+import ForgotPassword from "../pages/auth/forgot-password";
+import Profile from "../components/ProfileView";
+import ProfileEdit from "../components/ProfileEdit";
+import SuperQuiz from "../pages/super-admin/super-quiz";
+import ModulDetail from "../pages/super-admin/quiz-detail";
 
 function AppRouter() {
   return (
@@ -52,8 +52,8 @@ function AppRouter() {
                     <AdminLayout />
                   </ProtectedRoute>
                 }
-              >
-                <Route
+              />
+              {/* <Route
                   path="dashboard"
                   element={
                     <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
@@ -61,7 +61,7 @@ function AppRouter() {
                     </ProtectedRoute>
                   }
                 />
-              </Route>
+              </Route> */}
 
               {/* Super Admin */}
               <Route

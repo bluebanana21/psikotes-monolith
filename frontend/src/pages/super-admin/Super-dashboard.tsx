@@ -1,8 +1,8 @@
-import ChartWrapper from "@/components/chartwrapper";
+import ChartWrapper from "../../components/chartwrapper";
 import { motion } from "framer-motion";
-import { useBreadcrumb } from "@/context/breadcrumbContext";
+import { useBreadcrumb } from "../../context/breadcrumbContext";
 import { useEffect, useState, useRef } from "react";
-import type { responseType } from "@/interfaces/interfaces";
+import type { responseType } from "../../interfaces/interfaces";
 import {
   PiClipboardTextLight,
   PiUserCheckLight,

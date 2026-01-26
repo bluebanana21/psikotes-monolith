@@ -1,9 +1,9 @@
-import TableData from "@/components/tables";
-import { useBreadcrumb } from "@/context/breadcrumbContext";
+import TableData from "../../components/tables";
+import { useBreadcrumb } from "../../context/breadcrumbContext";
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import * as XLSX from "xlsx";
-import type { responseType } from "@/interfaces/interfaces";
+import type { responseType } from "../../interfaces/interfaces";
 
 const Report = () => {
   const [scoresResponse, setScoresResponse] = useState<responseType>();
@@ -46,7 +46,7 @@ const Report = () => {
 
   const getPositionName = (object: any, positionId: number) => {
     const selectedPosition = object?.find(
-      (position: any) => position.id == positionId
+      (position: any) => position.id == positionId,
     );
     return selectedPosition ? selectedPosition.positionName : null;
   };
@@ -68,7 +68,7 @@ const Report = () => {
     //return `${h}:${m}:${s}`;
   };
 
-  const UserDataTest: any = scoresResponse?.data?.map((scores: fuck) => ({
+  const UserDataTest: any = scoresResponse?.data?.map((scores: any) => ({
     id: scores.id,
     userId: scores.userId,
     name: scores.name,
@@ -117,16 +117,11 @@ const Report = () => {
 
   return (
     <div>
-      <button
-        className="btn btn-outline btn-sm btn-info"
-        onClick={handleExport}
-      >
-        Export to Excel
-      </button>
       <TableData
         title="Report Data"
         searchable
         onSearch={(query) => setSearchQuery(query)}
+        onExport={handleExport}
         data={filteredUserData}
         columns={[
           { header: "Id", accessor: "id" },

@@ -1,8 +1,8 @@
-import TableData from "@/components/tables";
-import { useBreadcrumb } from "@/context/breadcrumbContext";
+import TableData from "../../components/tables";
+import { useBreadcrumb } from "../../context/breadcrumbContext";
 import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
-import { useModal } from "@/components/Modal_alert";
+import { useModal } from "../../components/Modal_alert";
 import * as XLSX from "xlsx";
 import type {
   clientType,
@@ -126,16 +126,11 @@ const Superuser = () => {
   if (!userResponse) return <div>users not found</div>;
   return (
     <div>
-      <button
-        className="btn btn-outline btn-sm btn-info"
-        onClick={handleExport}
-      >
-        Export to Excel
-      </button>
       <TableData
         title="User Online"
         searchable
         onSearch={(query) => setSearchQuery(query)}
+        onExport={handleExport}
         data={filteredUserArray}
         columns={[
           { header: "Id", accessor: "id" },

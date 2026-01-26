@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
-import type { responseType } from "@/interfaces/interfaces";
-import { useAlert } from "@/components/alert";
+import type { responseType } from "../interfaces/interfaces";
+import { useAlert } from "../components/alert";
 import { NavLink, useNavigate } from "react-router-dom";
 import { IoIosArrowDown } from "react-icons/io";
 import { CiLogout } from "react-icons/ci";

@@ -1,12 +1,12 @@
-import TableData from "@/components/tables";
-import { useBreadcrumb } from "@/context/breadcrumbContext";
+import TableData from "../../components/tables";
+import { useBreadcrumb } from "../../context/breadcrumbContext";
 import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
 import KostickStandardInput from "../../components/Kostick-standard-input";
 import ConditionInput from "../../components/conditionInput";
 import * as XLSX from "xlsx";
-import type { positionType, responseType } from "@/interfaces/interfaces";
-import { useModal } from "@/components/Modal_alert";
+import type { positionType, responseType } from "../../interfaces/interfaces";
+import { useModal } from "../../components/Modal_alert";
 import { MdDelete, MdEditSquare } from "react-icons/md";
 import { IoMdEye } from "react-icons/io";
 import { Navigate, useNavigate } from "react-router-dom";
@@ -108,7 +108,7 @@ const superPosition = () => {
     conditionName: string,
     partName: string,
   ) => {
-    setConditions((prev) => ({
+    setConditions((prev: { [x: string]: any; }) => ({
       ...prev,
       [conditionName]: {
         ...prev[conditionName],
@@ -117,7 +117,7 @@ const superPosition = () => {
     }));
   };
 
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
   const handleDelete = async (positionId: number) => {
     const ok = await confirm({
@@ -344,67 +344,67 @@ const superPosition = () => {
             className="space-y-8 px-6 py-4 max-h-[70vh] overflow-y-auto "
             onSubmit={() => handleUpdate(selectedPosition)}
           >
-              <section className="space-y-4">
-                <h4 className="font-medium opacity-70">Nama jabatan</h4>
+            <section className="space-y-4">
+              <h4 className="font-medium opacity-70">Nama jabatan</h4>
 
-                <div className="flex flex-col gap-4">
-                  <input
-                    type="text"
-                    placeholder="Jabatan name"
-                    value={positionName}
-                    onChange={(e) => setPositionName(e.target.value)}
-                    className="input input-bordered w-full "
-                  />
-
-                  <select
-                    onChange={(e) => setPositionRole(e.target.value)}
-                    value={positionRole}
-                    className="select select-bordered w-full"
-                  >
-                    <option hidden>Select Position role</option>
-                    {["Staff", "Leader"].map((role) => (
-                      <option key={role} value={role}>
-                        {role}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </section>
-
-              <section className="space-y-2">
-                <h4 className="font-medium opacity-70">Deskripsi Jabatan</h4>
-                <textarea
-                  className="textarea textarea-bordered w-full min-h-[80px]"
-                  placeholder="Deskripsi singkat jabatan"
-                  value={positionDesc}
-                  onChange={(e) => setPositionDesc(e.target.value)}
+              <div className="flex flex-col gap-4">
+                <input
+                  type="text"
+                  placeholder="Jabatan name"
+                  value={positionName}
+                  onChange={(e) => setPositionName(e.target.value)}
+                  className="input input-bordered w-full "
                 />
-              </section>
 
-              <section className="space-y-4">
-                <h4 className="font-medium opacity-70">Aspek Penilaian</h4>
+                <select
+                  onChange={(e) => setPositionRole(e.target.value)}
+                  value={positionRole}
+                  className="select select-bordered w-full"
+                >
+                  <option hidden>Select Position role</option>
+                  {["Staff", "Leader"].map((role) => (
+                    <option key={role} value={role}>
+                      {role}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </section>
+
+            <section className="space-y-2">
+              <h4 className="font-medium opacity-70">Deskripsi Jabatan</h4>
+              <textarea
+                className="textarea textarea-bordered w-full min-h-[80px]"
+                placeholder="Deskripsi singkat jabatan"
+                value={positionDesc}
+                onChange={(e) => setPositionDesc(e.target.value)}
+              />
+            </section>
+
+            <section className="space-y-4">
+              <h4 className="font-medium opacity-70">Aspek Penilaian</h4>
+              <KostickStandardInput
+                title="Kecerdasan Umum"
+                aspect={kecerdasanUmum}
+                setAspect={setKecerdasanUmum}
+              />
+              <KostickStandardInput
+                title="Daya tangkap"
+                aspect={dayaTangkap}
+                setAspect={setDayaTangkap}
+              />
+
+              {aspectStandard.map((aspect, index) => (
                 <KostickStandardInput
-                  title="Kecerdasan Umum"
-                  aspect={kecerdasanUmum}
-                  setAspect={setKecerdasanUmum}
+                  key={aspect.aspect}
+                  title={`Aspek ${aspect.aspect.replace("S", "")}`}
+                  aspect={aspect.Standard}
+                  setAspect={(value: number) =>
+                    updateAspectStandard(index, value)
+                  }
                 />
-                <KostickStandardInput
-                  title="Daya tangkap"
-                  aspect={dayaTangkap}
-                  setAspect={setDayaTangkap}
-                />
-
-                {aspectStandard.map((aspect, index) => (
-                  <KostickStandardInput
-                    key={aspect.aspect}
-                    title={`Aspek ${aspect.aspect.replace("S", "")}`}
-                    aspect={aspect.Standard}
-                    setAspect={(value: number) =>
-                      updateAspectStandard(index, value)
-                    }
-                  />
-                ))}
-              </section>
+              ))}
+            </section>
 
             <section className="space-y-4">
               <h4 className="font-medium opacity-70">Kondisi</h4>
@@ -428,17 +428,11 @@ const superPosition = () => {
         </div>
       </dialog>
 
-      <button
-        className="btn btn-outline btn-sm btn-info"
-        onClick={handleExport}
-      >
-        Export to Excel
-      </button>
-
       <TableData
         title="Position"
         searchable
         onSearch={(query) => setSearchQuery(query)}
+        onExport={handleExport}
         data={filteredPositionData}
         columns={[
           { header: "Id", accessor: "id" },
@@ -446,10 +440,14 @@ const superPosition = () => {
         ]}
         rowActions={(row) => (
           <>
-            <button className="btn btn-outline btn-sm btn-warning" onClick={()=>{navigate(`http://localhost:/super-admin/position-detail/${row.id}`)}}>
-            
-                View 
-              <IoMdEye/>
+            <button
+              className="btn btn-outline btn-sm btn-warning"
+              onClick={() => {
+                navigate(`/position-detail/${row.id}`);
+              }}
+            >
+              View
+              <IoMdEye />
             </button>
             <button
               className="btn btn-outline btn-sm btn-info"
@@ -460,13 +458,13 @@ const superPosition = () => {
                 if (position) editData(row.id, position);
               }}
             >
-              Edit <MdEditSquare/>
+              Edit <MdEditSquare />
             </button>
             <button
               className="btn btn-outline btn-sm btn-error"
               onClick={() => handleDelete(row.id)}
             >
-              Delete <MdDelete/>
+              Delete <MdDelete />
             </button>
           </>
         )}

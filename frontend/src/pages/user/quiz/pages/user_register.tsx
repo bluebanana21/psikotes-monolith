@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { useAlert } from "@/components/alert";
+import { useAlert } from "../../../../components/alert";
 import { LiaGraduationCapSolid, LiaKeySolid, LiaUser } from "react-icons/lia";
 import { PiGenderIntersexLight } from "react-icons/pi";
-import StepsProgress from "@/components/stepproggress";
+import StepsProgress from "../../../../components/stepproggress";
 import { motion } from "framer-motion";
-import jwt from "jsonwebtoken";
 
 function UserRegister() {
   const [name, setUsername] = useState("");

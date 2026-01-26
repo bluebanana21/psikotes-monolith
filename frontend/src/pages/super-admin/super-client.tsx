@@ -1,10 +1,10 @@
-import TableData from "@/components/tables";
-import { useBreadcrumb } from "@/context/breadcrumbContext";
+import TableData from "../../components/tables";
+import { useBreadcrumb } from "../../context/breadcrumbContext";
 import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
 import * as XLSX from "xlsx";
 import type { clientType, responseType } from "@/interfaces/interfaces";
-import { useModal } from "@/components/Modal_alert";
+import { useModal } from "../../components/Modal_alert";
 
 const superClient = () => {
   const { setBreadcrumbs } = useBreadcrumb();
@@ -215,16 +215,11 @@ const superClient = () => {
         </div>
       </dialog>
 
-      <button
-        className="btn btn-outline btn-sm btn-info"
-        onClick={handleExport}
-      >
-        Export to Excel
-      </button>
       <TableData
         title="Clients"
         searchable
         onSearch={(query) => setSearchQuery(query)}
+        onExport={handleExport}
         data={filteredClientsData}
         columns={[
           { header: "Id", accessor: "id" },

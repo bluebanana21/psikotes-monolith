@@ -1,12 +1,8 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { broadcastUpdate } from "../server/index";
-import { isString } from "util";
 import { dbUserService } from "../services/database/db.user.service";
-import { dbClientsService } from "../services/database/db.clients.service";
-import { dbPositionsService } from "../services/database/db.positions.service";
 import { dbMiscService } from "../services/database/db.misc.service";
-import tokenSender from "../config/tokenSender";
 
 export class userController {
   static async getUser(req: any, res: any) {
@@ -262,7 +258,7 @@ export class userController {
       DS,
       TD = null;
     try {
-      if (!keterangan || !isString(keterangan)) {
+      if (!keterangan) {
         return res.status(400).json({
           success: false,
           message: "bad request",
