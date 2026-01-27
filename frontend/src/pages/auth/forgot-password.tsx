@@ -3,8 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { useAlert } from "../../components/alert";
 import { motion, AnimatePresence } from "framer-motion";
 import bgImage from "../../pic/persada.jpg";
-import { use } from "framer-motion/client";
-import { verify } from "crypto";
 
 type Step = "email" | "verify" | "reset";
 
@@ -411,18 +409,17 @@ export default function ForgotPassword() {
                         <input
                           key={i}
                           type="text"
-                          value={otp}
                           inputMode="numeric"
                           required
                           maxLength={1}
                           aria-label="otp code"
                           className={`
-                            w-12 h-14 text-center text-2xl font-semibold
-                            rounded-xl border
-                            ${otp[i] ? "border-primary" : "border-base-300"}
-                            focus:outline-none focus:ring-2 focus:ring-primary/30
-                            transition
-                          `}
+      w-12 h-14 text-center text-2xl font-semibold
+      rounded-xl border
+      ${otp[i] ? "border-primary" : "border-base-300"}
+      focus:outline-none focus:ring-2 focus:ring-primary/30
+      transition
+    `}
                           value={otp[i] || ""}
                           autoFocus={i === 0}
                           onChange={(e) => {

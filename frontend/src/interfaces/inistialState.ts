@@ -1,6 +1,3 @@
-import { m } from "framer-motion";
-import { Columns } from "react-feather";
-
 export const initialClient = { name: "" };
 
 export const initialUser = {

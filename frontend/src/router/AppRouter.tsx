@@ -31,6 +31,7 @@ import Profile from "../components/ProfileView";
 import ProfileEdit from "../components/ProfileEdit";
 import SuperQuiz from "../pages/super-admin/super-quiz";
 import ModulDetail from "../pages/super-admin/quiz-detail";
+import WebcamCapture from "../pages/test/WebcamCapture";
 
 function AppRouter() {
   return (
@@ -277,6 +278,7 @@ function AppRouter() {
                 path="/super-admin/profile/:userId"
                 element={<Profile />}
               />
+              <Route path="/camera-verif" element={<WebcamCapture />} />
             </Routes>
           </Router>
         </BreadcrumbProvider>

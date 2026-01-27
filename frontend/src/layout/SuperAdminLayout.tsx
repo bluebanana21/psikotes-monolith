@@ -8,9 +8,6 @@ import React, { useState, useRef } from "react";
 
 const SuperAdminLayout = () => {
   const [open, setOpen] = useState(true);
-  const {showAlert} = useAlert();
-
-  
 
   return (
     <div className="flex min-h-screen relative z-0">
@@ -19,19 +16,16 @@ const SuperAdminLayout = () => {
 
       {/* Konten */}
       <div className={`flex flex-col flex-1 transition-all duration-300 `}>
-        
         {/* Navbar */}
         <Navbar open={open} setOpen={setOpen} />
-        
-        <Breadcrums/>
-      
 
-        
+        <Breadcrums />
+
         {/* Main */}
         <main className="flex flex-col p-6 mt-16 bg-primary-slate text-base-content min-h-161">
           <Outlet />
         </main>
-        <Modal/>
+        <Modal />
       </div>
     </div>
   );

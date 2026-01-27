@@ -108,7 +108,7 @@ const superPosition = () => {
     conditionName: string,
     partName: string,
   ) => {
-    setConditions((prev: { [x: string]: any; }) => ({
+    setConditions((prev: { [x: string]: any }) => ({
       ...prev,
       [conditionName]: {
         ...prev[conditionName],
