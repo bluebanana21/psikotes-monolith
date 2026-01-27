@@ -15,7 +15,7 @@ import userRouter from "../routes/userRoutes.ts";
 import { authController } from "../controllers/auth.controllers.ts";
 
 const app = express();
-const PORT = process.env.PORT || 3005;
+const PORT = process.env.PORT;
 
 // Create HTTP server
 const server = createServer(app);

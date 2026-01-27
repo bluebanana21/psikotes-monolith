@@ -9,6 +9,8 @@ interface VerifyEmailProps {
   position: string;
 }
 
+const PORT = process.env.PORT;
+
 export function VerifyEmail({
   verifyUrl,
   name,
@@ -16,7 +18,7 @@ export function VerifyEmail({
   role,
   position,
 }: VerifyEmailProps) {
-  const verifyLink = `http://localhost:3000/user/register/${verifyUrl}/${email}/${role}`;
+  const verifyLink = `http://localhost:${PORT}/user/register/${verifyUrl}/${email}/${role}`;
 
   const spacer = (h: number) => (
     <tr>

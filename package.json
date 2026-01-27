@@ -42,6 +42,7 @@
   "dependencies": {
     "@aws-sdk/client-s3": "^3.940.0",
     "@react-email/components": "1.0.2",
+    "@remix-run/router": "^1.23.2",
     "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.1.18",
     "@types/cors": "^2.8.19",
@@ -75,6 +76,7 @@
     "react-resize-detector": "^12.3.0",
     "react-router-dom": "^7.9.3",
     "react-simple-wysiwyg": "^3.4.1",
+    "react-webcam": "^7.2.0",
     "read-excel-file": "^6.0.1",
     "recharts": "^3.2.1",
     "semver": "^7.7.3",
