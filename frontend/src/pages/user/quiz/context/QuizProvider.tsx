@@ -178,14 +178,15 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
       .catch((err) => console.error("Fetch quiz error:", err));
   }, [quizId]);
 
+  // Move useModal to the top - hooks must be called in the same order every render
+  const { confirm } = useModal();
+
   useEffect(() => {
     if (!quiz) {
       return;
     }
     setTime(engine.loadTime(currentStep));
   }, [currentStep, quiz]);
-
-  const { confirm } = useModal();
 
   const handleTimeWarning = async () => {
     const ok = await confirm({

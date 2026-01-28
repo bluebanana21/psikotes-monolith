@@ -26,12 +26,24 @@ const wss = new WebSocketServer({ server });
 // Store connected WS clients
 const clients = new Set<WebSocket>();
 
-const __dirname = path.resolve();
+// Get the directory of the current module
+import { fileURLToPath } from "url";
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Uploads path relative to this file (backend/src/server/index.ts)
+const uploadsPath = path.join(__dirname, "..", "uploads");
+console.log("Server directory (__dirname):", __dirname);
+console.log("Uploads directory path:", uploadsPath);
 
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
+
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use("/uploads", express.static(uploadsPath));
 
 if (process.env.NODE_ENV === "production") {
   app.use(express.static(path.join(__dirname, "../build")));
