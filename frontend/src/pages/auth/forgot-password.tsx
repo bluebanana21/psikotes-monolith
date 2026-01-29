@@ -3,8 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { useAlert } from "../../components/alert";
 import { motion, AnimatePresence } from "framer-motion";
 import bgImage from "../../pic/persada.jpg";
-import { use } from "framer-motion/client";
-import { verify } from "crypto";
 
 type Step = "email" | "verify" | "reset";
 
@@ -411,7 +409,7 @@ export default function ForgotPassword() {
                         <input
                           key={i}
                           type="text"
-                          value={otp}
+                          
                           inputMode="numeric"
                           required
                           maxLength={1}
