@@ -1,0 +1,505 @@
+import db, { legacyQuery } from "../config/database.conf.ts";
+import type { Survey } from "../interfaces/survey.interface.ts";
+import { broadcastUpdate } from "../server/index.ts";
+import { dbModulesService } from "../services/database/db.modules.service.ts";
+import { dbResultsService } from "../services/database/db.results.service.ts";
+import { dbSurveyService } from "../services/database/db.survey.service.ts";
+import { evalService } from "../services/eval.service.ts";
+import { surveyService } from "../services/survey.service.ts";
+import { userController } from "./user.controllers.ts";
+
+// Kolo mo upload image nanti namanya harus diganti dari sisi frontend
+// terus tambahin input hidden make nama image yang udah ke ganti.
+//
+// Kolo make api tester kaya postman atau curl gakbisa, Harus make frontend
+
+export class surveyController {
+  static async createSurvey(req: any, res: any) {
+    try {
+      let surveyData: Survey;
+      try {
+        surveyData = req.body.surveyData;
+      } catch (error) {
+        return res.status(400).json({
+          success: false,
+          message: `invalid survey data format. send in 'surveyData' field. error: ${error}`,
+        });
+      }
+
+      if (
+        !surveyData.title ||
+        !surveyData.description ||
+        !surveyData.startDate ||
+        !surveyData.endDate
+      ) {
+        return res.status(400).json({
+          success: false,
+          message:
+            "title, description, start date and end date are required fields.",
+        });
+      }
+
+      const surveyId = await surveyService.createCompleteSurvey(surveyData);
+
+      return res.status(201).json({
+        success: true,
+        message: "survey sucessfully created",
+        data: {
+          surveyId: surveyId,
+        },
+      });
+    } catch (error) {
+      console.error("survey creation error: ", error);
+      return res.status(500).json({
+        success: false,
+        message: `survey creation failed: ${error}`,
+      });
+    }
+  }
+
+  static async getSurvey(req: any, res: any) {
+    try {
+      const surveyId = req.params.quizId.split("#")[0];
+
+      if (!surveyId) {
+        return res.status(400).json({
+          success: false,
+          error: "Required parameters missing",
+        });
+      }
+
+      // get survey basic info
+      const surveyQuery = `select * from surveys where id = ?`;
+
+      // promise database queries for easier async handling
+      const queryAsync = (query: string, params: any[]) => {
+        return new Promise((resolve, reject) => {
+          legacyQuery(query, params, (err: any, results: any) => {
+            if (err) reject(err);
+            else resolve(results);
+          });
+        });
+      };
+
+      const surveyResults: any = await queryAsync(surveyQuery, [surveyId]);
+
+      if (!surveyResults || surveyResults.length === 0) {
+        return res
+          .status(404)
+          .json({ success: false, error: "Survey not found" });
+      }
+
+      const survey = surveyResults[0];
+
+      const sectionQuery = `select * from sections where surveyId = ?`;
+      const sectionResults: any = await queryAsync(sectionQuery, [surveyId]);
+
+      const sectionsWithQuestions = await Promise.all(
+        sectionResults.map(async (section: any) => {
+          const questionQuery = `SELECT * FROM questions where sectionId = ?`;
+          const questionResults: any = await queryAsync(questionQuery, [
+            section.id,
+          ]);
+
+          const questionsWithChoices = await Promise.all(
+            questionResults.map(async (question: any) => {
+              let questionData = {
+                id: question.id,
+                noSoal: question.noSoal,
+                question_text: question.questionText,
+                question_type: question.questionType,
+                image: question.imagePath,
+                questionInstructions: question.questionInstructions,
+                choices: [] as any[],
+              };
+
+              if (question.questionType !== "essay") {
+                const choiceQuery = `select * from questionchoices where questionId = ?`;
+                const choiceResults: any = await queryAsync(choiceQuery, [
+                  question.id,
+                ]);
+
+                questionData.choices = choiceResults.map((choice: any) => ({
+                  id: choice.id,
+                  answer_choice: choice.choiceText,
+                  status: choice.status,
+                  image: choice.imagePath,
+                }));
+              }
+
+              return questionData;
+            }),
+          );
+
+          return {
+            id: section.id,
+            surveyId: section.surveyId,
+            stage: section.stage,
+            time: section.time,
+            surveyInstructions: section.surveyInstructions,
+            questions: questionsWithChoices,
+          };
+        }),
+      );
+
+      const response = {
+        id: survey.id,
+        title: survey.title,
+        description: survey.description,
+        startDate: survey.startDate,
+        endDate: survey.endDate,
+        sections: sectionsWithQuestions,
+      };
+
+      return res.status(200).json(response);
+    } catch (error) {
+      console.error("Error fetching survey:", error);
+      return res
+        .status(500)
+        .json({ success: false, error: "Internal server error" });
+    }
+  }
+
+  static async getSurveySection(req: any, res: any) {
+    const { sectionId } = req.params;
+
+    const queryAsync = (query: string, params: any[]) => {
+      return new Promise((resolve, reject) => {
+        legacyQuery(query, params, (err: any, results: any) => {
+          if (err) reject(err);
+          else resolve(results);
+        });
+      });
+    };
+
+    const questionQuery = `SELECT * FROM questions where sectionId = ?`;
+    const questionResults: any = await queryAsync(questionQuery, [sectionId]);
+
+    const questionsWithChoices = await Promise.all(
+      questionResults.map(async (question: any) => {
+        let questionData = {
+          id: question.id,
+          question_text: question.questionText,
+          question_type: question.questionType,
+          image: question.imagePath,
+          choices: [] as any[],
+        };
+
+        if (question.questionType === "choice") {
+          const choiceQuery = `select * from questionchoices where questionId = ?`;
+          const choiceResults: any = await queryAsync(choiceQuery, [
+            question.id,
+          ]);
+
+          questionData.choices = choiceResults.map((choice: any) => ({
+            id: choice.id,
+            answer_choice: choice.choiceText,
+            status: choice.status,
+            image: choice.imagePath,
+          }));
+        }
+
+        return questionData;
+      }),
+    );
+
+    return res.status(200).json({
+      questions: questionsWithChoices,
+    });
+  }
+
+  static async getUserTestScores(req: any, res: any) {
+    const { userId } = req.params;
+    try {
+      if (!userId) {
+        const response = await dbResultsService.getAllUserScores();
+
+        return res.status(200).json({
+          success: true,
+          message: `successfully fetched data`,
+          data: response,
+        });
+      } else {
+        if (isNaN(userId)) {
+          return res.status(400).json({
+            success: false,
+            message: `Bad request, user id has to be a number`,
+          });
+        }
+
+        const response = await dbResultsService.getUserScores(userId);
+        return res.status(200).json({
+          success: true,
+          message: `successfully fetched data`,
+          data: response,
+        });
+      }
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `internal server error: ${error}`,
+      });
+    }
+  }
+
+  static async getAss(req: any, res: any) {
+    const { userId } = req.params;
+
+    try {
+      const results = await evalService.getUserAssessment(userId);
+      return res.status(200).json({
+        success: true,
+        message: results,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `Internal server error: ${error}`,
+      });
+    }
+  }
+
+  static async getModuleInfo(req: any, res: any) {
+    const { modulId } = req.params;
+
+    try {
+      if (modulId) {
+        if (isNaN(modulId)) {
+          return res.status(400).json({
+            success: false,
+            message: "Bad request",
+          });
+        }
+        const results = await dbModulesService.getModulInfoById(modulId);
+        return res.status(200).json({
+          success: true,
+          message: `successfully got data`,
+          data: results,
+        });
+      } else {
+        const results = await dbModulesService.getAllModulInfo();
+        return res.status(200).json({
+          success: true,
+          message: `successfully got data`,
+          data: results,
+        });
+      }
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `Internal server error: ${error}`,
+      });
+    }
+  }
+
+  static async createModulInfo(req: any, res: any) {
+    try {
+      const {
+        title,
+        desc,
+        tujuanAssessment,
+        elemOfMeasurement,
+        measuredCapabilities,
+        waktuPengerjaan,
+        jumlahSoal,
+        quizId,
+      } = req.body;
+
+      if (
+        !title ||
+        !desc ||
+        !tujuanAssessment ||
+        !elemOfMeasurement ||
+        !measuredCapabilities ||
+        !waktuPengerjaan ||
+        !jumlahSoal ||
+        !quizId
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: `All fields are required`,
+        });
+      }
+
+      const moduleInfo = await dbModulesService.createModuleInfo(
+        title,
+        desc,
+        tujuanAssessment,
+        elemOfMeasurement,
+        measuredCapabilities,
+        waktuPengerjaan,
+        jumlahSoal,
+        quizId,
+      );
+
+      return res.status(201).json({
+        success: true,
+        message: "successfully created module info",
+        data: moduleInfo,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `Internal server error: ${error}`,
+      });
+    }
+  }
+
+  static async updateModuleInfo(req: any, res: any) {
+    try {
+      const {
+        title,
+        desc,
+        tujuanAssessment,
+        elemOfMeasurement,
+        measuredCapabilities,
+        waktuPengerjaan,
+        jumlahSoal,
+      } = req.body;
+
+      const { modulId } = req.params;
+
+      if (
+        !title ||
+        !desc ||
+        !tujuanAssessment ||
+        !elemOfMeasurement ||
+        !measuredCapabilities ||
+        !waktuPengerjaan ||
+        !jumlahSoal ||
+        !modulId
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: `All fields are required`,
+        });
+      }
+
+      const moduleInfo = await dbModulesService.updateModuleInfo(
+        title,
+        desc,
+        tujuanAssessment,
+        elemOfMeasurement,
+        measuredCapabilities,
+        waktuPengerjaan,
+        jumlahSoal,
+        Number(modulId),
+      );
+
+      const moduleData = await dbModulesService.getModulInfoById(modulId);
+      broadcastUpdate("MODULE_UPDATED", {
+        success: true,
+        message: "module updated",
+        data: moduleData,
+      });
+
+      return res.status(201).json({
+        success: true,
+        message: "successfully created module info",
+        data: moduleInfo,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `Internal server error: ${error}`,
+      });
+    }
+  }
+
+  static async getQuestionInstructions(req: any, res: any) {
+    const { questionId } = req.params;
+    try {
+      if (!questionId) {
+        const questions = await dbSurveyService.getAllInstructionQuestions();
+
+        return res.status(200).json({
+          success: true,
+          message: "successfully got question instructions",
+          data: questions,
+        });
+      } else {
+        if (isNaN(questionId)) {
+          return res.status(400).json({
+            success: false,
+            message: "Bad request",
+          });
+        }
+
+        const question =
+          await dbSurveyService.getInstructionByQuestionId(questionId);
+        const choices = await dbSurveyService.getChoiceByQuestion(question.id);
+
+        return res.status(200).json({
+          success: true,
+          message: "successfully got question instructions",
+          data: { ...question, choices },
+          // choices: choices,
+        });
+      }
+    } catch (error) {
+      return 0;
+    }
+  }
+
+  static async getQuestionInstructionsByQuizId(req: any, res: any) {
+    const { quizId } = req.params;
+    try {
+      if (!quizId) {
+        return res.status(400).json({
+          success: false,
+          message: "Bad request",
+        });
+      }
+
+      const questions = await dbSurveyService.getInstructionByQuizId(quizId);
+
+      return res.status(200).json({
+        success: true,
+        message: "got data",
+        data: questions,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: "Internal server error",
+      });
+    }
+  }
+
+  static async updateInstructions(req: any, res: any) {
+    const { instructions } = req.body;
+    const { questionId } = req.params;
+    try {
+      if (!instructions || !questionId) {
+        return res.status(400).json({
+          success: false,
+          message: "Bad request",
+        });
+      }
+
+      const response = await dbSurveyService.updateInstruction(
+        instructions,
+        questionId,
+      );
+
+      const question =
+        await dbSurveyService.getInstructionByQuestionId(questionId);
+      broadcastUpdate("QUESTION_UPDATED", {
+        success: true,
+        message: "question updated",
+        data: question,
+      });
+
+      return res.status(200).json({
+        success: true,
+        message: "successfully updated data ",
+        data: response,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: `Internal server error ${error}`,
+      });
+    }
+  }
+}

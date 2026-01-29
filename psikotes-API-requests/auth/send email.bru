@@ -1,0 +1,19 @@
+meta {
+  name: send email
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:3005/api/send-email/3
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidGVzdEBnbWFpbC5jb20iLCJyb2xlIjoic3VwZXJfYWRtaW4iLCJpYXQiOjE3NjExODc2OTgsImV4cCI6MTc2MTI3NDA5OH0.Hkv2SsaSSab_p2ja9qUFdhRWRM-t-tHNKaPoX0tVsRA
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,19 @@
+meta {
+  name: logout
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:3005/api/logout
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidGVzdEBnbWFpbC5jb20iLCJyb2xlIjoic3VwZXJfYWRtaW4iLCJpYXQiOjE3NjAyNDMyNzcsImV4cCI6MTc2MDMyOTY3N30.ExZLxnhx8Q1VBTQod1Zb-EyZ_ZzGZfsEkUcqNxxZtLc
+}
+
+settings {
+  encodeUrl: true
+}

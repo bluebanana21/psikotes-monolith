@@ -1,0 +1,2167 @@
+meta {
+  name: create normal survey
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:3005/api/create-quiz
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "surveyData": {
+      "title": "CIFT",
+      "description": "ACAB",
+      "startDate": "2024-01-01",
+      "endDate": "2024-12-31",
+      "sections": [
+        {
+          "stage": "instruction",
+          "questions": [
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "questionInstructions": "Perhatikan kotak 1, 2, dan 3. Setiap kotak menunjukkan perubahan pola gambar. Kotak ke-4 masih kosong. Tugas Anda adalah menentukan gambar yang tepat untuk kotak ke-4 berdasarkan pola perubahan tersebut. Untuk soal nomor 1, gambar yang benar adalah pilihan C. Silhakn Anda klik pada huruf C",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/o-soal.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/1-page/o1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/1-page/o2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/1-page/o3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/1-page/o4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/1-page/o5.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "questionInstructions": "Perhatikan kotak 1, 2, dan 3. Setiap kotak menunjukkan perubahan pola gambar. Kotak ke-4 masih kosong. Tugas Anda adalah menentukan gambar yang tepat untuk kotak ke-4 berdasarkan pola perubahan tersebut. Untuk soal nomor 1, gambar yang benar adalah pilihan C. Silhakn Anda klik pada huruf C. Despacito",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/1-soal.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/1-page/a1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/1-page/b1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/1-page/c1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/1-page/d1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/1-page/e1.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "questionInstructions": "Perhatikan kotak 1, 2, dan 3. Setiap kotak menunjukkan perubahan pola gambar. Kotak ke-4 masih kosong. Tugas Anda adalah menentukan gambar yang tepat untuk kotak ke-4 berdasarkan pola perubahan tersebut. Untuk soal nomor 1, gambar yang benar adalah pilihan C. Silhakn Anda klik pada huruf C. MOOOOOOOOOOOOOOOOOOOOOOO",
+              "image": "http://localhost:3005/uploads/soal-CIFT/1-page/2-soal.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/1-page/a2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/1-page/b2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/1-page/c2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/1-page/d2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/1-page/e2.png"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time": 180,
+          "stage": "quiz",
+          "questions": [
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/2/soal-1.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/2/a1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/2/b1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/2/c1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/2/d1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/2/e1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/2/a1.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/2/soal-2.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/2/a2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/2/b2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/2/c2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/2/d2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/2/e2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/2/f2.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/2/soal-3.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/2/a3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/2/b3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/2/c3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/2/d3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/2/e3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/2/f3.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/3-page/soal-1.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/a1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/b1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/c1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/d1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/e1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/f1.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/3-page/soal-2.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/a2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/b2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/c2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/d2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/e2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/f2.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/3-page/soal-3.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/a3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/b3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/c3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/d3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/e3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/f3.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/3-page/soal-4.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/a4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/b4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/c4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/d4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/e4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/f4.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/3-page/soal-5.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/a5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/b5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/c5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/d5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/e5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/f5.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/3-page/soal-6.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/a6.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/b6.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/c6.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/d6.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/e6.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/3-page/f6.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/4-page/soal1.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/a1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/b1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/c1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/d1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/e1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/f1.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/4-page/soal2.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/a2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/b2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/c2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/d2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/e2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/f2.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/4-page/soal3.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/a3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/b3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/c3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/d3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/e3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/f3.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/4-page/soal4.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/a4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/b4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/c4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/d4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/e4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/4-page/f4.png"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "instruction",
+          "questions": [
+            {
+              "question_text": "Pilih 2 opsi",
+              "question_type": "multi-choice",
+              "questionInstructions": "Pada bagian ini, saudara akan melihat 4 kotak dengan gambar-gambar, tanda atau bangun ruang didalamnya. Tugas Saudara untuk mencari dua kotak dengan gambar yang berbeda jika dibandingkan dengan ketiga kotak lainnya. Jadi pada bagian ini  Sdr diminta untuk memilih 2 jawaban pada setiap soalnya.",
+              "image": "http://localhost:3005/uploads/soal-CIFT/5-page/soal-1.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/5-page/a1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/5-page/b1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/5-page/c1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/5-page/d1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/5-page/e1.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 2 opsi",
+              "question_type": "multi-choice",
+              "questionInstructions": "Pada bagian ini, saudara akan melihat 4 kotak dengan gambar-gambar, tanda atau bangun ruang didalamnya. Tugas Saudara untuk mencari dua kotak dengan gambar yang berbeda jika dibandingkan dengan ketiga kotak lainnya. Jadi pada bagian ini  Sdr diminta untuk memilih 2 jawaban pada setiap soalnya. drank swalalalala",
+              "image": "http://localhost:3005/uploads/soal-CIFT/5-page/soal-2.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/5-page/a2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/5-page/b2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/5-page/c2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/5-page/d2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/5-page/e2.png"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time":240,
+          "stage": "quiz",   
+          "questions": [
+            {
+              "question_text": "Pilih 2 opsi",
+              "question_type": "multi-choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/6-page/soal-1.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/a1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/b1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/c1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/d1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/e1.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 2 opsi",
+              "question_type": "multi-choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/6-page/soal-2.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/a2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/b2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/c2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/d2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/e2.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 2 opsi",
+              "question_type": "multi-choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/6-page/soal-3.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/a3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/b3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/c3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/d3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/e3.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 2 opsi",
+              "question_type": "multi-choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/6-page/soal-4.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/a4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/b4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/c4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/d4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/e4.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 2 opsi",
+              "question_type": "multi-choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/6-page/soal-5.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/a5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/b5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/c5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/d5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/e5.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 2 opsi",
+              "question_type": "multi-choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/6-page/soal-6.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/a6.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/b6.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/c6.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/d6.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/6-page/e6.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 2 opsi",
+              "question_type": "multi-choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/7-page/soal-1.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/a1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/b1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/c1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/d1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/e1.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 2 opsi",
+              "question_type": "multi-choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/7-page/soal-2.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/a2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/b2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/c2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/d2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/e2.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 2 opsi",
+              "question_type": "multi-choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/7-page/soal-3.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/a3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/b3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/c3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/d3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/e3.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 2 opsi",
+              "question_type": "multi-choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/7-page/soal-4.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/a4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/b4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/c4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/d4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/e4.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 2 opsi",
+              "question_type": "multi-choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/7-page/soal-5.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/a5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/b5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/c5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/d5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/e5.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 2 opsi",
+              "question_type": "multi-choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/7-page/soal-6.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/a6.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/b6.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/c6.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/d6.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/e6.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 2 opsi",
+              "question_type": "multi-choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/7-page/soal-7.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/a7.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/b7.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/c7.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/d7.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/e7.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 2 opsi",
+              "question_type": "multi-choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/7-page/soal-8.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/a8.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/b8.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/c8.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/d8.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/7-page/e8.png"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "instruction",
+          "questions": [
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "questionInstructions":"Pada bagian ini, Anda akan melihat satu kotak besar dengan kotak-kotak lebih kecil didalamnya. Anggap kotak besar tersebut sebagai kain yang berpola atau bermotif. Tugas Anda untuk memilih satu kotak dari keenam kotak disebelah kanan yang memiliki pola yang sama dengan kotak besar.",
+              "image": "http://localhost:3005/uploads/soal-CIFT/8-page/soal-1.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/8-page/a1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/8-page/b1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/8-page/c1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/8-page/d1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/8-page/e1.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/8-page/soal-2.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/8-page/a2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/8-page/b2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/8-page/c2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/8-page/d2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/8-page/e2.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "questionInstructions": "Pada bagian ini, Anda akan melihat satu kotak besar dengan kotak-kotak lebih kecil didalamnya. Anggap kotak besar tersebut sebagai kain yang berpola atau bermotif. Tugas Anda untuk memilih satu kotak dari keenam kotak disebelah kanan yang memiliki pola yang sama dengan kotak besar.",
+              "image": "http://localhost:3005/uploads/soal-CIFT/8-page/soal-3.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/8-page/a3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/8-page/b3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/8-page/c3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/8-page/d3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/8-page/e3.png"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time":180,
+          "stage": "quiz",
+          
+          "questions": [
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/9-page/soal-1.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/a1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/b1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/c1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/d1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/e1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/f1.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/9-page/soal-2.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/a2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/b2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/c2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/d2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/e2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/f2.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/9-page/soal-3.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/a3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/b3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/c3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/d3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/e3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/f3.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/9-page/soal-4.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/a4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/b4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/c4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/d4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/e4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/f4.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/9-page/soal-5.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/a5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/b5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/c5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/d5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/e5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/9-page/f5.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/10-page/soal-1.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/a1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/b1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/c1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/d1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/e1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/f1.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/10-page/soal-2.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/a2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/b2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/c2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/d2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/e2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/f2.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/10-page/soal-3.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/a3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/b3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/c3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/d3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/e3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/f3.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/10-page/soal-4.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/a4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/b4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/c4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/d4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/e4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/f4.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/10-page/soal-5.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/a5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/b5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/c5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/d5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/e5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/f5.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/10-page/soal-6.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/a6.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/b6.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/c6.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/d6.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/e6.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/f6.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/10-page/soal-7.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/a7.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/b7.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/c7.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/d7.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/e7.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/f7.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/10-page/soal-8.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/a8.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/b8.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/c8.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/d8.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/e8.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/10-page/f8.png"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "instruction",
+          "questions": [
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "questionInstructions": "Pada soal pertama, posisi titik berada dalam perpotongan bentuk persegi dan lingkaran. Maka jawaban yang benar adalah C karena posisi titik masih berada dalam perpotongan persegi dan lingkaran.",
+              "image": "http://localhost:3005/uploads/soal-CIFT/11-page/soal-1.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/11-page/a1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/11-page/b1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/11-page/c1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/11-page/d1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/11-page/e1.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "questionInstructions":"Pada soal kedua, posisi titik berada dalam area dua buah segitiga yang berpotongan. Maka jawaban yang benar adalah D, karena posisi titik masih bisa ditempatkan dalam 2 buah segitiga.",
+              "image": "http://localhost:3005/uploads/soal-CIFT/11-page/soal-2.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/11-page/a2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/11-page/b2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/11-page/c2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/11-page/d2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/11-page/e2.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "questionInstructions":"Pada soal ketiga, posisi titik berada di atas garis lengkung dan berada dalam persegi panjang. Maka jawaban yang benar adalah B, karena titik masih dapat ditempatkan diatas garis lengkung dan didalam segiempat.",
+              "image": "http://localhost:3005/uploads/soal-CIFT/11-page/soal-3.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/11-page/a3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/11-page/b3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/11-page/c3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/11-page/d3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/11-page/e3.png"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "time":150,
+          "stage":"quiz",
+          
+          "questions": [
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/12-page/soal-1.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/a1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/b1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/c1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/d1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/e1.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/12-page/soal-2.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/a2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/b2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/c2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/d2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/e2.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/12-page/soal-3.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/a3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/b3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/c3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/d3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/e3.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/12-page/soal-4.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/a4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/b4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/c4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/d4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/e4.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "image": "http://localhost:3005/uploads/soal-CIFT/12-page/soal-5.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/a5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/b5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/c5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/d5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/12-page/e5.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/soal-1.png",
+              "question_type": "choice",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/a1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/b1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/c1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/d1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/e1.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/soal-2.png",
+              "question_type": "choice",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/a2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/b2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/c2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/d2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/e2.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/soal-3.png",
+              "question_type": "choice",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/a3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/b3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/c3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/d3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/e3.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/soal-4.png",
+              "question_type": "choice",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/a4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/b4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/c4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/d4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/e4.png"
+                }
+              ]
+            },
+            {
+              "question_text": "Pilih 1 opsi",
+              "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/soal-5.png",
+              "question_type": "choice",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/a5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/b5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/c5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 1,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/d5.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "http://localhost:3005/uploads/soal-CIFT/Last-page/e5.png"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

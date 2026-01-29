@@ -1,0 +1,26 @@
+meta {
+  name: User-side register
+  type: http
+  seq: 6
+}
+
+post {
+  url: http://localhost:3005/api/user-register
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name":"affan",
+    "password": "password",
+    "gender": "Laki-laki",
+    "DoB":"2025-10-18",
+    "pendidikan": "S1",
+    "email":"m.affanfahrozi@gmail.com"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
