@@ -3,7 +3,6 @@ import { Outlet, useLocation } from "react-router-dom";
 import { useAlert } from "../components/alert";
 import React, { useState, useRef } from "react";
 import StepsProgress from "../components/stepproggress";
-import { steps } from "framer-motion";
 import Footer from "../components/footer";
 
 const UserLayout = () => {

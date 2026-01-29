@@ -5,8 +5,6 @@ import { useAlert } from "../components/alert";
 import { NavLink, useNavigate } from "react-router-dom";
 import { IoIosArrowDown } from "react-icons/io";
 import { CiLogout } from "react-icons/ci";
-import { FaRegCircleUser } from "react-icons/fa6";
-import { LuUserCog, LuUserRoundCog } from "react-icons/lu";
 import { HiOutlineUserCircle } from "react-icons/hi2";
 
 interface NavbarProps {

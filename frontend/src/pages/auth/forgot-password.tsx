@@ -409,18 +409,17 @@ export default function ForgotPassword() {
                         <input
                           key={i}
                           type="text"
-                          
                           inputMode="numeric"
                           required
                           maxLength={1}
                           aria-label="otp code"
                           className={`
-                            w-12 h-14 text-center text-2xl font-semibold
-                            rounded-xl border
-                            ${otp[i] ? "border-primary" : "border-base-300"}
-                            focus:outline-none focus:ring-2 focus:ring-primary/30
-                            transition
-                          `}
+      w-12 h-14 text-center text-2xl font-semibold
+      rounded-xl border
+      ${otp[i] ? "border-primary" : "border-base-300"}
+      focus:outline-none focus:ring-2 focus:ring-primary/30
+      transition
+    `}
                           value={otp[i] || ""}
                           autoFocus={i === 0}
                           onChange={(e) => {
