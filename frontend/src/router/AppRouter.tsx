@@ -31,6 +31,7 @@ import Profile from "../components/ProfileView";
 import ProfileEdit from "../components/ProfileEdit";
 import SuperQuiz from "../pages/super-admin/super-quiz";
 import ModulDetail from "../pages/super-admin/quiz-detail";
+import Page404 from "../pages/404/Page404";
 import WebcamCapture from "../pages/test/WebcamCapture";
 
 function AppRouter() {
@@ -201,7 +202,30 @@ function AppRouter() {
                     <UserLayout />
                   </ProtectedRoute>
                 }
+                
               >
+                <Route
+                  path="/user/modul"
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={["user", "super_admin", "admin"]}
+                    >
+                      <UserModul />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="/user/modul-deskripsi/:id"
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={["user", "super_admin", "admin"]}
+                    >
+                      <ModulDeskripsi />
+                    </ProtectedRoute>
+                  }
+                />
+
                 <Route
                   path="/user/quiz"
                   element={
@@ -264,6 +288,11 @@ function AppRouter() {
               <Route
                 path="/user/register/:token?/:email?/:role?"
                 element={<UserRegister />}
+              />
+
+              <Route
+                path="/404"
+                element={<Page404 />}
               />
               <Route
                 path="position-detail/:positionId"
