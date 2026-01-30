@@ -121,7 +121,7 @@ const superPosition = () => {
 
   const handleDelete = async (positionId: number) => {
     const ok = await confirm({
-      intent: "danger",
+      intent: "delete",
       title: "Delete Position",
       message:
         "This position will be permanently deleted. This action cannot be undone.",
@@ -153,6 +153,10 @@ const superPosition = () => {
     }
   };
 
+  const openUpdatePositionModal=(positionId: number)=>{
+   updatePositionRef.current?.showModal(); 
+  }
+
   const editData = (positionId: number, position: positionType) => {
     setPositionName(position.positionName);
     setPositionRole(position.positionDesc);
@@ -170,51 +174,62 @@ const superPosition = () => {
 
     setAspectStandard(updatedAspects);
     setSelectedPosition(positionId);
-    updatePositionRef.current?.showModal();
+    openUpdatePositionModal(positionId)
   };
 
-  const handleUpdate = async (userId: number) => {
-    try {
-      const aspectsData: any = {};
-      aspectStandard.forEach((aspect) => {
-        aspectsData[aspect.aspect] = aspect.Standard;
-      });
-
-      const response = await fetch(
-        `http://localhost:3005/api/update-position/${userId}`,
-        {
-          method: "PATCH",
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            position: positionName,
-            role: positionRole,
-            desc: positionDesc,
-            KU: kecerdasanUmum,
-            DT: dayaTangkap,
-            ...aspectsData,
-            DS1: combineConditionParts(conditions.firstCond),
-            DS2: combineConditionParts(conditions.secondCond),
-            DI1: combineConditionParts(conditions.thirdCond),
-            DI2: combineConditionParts(conditions.fourthCond),
-            TD1: combineConditionParts(conditions.fifthCond),
-            TD2: combineConditionParts(conditions.sixthCond),
-          }),
-        },
-      );
-
-      if (response.ok) {
-        showAlert("Position updated successfully", "success");
-        updatePositionRef.current?.close();
-      } else {
-        showAlert("Failed to update position", "error");
-      }
-    } catch (error) {
-      console.error(`Update error: ${error}`);
-      showAlert("Something went wrong", "error");
+  const handleUpdate = async (positionId: number) => {
+    const ok = await confirm({
+      intent: "edit",
+      title: "Update Client",
+      message: "This Client will be updated. Are you sure?",
+      confirmText: "Update Client",
+      cancelText: "Cancel",
+    });
+    if (!ok) {
+      return;
     }
+
+    // try {
+    //   const aspectsData: any = {};
+    //   aspectStandard.forEach((aspect) => {
+    //     aspectsData[aspect.aspect] = aspect.Standard;
+    //   });
+
+    //   const response = await fetch(
+    //     `http://localhost:3005/api/update-position/${positionId}`,
+    //     {
+    //       method: "PATCH",
+    //       headers: {
+    //         Authorization: `Bearer ${localStorage.getItem("token")}`,
+    //         "Content-Type": "application/json",
+    //       },
+    //       body: JSON.stringify({
+    //         position: positionName,
+    //         role: positionRole,
+    //         desc: positionDesc,
+    //         KU: kecerdasanUmum,
+    //         DT: dayaTangkap,
+    //         ...aspectsData,
+    //         DS1: combineConditionParts(conditions.firstCond),
+    //         DS2: combineConditionParts(conditions.secondCond),
+    //         DI1: combineConditionParts(conditions.thirdCond),
+    //         DI2: combineConditionParts(conditions.fourthCond),
+    //         TD1: combineConditionParts(conditions.fifthCond),
+    //         TD2: combineConditionParts(conditions.sixthCond),
+    //       }),
+    //     },
+    //   );
+
+    //   if (response.ok) {
+    //     showAlert("Position updated successfully", "success");
+    //     updatePositionRef.current?.close();
+    //   } else {
+    //     showAlert("Failed to update position", "error");
+    //   }
+    // } catch (error) {
+    //   console.error(`Update error: ${error}`);
+    //   showAlert("Something went wrong", "error");
+    // }
   };
 
   const handleExport = () => {
@@ -344,7 +359,7 @@ const superPosition = () => {
             className="space-y-8 px-6 py-4 max-h-[70vh] overflow-y-auto "
             onSubmit={() => handleUpdate(selectedPosition)}
           >
-            <section className="space-y-4">
+            {/* <section className="space-y-4">
               <h4 className="font-medium opacity-70">Nama jabatan</h4>
 
               <div className="flex flex-col gap-4">
@@ -417,13 +432,13 @@ const superPosition = () => {
                   handleOnChange={handleOnChange}
                 />
               ))}
+            </section> */}
 
               <div className="modal-action">
                 <button className="btn btn-custom w-full" type="submit">
-                  Submit Edit
+                  Update position
                 </button>
               </div>
-            </section>
           </form>
         </div>
       </dialog>
