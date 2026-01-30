@@ -32,7 +32,7 @@ const Superuser = () => {
 
   const handleDelete = async (userId: number) => {
     const ok = await confirm({
-      intent: "danger",
+      intent: "delete",
       title: "Delete User",
       message:
         "This user will be permanently deleted. This action cannot be undone.",

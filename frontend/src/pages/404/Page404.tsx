@@ -1,6 +1,6 @@
 import { div } from "framer-motion/client";
 import React from "react";
-import myGif from "../../pic/brain.gif";
+import myGif from "../../pic/gif/brain.gif";
 import { FaArrowLeftLong } from "react-icons/fa6";
 
 export default function Page404() {

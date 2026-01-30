@@ -24,7 +24,7 @@ const superClient = () => {
 
   const handleDelete = async (clientId: number) => {
     const ok = await confirm({
-      intent: "danger",
+      intent: "delete",
       title: "Delete client",
       message:
         "This client will be permanently deleted. This action cannot be undone.",
@@ -66,7 +66,7 @@ const superClient = () => {
 
   const handleUpdate = async (userId: number) => {
     const ok = await confirm({
-      intent: "info",
+      intent: "edit",
       title: "Update Client",
       message: "This Client will be updated. Are you sure?",
       confirmText: "Update Client",
