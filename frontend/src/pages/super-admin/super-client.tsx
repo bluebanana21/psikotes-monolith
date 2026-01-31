@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
 import * as XLSX from "xlsx";
 import type { clientType, responseType } from "@/interfaces/interfaces";
-import { useModal } from "../../components/Modal_alert";
+import { useModal } from "../../components/modal/Modal_alert";
 
 const superClient = () => {
   const { setBreadcrumbs } = useBreadcrumb();

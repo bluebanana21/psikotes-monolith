@@ -25,7 +25,7 @@ import ModulDeskripsi from "../pages/user/quiz/pages/modulDeskripsi";
 import TableExport from "../pages/test/tableForExport";
 import { QuizProvider } from "../pages/user/quiz/context/QuizProvider";
 import UploadExcelPage from "../pages/test/uploadExcelPage";
-import { ModalProvider } from "../components/Modal_alert";
+import { ModalProvider } from "../components/modal/Modal_alert";
 import ForgotPassword from "../pages/auth/forgot-password";
 import Profile from "../components/ProfileView";
 import ProfileEdit from "../components/ProfileEdit";
