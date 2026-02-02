@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useAlert } from "./alert";
+import { useAlert } from "../alert";
 import { IoAdd, IoMailOpenOutline } from "react-icons/io5";
-import KostickStandardInput from "./Kostick-standard-input";
-import ConditionInput from "./conditionInput";
+import KostickStandardInput from "../Kostick-standard-input";
+import ConditionInput from "../conditionInput";
 import readXlsxFile from "read-excel-file";
 import { HiOutlineUserPlus } from "react-icons/hi2";
 import { PiUploadDuotone, PiUserPlusDuotone } from "react-icons/pi";
@@ -10,14 +10,15 @@ import type {
   clientType,
   positionType,
   responseType,
-} from "../interfaces/interfaces";
+} from "../../interfaces/interfaces";
 import {
   initialClient,
   initialConditions,
   initialUser,
   excelSchema,
-} from "../interfaces/inistialState";
+} from "../../interfaces/inistialState";
 import { IoMdAdd, IoMdClose } from "react-icons/io";
+import { useLoading } from "../../context/LoadingContext";
 
 const Modal = () => {
   const InviteRef = useRef<any>(null);
@@ -34,6 +35,8 @@ const Modal = () => {
   const [exelError, setExelError] = useState<string | null>(null);
 
   const { showAlert } = useAlert();
+
+  const { wrap } = useLoading();
 
   // ------ fetch data ------
   const [position, setPosition] = useState<responseType>();
@@ -78,9 +81,6 @@ const Modal = () => {
 
   // ------ Excel File ------
   const [file, setFile] = useState<File | null>(null);
-
-  const [isLoading, setIsLoading] = useState(false);
-
   const [conditions, setConditions] = useState(initialConditions);
 
   const handleOnChange = (
@@ -172,7 +172,6 @@ const Modal = () => {
       return;
     }
 
-    setIsLoading(true);
     setUploadProgress(0);
 
     try {
@@ -228,11 +227,6 @@ const Modal = () => {
           );
           return;
         }
-
-        // const percent = Math.round(((i + 1) / total) * 100);
-        // setUploadProgress(percent);
-
-        // await new Promise((r) => setTimeout(r, 0)); // ⬅️ PENTING
       }
 
       showAlert("Successfully sent emails to users", "success");
@@ -240,8 +234,6 @@ const Modal = () => {
     } catch (error) {
       console.error(`User registration error: ${error}`);
       showAlert("Something went wrong please try again", "error");
-    } finally {
-      setIsLoading(false);
     }
   };
 
@@ -305,7 +297,11 @@ const Modal = () => {
 
   const handlePositionSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true);
+
+    if (PositionRef.current) {
+      PositionRef.current.close();
+    }
+
     const firstCondString = combineConditionParts(conditions.firstCond);
     const secondCondString = combineConditionParts(conditions.secondCond);
     const thirdCondString = combineConditionParts(conditions.thirdCond);
@@ -315,7 +311,7 @@ const Modal = () => {
 
     console.log(`First conditions: ${firstCondString}`);
 
-    try {
+    await wrap(async () => {
       const firstCondString = combineConditionParts(conditions.firstCond);
       console.log(`First conditions: ${firstCondString}`);
 
@@ -372,9 +368,6 @@ const Modal = () => {
           `Jabatan ${allPositionData.position} berhasil diregistrasi`,
           "success",
         );
-        if (PositionRef.current) {
-          PositionRef.current.close();
-        }
       } else {
         showAlert(
           `Fail bro ${response.status} ${response.statusText}`,
@@ -387,19 +380,17 @@ const Modal = () => {
       for (const [key, value] of Object.entries(allPositionData)) {
         console.log(`${key}: ${value}`);
       }
-    } catch (error) {
-      console.error(`Position creation error: ${error}`);
-      showAlert("Something went wrong please try again", "error");
-    } finally {
-      setIsLoading(false);
-    }
+    });
   };
 
   const handleClientSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true);
 
-    try {
+    if (clientRef.current) {
+      clientRef.current.close();
+    }
+
+    await wrap(async () => {
       const response = await fetch("http://localhost:3005/api/create-client", {
         method: "POST",
         headers: {
@@ -413,29 +404,23 @@ const Modal = () => {
 
       if (response.ok) {
         showAlert(`Client ${clientName} berhasil diregistarsi`, "success");
-        if (clientRef.current) {
-          clientRef.current.close();
-        }
       } else {
         showAlert(
           `Error occured: ${response.status} ${response.statusText}`,
           "error",
         );
       }
-    } catch (error) {
-      console.error(`User registration error: ${error}`);
-      showAlert("Something went wrong please try again", "error");
-    } finally {
-      setClientname(initialClient.name);
-      setIsLoading(false);
-    }
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true);
 
-    try {
+    if (AddUserRef.current) {
+      AddUserRef.current.close();
+    }
+
+    await wrap(async () => {
       const response = await fetch("http://localhost:3005/api/register", {
         method: "POST",
         headers: {
@@ -455,26 +440,19 @@ const Modal = () => {
 
       if (response.ok) {
         showAlert(`Register berhasil dikirim kepada ${email}`, "success");
-        if (AddUserRef.current) {
-          AddUserRef.current.close();
-        }
       } else {
         showAlert(
           `Error occured: ${response.status} ${response.statusText}`,
           "error",
         );
       }
-    } catch (error) {
-      console.error(`User registration error: ${error}`);
-      showAlert("Something went wrong please try again", "error");
-    } finally {
-      setName(initialUser.name);
-      setEmail(initialUser.Email);
-      setRole(initialUser.role);
-      setUserPosition(initialUser.userPosition);
-      setUserClient(initialUser.userClient);
-      setIsLoading(false);
-    }
+    });
+
+    setName(initialUser.name);
+    setEmail(initialUser.Email);
+    setRole(initialUser.role);
+    setUserPosition(initialUser.userPosition);
+    setUserClient(initialUser.userClient);
   };
 
   useEffect(() => {
@@ -492,7 +470,7 @@ const Modal = () => {
       })
       .catch((error) => console.error(`error fetching clients ${error}`));
 
-    // Initialize WebSocket connection
+    // Initilialize websocket
     const ws = new WebSocket("ws://localhost:3005");
     wsRef.current = ws;
 
@@ -549,15 +527,6 @@ const Modal = () => {
 
   if (!position) return <div>Position not found</div>;
   if (!client) return <div>Client not found</div>;
-
-  //loading
-  if (isLoading) {
-    return (
-      <div className="flex justify-center items-center">
-        <span className="loading loading-dots loading-xl"></span>
-      </div>
-    );
-  }
 
   return (
     <div>
@@ -1005,14 +974,6 @@ const Modal = () => {
                 </div>
                 <div className="flex-1">
                   <p className="text-sm font-medium">{file.name}</p>
-
-                  {isLoading && (
-                    <progress
-                      className="progress progress-primary w-full"
-                      value={uploadProgress}
-                      max="100"
-                    />
-                  )}
                 </div>
                 <button
                   type="button"
@@ -1025,7 +986,8 @@ const Modal = () => {
             )}
 
             <button className="btn btn-custom" type="submit">
-              {isLoading ? "Uploading..." : "Upload exel file"}
+              {/* {isLoading ? "Uploading..." : "Upload exel file"} */}
+              upload excel file
             </button>
           </form>
         </div>

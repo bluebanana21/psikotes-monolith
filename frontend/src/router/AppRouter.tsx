@@ -249,6 +249,28 @@ function AppRouter() {
                 />
 
                 <Route
+                  path="/user/modul"
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={["user", "super_admin", "admin"]}
+                    >
+                      <UserModul />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="/user/modul-deskripsi/:id"
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={["user", "super_admin", "admin"]}
+                    >
+                      <ModulDeskripsi />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
                   path="/user/modul1"
                   element={
                     <ProtectedRoute

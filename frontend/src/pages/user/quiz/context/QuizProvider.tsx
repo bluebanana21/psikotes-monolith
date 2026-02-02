@@ -12,6 +12,7 @@ import {
   type SingleAnswers,
 } from "../types/QuizEngine";
 import { useModal } from "../../../../components/modal/Modal_alert";
+import { useLoading } from "@/context/LoadingContext";
 
 type QuizView = "instruction" | "quiz";
 type QuizContextType = {
@@ -62,7 +63,8 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
   const navigate = useNavigate();
   const { quizId } = useParams<{ quizId?: string }>();
-  const [isLoading, setIsLoading] = useState(false);
+
+  const { wrap } = useLoading();
 
   const hasSubmitted = useRef(false);
   const timerRef = useRef<number | null>(null);
@@ -178,14 +180,15 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
       .catch((err) => console.error("Fetch quiz error:", err));
   }, [quizId]);
 
+  // Move useModal to the top - hooks must be called in the same order every render
+  const { confirm } = useModal();
+
   useEffect(() => {
     if (!quiz) {
       return;
     }
     setTime(engine.loadTime(currentStep));
   }, [currentStep, quiz]);
-
-  const { confirm } = useModal();
 
   const handleTimeWarning = async () => {
     const ok = await confirm({
@@ -422,79 +425,82 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   };
 
   const submitQuiz = async () => {
-    setIsLoading(true);
-    if (hasSubmitted.current) return;
-    hasSubmitted.current = true;
+    await wrap(async () => {
+      if (hasSubmitted.current) return;
+      hasSubmitted.current = true;
 
-    const radioAnswers = Object.entries(selectedAnswers).map(
-      ([_, choiceId]) => ({
-        questionChoiceId: choiceId,
-      }),
-    );
-
-    const checkboxAnswers = Object.entries(selectedCheckboxes).flatMap(
-      ([_, choiceIds]) =>
-        choiceIds.map((choiceId) => ({ questionChoiceId: choiceId })),
-    );
-
-    const combinedAnswers = [...radioAnswers, ...checkboxAnswers];
-
-    for (const [key, value] of Object.entries(combinedAnswers)) {
-      console.log(`${key}: ${value}`);
-    }
-
-    try {
-      console.log("Submitting quiz data:", {
-        quizId,
-        time: timeToFinish.current,
-        answerData: { answers: combinedAnswers },
-        token: localStorage.getItem("token"),
-      });
-
-      const response = await fetch(
-        `http://localhost:3005/api/send-quiz/${quizId}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
-          body: JSON.stringify({
-            time: timeToFinish.current,
-            answerData: {
-              answers: combinedAnswers,
-            },
-          }),
-        },
+      const radioAnswers = Object.entries(selectedAnswers).map(
+        ([_, choiceId]) => ({
+          questionChoiceId: choiceId,
+        }),
       );
 
-      if (response.ok) {
-        // Clear saved progress after successful submission
-        clearSavedProgress();
+      const checkboxAnswers = Object.entries(selectedCheckboxes).flatMap(
+        ([_, choiceIds]) =>
+          choiceIds.map((choiceId) => ({ questionChoiceId: choiceId })),
+      );
 
-        localStorage.setItem(`modul${quizId}Done`, "true");
+      const combinedAnswers = [...radioAnswers, ...checkboxAnswers];
 
-        const data = await response.json();
-        if (data.token) {
-          console.log("--------------- setting new token -------------------");
-          localStorage.setItem("token", data.token);
-        }
-        navigate("/user/modul");
-      } else {
-        console.log("Failed to send survey");
-        navigate("/user/modul");
-
-        Object.keys(localStorage)
-          .filter((x) => x.includes(`quiz_${quizId}`))
-          .forEach((x) => localStorage.removeItem(x));
-
-        Object.keys(localStorage)
-          .filter((x) => x.includes(`timer_modul_${quizId}`))
-          .forEach((x) => localStorage.removeItem(x));
+      for (const [key, value] of Object.entries(combinedAnswers)) {
+        console.log(`${key}: ${value}`);
       }
-    } catch (error) {
-      console.error("Survey sending error:", error);
-    }
+
+      try {
+        console.log("Submitting quiz data:", {
+          quizId,
+          time: timeToFinish.current,
+          answerData: { answers: combinedAnswers },
+          token: localStorage.getItem("token"),
+        });
+
+        const response = await fetch(
+          `http://localhost:3005/api/send-quiz/${quizId}`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${localStorage.getItem("token")}`,
+            },
+            body: JSON.stringify({
+              time: timeToFinish.current,
+              answerData: {
+                answers: combinedAnswers,
+              },
+            }),
+          },
+        );
+
+        if (response.ok) {
+          // Clear saved progress after successful submission
+          clearSavedProgress();
+
+          localStorage.setItem(`modul${quizId}Done`, "true");
+
+          const data = await response.json();
+          if (data.token) {
+            console.log(
+              "--------------- setting new token -------------------",
+            );
+            localStorage.setItem("token", data.token);
+          }
+          navigate("/user/modul");
+        } else {
+          console.log("Failed to send survey");
+          navigate("/user/modul");
+
+          Object.keys(localStorage)
+            .filter((x) => x.includes(`quiz_${quizId}`))
+            .forEach((x) => localStorage.removeItem(x));
+
+          Object.keys(localStorage)
+            .filter((x) => x.includes(`timer_modul_${quizId}`))
+            .forEach((x) => localStorage.removeItem(x));
+        }
+      } catch (error) {
+        console.error("Survey sending error:", error);
+      }
+    });
   };
 
   let isInstructionStep =

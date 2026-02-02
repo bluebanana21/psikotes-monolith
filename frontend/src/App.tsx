@@ -6,13 +6,23 @@ function App() {
   return (
     <div>
       <LoadingProvider>
-        <Loading>
-          <AppRouter />
-        </Loading>
+        <AppRouter />
+        <Loading />
       </LoadingProvider>
-
     </div>
   );
 }
 
 export default App;
+
+// import AppRouter from "./router/AppRouter";
+
+// function App() {
+//   return (
+//     <div>
+//       <AppRouter />
+//     </div>
+//   );
+// }
+
+// export default App;
