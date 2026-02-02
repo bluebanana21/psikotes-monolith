@@ -1,10 +1,13 @@
 # dependencies (bun install)
 node_modules
 
+<<<<<<< HEAD
 # Python Environments
 venv_deepface*
 env*
 
+=======
+>>>>>>> 66281fb (chore: implementasi auth backend)
 # output
 out
 dist
@@ -35,4 +38,5 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 .idea
 
 # Finder (MacOS) folder config
+<<<<<<< HEAD
 .DS_Store
