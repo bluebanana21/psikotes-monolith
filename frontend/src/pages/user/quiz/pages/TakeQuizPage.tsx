@@ -1,7 +1,7 @@
 import QuizInstructionCard from "../components/QuizCard/QuizInstructionMain";
 import QuizLayoutController from "../components/QuizCard/Layout/QuizLayoutController";
 import { useQuiz } from "../context/QuizProvider";
-import { useModal } from "../../../../components/Modal_alert";
+import { useModal } from "../../../../components/modal/Modal_alert";
 import Pagination from "../components/Pagination";
 import { useEffect, useState } from "react";
 

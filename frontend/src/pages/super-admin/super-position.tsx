@@ -6,7 +6,7 @@ import KostickStandardInput from "../../components/Kostick-standard-input";
 import ConditionInput from "../../components/conditionInput";
 import * as XLSX from "xlsx";
 import type { positionType, responseType } from "../../interfaces/interfaces";
-import { useModal } from "../../components/Modal_alert";
+import { useModal } from "../../components/modal/Modal_alert";
 import { MdDelete, MdEditSquare } from "react-icons/md";
 import { IoMdEye } from "react-icons/io";
 import { Navigate, useNavigate } from "react-router-dom";

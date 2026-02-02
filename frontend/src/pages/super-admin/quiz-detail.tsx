@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import ModulDeskripsiLayout from "../../layout/ModulDeskripsiLayout";
 import { useAlert } from "../../components/alert";
-import { useModal } from "../../components/Modal_alert";
+import { useModal } from "../../components/modal/Modal_alert";
 import DOMPurify from "dompurify";
 import Editor from "react-simple-wysiwyg";
 import { GrEdit } from "react-icons/gr";
