@@ -12,6 +12,9 @@ import {
   type SingleAnswers,
 } from "../types/QuizEngine";
 import { useModal } from "../../../../components/Modal_alert";
+import type { responseType } from "@/interfaces/interfaces";
+import Webcam from "react-webcam";
+import { useIdentityVerification } from "../../../test/identityVerification";
 
 type QuizView = "instruction" | "quiz";
 type QuizContextType = {
@@ -59,6 +62,25 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
   //----------------------------------------
+
+  const [userResponse, setUserResponse] = useState<responseType>();
+
+  // Webcam capture var
+  const webcamRef = useRef<Webcam>(null);
+
+  const userId = localStorage.getItem("userId");
+
+  useEffect(() => {
+    fetch(`http://localhost:3005/api/get-users/${userId}`)
+      .then((res) => res.json())
+      .then((data) => {
+        setUserResponse(data);
+      })
+      .catch((error) => console.error(`error fetching users ${error}`));
+  }, []);
+
+  const userData = userResponse?.data;
+  const referenceImage = userData?.verificationImage;
 
   const navigate = useNavigate();
   const { quizId } = useParams<{ quizId?: string }>();
@@ -178,7 +200,6 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
       .catch((err) => console.error("Fetch quiz error:", err));
   }, [quizId]);
 
-  // Move useModal to the top - hooks must be called in the same order every render
   const { confirm } = useModal();
 
   useEffect(() => {
@@ -287,7 +308,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     choice: number,
     checked: boolean,
   ) => {
-    setSelectedCheckboxes((prev) => engine.handleCheckbox(prev, q, choice, 2)); // Pass max value
+    setSelectedCheckboxes((prev) => engine.handleCheckbox(prev, q, choice, 2)); // 2 is max value
   };
 
   const handleNext = () => {
@@ -368,7 +389,6 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     return getUnansweredQuestionsInSection(sectionIndex).length;
   };
 
-  // Add this function to your QuizProvider
   const navigateToFirstUnanswered = () => {
     if (!quiz) return false;
 
@@ -380,7 +400,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
       const question = section.questions[i];
       const questionId = question.id;
 
-      // Check if it's a single-choice question (radio)
+      // Check if single choice question
       if (question.type === "single" || question.type === "radio") {
         if (!selectedAnswers[questionId]) {
           setCurrentQuestionIndex(i);
@@ -388,7 +408,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
         }
       }
 
-      // Check if it's a multiple-choice question (checkbox)
+      // Check if multiple-choice question
       if (question.type === "multiple" || question.type === "checkbox") {
         if (
           !selectedCheckboxes[questionId] ||
@@ -504,6 +524,13 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   const currentView: QuizView =
     isInstructionStep || currentStep == 0 ? "instruction" : "quiz";
 
+  useIdentityVerification(
+    webcamRef,
+    referenceImage,
+    // currentView === "quiz",
+    currentView == "instruction",
+  );
+
   if (isLoading) {
     return (
       <div className="flex justify-center items-center">
@@ -513,34 +540,46 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <QuizContext.Provider
-      value={{
-        quiz,
-        selectedAnswers,
-        selectedCheckboxes,
-        currentStep,
-        currentQuestionIndex,
-        time,
-        progressValue: progressValue,
-        progressLabel: `Section ${currentStep + 1} of ${totalSections}`,
-        currentView,
-        isInstructionStep,
-        handleChoiceChange,
-        handleCheckboxChange,
-        handleNext,
-        handlePrevious,
-        handleSectionChange,
-        handleQuestionChange,
-        submitQuiz,
-        clearSavedProgress,
-        hasUnansweredQuestionsInCurrentSection,
-        getUnansweredQuestionsInSection,
-        getUnansweredCount,
-        navigateToFirstUnanswered,
-      }}
-    >
-      {children}
-    </QuizContext.Provider>
+    <>
+      <Webcam
+        ref={webcamRef}
+        audio={false}
+        screenshotFormat="image/jpeg"
+        videoConstraints={{
+          width: 128,
+          height: 72,
+          facingMode: "user",
+        }}
+      />
+      <QuizContext.Provider
+        value={{
+          quiz,
+          selectedAnswers,
+          selectedCheckboxes,
+          currentStep,
+          currentQuestionIndex,
+          time,
+          progressValue: progressValue,
+          progressLabel: `Section ${currentStep + 1} of ${totalSections}`,
+          currentView,
+          isInstructionStep,
+          handleChoiceChange,
+          handleCheckboxChange,
+          handleNext,
+          handlePrevious,
+          handleSectionChange,
+          handleQuestionChange,
+          submitQuiz,
+          clearSavedProgress,
+          hasUnansweredQuestionsInCurrentSection,
+          getUnansweredQuestionsInSection,
+          getUnansweredCount,
+          navigateToFirstUnanswered,
+        }}
+      >
+        {children}
+      </QuizContext.Provider>
+    </>
   );
 }
 

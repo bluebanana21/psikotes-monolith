@@ -1,12 +1,13 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAlert } from "../../../../components/alert";
 import { LiaGraduationCapSolid, LiaKeySolid, LiaUser } from "react-icons/lia";
 import { PiGenderIntersexLight } from "react-icons/pi";
 import StepsProgress from "../../../../components/stepproggress";
 import { motion } from "framer-motion";
+import Webcam from "react-webcam";
 
-function UserRegister() {
+export default function UserRegister() {
   const [name, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [gender, setGender] = useState("");
@@ -15,6 +16,10 @@ function UserRegister() {
   const [currentStep, setCurrentStep] = useState(1);
   const { token, email, role } = useParams();
   const { showAlert } = useAlert();
+  const openWebcamRef = useRef<any>(null);
+  const webcamRef = useRef<Webcam>(null);
+  const [capturedImage, setCapturedImage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -26,6 +31,10 @@ function UserRegister() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // if (!capturedImage) {
+    //   console.log("Please capture image first");
+    //   return;
+    // }
     try {
       const response = await fetch("http://localhost:3005/api/user-register", {
         method: "POST",
@@ -40,6 +49,7 @@ function UserRegister() {
           pendidikan,
           email,
           role,
+          capturedImage,
         }),
       });
 
@@ -47,7 +57,7 @@ function UserRegister() {
         const data = await response.json();
         console.log("user registration finished");
 
-        // The backend should return the JWT token
+        // Get JWT token from backend
         if (data.token) {
           localStorage.setItem("token", data.token);
           localStorage.setItem("userId", data.userId);
@@ -69,6 +79,29 @@ function UserRegister() {
       console.error("Registration error:", error);
       showAlert("Something went wrong. Please try again.", "error");
     }
+  };
+
+  const capturePhoto = useCallback(() => {
+    if (!webcamRef.current) {
+      setError("Webcam not available");
+      return;
+    }
+
+    const imageSrc = webcamRef.current.getScreenshot();
+    if (imageSrc) {
+      setCapturedImage(imageSrc);
+      setError(null);
+      console.log("Photo captured successfully");
+    }
+  }, []);
+
+  const openCamera = () => {
+    openWebcamRef.current?.showModal();
+  };
+
+  const resetCapture = () => {
+    setCapturedImage(null);
+    setError(null);
   };
 
   return (
@@ -112,6 +145,115 @@ function UserRegister() {
           </p>
         </h2>
         <form className="space-y-2 " onSubmit={handleSubmit}>
+          {/* Webcam component */}
+          <dialog
+            ref={openWebcamRef}
+            className="modal modal-bottom sm:modal-middle"
+          >
+            <div className="card bg-base-100 shadow-xl">
+              <div className="card-body">
+                <h1 className="card-title justify-center">
+                  Tolong memastikan anda menghadap kamera dan muka anda terlihat
+                  jelas pada kamera, Lepaskan masker, pakai pencahayaan yang
+                  memadai. Pastikan hanya muka anda yang terekam.
+                </h1>
+                {/* Error Display */}
+                {error && (
+                  <div className="alert alert-error mb-6">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="stroke-current shrink-0 h-6 w-6"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
+                    </svg>
+                    <span>{error}</span>
+                  </div>
+                )}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="card bg-base-100 shadow-xl">
+                    <div className="card-body">
+                      <h2 className="card-title">Webcam</h2>
+                      <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden flex items-center justify-center">
+                        <Webcam
+                          ref={webcamRef}
+                          audio={false}
+                          screenshotFormat="image/jpeg"
+                          videoConstraints={{
+                            width: 1280,
+                            height: 720,
+                            facingMode: "user",
+                          }}
+                          className="w-200 h-full object-cover"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Captured image section */}
+                  <div className="card bg-base-100 shadow-xl">
+                    <div className="card-body">
+                      <h2 className="card-title">Captured Image</h2>
+                      <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden flex items-center justify-center">
+                        {capturedImage ? (
+                          <img
+                            src={capturedImage}
+                            alt="Captured"
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <p className="text-gray-400">No image captured yet</p>
+                        )}
+                      </div>
+                      <div className="card-actions justify-end mt-4">
+                        <button
+                          onClick={() => resetCapture()}
+                          className="btn btn-primary"
+                        >
+                          Reset
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="card-actions justify-center">
+                  {capturedImage ? (
+                    <>
+                      <button disabled className="btn rounded-3xl ">
+                        capture Photo
+                      </button>
+                      <button
+                        type="submit"
+                        className="btn btn-primary rounded-3xl "
+                      >
+                        Register
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <button
+                        onClick={() => capturePhoto()}
+                        className="btn btn-primary rounded-3xl "
+                      >
+                        Capture Photo
+                      </button>
+                      <button disabled className="btn rounded-3xl ">
+                        Register
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+          </dialog>
+          {/*  */}
+
           <fieldset className="fieldset">
             <legend className="fieldset-legend text-start">Name</legend>
             <label className="input input-bordered w-full">
@@ -201,11 +343,19 @@ function UserRegister() {
           </div>
 
           <button
+            onClick={openCamera}
+            type="button"
+            className="btn btn-primary rounded-3xl w-full mt-5"
+          >
+            Verify
+          </button>
+          {/* 
+          <button
             type="submit"
-            className="btn btn-primary  rounded-3xl w-full mt-5"
+            className="btn btn-primary rounded-3xl w-full mt-5"
           >
             Register
-          </button>
+          </button> */}
         </form>
       </div>
       {role == "user" ? (
@@ -216,5 +366,3 @@ function UserRegister() {
     </div>
   );
 }
-
-export default UserRegister;

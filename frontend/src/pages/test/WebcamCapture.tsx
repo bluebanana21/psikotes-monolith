@@ -24,7 +24,14 @@ function WebcamCapture() {
   const [error, setError] = useState<string | null>(null);
   const [mode, setMode] = useState<"verify" | "analyze">("verify");
 
-  // DeepFace API configuration
+  useEffect(() => {
+    const interval = setInterval(() => {
+      autoCapture();
+    }, 5000); // 10 seconds
+
+    return () => clearInterval(interval);
+  }, [capturedImage, referenceImage]);
+
   const DEEPFACE_API_URL = "http://localhost:5005";
 
   // Capture photo from webcam
@@ -42,7 +49,6 @@ function WebcamCapture() {
     }
   }, []);
 
-  // Handle reference image upload
   const handleReferenceImageUpload = (
     event: React.ChangeEvent<HTMLInputElement>,
   ) => {
@@ -57,7 +63,7 @@ function WebcamCapture() {
     }
   };
 
-  // Convert base64 to blob for API request
+  // Convert base64 to blob
   const base64ToBlob = (base64: string): Blob => {
     const base64Data = base64.split(",")[1];
     const byteCharacters = atob(base64Data);
@@ -71,7 +77,6 @@ function WebcamCapture() {
     return new Blob([byteArray], { type: "image/jpeg" });
   };
 
-  // Verify identity using DeepFace
   const verifyIdentity = async () => {
     if (!capturedImage || !referenceImage) {
       setError("Please capture a photo and upload a reference image");
@@ -92,7 +97,6 @@ function WebcamCapture() {
       formData.append("img1", capturedBlob, "captured.jpg");
       formData.append("img2", referenceBlob, "reference.jpg");
 
-      // Optional: Configure model and detector
       formData.append("model_name", "Facenet"); // Options: VGG-Face, Facenet, Facenet512, OpenFace, DeepFace, DeepID, ArcFace, Dlib, SFace, GhostFaceNet
       formData.append("detector_backend", "opencv"); // Options: opencv, ssd, dlib, mtcnn, retinaface, mediapipe, yolov8, yunet, centerface
       formData.append("distance_metric", "cosine"); // Options: cosine, euclidean, euclidean_l2
@@ -121,6 +125,59 @@ function WebcamCapture() {
       setLoading(false);
     }
   };
+
+  async function autoCapture() {
+    if (!webcamRef.current || !referenceImage) {
+      console.error("webcam or reference image is unavalibale");
+      return;
+    }
+
+    const imageSrc = webcamRef.current.getScreenshot();
+    if (!imageSrc) {
+      return;
+    }
+
+    setCapturedImage(imageSrc);
+    setLoading(true);
+    setError(null);
+
+    try {
+      const formData = new FormData();
+
+      const capturedBlob = base64ToBlob(imageSrc);
+      const referenceBlob = base64ToBlob(referenceImage);
+
+      formData.append("img1", capturedBlob, "captured.jpg");
+      formData.append("img2", referenceBlob, "reference.jpg");
+
+      formData.append("model_name", "Facenet");
+      formData.append("detector_backend", "opencv");
+      formData.append("distance_metric", "cosine");
+
+      const response = await fetch(`http://localhost:5005/verify`, {
+        method: "POST",
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error(`Verification failed: ${response.statusText}`);
+      }
+
+      const result: VerificationResult = await response.json();
+      setVerificationResult(result);
+
+      console.log("Verification result:", result);
+    } catch (err) {
+      console.error("Verification error:", err);
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Failed to verify identity. Make sure DeepFace service is running on port 5005.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
 
   // Clear all data
   const resetCapture = () => {
@@ -170,7 +227,7 @@ function WebcamCapture() {
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Webcam Section */}
+          {/* Webcam section */}
           <div className="card bg-base-100 shadow-xl">
             <div className="card-body">
               <h2 className="card-title">Live Webcam</h2>
@@ -188,14 +245,17 @@ function WebcamCapture() {
                 />
               </div>
               <div className="card-actions justify-end mt-4">
-                <button onClick={capturePhoto} className="btn btn-primary">
-                  📸 Capture Photo
+                <button
+                  onClick={() => autoCapture()}
+                  className="btn btn-primary"
+                >
+                  Capture Photo
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Captured Image Section */}
+          {/* Captured image section */}
           <div className="card bg-base-100 shadow-xl">
             <div className="card-body">
               <h2 className="card-title">Captured Image</h2>
@@ -216,14 +276,13 @@ function WebcamCapture() {
                   className="btn btn-outline"
                   disabled={!capturedImage}
                 >
-                  🔄 Reset
+                  Reset
                 </button>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Verification Mode - Reference Image Upload */}
         {mode === "verify" && (
           <div className="card bg-base-100 shadow-xl mt-6">
             <div className="card-body">
@@ -250,7 +309,6 @@ function WebcamCapture() {
           </div>
         )}
 
-        {/* Action Buttons */}
         <div className="flex justify-center gap-4 mt-6">
           <button
             onClick={verifyIdentity}
@@ -263,12 +321,12 @@ function WebcamCapture() {
                 Verifying...
               </>
             ) : (
-              <>🔍 Verify Identity</>
+              <>Verify Identity</>
             )}
           </button>
         </div>
 
-        {/* Verification Results */}
+        {/* Verif results */}
         {verificationResult && (
           <div className="card bg-base-100 shadow-xl mt-6">
             <div className="card-body">
@@ -295,8 +353,8 @@ function WebcamCapture() {
                 </svg>
                 <span className="font-bold text-lg">
                   {verificationResult.verified
-                    ? "✅ Identity VERIFIED"
-                    : "❌ Identity NOT VERIFIED"}
+                    ? "Identity VERIFIED"
+                    : "Identity NOT VERIFIED"}
                 </span>
               </div>
 
@@ -334,7 +392,6 @@ function WebcamCapture() {
           </div>
         )}
 
-        {/* Setup Instructions */}
         <div className="alert alert-info mt-6">
           <svg
             xmlns="http://www.w3.org/2000/svg"

@@ -24,7 +24,7 @@ export class dbUserService {
 
   static async getUserById(userId: number): Promise<User> {
     return new Promise((resolve, reject) => {
-      const query = `select id, name, email, jenisKelamin, education, clientId, positionId, DoB, PoB, role, status, profileImage from users where id = ?`;
+      const query = `select id, name, email, jenisKelamin, education, clientId, positionId, DoB, PoB, role, status, profileImage, verificationImage from users where id = ?`;
 
       legacyQuery(query, userId, (err: any, results: any) => {
         if (err) {
@@ -146,18 +146,19 @@ export class dbUserService {
     pendidikan: string,
     email: string,
     role: string,
+    capturedImage: any,
   ) {
     return new Promise((resolve, reject) => {
-      const query = `update users set name = ?, password = ?, jenisKelamin = ?, DoB= ?, education=? where email = ? and role = ?`;
+      const query = `update users set name = ?, password = ?, jenisKelamin = ?, DoB= ?, education=?, verificationImage=? where email = ? and role = ?`;
 
       legacyQuery(
         query,
-        [name, password, gender, DoB, pendidikan, email, role],
+        [name, password, gender, DoB, pendidikan, capturedImage, email, role],
         (err: any, results: any) => {
           if (err) {
             reject(err);
           } else if (!results || results.affectedRows === 0) {
-            reject(new Error(`client not found`));
+            reject(new Error(`user not found`));
           } else {
             resolve(results);
           }

@@ -151,7 +151,16 @@ export class userController {
 
   static async userRegister(req: any, res: any) {
     try {
-      const { name, password, gender, DoB, pendidikan, email, role } = req.body;
+      const {
+        name,
+        password,
+        gender,
+        DoB,
+        pendidikan,
+        email,
+        role,
+        capturedImage,
+      } = req.body;
 
       if (
         !name ||
@@ -160,7 +169,8 @@ export class userController {
         !DoB ||
         !pendidikan ||
         !email ||
-        !role
+        !role ||
+        !capturedImage
       ) {
         return res.status(400).json({
           success: false,
@@ -168,10 +178,10 @@ export class userController {
         });
       }
 
-      const userData: any = await dbUserService.getUserByEmail(email);
-
       const saltRounds = 10;
       const hashedPassword = await bcrypt.hash(password, saltRounds);
+
+      const userData: any = await dbUserService.getUserByEmail(email);
 
       const response: any = await dbUserService.userRegister(
         name,
@@ -181,6 +191,7 @@ export class userController {
         pendidikan,
         email,
         role,
+        capturedImage,
       );
 
       const token = jwt.sign(
@@ -188,6 +199,7 @@ export class userController {
           userId: userData.id,
           email: email,
           role: userData.role,
+
           modul1Auth: 1,
           modul2Auth: 0,
         },

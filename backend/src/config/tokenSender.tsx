@@ -12,7 +12,7 @@ export class tokenSender {
     name: string,
     email: string,
     role: string,
-    position: string
+    position: string,
   ): Promise<void> {
     console.info("sending email to:", email);
 
@@ -32,7 +32,7 @@ export class tokenSender {
     const token = jwt.sign(
       { email: email, role: role },
       process.env.JWT_SECRET || "ourSecretKey",
-      { expiresIn: "24h" }
+      { expiresIn: "24h" },
     );
 
     console.info("created JWT...");
@@ -43,7 +43,7 @@ export class tokenSender {
         email={email}
         role={role}
         position={position}
-      />
+      />,
     );
 
     const mailConfiguration = {
