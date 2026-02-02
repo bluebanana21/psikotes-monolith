@@ -3,7 +3,7 @@ import Sidebar from "../components/sidebar";
 import { Outlet } from "react-router-dom";
 import Breadcrums from "../components/breadcrumbs";
 import { useAlert } from "../components/alert";
-import Modal from "../components/modal";
+import Modal from "../components/modal/modal";
 import React, { useState, useRef } from "react";
 
 const SuperAdminLayout = () => {

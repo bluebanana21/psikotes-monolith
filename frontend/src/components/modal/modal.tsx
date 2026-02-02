@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useAlert } from "./alert";
+import { useAlert } from "../alert";
 import { IoAdd, IoMailOpenOutline } from "react-icons/io5";
-import KostickStandardInput from "./Kostick-standard-input";
-import ConditionInput from "./conditionInput";
+import KostickStandardInput from "../Kostick-standard-input";
+import ConditionInput from "../conditionInput";
 import readXlsxFile from "read-excel-file";
 import { HiOutlineUserPlus } from "react-icons/hi2";
 import { PiUploadDuotone, PiUserPlusDuotone } from "react-icons/pi";
@@ -10,13 +10,13 @@ import type {
   clientType,
   positionType,
   responseType,
-} from "../interfaces/interfaces";
+} from "../../interfaces/interfaces";
 import {
   initialClient,
   initialConditions,
   initialUser,
   excelSchema,
-} from "../interfaces/inistialState";
+} from "../../interfaces/inistialState";
 import { IoMdAdd, IoMdClose } from "react-icons/io";
 
 const Modal = () => {

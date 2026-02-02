@@ -13,13 +13,12 @@ import {
   IoMdCheckmarkCircleOutline,
 } from "react-icons/io";
 import { IoWarningOutline } from "react-icons/io5";
-import checkGif from "../pic/gif/check.gif";
-import prosesGif from "../pic/gif/process.gif";
-import editGif from "../pic/gif/pencil.gif";
-import infoGif from "../pic/gif/info.gif";
-import deleteGif from "../pic/gif/bin-file.gif";
-import warningGif from "../pic/gif/alert.gif";
-
+import checkGif from "../../pic/gif/check.gif";
+import prosesGif from "../../pic/gif/process.gif";
+import editGif from "../../pic/gif/pencil.gif";
+import infoGif from "../../pic/gif/info.gif";
+import deleteGif from "../../pic/gif/bin-file.gif";
+import warningGif from "../../pic/gif/alert.gif";
 
 type ModalIntent =
   | "danger"
