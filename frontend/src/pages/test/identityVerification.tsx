@@ -11,7 +11,7 @@ interface VerificationResult {
 }
 
 const DEEPFACE_API_URL = "http://localhost:5005";
-const VERIFY_INTERVAL_MS = 8000;
+const VERIFY_INTERVAL_MS = 8000; // 8 seconds
 
 function base64ToBlob(base64: string): Blob {
   const base64Data = base64.split(",")[1];
