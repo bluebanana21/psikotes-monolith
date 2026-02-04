@@ -1,4 +1,6 @@
+import { useAlert } from "../../components/alert";
 import { useEffect, useRef, useCallback } from "react";
+import { useNavigate } from "react-router-dom";
 import type Webcam from "react-webcam";
 
 interface VerificationResult {
@@ -31,6 +33,9 @@ export function useIdentityVerification(
   referenceImage: string | null | undefined,
   enabled: boolean = true,
 ) {
+  const navigate = useNavigate();
+  const { showAlert } = useAlert();
+
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   // Prevent overlapping requests if one is still in-flight
   const isVerifyingRef = useRef(false);
@@ -71,9 +76,8 @@ export function useIdentityVerification(
 
       const result: VerificationResult = await response.json();
 
-      // Log the result
       console.log(
-        `[IdentityVerification] ${result.verified ? "✅ VERIFIED" : "❌ NOT VERIFIED"} | distance: ${result.distance.toFixed(4)} | threshold: ${result.threshold.toFixed(4)}`,
+        `[IdentityVerification] ${result.verified ? "VERIFIED" : "NOT VERIFIED"} | distance: ${result.distance.toFixed(4)} | threshold: ${result.threshold.toFixed(4)}`,
       );
 
       // Alert only on failure so it doesn't spam on success
@@ -81,6 +85,29 @@ export function useIdentityVerification(
         console.warn(
           "[IdentityVerification] Identity check failed — distance exceeded threshold.",
         );
+
+        // Log user out of session if identity unverified
+        try {
+          const response = await fetch("http://localhost:3005/api/logout", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${localStorage.getItem("token")}`,
+            },
+          });
+
+          if (response.ok) {
+            await response.json();
+            localStorage.clear();
+            showAlert("successfully logged out", "success");
+            setTimeout(() => navigate("/"), 2000);
+          } else {
+            showAlert(`unable to logout ${response}`, "error");
+          }
+        } catch (error) {
+          console.error(`logout error: ${error}`);
+          showAlert(`error ${error}`, "error");
+        }
       }
     } catch (err) {
       console.error(
