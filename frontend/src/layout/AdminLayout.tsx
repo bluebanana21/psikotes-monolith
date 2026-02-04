@@ -4,9 +4,7 @@ import { Outlet } from "react-router-dom";
 import { useState } from "react";
 
 const AdminLayout = () => {
-
-  const [open, setOpen] = useState(true); 
-
+  const [open, setOpen] = useState(true);
 
   return (
     <div className="flex min-h-screen">
@@ -15,7 +13,6 @@ const AdminLayout = () => {
 
       {/* Konten */}
       <div className={`flex flex-col flex-1 transition-all duration-300 `}>
-
         {/* Navbar */}
         <Navbar open={open} setOpen={setOpen} />
 
@@ -23,8 +20,12 @@ const AdminLayout = () => {
         <main className="flex-1 p-6 mt-16 bg-slate-50">
           <div className="breadcrumbs text-sm">
             <ul>
-              <li><a>Home</a></li>
-              <li><a>Documents</a></li>
+              <li>
+                <a>Home</a>
+              </li>
+              <li>
+                <a>Documents</a>
+              </li>
               <li>Add Document</li>
             </ul>
           </div>

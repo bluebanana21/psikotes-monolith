@@ -173,7 +173,7 @@ export class positionController {
 
       const position = await dbPositionsService.updatePosition(
         positionId,
-        positionFields
+        positionFields,
       );
 
       console.log(position);
@@ -186,7 +186,7 @@ export class positionController {
 
       const conditions = await dbPositionsService.updatePositionCond(
         positionId,
-        conditionsFields
+        conditionsFields,
       );
 
       // Broadcast position update
@@ -313,7 +313,7 @@ export class positionController {
 
       const conditions = await dbPositionsService.createConditions(
         position,
-        conditionsFields
+        conditionsFields,
       );
 
       // Broadcast position creation
