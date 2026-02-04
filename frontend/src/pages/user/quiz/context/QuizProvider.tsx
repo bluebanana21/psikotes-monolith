@@ -485,18 +485,21 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
         );
 
         if (response.ok) {
-          clearSavedProgress();
-          localStorage.setItem(`modul${quizId}Done`, "true");
-
           const data = await response.json();
+
           if (data.token) {
             console.log("Setting new token");
             localStorage.setItem("token", data.token);
           }
+
+          clearSavedProgress();
+          localStorage.setItem(`modul${quizId}Done`, "true");
+
+          await new Promise((resolve) => setTimeout(resolve, 100));
+
           navigate("/user/modul");
         } else {
           console.log("Failed to send survey");
-          navigate("/user/modul");
 
           Object.keys(localStorage)
             .filter((x) => x.includes(`quiz_${quizId}`))
@@ -505,6 +508,8 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
           Object.keys(localStorage)
             .filter((x) => x.includes(`timer_modul_${quizId}`))
             .forEach((x) => localStorage.removeItem(x));
+            
+          navigate("/user/modul");
         }
       } catch (error) {
         console.error("Survey sending error:", error);
@@ -523,7 +528,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <div>
+      <div className="hidden">
         <Webcam
           ref={webcamRef}
           audio={false}

@@ -24,7 +24,7 @@ export class dbUserService {
 
   static async getUserById(userId: number): Promise<User> {
     return new Promise((resolve, reject) => {
-      const query = `select id, name, email, jenisKelamin, education, clientId, positionId, DoB, PoB, role, status, profileImage, verificationImage from users where id = ?`;
+      const query = `select id, name, email, jenisKelamin, education, clientId, positionId, DoB, PoB, role, status, profileImage, modul1Auth, modul2Auth verificationImage from users where id = ?`;
 
       legacyQuery(query, userId, (err: any, results: any) => {
         if (err) {

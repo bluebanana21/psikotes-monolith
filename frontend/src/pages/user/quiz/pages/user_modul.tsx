@@ -3,7 +3,10 @@ import { useNavigate } from "react-router-dom";
 import { useAlert } from "../../../../components/alert";
 import StepsProgress from "../../../../components/stepproggress";
 import { LiaUser } from "react-icons/lia";
-import type { modulType, responseType } from "../../../../interfaces/interfaces";
+import type {
+  modulType,
+  responseType,
+} from "../../../../interfaces/interfaces";
 
 function UserModul() {
   const [userResponse, setUserResponse] = useState<responseType>();

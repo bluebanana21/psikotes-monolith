@@ -35,7 +35,18 @@ function Login() {
           showAlert("selamat datang super admin", "success");
           setTimeout(() => navigate("/super-admin/super-dashboard"), 3000);
         } else {
-          showAlert("selamat datang admin!", "success");
+          showAlert("selamat datang user!", "success");
+          if (data.user.modul1Auth == 0 && data.user.modul2Auth == 0) {
+            localStorage.setItem("modul1Done", "true");
+            localStorage.setItem("modul2Done", "true");
+          } else if (data.user.modul1Auth == 1 && data.user.modul2Auth == 0) {
+            localStorage.setItem("modul1Done", "false");
+            localStorage.setItem("modul2Done", "false");
+          } else if (data.user.modul1Auth == 0 && data.user.modul2Auth == 1) {
+            localStorage.setItem("modul1Done", "true");
+            localStorage.setItem("modul2Done", "false");
+          }
+
           setTimeout(() => navigate("/user/modul"), 3000);
         }
       } else {
