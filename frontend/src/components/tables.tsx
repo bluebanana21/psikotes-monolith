@@ -103,8 +103,10 @@ const TableData = <T extends Object>({
                       ))}
 
                       {rowActions && (
-                        <td className="flex justify-end gap-2">
-                          {rowActions(row, idx)}
+                        <td align-middle>
+                          <div className="h-full flex justify-end gap-2">
+                            {rowActions(row, idx)}
+                          </div>
                         </td>
                       )}
                     </tr>

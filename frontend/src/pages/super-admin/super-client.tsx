@@ -5,6 +5,9 @@ import { useAlert } from "../../components/alert";
 import * as XLSX from "xlsx";
 import type { clientType, responseType } from "@/interfaces/interfaces";
 import { useModal } from "../../components/modal/Modal_alert";
+import { HiOutlineTrash, HiTrash } from "react-icons/hi2";
+import { BiSolidEditAlt } from "react-icons/bi";
+
 
 const superClient = () => {
   const { setBreadcrumbs } = useBreadcrumb();
@@ -232,13 +235,13 @@ const superClient = () => {
               className="btn btn-outline btn-sm btn-info"
               onClick={() => editData(row.id, row.clientName)}
             >
-              Edit
+              Edit <BiSolidEditAlt/>
             </button>
             <button
               className="btn btn-outline btn-sm btn-error"
               onClick={() => handleDelete(row.id)}
             >
-              Delete
+              Delete <HiTrash/> 
             </button>
           </>
         )}
