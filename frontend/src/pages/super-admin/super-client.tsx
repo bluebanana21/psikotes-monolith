@@ -15,10 +15,6 @@ const superClient = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const wsRef = useRef<WebSocket | null>(null);
 
-  const openUpdateClientModal = (userId: number) => {
-    setSelectedClient(userId);
-    updateClientRef.current?.showModal();
-  };
   const { showAlert } = useAlert();
   const { confirm } = useModal();
 
@@ -59,12 +55,17 @@ const superClient = () => {
     }
   };
 
+  const openUpdateClientModal = (clientId: number) => {
+    setSelectedClient(clientId);
+    updateClientRef.current?.showModal();
+  };
+
   const editData = (clientId: number, clientName: string) => {
     setClientName(clientName);
     openUpdateClientModal(clientId);
   };
 
-  const handleUpdate = async (userId: number) => {
+  const handleUpdate = async (clientId: number) => {
     const ok = await confirm({
       intent: "edit",
       title: "Update Client",
@@ -77,7 +78,7 @@ const superClient = () => {
     }
     try {
       const response = await fetch(
-        `http://localhost:3005/api/update-client/${userId}`,
+        `http://localhost:3005/api/update-client/${clientId}`,
         {
           method: "PATCH",
           headers: {
