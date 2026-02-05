@@ -12,7 +12,7 @@ import {
   type SingleAnswers,
 } from "../types/QuizEngine";
 import { useModal } from "../../../../components/modal/Modal_alert";
-import { useLoading } from "@/context/LoadingContext";
+import { useLoading } from "../../../../context/LoadingContext";
 
 type QuizView = "instruction" | "quiz";
 type QuizContextType = {

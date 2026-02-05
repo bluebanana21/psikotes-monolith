@@ -1,13 +1,25 @@
+import { FaArrowRightLong } from "react-icons/fa6";
 import TableData from "../../components/tables";
 import { useBreadcrumb } from "../../context/breadcrumbContext";
 import type { modulType, responseType } from "../../interfaces/interfaces";
 import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import { useNavigate } from "react-router-dom";
+import { BiSolidEditAlt } from "react-icons/bi";
 
 const superQuiz = () => {
   const { setBreadcrumbs } = useBreadcrumb();
   const [modulResponse, setModulResponse] = useState<responseType>();
   const navigate = useNavigate();
+
+  const buttonStyle: CSSProperties = {
+    "--btn-text": "#1F8DB2",
+    "--btn-text-hover": "#fff9e6",
+    "--btn-icon": "#166681",
+    "--btn-icon-hover": "#ffb703",
+    "--btn-bg": "#1F8DB2",
+    "--btn-bg-hover": "#7645FF",
+  } as CSSProperties;
 
   useEffect(() => {
     setBreadcrumbs([{ label: "Quiz Data", path: "/super-admin/super-quiz" }]);
@@ -56,10 +68,14 @@ const superQuiz = () => {
         rowActions={(row) => (
           <>
             <button
-              className="btn btn-outline btn-sm btn-info"
+              className="btn btn-custom-animated-edit right btn-sm flex justify-center items-center w-16 overflow-hidden"
+              style={buttonStyle}
               onClick={() => navigate(`${row.id}`)}
             >
-              Edit
+                <FaArrowRightLong className="arr-2 " />
+                <span className="text arr-2">Edit</span>
+                <span className="circle"></span>
+                <BiSolidEditAlt className="arr-1" />
             </button>
           </>
         )}

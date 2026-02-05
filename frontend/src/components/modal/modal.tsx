@@ -352,6 +352,7 @@ const Modal = () => {
         TD2: sixthCondString,
       };
 
+      await wrap(async () => {
       const response = await fetch("http://localhost:3005/api/create-P-C", {
         method: "POST",
         headers: {
@@ -374,6 +375,8 @@ const Modal = () => {
           "error",
         );
       }
+      })
+
 
       console.log(`positionsData is ${allPositionData}`);
 

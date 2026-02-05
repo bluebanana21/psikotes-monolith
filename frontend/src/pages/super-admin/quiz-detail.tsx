@@ -3,12 +3,14 @@ import type { modulType, responseType } from "../../interfaces/interfaces";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import ModulDeskripsiLayout from "../../layout/ModulDeskripsiLayout";
+import type { CSSProperties } from "react";
 import { useAlert } from "../../components/alert";
 import { useModal } from "../../components/modal/Modal_alert";
 import DOMPurify from "dompurify";
 import Editor from "react-simple-wysiwyg";
 import { GrEdit } from "react-icons/gr";
 import { FaArrowRightLong } from "react-icons/fa6";
+import { BiSolidEditAlt } from "react-icons/bi";
 
 const quizDetail = () => {
   const { setBreadcrumbs } = useBreadcrumb();
@@ -24,6 +26,15 @@ const quizDetail = () => {
   const updateModulRef = useRef<any>(null);
   const wsRef = useRef<WebSocket | null>(null);
   const navigate = useNavigate();
+
+  const buttonStyle: CSSProperties = {
+    "--btn-text": "#ffb703",
+    "--btn-text-hover": "#fff9e6",
+    "--btn-icon": "#7645FF",
+    "--btn-icon-hover": "#ffb703",
+    "--btn-bg": "#ffb703",
+    "--btn-bg-hover": "#7645FF",
+  } as CSSProperties;
 
   const openUpdateModulModal = () => {
     setTitle(modulData.title);
@@ -166,7 +177,10 @@ const quizDetail = () => {
           <form
             method="dialog"
             className="space-y-8 px-6 py-4 max-h-[70vh] overflow-y-auto"
-            onSubmit={updateData}
+            onSubmit={(e) => {
+              e.preventDefault();
+              updateData();
+            }}
           >
             <div className="space-y-4">
               <h4 className="font-medium opacity-70 border-b border-dashed pb-2">
@@ -257,11 +271,7 @@ const quizDetail = () => {
               </fieldset>
             </div>
 
-            <button
-              className="btn btn-custom w-full"
-              type="submit"
-              onClick={updateData}
-            >
+            <button className="btn btn-custom w-full" type="submit">
               Update
             </button>
           </form>
@@ -363,15 +373,17 @@ const quizDetail = () => {
                 className="btn btn-custom w-full"
                 onClick={() => editData()}
               >
-                Edit data <GrEdit />
+                Edit quiz deskripsi <BiSolidEditAlt />
               </button>
               <button
-                className="btn btn-custom w-full"
-                onClick={() => {
-                  navigate(`quizInstructions/${modulData.quizId}`);
-                }}
+                className="btn btn-custom-animated right w-full"
+                style={buttonStyle}
+                onClick={() => navigate(`quizInstructions/${modulData.quizId}`)}
               >
-                View Quiz Instructions <FaArrowRightLong />
+                <FaArrowRightLong className="arr-2" />
+                <span className="text arr-2">View Quiz instruksi</span>
+                <span className="circle"></span>
+                <BiSolidEditAlt className="arr-1" />
               </button>
             </>
           }
