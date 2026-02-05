@@ -235,6 +235,8 @@ export class authController {
         email: string;
         status: string;
         role: string;
+        modul1Auth: number;
+        modul2Auth: number;
       };
 
       // check if password exists in database
@@ -266,18 +268,43 @@ export class authController {
       }
 
       // JWT creation
-      const token = jwt.sign(
-        {
-          userId: user.id,
-          name: user.name,
-          email: user.email,
-          role: user.role,
-        },
-        process.env.JWT_SECRET || "ourSecretKey",
-        {
-          expiresIn: "24h",
-        },
-      );
+      let token;
+      if (user.role == "user") {
+        token = jwt.sign(
+          {
+            userId: user.id,
+            name: user.name,
+            email: user.email,
+            role: user.role,
+            modul1Auth: user.modul1Auth,
+            modul2Auth: user.modul2Auth,
+          },
+          process.env.JWT_SECRET || "ourSecretKey",
+          {
+            expiresIn: "24h",
+          },
+        );
+      } else {
+        token = jwt.sign(
+          {
+            userId: user.id,
+            name: user.name,
+            email: user.email,
+            role: user.role,
+          },
+          process.env.JWT_SECRET || "ourSecretKey",
+          {
+            expiresIn: "24h",
+          },
+        );
+      }
+
+      if (!token) {
+        return res.status(500).json({
+          success: false,
+          message: "Token uninitialized",
+        });
+      }
 
       console.log(`successful login for user: ${user.email}`);
       return res.status(200).json({
@@ -290,6 +317,10 @@ export class authController {
           email: user.email,
           status: user.status,
           role: user.role,
+          modul1Auth: user.modul1Auth,
+          modul2Auth: user.modul2Auth,
+          // modul1Done,
+          // modul2Done,
         },
       });
     } catch (error) {

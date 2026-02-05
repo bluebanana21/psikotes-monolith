@@ -1,4 +1,4 @@
-import { legacyQuery } from "../../config/database.conf";
+import { legacyQuery, queryPromise } from "../../config/database.conf";
 import type {
   results,
   resultsFromDb,
@@ -15,7 +15,7 @@ export class dbResultsService {
     quizId: number,
     time: number,
     takerId: number,
-    resultData: results
+    resultData: results,
   ): Promise<number> {
     return new Promise((resolve, reject) => {
       const query = `insert into results (takerId, timeToFinish, surveyId, results) values (?, ?, ?, ?)`;
@@ -29,7 +29,7 @@ export class dbResultsService {
           } else {
             resolve(result.insertId);
           }
-        }
+        },
       );
     });
   }
@@ -51,7 +51,7 @@ export class dbResultsService {
   }
 
   static async getKostickResultsById(
-    kostickResultId: number
+    kostickResultId: number,
   ): Promise<kostickResults> {
     return new Promise((resolve, reject) => {
       const query = `select * from kostickresults where id=?`;
@@ -171,7 +171,6 @@ SELECT
   r.*
 FROM users u
 
--- newest kostickresults
 LEFT JOIN kostickresults kr
   ON kr.id = (
     SELECT k2.id
@@ -181,11 +180,9 @@ LEFT JOIN kostickresults kr
     LIMIT 1
   )
 
--- link results
 LEFT JOIN results res
   ON res.takerId = u.id
 
--- first review
 LEFT JOIN reviews r
   ON r.id = (
     SELECT r2.id
@@ -212,7 +209,7 @@ LIMIT 1;
   static async submitUserAssessment(
     userId: number,
     time: number,
-    assessment: string
+    assessment: string,
   ) {
     return new Promise((resolve, reject) => {
       const query = `UPDATE reviews JOIN results ON reviews.resultId = results.id SET reviews.keterangan = ?, reviews.timeToFinish = ? WHERE results.takerId = ?`;
@@ -224,13 +221,37 @@ LIMIT 1;
             reject(err);
           } else if (!results || results.affectedRows === 0) {
             reject(
-              new Error("client not found or no matching review/result found")
+              new Error("client not found or no matching review/result found"),
             );
           } else {
             resolve(results);
           }
-        }
+        },
       );
     });
+  }
+
+  static async changeModul1Status(status: number, userId: number) {
+    const query = `Update users set modul1Auth = ? where id = ?`;
+
+    const results = await queryPromise(query, [status, userId]);
+
+    if (!results || results.affectedRows == 0) {
+      throw new Error("User not found");
+    }
+
+    return results;
+  }
+
+  static async changeModul2Status(status: number, userId: number) {
+    const query = `Update users set modul2Auth = ? where id = ?`;
+
+    const results = await queryPromise(query, [status, userId]);
+
+    if (!results || results.affectedRows == 0) {
+      throw new Error("User not found");
+    }
+
+    return results;
   }
 }

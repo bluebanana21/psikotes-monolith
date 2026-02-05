@@ -1,10 +1,12 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAlert } from "../../../../components/alert";
 import { LiaGraduationCapSolid, LiaKeySolid, LiaUser } from "react-icons/lia";
 import { PiGenderIntersexLight } from "react-icons/pi";
 import StepsProgress from "../../../../components/stepproggress";
 import { motion } from "framer-motion";
+import Webcam from "react-webcam";
+import { useLoading } from "../../../../context/LoadingContext";
 
 function UserRegister() {
   const [name, setUsername] = useState("");
@@ -14,8 +16,17 @@ function UserRegister() {
   const [pendidikan, setPendidikan] = useState("");
   const [currentStep, setCurrentStep] = useState(1);
   const { token, email, role } = useParams();
+  const webcamRef = useRef<Webcam>(null);
+  const openCameraRef = useRef<any>(null);
+  const [capturedImage, setCapturedImage] = useState<string | null>(null);
   const { showAlert } = useAlert();
   const navigate = useNavigate();
+
+  const { wrap } = useLoading();
+
+  const openCameraModal = () => {
+    openCameraRef.current?.showModal();
+  };
 
   useEffect(() => {
     fetch("http://localhost:3005/verify/" + token + "/" + email);
@@ -24,9 +35,27 @@ function UserRegister() {
     localStorage.setItem("token", token!);
   }, [token, email]);
 
+  // Capture photo from webcam
+  const capturePhoto = useCallback(() => {
+    if (!webcamRef.current) {
+      console.error("Webcam not available");
+      return;
+    }
+
+    const imageSrc = webcamRef.current.getScreenshot();
+    if (imageSrc) {
+      setCapturedImage(imageSrc);
+      console.log("Photo captured successfully");
+    }
+  }, []);
+
+  const resetCapture = () => {
+    setCapturedImage(null);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    try {
+    await wrap(async () => {
       const response = await fetch("http://localhost:3005/api/user-register", {
         method: "POST",
         headers: {
@@ -40,6 +69,7 @@ function UserRegister() {
           pendidikan,
           email,
           role,
+          verificationImage: capturedImage,
         }),
       });
 
@@ -65,10 +95,7 @@ function UserRegister() {
       }
 
       console.log(response);
-    } catch (error) {
-      console.error("Registration error:", error);
-      showAlert("Something went wrong. Please try again.", "error");
-    }
+    });
   };
 
   return (
@@ -104,6 +131,74 @@ function UserRegister() {
           </g>
         </svg>
       </div>
+      {/* Webcam Dialog*/}
+
+      <dialog ref={openCameraRef} className="modal">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="card bg-base-100 shadow-xl">
+            <div className="card-body">
+              <h2 className="card-title">Live webcam</h2>
+              <div className="">
+                <Webcam
+                  ref={webcamRef}
+                  audio={false}
+                  screenshotFormat="image/jpeg"
+                  videoConstraints={{
+                    width: 1280,
+                    height: 720,
+                    facingMode: "user",
+                  }}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="card-actions justify-end mt-4">
+                <button
+                  onClick={() => capturePhoto()}
+                  className="btn btn-primary"
+                >
+                  Capture Photo
+                </button>
+              </div>
+            </div>
+          </div>
+          {/* Captured image section */}
+          <div className="card bg-base-100 shadow-xl">
+            <div className="card-body">
+              <h2 className="card-title">Captured Image</h2>
+              <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden flex items-center justify-center">
+                {capturedImage ? (
+                  <img
+                    src={capturedImage}
+                    alt="Captured"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <p className="text-gray-400">No image captured yet</p>
+                )}
+              </div>
+              <div className="card-actions justify-end mt-4">
+                <button
+                  onClick={resetCapture}
+                  className="btn btn-outline"
+                  disabled={!capturedImage}
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={handleSubmit}
+          className="btn btn-primary"
+        >
+          Register
+        </button>
+      </dialog>
+
+      {/*  */}
+
       <div className="card w-1/3 bg-base-100 text-center shadow-xl rounded-3xl p-10 z-20">
         <h2 className="text-2xl font-bold text-center p-4">
           Register form
@@ -201,10 +296,11 @@ function UserRegister() {
           </div>
 
           <button
-            type="submit"
+            type="button"
+            onClick={openCameraModal}
             className="btn btn-primary  rounded-3xl w-full mt-5"
           >
-            Register
+            verify identity
           </button>
         </form>
       </div>

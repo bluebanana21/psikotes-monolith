@@ -31,12 +31,23 @@ function Login() {
         console.log("Token disimpan:", localStorage.getItem("token"));
         console.log("Role disimpan:", localStorage.getItem("role"));
 
-        if (data.user.role === "super_admin") {
+        if (data.user.role === "super_admin" || data.user.role == "admin") {
           showAlert("selamat datang super admin", "success");
           setTimeout(() => navigate("/super-admin/super-dashboard"), 3000);
         } else {
-          showAlert("selamat datang admin!", "success");
-          setTimeout(() => navigate("/admin/dashboard"), 3000);
+          showAlert("selamat datang user!", "success");
+          if (data.user.modul1Auth == 0 && data.user.modul2Auth == 0) {
+            localStorage.setItem("modul1Done", "true");
+            localStorage.setItem("modul2Done", "true");
+          } else if (data.user.modul1Auth == 1 && data.user.modul2Auth == 0) {
+            localStorage.setItem("modul1Done", "false");
+            localStorage.setItem("modul2Done", "false");
+          } else if (data.user.modul1Auth == 0 && data.user.modul2Auth == 1) {
+            localStorage.setItem("modul1Done", "true");
+            localStorage.setItem("modul2Done", "false");
+          }
+
+          setTimeout(() => navigate("/user/modul"), 3000);
         }
       } else {
         const message = await response.text();
@@ -89,7 +100,7 @@ function Login() {
       </div>
       <div className="card w-1/3 text-center bg-base-100 rounded-3xl shadow-xl p-10 z-20">
         <h2 className="text-2xl font-bold p-4 gap-2 mb-10">
-          Login Admin
+          Login
           <p className="text-sm font-light">
             {" "}
             Welcome back! Access your dashboard below{" "}
