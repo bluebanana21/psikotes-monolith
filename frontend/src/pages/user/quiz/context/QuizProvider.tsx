@@ -243,9 +243,9 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   };
 
   const timeWarning = (time: any) => {
-    if (time === 30) {
+    if (time === 100) {
       console.log("--------------------------");
-      console.log("Time has reached 30 seconds");
+      console.log("Time has reached 100 seconds");
       console.log("--------------------------");
       pauseTimer();
       handleTimeWarning();
@@ -321,11 +321,18 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     const currentSection = quiz.sections[currentStep];
     const questionsInSection = currentSection.questions.length;
 
-    if (currentQuestionIndex < questionsInSection - 1) {
-      setCurrentQuestionIndex((prev) => prev + 1);
+    if (hasUnansweredQuestionsInCurrentSection()) {
+      console.warn("Checking for unanswered questions");
+      getUnansweredCount(currentSection);
+      navigateToFirstUnanswered(currentSection);
     } else {
-      setCurrentStep((prev) => engine.nextStep(prev));
-      setCurrentQuestionIndex(0);
+      console.warn("Go to next section");
+      if (currentQuestionIndex < questionsInSection - 1) {
+        setCurrentQuestionIndex((prev) => prev + 1);
+      } else {
+        setCurrentStep((prev) => engine.nextStep(prev));
+        setCurrentQuestionIndex(0);
+      }
     }
   };
 
@@ -352,6 +359,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   };
 
   const getUnansweredQuestionsInSection = (sectionIndex: number): number[] => {
+    console.warn("Getting unanswered questions");
     if (!quiz) return [];
 
     const section = quiz.sections[sectionIndex];
@@ -389,10 +397,11 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     return getUnansweredQuestionsInSection(sectionIndex).length;
   };
 
-  const navigateToFirstUnanswered = () => {
+  const navigateToFirstUnanswered = (sectionIndex: number) => {
+    console.warn("Navigating to First unanswered question");
     if (!quiz) return false;
 
-    const section = quiz.sections[currentStep];
+    const section = quiz.sections[sectionIndex];
     if (!section) return false;
 
     // Find the first unanswered question
@@ -402,6 +411,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
       // Periksa kalo pilihan ganda
       if (question.type === "single" || question.type === "choice") {
+        console.warn("----- Current question is a choice type -----");
         if (!selectedAnswers[questionId]) {
           setCurrentQuestionIndex(i);
           return true;
@@ -410,6 +420,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
       // Periksa kalo pilihan ganda kompleks
       if (question.type === "multiple" || question.type === "multi-choice") {
+        console.warn("----- Current question is a multi-choice type -----");
         if (
           !selectedCheckboxes[questionId] ||
           selectedCheckboxes[questionId].length === 0
@@ -508,7 +519,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
           Object.keys(localStorage)
             .filter((x) => x.includes(`timer_modul_${quizId}`))
             .forEach((x) => localStorage.removeItem(x));
-            
+
           navigate("/user/modul");
         }
       } catch (error) {
@@ -525,6 +536,8 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
       </div>
     );
   }
+
+  pauseTimer();
 
   return (
     <>
