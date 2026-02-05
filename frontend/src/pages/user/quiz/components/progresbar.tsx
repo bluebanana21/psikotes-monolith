@@ -2,13 +2,13 @@ import { p } from "framer-motion/client";
 import React from "react";
 
 type ProgressBarProps = {
-  value: any
-  label?: string
-}
+  value: any;
+  label?: string;
+};
 
 const ProgressBar: React.FC<ProgressBarProps> = ({ value, label }) => {
   const progress = value || 0;
-  console.log('im too fast', value);
+
   return (
     <div className="w-full max-w-xl mx-auto text-center space-y-2">
       <div className="flex gap-3 items-center">
@@ -16,16 +16,16 @@ const ProgressBar: React.FC<ProgressBarProps> = ({ value, label }) => {
           className=" progress progress-primary w-full h-3 rounded-xl"
           value={progress}
           max={100}
-        >
-
-        </progress>
+        ></progress>
 
         <span className="text-xs font-semibold text-base-content">
           {progress} %
         </span>
       </div>
 
-      {label && <p className="text-sm font-medium text-base-content">{label}</p>}
+      {label && (
+        <p className="text-sm font-medium text-base-content">{label}</p>
+      )}
     </div>
   );
 };

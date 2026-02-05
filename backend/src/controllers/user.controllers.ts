@@ -151,7 +151,16 @@ export class userController {
 
   static async userRegister(req: any, res: any) {
     try {
-      const { name, password, gender, DoB, pendidikan, email, role } = req.body;
+      const {
+        name,
+        password,
+        gender,
+        DoB,
+        pendidikan,
+        email,
+        role,
+        verificationImage,
+      } = req.body;
 
       if (
         !name ||
@@ -160,7 +169,8 @@ export class userController {
         !DoB ||
         !pendidikan ||
         !email ||
-        !role
+        !role ||
+        !verificationImage
       ) {
         return res.status(400).json({
           success: false,
@@ -181,6 +191,7 @@ export class userController {
         pendidikan,
         email,
         role,
+        verificationImage,
       );
 
       const token = jwt.sign(
