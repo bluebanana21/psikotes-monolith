@@ -22,7 +22,7 @@ const SuperAdminLayout = () => {
         <Breadcrums />
 
         {/* Main */}
-        <main className="flex flex-col p-6 mt-10 bg-primary-slate text-base-content min-h-161">
+        <main className="flex flex-col p-6 mt-10 bg-primary-slate text-base-content min-h-166">
           <Outlet />
         </main>
         <Modal />

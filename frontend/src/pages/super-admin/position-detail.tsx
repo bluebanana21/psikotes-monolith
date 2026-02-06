@@ -130,7 +130,7 @@ const positionDetail = () => {
 
   return (
     <div className="flex bg-primary-slate min-h-screen justify-center">
-      <div className="flex flex-col max-w-5xl bg-base-100 rounded-2xl shadow-xl p-10 gap-4">
+      <div className="flex flex-col max-w-5xl bg-base-100 mt-5 rounded-2xl shadow-xl p-10 gap-4">
         <h3 className="text-2xl font-semibold text-base-content text-center">
           Informasi Posisi {positionData.positionName}
         </h3>
