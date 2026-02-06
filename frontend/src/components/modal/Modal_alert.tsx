@@ -2,6 +2,7 @@ import React, {
   createContext,
   useContext,
   useState,
+  useEffect,
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
@@ -12,8 +13,21 @@ import {
   IoMdCheckmarkCircleOutline,
 } from "react-icons/io";
 import { IoWarningOutline } from "react-icons/io5";
+import checkGif from "../../pic/gif/check.gif";
+import prosesGif from "../../pic/gif/process.gif";
+import editGif from "../../pic/gif/pencil.gif";
+import infoGif from "../../pic/gif/info.gif";
+import deleteGif from "../../pic/gif/bin-file.gif";
+import warningGif from "../../pic/gif/alert.gif";
 
-type ModalIntent = "danger" | "warning" | "info" | "success";
+type ModalIntent =
+  | "danger"
+  | "warning"
+  | "info"
+  | "success"
+  | "finish"
+  | "delete"
+  | "edit";
 
 type ConfirmOptions = {
   title?: string;
@@ -33,28 +47,76 @@ const intentConfig: Record<
   {
     icon: React.ReactNode;
     button: string;
-    ring: string;
+    ring?: string;
   }
 > = {
   danger: {
     icon: <IoWarningOutline className="text-red-500" />,
     button: "btn-error",
-    ring: "",
   },
   warning: {
     icon: <PiSealWarning className="text-yellow-500" />,
     button: "btn-warning",
-    ring: "",
   },
   info: {
     icon: <IoIosInformationCircleOutline className="text-primary" />,
     button: "btn-primary",
-    ring: "",
   },
   success: {
     icon: <IoMdCheckmarkCircleOutline className="text-success" />,
     button: "btn-success",
-    ring: "",
+  },
+  finish: {
+    icon: <IoMdCheckmarkCircleOutline />,
+    button: "btn-custom",
+  },
+  delete: {
+    icon: <IoMdCheckmarkCircleOutline />,
+    button: "btn-error",
+  },
+  edit: {
+    icon: <IoMdCheckmarkCircleOutline />,
+    button: "btn-warning",
+  },
+};
+
+const intentGifMap: Record<
+  ModalIntent,
+  {
+    type: "static" | "step";
+    process?: string;
+    done?: string;
+    static?: string;
+  }
+> = {
+  danger: {
+    type: "static",
+    static: warningGif,
+  },
+  warning: {
+    type: "static",
+    static: warningGif,
+  },
+  info: {
+    type: "static",
+    static: infoGif,
+  },
+  success: {
+    type: "static",
+    static: checkGif,
+  },
+  finish: {
+    type: "step",
+    process: prosesGif,
+    done: checkGif,
+  },
+  delete: {
+    type: "static",
+    static: deleteGif,
+  },
+  edit: {
+    type: "static",
+    static: editGif,
   },
 };
 
@@ -65,9 +127,26 @@ export const ModalProvider: React.FC<{ children: ReactNode }> = ({
 }) => {
   const [open, setOpen] = useState(false);
   const [options, setOptions] = useState<ConfirmOptions | null>(null);
+  const [finishStep, setFinishStep] = useState<"process" | "done">("process");
   const [resolver, setResolver] = useState<((value: boolean) => void) | null>(
     null,
   );
+
+  useEffect(() => {
+    if (!open || !options) return;
+
+    const gifConfig = intentGifMap[options.intent ?? "info"];
+
+    if (gifConfig?.type === "step") {
+      setFinishStep("process");
+
+      const timer = setTimeout(() => {
+        setFinishStep("done");
+      }, 2000);
+
+      return () => clearTimeout(timer);
+    }
+  }, [open, options]);
 
   const confirm = (options: ConfirmOptions): Promise<boolean> => {
     setOptions({
@@ -110,7 +189,9 @@ export const ModalProvider: React.FC<{ children: ReactNode }> = ({
   }
 
   const intent = options?.intent ?? "info";
-  const config = intentConfig[intent];
+  const gifConfig = intentGifMap[intent];
+  const uiConfig = intentConfig[intent];
+  const isStepIntent = gifConfig?.type === "step";
 
   return (
     <ModalContext.Provider value={{ confirm }}>
@@ -134,10 +215,26 @@ export const ModalProvider: React.FC<{ children: ReactNode }> = ({
                 transition={{ duration: 0.15 }}
               >
                 <div className="flex justify-center mb-3">
-                  <div
-                    className={`text-4xl rounded-full ring-0 ${config.ring}`}
-                  >
-                    {options.icon ?? config.icon}
+                  <div className={`rounded-full ring-0 `}>
+                    {gifConfig?.type === "step" ? (
+                      <img
+                        src={
+                          finishStep === "process"
+                            ? gifConfig.process!
+                            : gifConfig.done!
+                        }
+                        alt={`${intent}-gif`}
+                        className="w-20 h-20 mx-auto"
+                      />
+                    ) : gifConfig?.static ? (
+                      <img
+                        src={gifConfig.static}
+                        alt={`${intent}-gif`}
+                        className="w-20 h20 mx-auto"
+                      />
+                    ) : (
+                      (options.icon ?? uiConfig.icon)
+                    )}
                   </div>
                 </div>
 
@@ -156,10 +253,13 @@ export const ModalProvider: React.FC<{ children: ReactNode }> = ({
                   ) : null}
 
                   <button
-                    className={`btn ${config.button} rounded-xl min-w-50`}
+                    className={`btn ${uiConfig.button} rounded-xl min-w-50`}
                     onClick={handleConfirm}
+                    disabled={isStepIntent && finishStep === "process"}
                   >
-                    {options.confirmText}
+                    {isStepIntent && finishStep === "process"
+                      ? "processing..."
+                      : options.confirmText}
                   </button>
                 </div>
               </motion.div>

@@ -1,7 +1,7 @@
 import QuizInstructionCard from "../components/QuizCard/QuizInstructionMain";
 import QuizLayoutController from "../components/QuizCard/Layout/QuizLayoutController";
 import { useQuiz } from "../context/QuizProvider";
-import { useModal } from "../../../../components/Modal_alert";
+import { useModal } from "../../../../components/modal/Modal_alert";
 import Pagination from "../components/Pagination";
 import { useEffect, useState } from "react";
 
@@ -27,14 +27,14 @@ export default function TakeQuizPage() {
 
   if (!quiz) return <div>Loading...</div>;
 
+  const [instructionIndex, setInstructonIndex] = useState(0);
+  const { confirm } = useModal();
+
   const currentSection = quiz.sections[currentStep];
   const currentQuestions = currentSection.questions;
   const currentInstructions = currentSection.surveyInstructions;
   const currentQuestion = currentQuestions[currentQuestionIndex];
   const instructionCount = currentInstructions?.length ?? 0;
-  const [stage, setstage] = useState<"instruction" | "quiz">("instruction");
-  const [instructionIndex, setInstructonIndex] = useState(0);
-  const { confirm } = useModal();
 
   const handleNextWithConfirm = async () => {
     if (currentView === "instruction") {
@@ -122,14 +122,14 @@ export default function TakeQuizPage() {
   const isSectionComplete = currentQuestions.every(
     (question: any) =>
       selectedAnswers[question.id] !== undefined ||
-      (selectedCheckboxes[question.id]?.length ?? 0) > 0
+      (selectedCheckboxes[question.id]?.length ?? 0) > 0,
   );
 
   const questionsInCurrentSection = currentSection.questions.length;
 
   const isLastSection = currentStep === quiz.sections.length - 1;
 
-  // ngitung soal selsai dalam section current
+  // ngitung soal selsai dalam current section
   const completedQuestionsInSection = currentSection.questions
     .map((question: any, index: number) => {
       const hasAnswer =
@@ -254,7 +254,7 @@ export default function TakeQuizPage() {
               type="button"
               className="btn btn-outline"
               onClick={handleNext}
-              disabled={!isCurrentQuestionAnswered}
+              // disabled={!isCurrentQuestionAnswered}
             >
               Next
             </button>
@@ -268,7 +268,7 @@ export default function TakeQuizPage() {
                 type="button"
                 className="btn btn-outline"
                 onClick={handleNextSection}
-                disabled={!isSectionComplete}
+                // disabled={!isSectionComplete}
               >
                 Next Section
               </button>
@@ -282,7 +282,7 @@ export default function TakeQuizPage() {
                 type="button"
                 className="btn btn-outline"
                 onClick={handleSubmitWithConfirm}
-                disabled={!isSectionComplete}
+                // disabled={!isSectionComplete}
               >
                 Submit
               </button>

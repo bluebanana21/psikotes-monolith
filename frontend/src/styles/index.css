@@ -24,12 +24,14 @@
   --color-nonconsider: #fdf3f2;
   --color-nonconsider-border: #f9ccca;
 
-  --discord-primary: #5865f2;
-  --discord-primary-hover: #4752c4;
+  --discord-primary: #622bff;
+  --discord-primary-hover: #7645FF;
   --discord-primary-active: #3c45a5;
   --discord-primary-disabled: #3f45a5;
   --color-glass: #ffffff;
   --color-glass-border: #ffffff;
+  --button-edit: #0094C6;
+  --button-view: #E0B607;
 
   --color-hover: #f0f0f0;
   --color-option-base: #f5f9ff;
@@ -69,7 +71,7 @@
   --color-glass: #1a1a1a;
   --color-glass-border: #1b1b1b;
 
-  --color-hover: "#1D1D1D";
+  --color-hover: #1D1D1D;
   --color-my-gradient: linear-gradient(to right, #1e3a8a, #1e1a78, #3730a3);
   --color-card-gradient: linear-gradient(
     to right bottom,
@@ -91,15 +93,15 @@
 .bg-liquidglass {
   background: color-mix(in srgb, var(--color-glass, white) 25%, transparent);
   backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16ppx) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
 
   border: 1px solid
     color-mix(in srgb, var(--color-glass-border, white) 30%, transparent);
   box-shadow:
-    rgba(0, 0, 0, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
+/* button custom */
 .btn-custom {
   position: relative;
   display: inline-flex;
@@ -144,6 +146,294 @@
   opacity: 0.6;
   transform: none;
 }
+
+/* ---------- shared animated button base ---------- */
+.btn-custom-animated {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 34px;
+
+  background-color: inherit;
+  border: 3px solid transparent;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 100px;
+
+  cursor: pointer;
+  overflow: hidden;
+
+  /* box-shadow uses theme var by default, keep as-is or override per element */
+  box-shadow: 0 0 0 2px var(--discord-primary);
+
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* text + icon use the element vars and have color transitions */
+.btn-custom-animated .text {
+  position: relative;
+  z-index: 3;
+  color: var(--btn-text);
+  transform: translateX(0); /* overridden per-direction below */
+  transition:
+    all 0.6s cubic-bezier(0.23,1,0.32,1),
+    color 0.22s ease;
+}
+
+/* SVG icons (FontAwesome renders as svg) */
+.btn-custom-animated svg {
+  position: absolute;
+  width: 25px;
+  z-index: 4;
+  fill: var(--btn-bg);           /* dynamic icon color */
+  transition:
+    all 0.8s cubic-bezier(0.23,1,0.32,1),
+    fill 0.22s ease;               /* color transition for icon */
+}
+
+/* circle animation */
+.btn-custom-animated .circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--btn-bg);
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.23,1,0.32,1);
+  z-index: 2;
+}
+
+/* ---------- direction variants ---------- */
+/* LEFT-direction (arrow pointing/animates from left) */
+.btn-custom-animated.left .arr-1 { left: 16px; }        /* main arrow left */
+.btn-custom-animated.left .arr-2 { right: -25%; }      /* secondary arrow offscreen right */
+.btn-custom-animated.left .text  { transform: translateX(12px); }
+
+/* RIGHT-direction (arrow from right) */
+.btn-custom-animated.right .arr-1 { right: 16px; }     /* main arrow right */
+.btn-custom-animated.right .arr-2 { left: -25%; }      /* secondary arrow offscreen left */
+.btn-custom-animated.right .text  { transform: translateX(-12px); }
+
+/* ---------- hover state: use per-element hover vars ---------- */
+.btn-custom-animated:hover {
+  background-color: var(--btn-bg-hover);
+  box-shadow: 0 0 0 10px transparent;
+  border-radius: 10px;
+}
+
+/* move arrows / text and swap colors on hover using hover variables */
+.btn-custom-animated.left:hover  .arr-1 { left: -30%; }    /* main arrow leaves left */
+.btn-custom-animated.left:hover  .arr-2 { right: 16px; }    /* other arrow comes in from right */
+.btn-custom-animated.left:hover  .text  { transform: translateX(-10px); }
+
+.btn-custom-animated.right:hover .arr-1 { right: -30%; }   /* main arrow leaves right */
+.btn-custom-animated.right:hover .arr-2 { left: 16px; }    /* other arrow comes in from left */
+.btn-custom-animated.right:hover .text  { transform: translateX(10px); }
+
+/* color transitions on hover read from per-element vars */
+.btn-custom-animated:hover .text { color: var(--btn-text-hover); }
+.btn-custom-animated:hover svg    { fill: var(--btn-icon-hover); }
+.btn-custom-animated:hover .circle {
+  width: 220px;
+  height: 220px;
+  opacity: 1;
+  background-color: var(--btn-icon);
+}
+
+/* active (press) */
+.btn-custom-animated:active {
+  transform: scale(0.95);
+  background-color: var(--discord-primary-active);
+}
+
+/* Edit button */
+.btn-custom-animated-edit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0px 6px;
+
+  background-color: inherit;
+  border: 0px solid transparent;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 5px;
+
+  cursor: pointer;
+  overflow: hidden;
+
+  box-shadow: 0 0 0 1px var(--button-edit);
+
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.btn-custom-animated-edit .text {
+  position: relative;
+  z-index: 3;
+  color: var(--btn-text);
+  transform: translateX(0); /* overridden per-direction below */
+  transition:
+    all 0.6s cubic-bezier(0.23,1,0.32,1),
+    color 0.22s ease;
+}
+
+/* SVG icons (FontAwesome renders as svg) */
+.btn-custom-animated-edit svg {
+  position: absolute;
+  width: 15px;
+  z-index: 4;
+  fill: var(--btn-bg);           /* dynamic icon color */
+  transition:
+    all 0.8s cubic-bezier(0.23,1,0.32,1),
+    fill 0.22s ease;               /* color transition for icon */
+}
+
+/* circle animation */
+.btn-custom-animated-edit .circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--btn-bg);
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.23,1,0.32,1);
+  z-index: 2;
+}
+
+/* ---------- direction variants ---------- */
+/* RIGHT-direction (arrow from right) */
+.btn-custom-animated-edit.right .arr-1 { right: 10px; }     /* main arrow right */
+.btn-custom-animated-edit.right .arr-2 { left: -25%; }      /* secondary arrow offscreen left */
+.btn-custom-animated-edit.right .text  { transform: translateX(0px); }
+
+/* ---------- hover state: use per-element hover vars ---------- */
+.btn-custom-animated-edit:hover {
+  background-color: var(--btn-bg-hover);
+  box-shadow: 0 0 0 10px transparent;
+  border-radius: 10px;
+}
+
+/* move arrows / text and swap colors on hover using hover variables */
+.btn-custom-animated-edit.right:hover .arr-1 { right: -30%; }   /* main arrow leaves right */
+.btn-custom-animated-edit.right:hover .arr-2 { left: 6px; }    /* other arrow comes in from left */
+.btn-custom-animated-edit.right:hover .text  { transform: translateX(0px); }
+
+/* color transitions on hover read from per-element vars */
+.btn-custom-animated-edit:hover .text { color: var(--btn-text-hover); }
+.btn-custom-animated-edit:hover svg    { fill: var(--btn-icon-hover); }
+.btn-custom-animated-edit:hover .circle {
+  width: 220px;
+  height: 220px;
+  opacity: 1;
+  background-color: var(--btn-icon);
+}
+
+/* active (press) */
+.btn-custom-animated-edit:active {
+  transform: scale(0.95);
+  background-color: var(--discord-primary-active);
+}
+
+/* Edit button */
+.btn-custom-animated-view {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0px 6px;
+
+  background-color: inherit;
+  border: 0px solid transparent;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 5px;
+
+  cursor: pointer;
+  overflow: hidden;
+
+  box-shadow: 0 0 0 1px var(--button-view);
+
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.btn-custom-animated-view .text {
+  position: relative;
+  z-index: 3;
+  color: var(--btn-text);
+  transform: translateX(0); /* overridden per-direction below */
+  transition:
+    all 0.6s cubic-bezier(0.23,1,0.32,1),
+    color 0.22s ease;
+}
+
+/* SVG icons (FontAwesome renders as svg) */
+.btn-custom-animated-view svg {
+  position: absolute;
+  width: 15px;
+  z-index: 4;
+  fill: var(--btn-bg);           /* dynamic icon color */
+  transition:
+    all 0.8s cubic-bezier(0.23,1,0.32,1),
+    fill 0.22s ease;               /* color transition for icon */
+}
+
+/* circle animation */
+.btn-custom-animated-view .circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--btn-bg);
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.23,1,0.32,1);
+  z-index: 2;
+}
+
+/* ---------- direction variants ---------- */
+/* RIGHT-direction (arrow from right) */
+.btn-custom-animated-view.right .arr-1 { right: 10px; }     /* main arrow right */
+.btn-custom-animated-view.right .arr-2 { left: -25%; }      /* secondary arrow offscreen left */
+.btn-custom-animated-view.right .text  { transform: translateX(0px); }
+
+/* ---------- hover state: use per-element hover vars ---------- */
+.btn-custom-animated-view:hover {
+  background-color: var(--btn-bg-hover);
+  box-shadow: 0 0 0 10px transparent;
+  border-radius: 10px;
+}
+
+/* move arrows / text and swap colors on hover using hover variables */
+.btn-custom-animated-view.right:hover .arr-1 { right: -30%; }   /* main arrow leaves right */
+.btn-custom-animated-view.right:hover .arr-2 { left: 6px; }    /* other arrow comes in from left */
+.btn-custom-animated-view.right:hover .text  { transform: translateX(0px); }
+
+/* color transitions on hover read from per-element vars */
+.btn-custom-animated-view:hover .text { color: var(--btn-text-hover); }
+.btn-custom-animated-view:hover svg    { fill: var(--btn-icon-hover); }
+.btn-custom-animated-view:hover .circle {
+  width: 220px;
+  height: 220px;
+  opacity: 1;
+  background-color: var(--btn-icon);
+}
+
+/* active (press) */
+.btn-custom-animated-view:active {
+  transform: scale(0.95);
+  background-color: var(--discord-primary-active);
+}
+
 
 .card-ds {
   background: var(--color-recommended);
@@ -202,24 +492,23 @@
   padding-left: 2rem;
 }
 
-.module {
-  ol {
-    list-style-type: decimal;
-    padding-left: 1.5rem;
-  }
-
-  ul {
-    list-style-type: disc;
-    padding-left: 1.5rem;
-  }
-
-  a {
-    color: #2563eb; /* or use your primary color */
-    text-decoration: underline;
-    cursor: pointer;
-  }
-
-  a:hover {
-    opacity: 0.8;
-  }
+.module ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
 }
+
+.module ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.module a {
+  color: #2563eb;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.module a:hover {
+  opacity: 0.8;
+}
+

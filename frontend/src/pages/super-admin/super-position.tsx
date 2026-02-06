@@ -1,15 +1,28 @@
 import TableData from "../../components/tables";
 import { useBreadcrumb } from "../../context/breadcrumbContext";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useAlert } from "../../components/alert";
 import KostickStandardInput from "../../components/Kostick-standard-input";
 import ConditionInput from "../../components/conditionInput";
 import * as XLSX from "xlsx";
 import type { positionType, responseType } from "../../interfaces/interfaces";
-import { useModal } from "../../components/Modal_alert";
+import { useModal } from "../../components/modal/Modal_alert";
 import { MdDelete, MdEditSquare } from "react-icons/md";
 import { IoMdEye } from "react-icons/io";
 import { Navigate, useNavigate } from "react-router-dom";
+import { useLoading } from "../../context/LoadingContext";
+import { BiSolidEditAlt } from "react-icons/bi";
+import { FaArrowRightLong } from "react-icons/fa6";
+import { AiOutlineEye } from "react-icons/ai";
+
+  const buttonStyle: CSSProperties = {
+    "--btn-text": "#E0B607",
+    "--btn-text-hover": "#fff9e6",
+    "--btn-icon": "#EBBF08",
+    "--btn-icon-hover": "#fff9e6",
+    "--btn-bg": "#E0B607",
+    "--btn-bg-hover": "#7645FF",
+  } as CSSProperties;
 
 const initialAspect = [
   { aspect: "GS", Standard: 0 },
@@ -60,6 +73,7 @@ const superPosition = () => {
   const { setBreadcrumbs } = useBreadcrumb();
   const { showAlert } = useAlert();
   const { confirm } = useModal();
+  const { wrap } = useLoading();
 
   const [positionResponse, setPositionResponse] = useState<responseType>();
   const [positionName, setPositionName] = useState("");
@@ -121,7 +135,7 @@ const superPosition = () => {
 
   const handleDelete = async (positionId: number) => {
     const ok = await confirm({
-      intent: "danger",
+      intent: "delete",
       title: "Delete Position",
       message:
         "This position will be permanently deleted. This action cannot be undone.",
@@ -153,6 +167,11 @@ const superPosition = () => {
     }
   };
 
+  const openUpdatePositionModal = (positionId: number) => {
+    setSelectedPosition(positionId);
+    updatePositionRef.current?.showModal();
+  };
+
   const editData = (positionId: number, position: positionType) => {
     setPositionName(position.positionName);
     setPositionRole(position.positionDesc);
@@ -169,19 +188,28 @@ const superPosition = () => {
     });
 
     setAspectStandard(updatedAspects);
-    setSelectedPosition(positionId);
-    updatePositionRef.current?.showModal();
+    openUpdatePositionModal(positionId);
   };
+  const handleUpdate = async (positionId: number) => {
+    const ok = await confirm({
+      intent: "edit",
+      title: "Update Client",
+      message: "This Client will be updated. Are you sure?",
+      confirmText: "Update Client",
+      cancelText: "Cancel",
+    });
+    if (!ok) {
+      return;
+    }
 
-  const handleUpdate = async (userId: number) => {
-    try {
+    await wrap(async () => {
       const aspectsData: any = {};
       aspectStandard.forEach((aspect) => {
         aspectsData[aspect.aspect] = aspect.Standard;
       });
 
       const response = await fetch(
-        `http://localhost:3005/api/update-position/${userId}`,
+        `http://localhost:3005/api/update-position/${positionId}`,
         {
           method: "PATCH",
           headers: {
@@ -211,10 +239,7 @@ const superPosition = () => {
       } else {
         showAlert("Failed to update position", "error");
       }
-    } catch (error) {
-      console.error(`Update error: ${error}`);
-      showAlert("Something went wrong", "error");
-    }
+    });
   };
 
   const handleExport = () => {
@@ -341,6 +366,7 @@ const superPosition = () => {
           </div>
 
           <form
+            method="dialog"
             className="space-y-8 px-6 py-4 max-h-[70vh] overflow-y-auto "
             onSubmit={() => handleUpdate(selectedPosition)}
           >
@@ -374,7 +400,7 @@ const superPosition = () => {
             <section className="space-y-2">
               <h4 className="font-medium opacity-70">Deskripsi Jabatan</h4>
               <textarea
-                className="textarea textarea-bordered w-full min-h-[80px]"
+                className="textarea textarea-bordered w-full min-h-20"
                 placeholder="Deskripsi singkat jabatan"
                 value={positionDesc}
                 onChange={(e) => setPositionDesc(e.target.value)}
@@ -417,13 +443,13 @@ const superPosition = () => {
                   handleOnChange={handleOnChange}
                 />
               ))}
-
-              <div className="modal-action">
-                <button className="btn btn-custom w-full" type="submit">
-                  Submit Edit
-                </button>
-              </div>
             </section>
+
+            <div className="modal-action">
+              <button className="btn btn-custom w-full" type="submit">
+                Update position
+              </button>
+            </div>
           </form>
         </div>
       </dialog>
@@ -441,13 +467,16 @@ const superPosition = () => {
         rowActions={(row) => (
           <>
             <button
-              className="btn btn-outline btn-sm btn-warning"
+              className="btn btn-warning btn-custom-animated-view right btn-sm flex justify-center items-center w-16 overflow-hidden"
+              style={buttonStyle}
               onClick={() => {
-                navigate(`/position-detail/${row.id}`);
+                navigate(`/super-admin/position-detail/${row.id}`);
               }}
             >
-              View
-              <IoMdEye />
+                <FaArrowRightLong className="arr-2 " />
+                <span className="text arr-2">View</span>
+                <span className="circle"></span>
+                <AiOutlineEye className="arr-1" />
             </button>
             <button
               className="btn btn-outline btn-sm btn-info"
@@ -458,7 +487,7 @@ const superPosition = () => {
                 if (position) editData(row.id, position);
               }}
             >
-              Edit <MdEditSquare />
+              Edit <BiSolidEditAlt />
             </button>
             <button
               className="btn btn-outline btn-sm btn-error"

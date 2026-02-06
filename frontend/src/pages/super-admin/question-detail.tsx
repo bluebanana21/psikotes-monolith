@@ -2,11 +2,12 @@ import type { responseType } from "../../interfaces/interfaces";
 import { useEffect, useRef, useState } from "react";
 import QuizImage from "../user/quiz/components/QuizCard/QuestionsType/QuizImage";
 import QuizCardBase from "../user/quiz/components/QuizCard/QuizCardBase";
-import { useModal } from "../../components/Modal_alert";
+import { useModal } from "../../components/modal/Modal_alert";
 import { useParams } from "react-router-dom";
 import { useAlert } from "../../components/alert";
 import { useBreadcrumb } from "../../context/breadcrumbContext";
 import { GrEdit } from "react-icons/gr";
+import { BiSolidEditAlt } from "react-icons/bi";
 
 const questionDetail = () => {
   const [questionResponse, setQuestionResponse] = useState<responseType>();
@@ -260,7 +261,7 @@ const questionDetail = () => {
                 openUpdateInstructionModal();
               }}
             >
-              Edit Instruction text <GrEdit />
+              Edit Instruction text <BiSolidEditAlt />
             </button>
           </aside>
         </div>

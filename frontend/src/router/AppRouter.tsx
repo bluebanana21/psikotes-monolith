@@ -19,13 +19,13 @@ import { BreadcrumbProvider } from "../context/breadcrumbContext";
 import UserRegister from "../pages/user/quiz/pages/user_register";
 import UserModul from "../pages/user/quiz/pages/user_modul";
 import UserLayout from "../layout/UserLayout";
-import Modul1 from "../pages/user/quiz/pages/modul1";
-import Modul2 from "../pages/user/quiz/pages/modul2";
+// import Modul1 from "../pages/user/quiz/pages/modul1";
+// import Modul2 from "../pages/user/quiz/pages/modul2";
 import ModulDeskripsi from "../pages/user/quiz/pages/modulDeskripsi";
 import TableExport from "../pages/test/tableForExport";
 import { QuizProvider } from "../pages/user/quiz/context/QuizProvider";
 import UploadExcelPage from "../pages/test/uploadExcelPage";
-import { ModalProvider } from "../components/Modal_alert";
+import { ModalProvider } from "../components/modal/Modal_alert";
 import ForgotPassword from "../pages/auth/forgot-password";
 import Profile from "../components/ProfileView";
 import ProfileEdit from "../components/ProfileEdit";
@@ -202,7 +202,6 @@ function AppRouter() {
                     <UserLayout />
                   </ProtectedRoute>
                 }
-                
               >
                 <Route
                   path="/user/modul"
@@ -249,6 +248,28 @@ function AppRouter() {
                 />
 
                 <Route
+                  path="/user/modul"
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={["user", "super_admin", "admin"]}
+                    >
+                      <UserModul />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="/user/modul-deskripsi/:id"
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={["user", "super_admin", "admin"]}
+                    >
+                      <ModulDeskripsi />
+                    </ProtectedRoute>
+                  }
+                />
+
+                {/* <Route
                   path="/user/modul1"
                   element={
                     <ProtectedRoute
@@ -257,8 +278,8 @@ function AppRouter() {
                       <Modul1 />
                     </ProtectedRoute>
                   }
-                />
-
+                /> */}
+                {/* 
                 <Route
                   path="/user/modul2"
                   element={
@@ -269,6 +290,7 @@ function AppRouter() {
                     </ProtectedRoute>
                   }
                 />
+                 */}
               </Route>
 
               <Route
@@ -290,15 +312,9 @@ function AppRouter() {
                 element={<UserRegister />}
               />
 
-              <Route
-                path="/404"
-                element={<Page404 />}
-              />
-              <Route
-                path="position-detail/:positionId"
-                element={<PositionDetail />}
-              />
-              <Route path="/modul2" element={<Modul2 />} />
+              <Route path="/404" element={<Page404 />} />
+
+              {/* <Route path="/modul2" element={<Modul2 />} /> */}
 
               <Route path="/TableForExp/:userId" element={<TableExport />} />
               <Route path="/uploadExcel" element={<UploadExcelPage />} />

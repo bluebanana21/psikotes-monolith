@@ -39,7 +39,7 @@ export class answerController {
           quizId,
           time,
           answerTest,
-          userId
+          userId,
         );
 
         try {
@@ -57,17 +57,19 @@ export class answerController {
           let newToken;
 
           if (quizId == 1) {
+            await dbResultsService.changeModul1Status(0, userId);
+            await dbResultsService.changeModul2Status(1, userId);
             console.log("----- Submitting quiz 1 --------");
             newToken = jwt.sign(
               {
                 userId: userId,
                 email: userData.email,
                 role: userData.role,
-                modul1Auth: 0,
-                modul2Auth: 1,
+                modul1Auth: 0, // Cant access modul 1 anymore
+                modul2Auth: 1, // Can only access modul 2 now
               },
               process.env.JWT_SECRET || "ourSecretKey",
-              { expiresIn: "24h" }
+              { expiresIn: "24h" },
             );
 
             return res.status(201).json({
@@ -80,16 +82,17 @@ export class answerController {
             });
           } else {
             console.log("----- Submitting quiz 2 --------");
+            await dbResultsService.changeModul2Status(0, userId);
             newToken = jwt.sign(
               {
                 userId: userId,
                 email: userData.email,
                 role: userData.role,
-                modul1Auth: 0,
-                modul2Auth: 0,
+                modul1Auth: 0, // Cant access modul 1
+                modul2Auth: 0, // Cant access modul 2
               },
               process.env.JWT_SECRET || "ourSecretKey",
-              { expiresIn: "24h" }
+              { expiresIn: "24h" },
             );
 
             return res.status(201).json({

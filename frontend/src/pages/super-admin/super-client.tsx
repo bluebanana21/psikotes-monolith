@@ -4,7 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
 import * as XLSX from "xlsx";
 import type { clientType, responseType } from "@/interfaces/interfaces";
-import { useModal } from "../../components/Modal_alert";
+import { useModal } from "../../components/modal/Modal_alert";
+import { HiOutlineTrash, HiTrash } from "react-icons/hi2";
+import { BiSolidEditAlt } from "react-icons/bi";
+
 
 const superClient = () => {
   const { setBreadcrumbs } = useBreadcrumb();
@@ -15,16 +18,12 @@ const superClient = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const wsRef = useRef<WebSocket | null>(null);
 
-  const openUpdateClientModal = (userId: number) => {
-    setSelectedClient(userId);
-    updateClientRef.current?.showModal();
-  };
   const { showAlert } = useAlert();
   const { confirm } = useModal();
 
   const handleDelete = async (clientId: number) => {
     const ok = await confirm({
-      intent: "danger",
+      intent: "delete",
       title: "Delete client",
       message:
         "This client will be permanently deleted. This action cannot be undone.",
@@ -59,14 +58,19 @@ const superClient = () => {
     }
   };
 
+  const openUpdateClientModal = (clientId: number) => {
+    setSelectedClient(clientId);
+    updateClientRef.current?.showModal();
+  };
+
   const editData = (clientId: number, clientName: string) => {
     setClientName(clientName);
     openUpdateClientModal(clientId);
   };
 
-  const handleUpdate = async (userId: number) => {
+  const handleUpdate = async (clientId: number) => {
     const ok = await confirm({
-      intent: "info",
+      intent: "edit",
       title: "Update Client",
       message: "This Client will be updated. Are you sure?",
       confirmText: "Update Client",
@@ -77,7 +81,7 @@ const superClient = () => {
     }
     try {
       const response = await fetch(
-        `http://localhost:3005/api/update-client/${userId}`,
+        `http://localhost:3005/api/update-client/${clientId}`,
         {
           method: "PATCH",
           headers: {
@@ -231,13 +235,13 @@ const superClient = () => {
               className="btn btn-outline btn-sm btn-info"
               onClick={() => editData(row.id, row.clientName)}
             >
-              Edit
+              Edit <BiSolidEditAlt/>
             </button>
             <button
               className="btn btn-outline btn-sm btn-error"
               onClick={() => handleDelete(row.id)}
             >
-              Delete
+              Delete <HiTrash/> 
             </button>
           </>
         )}

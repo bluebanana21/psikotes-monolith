@@ -2,7 +2,7 @@ import TableData from "../../components/tables";
 import { useBreadcrumb } from "../../context/breadcrumbContext";
 import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
-import { useModal } from "../../components/Modal_alert";
+import { useModal } from "../../components/modal/Modal_alert";
 import * as XLSX from "xlsx";
 import type {
   clientType,
@@ -11,6 +11,7 @@ import type {
   userType,
 } from "@/interfaces/interfaces";
 import { AiTwotoneDelete } from "react-icons/ai";
+import { MdDelete } from "react-icons/md";
 
 const Superuser = () => {
   const { setBreadcrumbs } = useBreadcrumb();
@@ -32,7 +33,7 @@ const Superuser = () => {
 
   const handleDelete = async (userId: number) => {
     const ok = await confirm({
-      intent: "danger",
+      intent: "delete",
       title: "Delete User",
       message:
         "This user will be permanently deleted. This action cannot be undone.",
@@ -159,7 +160,7 @@ const Superuser = () => {
               className="btn btn-outline btn-sm btn-error"
               onClick={() => handleDelete(row.id)}
             >
-              Delete <AiTwotoneDelete />
+              Delete <MdDelete />
             </button>
           </>
         )}
