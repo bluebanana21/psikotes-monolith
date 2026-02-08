@@ -19,6 +19,7 @@ function base64ToBlob(base64: string): Blob {
   const base64Data = base64.split(",")[1];
   const byteCharacters = atob(base64Data);
   const byteNumbers = new Array(byteCharacters.length);
+  const userId = localStorage.getItem("userId");
 
   for (let i = 0; i < byteCharacters.length; i++) {
     byteNumbers[i] = byteCharacters.charCodeAt(i);
@@ -88,6 +89,16 @@ export function useIdentityVerification(
 
         // Log user out of session if identity unverified
         try {
+          await fetch(`http://localhost:3005/api/put-violations/${userId}`, {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              violations: 1,
+            }),
+          });
+          
           const response = await fetch("http://localhost:3005/api/logout", {
             method: "POST",
             headers: {

@@ -15,6 +15,7 @@ create table if not exists users (
     verificationImage LONGTEXT,
     modul1Auth BOOL default 1,
     modul2Auth BOOL default 0,
+    violations int default 0,
     CONSTRAINT FK_userPosition FOREIGN KEY (positionId) REFERENCES positionrules(id) ON DELETE SET NULL ,
     CONSTRAINT FK_positionClient FOREIGN KEY (clientId) REFERENCES clientpersada(id) ON DELETE SET NULL 
 );

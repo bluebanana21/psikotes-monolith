@@ -20,17 +20,17 @@ userRouter.get("/get-positions/:pId?", positionController.getPosition);
 
 userRouter.get(
   "/get-position-detail/:positionId",
-  positionController.getPositionWConditions
+  positionController.getPositionWConditions,
 );
 
 userRouter.delete(
   "/delete-position/:positionId",
-  positionController.deletePosition
+  positionController.deletePosition,
 );
 
 userRouter.patch(
   "/update-position/:positionId",
-  positionController.updatePosition
+  positionController.updatePosition,
 );
 
 userRouter.get("/get-users/:userId?", userController.getUser);
@@ -47,8 +47,10 @@ userRouter.get("/get-kostick-count", userController.getKostickCount);
 
 userRouter.get(
   "/get-total-keterangan/:keterangan",
-  userController.getKeteranganCount
+  userController.getKeteranganCount,
 );
+
+userRouter.patch("/put-violations/:userId", userController.increaseViolations);
 
 // userRouter.patch(
 //   "/update-image-profile/:userId",

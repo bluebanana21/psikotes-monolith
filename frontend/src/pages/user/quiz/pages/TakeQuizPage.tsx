@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 export default function TakeQuizPage() {
   const {
     quiz,
+    quizId,
     currentStep,
     currentQuestionIndex,
     handleNext,
@@ -26,6 +27,11 @@ export default function TakeQuizPage() {
   } = useQuiz();
 
   if (!quiz) return <div>Loading...</div>;
+  if (!quizId) {
+    return <div>Loading...</div>;
+  }
+
+  console.log(`===== LOATHE : ${quizId} =====`);
 
   const [instructionIndex, setInstructonIndex] = useState(0);
   const { confirm } = useModal();
@@ -106,6 +112,20 @@ export default function TakeQuizPage() {
     handleNext();
   };
 
+  const handleUnansweredQuestion = async () => {
+    const ok = await confirm({
+      title: "Lanjut ke Section Berikutnya",
+      message:
+        "Ada beberapa soal yang belum diisi. Apakah anda yakin ingin melanjut",
+      intent: "danger",
+      confirmText: "Lanjut Section",
+      cancelText: "Tinjau ulang",
+    });
+
+    if (!ok) return;
+    handleNext();
+  };
+
   const isLastInstruction = instructionIndex === instructionCount - 1;
 
   const isLastStep = currentStep === quiz.sections.length - 1;
@@ -119,7 +139,7 @@ export default function TakeQuizPage() {
   const bothOptionsSelected =
     (selectedCheckboxes[currentQuestion.id]?.length ?? 0) >= 2;
 
-  const isSectionComplete = currentQuestions.every(
+  const isSectionComplete: boolean = currentQuestions.every(
     (question: any) =>
       selectedAnswers[question.id] !== undefined ||
       (selectedCheckboxes[question.id]?.length ?? 0) > 0,
@@ -175,6 +195,7 @@ export default function TakeQuizPage() {
         />
       }
       navigation={
+        // Navigation Requirements for First Qiz
         <div className="flex justify-end gap-4">
           <button
             type="button"
@@ -188,11 +209,14 @@ export default function TakeQuizPage() {
             Previous
           </button>
 
-          {currentView === "instruction" && !isCheckbox && isLastQuestion && (
-            <button className="btn btn-primary" onClick={handleStartQuiz}>
-              Start Quiz
-            </button>
-          )}
+          {currentView === "instruction" &&
+            !isCheckbox &&
+            isLastQuestion &&
+            quizId == 1 && (
+              <button className="btn btn-primary" onClick={handleStartQuiz}>
+                Start Quiz
+              </button>
+            )}
 
           {currentView === "instruction" && !isCheckbox && !isLastQuestion && (
             <button
@@ -249,26 +273,46 @@ export default function TakeQuizPage() {
             </button>
           )}
 
-          {currentView === "quiz" && !isCheckbox && !isLastQuestion && (
-            <button
-              type="button"
-              className="btn btn-outline"
-              onClick={handleNext}
-              // disabled={!isCurrentQuestionAnswered}
-            >
-              Next
-            </button>
-          )}
+          {currentView === "quiz" &&
+            !isCheckbox &&
+            !isLastQuestion &&
+            quizId == 1 && (
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={handleNext}
+                // disabled={!isCurrentQuestionAnswered}
+              >
+                Next
+              </button>
+            )}
+          {/* 
+          {currentView === "quiz" &&
+            isLastQuestion &&
+            !isCheckbox &&
+            !isLastSection &&
+            !isSectionComplete &&
+            quizId == 1 && (
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={handleUnansweredQuestion}
+                // disabled={!isSectionComplete}
+              >
+                Next Section
+              </button>
+            )} */}
 
           {currentView === "quiz" &&
             isLastQuestion &&
             !isCheckbox &&
-            !isLastSection && (
+            !isLastSection &&
+            quizId == 1 && (
               <button
                 type="button"
                 className="btn btn-outline"
                 onClick={handleNextSection}
-                // disabled={!isSectionComplete}
+                disabled={!isSectionComplete}
               >
                 Next Section
               </button>
@@ -277,12 +321,73 @@ export default function TakeQuizPage() {
           {currentView === "quiz" &&
             isLastQuestion &&
             !isCheckbox &&
-            isLastSection && (
+            isLastSection &&
+            quizId == 1 && (
               <button
                 type="button"
                 className="btn btn-outline"
                 onClick={handleSubmitWithConfirm}
                 // disabled={!isSectionComplete}
+              >
+                Submit
+              </button>
+            )}
+
+          {/* Navigation Requirements for Second Quiz */}
+
+          {currentView === "instruction" &&
+            !isCheckbox &&
+            isLastQuestion &&
+            quizId == 2 && (
+              <button
+                className="btn btn-primary"
+                onClick={handleStartQuiz}
+                disabled={!isCurrentQuestionAnswered}
+              >
+                Start Quiz
+              </button>
+            )}
+
+          {currentView === "quiz" &&
+            !isCheckbox &&
+            !isLastQuestion &&
+            quizId == 2 && (
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={handleNext}
+                disabled={!isCurrentQuestionAnswered}
+              >
+                Next
+              </button>
+            )}
+
+          {currentView === "quiz" &&
+            isLastQuestion &&
+            !isCheckbox &&
+            !isLastSection &&
+            // !isSectionComplete &&
+            quizId == 2 && (
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={handleUnansweredQuestion}
+                disabled={!isSectionComplete}
+              >
+                Next Section
+              </button>
+            )}
+
+          {currentView === "quiz" &&
+            isLastQuestion &&
+            !isCheckbox &&
+            isLastSection &&
+            quizId == 2 && (
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={handleSubmitWithConfirm}
+                disabled={!isSectionComplete}
               >
                 Submit
               </button>

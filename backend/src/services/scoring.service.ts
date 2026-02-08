@@ -13,14 +13,24 @@ import { dbSurveyService } from "./database/db.survey.service.ts";
 import { dbUserService } from "./database/db.user.service.ts";
 import { evalService } from "./eval.service.ts";
 
+const sum = (obj: any) => {
+  var sum = 0;
+  for (var el in obj) {
+    if (obj.hasOwnProperty(el)) {
+      sum += parseFloat(obj[el]);
+    }
+  }
+  return sum;
+};
+
 export class scoringService {
   static async createKostickResults(
     rawResults: resultsFromDb,
-    userId: number
+    userId: number,
   ): Promise<number> {
     const userData: any = await dbUserService.getUserById(userId);
     const positionData: any = await dbPositionsService.getPositionById(
-      userData.positionId
+      userData.positionId,
     );
 
     const positionRole = positionData.positionRole;
@@ -79,44 +89,35 @@ export class scoringService {
           if (answer.questionChoiceId) {
             const noSoal =
               await dbSurveyService.getNosoalOverallByChoiceQuestionId(
-                answer.questionChoiceId
+                answer.questionChoiceId,
               );
 
             const questionChoice: any =
               await dbSurveyService.getQuestionChoiceById(
-                answer.questionChoiceId
+                answer.questionChoiceId,
               );
 
             const answerStat = questionChoice.status;
 
             console.log(`noSoal is ${noSoal}`);
 
-            const sum = (obj: any) => {
-              var sum = 0;
-              for (var el in obj) {
-                if (obj.hasOwnProperty(el)) {
-                  sum += parseFloat(obj[el]);
-                }
-              }
-              return sum;
-            };
-
             scores = evaluateKostcikAnswers(
               noSoal,
               answerStat,
               scores,
-              positionRole
+              positionRole,
             );
-
-            console.log(`---------- Sum of scores ${sum(scores)}------------`);
-
-            if (sum(scores) < 64) {
-              reject(new Error("Answer all questions first"));
-            }
           }
-        })
+        }),
       )
         .then(() => {
+          console.log(`---------- Sum of scores ${sum(scores)}------------`);
+
+          if (sum(scores) < 64) {
+            console.log(`Sum of ALL answered questions is ${sum(scores)}`);
+            reject(new Error("Answer all questions first"));
+          }
+
           if (positionRole == "Staff") {
             console.log("evaluating for Staff role");
             db.query(
@@ -147,7 +148,7 @@ export class scoringService {
                 } else {
                   resolve(results);
                 }
-              }
+              },
             );
           } else {
             console.log("evaluating for Leadership role");
@@ -182,7 +183,7 @@ export class scoringService {
                 } else {
                   resolve(results);
                 }
-              }
+              },
             );
           }
         })
@@ -250,18 +251,18 @@ export class scoringService {
           if (answer.questionChoiceId) {
             const question: any =
               await dbSurveyService.getQuestionByQuestionChoiceId(
-                answer.questionChoiceId
+                answer.questionChoiceId,
               );
 
             const questionSection = question.sectionId;
 
             const noSoal = await dbSurveyService.getNosoalByChoiceQuestionId(
-              answer.questionChoiceId
+              answer.questionChoiceId,
             );
 
             const questionChoice: any =
               await dbSurveyService.getQuestionChoiceById(
-                answer.questionChoiceId
+                answer.questionChoiceId,
               );
 
             const answerStat = questionChoice.status;
@@ -269,7 +270,7 @@ export class scoringService {
             console.log("---- Checking new question ----");
             console.log(`this question is in section : ${questionSection}`);
             console.log(
-              `correct is 1, false is 0 : ${answerStat} for question number ${noSoal}`
+              `correct is 1, false is 0 : ${answerStat} for question number ${noSoal}`,
             );
 
             console.log(`Hsdadann ${scores[noSoal]}`);
@@ -300,7 +301,7 @@ export class scoringService {
 
             console.log(`total score right now is ${jumlahBenar}`);
           }
-        })
+        }),
       )
         .then(() => {
           if (jumlahBenar >= 32) {
@@ -491,7 +492,7 @@ export class scoringService {
               } else {
                 resolve(results);
               }
-            }
+            },
           );
         })
         .then(async () => {

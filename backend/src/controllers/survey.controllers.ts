@@ -6,12 +6,6 @@ import { dbResultsService } from "../services/database/db.results.service.ts";
 import { dbSurveyService } from "../services/database/db.survey.service.ts";
 import { evalService } from "../services/eval.service.ts";
 import { surveyService } from "../services/survey.service.ts";
-import { userController } from "./user.controllers.ts";
-
-// Kolo mo upload image nanti namanya harus diganti dari sisi frontend
-// terus tambahin input hidden make nama image yang udah ke ganti.
-//
-// Kolo make api tester kaya postman atau curl gakbisa, Harus make frontend
 
 export class surveyController {
   static async createSurvey(req: any, res: any) {
@@ -484,6 +478,7 @@ export class surveyController {
 
       const question =
         await dbSurveyService.getInstructionByQuestionId(questionId);
+
       broadcastUpdate("QUESTION_UPDATED", {
         success: true,
         message: "question updated",

@@ -24,7 +24,7 @@ export class dbUserService {
 
   static async getUserById(userId: number): Promise<User> {
     return new Promise((resolve, reject) => {
-      const query = `select id, name, email, jenisKelamin, education, clientId, positionId, DoB, PoB, role, status, profileImage, modul1Auth, modul2Auth verificationImage from users where id = ?`;
+      const query = `select id, name, email, jenisKelamin, education, clientId, positionId, DoB, PoB, role, status, profileImage, modul1Auth, modul2Auth verificationImage, violations from users where id = ?`;
 
       legacyQuery(query, userId, (err: any, results: any) => {
         if (err) {
@@ -174,6 +174,18 @@ export class dbUserService {
         },
       );
     });
+  }
+
+  static async increaseUserViolations(violations: number, userId: number) {
+    const query = `update users set violations = (violations + ?) where id = ?;`;
+
+    const results = await queryPromise(query, [violations, userId]);
+
+    if (!results || results.affectedRows == 0) {
+      throw new Error("Failed to add violations");
+    }
+
+    return results;
   }
 
   // static async updateProfileImage(userId: number, profileImage: string) {

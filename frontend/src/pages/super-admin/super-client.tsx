@@ -8,7 +8,6 @@ import { useModal } from "../../components/modal/Modal_alert";
 import { HiOutlineTrash, HiTrash } from "react-icons/hi2";
 import { BiSolidEditAlt } from "react-icons/bi";
 
-
 const superClient = () => {
   const { setBreadcrumbs } = useBreadcrumb();
   const [clientResponse, setClientResponse] = useState<responseType>();
@@ -235,13 +234,13 @@ const superClient = () => {
               className="btn btn-outline btn-sm btn-info"
               onClick={() => editData(row.id, row.clientName)}
             >
-              Edit <BiSolidEditAlt/>
+              Edit <BiSolidEditAlt />
             </button>
             <button
               className="btn btn-outline btn-sm btn-error"
               onClick={() => handleDelete(row.id)}
             >
-              Delete <HiTrash/> 
+              Delete <HiTrash />
             </button>
           </>
         )}
