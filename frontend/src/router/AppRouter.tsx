@@ -313,10 +313,7 @@ function AppRouter() {
               />
 
               <Route path="/404" element={<Page404 />} />
-              <Route
-                path="position-detail/:positionId"
-                element={<PositionDetail />}
-              />
+
               {/* <Route path="/modul2" element={<Modul2 />} /> */}
 
               <Route path="/TableForExp/:userId" element={<TableExport />} />

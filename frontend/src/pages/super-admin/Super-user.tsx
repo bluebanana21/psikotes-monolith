@@ -11,6 +11,7 @@ import type {
   userType,
 } from "@/interfaces/interfaces";
 import { AiTwotoneDelete } from "react-icons/ai";
+import { MdDelete } from "react-icons/md";
 
 const Superuser = () => {
   const { setBreadcrumbs } = useBreadcrumb();
@@ -159,7 +160,7 @@ const Superuser = () => {
               className="btn btn-outline btn-sm btn-error"
               onClick={() => handleDelete(row.id)}
             >
-              Delete <AiTwotoneDelete />
+              Delete <MdDelete />
             </button>
           </>
         )}

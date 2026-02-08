@@ -7,6 +7,7 @@ import { useParams } from "react-router-dom";
 import { useAlert } from "../../components/alert";
 import { useBreadcrumb } from "../../context/breadcrumbContext";
 import { GrEdit } from "react-icons/gr";
+import { BiSolidEditAlt } from "react-icons/bi";
 
 const questionDetail = () => {
   const [questionResponse, setQuestionResponse] = useState<responseType>();
@@ -260,7 +261,7 @@ const questionDetail = () => {
                 openUpdateInstructionModal();
               }}
             >
-              Edit Instruction text <GrEdit />
+              Edit Instruction text <BiSolidEditAlt />
             </button>
           </aside>
         </div>

@@ -1,10 +1,21 @@
 import { useBreadcrumb } from "../../context/breadcrumbContext";
 import type { responseType } from "../../interfaces/interfaces";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { QuestionType } from "../user/quiz/components/QuizCard/types";
 import TableData from "../../components/tables";
 import { useNavigate, useParams } from "react-router-dom";
 import modulDetail from "./quiz-detail";
+import { FaArrowRightLong } from "react-icons/fa6";
+import { BiSolidEditAlt } from "react-icons/bi";
+
+  const buttonStyle: CSSProperties = {
+    "--btn-text": "#1F8DB2",
+    "--btn-text-hover": "#fff9e6",
+    "--btn-icon": "#166681",
+    "--btn-icon-hover": "#ffb703",
+    "--btn-bg": "#1F8DB2",
+    "--btn-bg-hover": "#7645FF"
+  } as CSSProperties;
 
 const superQuestions = () => {
   const { setBreadcrumbs } = useBreadcrumb();
@@ -75,10 +86,14 @@ const superQuestions = () => {
         rowActions={(row) => (
           <>
             <button
-              className="btn btn-outline btn-sm btn-info"
+              className="btn btn-custom-animated-edit right btn-sm  flex justify-center items-center w-16 overflow-hidden"
+              style={buttonStyle}
               onClick={() => navigate(`question/${row.id}`)}
             >
-              Edit
+      <FaArrowRightLong className="arr-2" />
+                <span className="text arr-2">edit</span>
+                <span className="circle"></span>
+                <BiSolidEditAlt className="arr-1" />
             </button>
           </>
         )}
