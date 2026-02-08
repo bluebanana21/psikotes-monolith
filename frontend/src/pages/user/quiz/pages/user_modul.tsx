@@ -162,7 +162,7 @@ function UserModul() {
               window.location.reload();
             }}
           >
-            Reset
+            Go Back To Login
           </button>
         </div>
       )}

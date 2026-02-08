@@ -321,7 +321,8 @@ export default function TakeQuizPage() {
           {currentView === "quiz" &&
             isLastQuestion &&
             !isCheckbox &&
-            isLastSection && (
+            isLastSection &&
+            quizId == 1 && (
               <button
                 type="button"
                 className="btn btn-outline"
@@ -374,6 +375,21 @@ export default function TakeQuizPage() {
                 disabled={!isSectionComplete}
               >
                 Next Section
+              </button>
+            )}
+
+          {currentView === "quiz" &&
+            isLastQuestion &&
+            !isCheckbox &&
+            isLastSection &&
+            quizId == 2 && (
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={handleSubmitWithConfirm}
+                disabled={!isSectionComplete}
+              >
+                Submit
               </button>
             )}
         </div>

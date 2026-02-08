@@ -20,13 +20,21 @@ const questionDetail = () => {
   const { questionId } = useParams();
   const { modulId, quizId } = useParams();
 
-    useEffect(() => {
+  useEffect(() => {
     setBreadcrumbs([
       { label: "quiz", path: "/super-admin/super-quiz" },
-      { label: `quiz-deskripsi/${quizId}`, path: `/super-admin/super-quiz/${quizId}`},
-      { label: `quiz-instruksi`, path: `/super-admin/super-quiz/${quizId}/quizInstructions/${quizId}`},
-      { label: `Instruksi ${quizId}`, path: `/super-admin/super-quiz/${quizId}/quizInstructions/${quizId}/question/${questionId}`},
-
+      {
+        label: `quiz-deskripsi/${quizId}`,
+        path: `/super-admin/super-quiz/${quizId}`,
+      },
+      {
+        label: `quiz-instruksi`,
+        path: `/super-admin/super-quiz/${quizId}/quizInstructions/${quizId}`,
+      },
+      {
+        label: `Instruksi ${quizId}`,
+        path: `/super-admin/super-quiz/${quizId}/quizInstructions/${quizId}/question/${questionId}`,
+      },
     ]);
   }, [setBreadcrumbs]);
 

@@ -556,7 +556,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     );
   }
 
-  pauseTimer();
+  // pauseTimer();
 
   return (
     <>
