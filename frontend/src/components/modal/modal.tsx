@@ -353,30 +353,29 @@ const Modal = () => {
       };
 
       await wrap(async () => {
-      const response = await fetch("http://localhost:3005/api/create-P-C", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(allPositionData),
+        const response = await fetch("http://localhost:3005/api/create-P-C", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(allPositionData),
+        });
+
+        console.log(response);
+
+        if (response.ok) {
+          showAlert(
+            `Jabatan ${allPositionData.position} berhasil diregistrasi`,
+            "success",
+          );
+        } else {
+          showAlert(
+            `Fail bro ${response.status} ${response.statusText}`,
+            "error",
+          );
+        }
       });
-
-      console.log(response);
-
-      if (response.ok) {
-        showAlert(
-          `Jabatan ${allPositionData.position} berhasil diregistrasi`,
-          "success",
-        );
-      } else {
-        showAlert(
-          `Fail bro ${response.status} ${response.statusText}`,
-          "error",
-        );
-      }
-      })
-
 
       console.log(`positionsData is ${allPositionData}`);
 
@@ -520,12 +519,12 @@ const Modal = () => {
       console.log("WebSocket disconnected");
     };
 
-    // Cleanup on unmount
-    return () => {
-      if (wsRef.current) {
-        wsRef.current.close();
-      }
-    };
+    // // Cleanup on unmount
+    // return () => {
+    //   if (wsRef.current) {
+    //     wsRef.current.close();
+    //   }
+    // };
   }, []);
 
   if (!position) return <div>Position not found</div>;

@@ -6,7 +6,6 @@ import { useModal } from "../../components/modal/Modal_alert";
 import { useParams } from "react-router-dom";
 import { useAlert } from "../../components/alert";
 import { useBreadcrumb } from "../../context/breadcrumbContext";
-import { GrEdit } from "react-icons/gr";
 import { BiSolidEditAlt } from "react-icons/bi";
 
 const questionDetail = () => {
@@ -79,7 +78,16 @@ const questionDetail = () => {
 
   const question = questionResponse?.data;
 
+  const editData = () => {};
+
+  const openUpdateInstructionModal = () => {
+    setInstruction(question.questionInstructions);
+    updateInstructionRef.current?.showModal();
+  };
+
   const handleUpdate = async () => {
+    updateInstructionRef.current?.close();
+    console.log("Updating instructions...");
     const ok = await confirm({
       intent: "info",
       title: "Update Instructions",
@@ -119,15 +127,15 @@ const questionDetail = () => {
     }
   };
 
-  function handleInstructionChange(e: React.ChangeEvent<HTMLTextAreaElement>) {
-    const value = e.target.value;
+  // function handleInstructionChange(e: React.ChangeEvent<HTMLTextAreaElement>) {
+  //   const value = e.target.value;
 
-    if (value.length <= MAX_INSTRUCTION) {
-      setInstruction(value);
-    } else {
-      setInstruction(value.slice(0, MAX_INSTRUCTION));
-    }
-  }
+  //   if (value.length <= MAX_INSTRUCTION) {
+  //     setInstruction(value);
+  //   } else {
+  //     setInstruction(value.slice(0, MAX_INSTRUCTION));
+  //   }
+  // }
 
   function handleInstructionPaste(
     e: React.ClipboardEvent<HTMLTextAreaElement>,
@@ -142,10 +150,7 @@ const questionDetail = () => {
     }
   }
 
-  const openUpdateInstructionModal = () => {
-    setInstruction(question.questionInstructions);
-    updateInstructionRef.current?.showModal();
-  };
+  // console.log("Question ID is ", questionId);
 
   return (
     <>
@@ -174,14 +179,18 @@ const questionDetail = () => {
 
           <form
             className="px-6 py-4 space-y-6 max-h-[70vh] overflow-y-auto"
-            onSubmit={() => handleUpdate()}
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleUpdate();
+            }}
           >
             <section>
               <h4 className="font-medium opacity-70">Instruction Text</h4>
               <textarea
                 placeholder="Write instruction here (max 300 characters)"
                 value={instruction}
-                onChange={handleInstructionChange}
+                // onChange={handleInstructionChange}
+                onChange={(e) => setInstruction(e.target.value)}
                 onPaste={handleInstructionPaste}
                 maxLength={300}
                 rows={6}
