@@ -34,6 +34,10 @@ export class answerController {
         });
       }
 
+      console.log("========= QUIZ ID =========");
+      console.log(`=== Quiz ID : ${quizId} ===`);
+      console.log("===========================");
+
       try {
         const resultsId = await AnswerService.createCompleteResults(
           quizId,
@@ -72,6 +76,8 @@ export class answerController {
               { expiresIn: "24h" },
             );
 
+            console.log("======== WE HAVE SUBMITTED THE FIRST QUIZ ========");
+
             return res.status(201).json({
               success: true,
               messsage: "sorta works. ig (check if either kostick or CFIT)",
@@ -80,7 +86,7 @@ export class answerController {
               },
               token: newToken,
             });
-          } else {
+          } else if (quizId == 2) {
             console.log("----- Submitting quiz 2 --------");
             await dbResultsService.changeModul2Status(0, userId);
             newToken = jwt.sign(

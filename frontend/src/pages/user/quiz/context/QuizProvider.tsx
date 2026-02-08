@@ -20,6 +20,7 @@ import type { responseType } from "../../../../interfaces/interfaces";
 type QuizView = "instruction" | "quiz";
 type QuizContextType = {
   quiz: any | null;
+  quizId: any;
   selectedAnswers: SingleAnswers;
   selectedCheckboxes: MultiAnswers;
   currentStep: number;
@@ -230,7 +231,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   const handleTimeWarning = async () => {
     const ok = await confirm({
       title: "Waktu segera berakhir",
-      message: "Waktu anda tersisa 30 detik",
+      message: "Waktu anda tersisa 100 detik",
       intent: "danger",
       confirmText: "Ok",
       cancelText: null,
@@ -321,18 +322,35 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     const currentSection = quiz.sections[currentStep];
     const questionsInSection = currentSection.questions.length;
 
-    if (hasUnansweredQuestionsInCurrentSection()) {
-      console.warn("Checking for unanswered questions");
-      getUnansweredCount(currentSection);
-      navigateToFirstUnanswered(currentSection);
-    } else {
-      console.warn("Go to next section");
-      if (currentQuestionIndex < questionsInSection - 1) {
-        setCurrentQuestionIndex((prev) => prev + 1);
-      } else {
-        setCurrentStep((prev) => engine.nextStep(prev));
-        setCurrentQuestionIndex(0);
+    // Check if we're at the last question of the current section
+    const isLastQuestionInSection =
+      currentQuestionIndex === questionsInSection - 1;
+
+    // ONLY for quizId === 1: Check for unanswered questions when trying to move to next section
+    if (quizId === "1" && isLastQuestionInSection) {
+      // Check if there are unanswered questions in current section
+      if (hasUnansweredQuestionsInCurrentSection()) {
+        console.log(
+          "Found unanswered questions in section. Navigating to first unanswered...",
+        );
+
+        // Navigate to first unanswered question instead of going to next section
+        const navigated = navigateToFirstUnanswered();
+
+        if (navigated) {
+          // Successfully navigated to unanswered question
+          return;
+        }
       }
+    }
+
+    if (currentQuestionIndex < questionsInSection - 1) {
+      // Move to next question in current section
+      setCurrentQuestionIndex((prev) => prev + 1);
+    } else {
+      // Move to next section
+      setCurrentStep((prev) => engine.nextStep(prev));
+      setCurrentQuestionIndex(0);
     }
   };
 
@@ -397,22 +415,24 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     return getUnansweredQuestionsInSection(sectionIndex).length;
   };
 
-  const navigateToFirstUnanswered = (sectionIndex: number) => {
-    console.warn("Navigating to First unanswered question");
+  const navigateToFirstUnanswered = () => {
+    console.log(
+      "Navigating to first unanswered question in current section...",
+    );
     if (!quiz) return false;
 
-    const section = quiz.sections[sectionIndex];
+    const section = quiz.sections[currentStep];
     if (!section) return false;
 
-    // Find the first unanswered question
+    // Find first unanswered question
     for (let i = 0; i < section.questions.length; i++) {
       const question = section.questions[i];
       const questionId = question.id;
 
-      // Periksa kalo pilihan ganda
+      // Periksa kalo pilihan ganda biasa
       if (question.type === "single" || question.type === "choice") {
-        console.warn("----- Current question is a choice type -----");
         if (!selectedAnswers[questionId]) {
+          console.log(`Found unanswered single-choice question at index ${i}`);
           setCurrentQuestionIndex(i);
           return true;
         }
@@ -420,20 +440,20 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
       // Periksa kalo pilihan ganda kompleks
       if (question.type === "multiple" || question.type === "multi-choice") {
-        console.warn("----- Current question is a multi-choice type -----");
         if (
           !selectedCheckboxes[questionId] ||
           selectedCheckboxes[questionId].length === 0
         ) {
+          console.log(`Found unanswered multi-choice question at index ${i}`);
           setCurrentQuestionIndex(i);
           return true;
         }
       }
     }
 
+    console.log("No unanswered questions found in current section");
     return false;
   };
-
   const clearSavedProgress = () => {
     if (!quizId) return;
 
@@ -528,7 +548,6 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
-  // Show loading state while user data is being fetched
   if (!userResponse) {
     return (
       <div className="flex justify-center items-center min-h-screen">
@@ -557,6 +576,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
       <QuizContext.Provider
         value={{
           quiz,
+          quizId: quizId,
           selectedAnswers,
           selectedCheckboxes,
           currentStep,

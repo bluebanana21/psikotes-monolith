@@ -156,8 +156,8 @@ function UserModul() {
           <button
             className="btn btn-error"
             onClick={() => {
-              localStorage.removeItem("modul1Done");
-              localStorage.removeItem("modul2Done");
+              // localStorage.removeItem("modul1Done");
+              // localStorage.removeItem("modul2Done");
               navigate("/user_register");
               window.location.reload();
             }}

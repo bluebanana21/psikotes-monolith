@@ -64,14 +64,8 @@ export class userController {
       const { name, education, jenisKelamin, PoB, DoB, profileImage } =
         req.body;
 
-      if (!userId) {
-        return res.status(400).json({
-          success: false,
-          message: `bad request`,
-        });
-      }
-
       if (
+        !userId ||
         !name ||
         !education ||
         !jenisKelamin ||
@@ -302,40 +296,25 @@ export class userController {
     }
   }
 
-  // static async updateProfileImage(req: any, res: any) {
-  //   const { userId } = req.params;
-  //   const { profileImage } = req.body;
-  //   try {
-  //     if (!userId || !profileImage) {
-  //       return res.status(400).json({
-  //         success: false,
-  //         message: "bad request",
-  //       });
-  //     }
+  static async increaseViolations(req: any, res: any) {
+    const { userId } = req.params;
+    const { violations } = req.body;
 
-  //     const results = await dbUserService.updateProfileImage(
-  //       userId,
-  //       profileImage
-  //     );
+    if (!userId || !violations) {
+      return res.status(500).json({
+        success: false,
+        message: "bad request",
+      });
+    }
 
-  //     // Broadcast user deletion to all connected clients
-  //     const user = await dbUserService.getUserById(userId);
-  //     broadcastUpdate("USERS_UPDATED", {
-  //       success: true,
-  //       message: "user updated",
-  //       data: user,
-  //     });
+    const results = await dbUserService.increaseUserViolations(
+      violations,
+      userId,
+    );
 
-  //     return res.status(200).json({
-  //       success: true,
-  //       message: "profile updated",
-  //       data: results,
-  //     });
-  //   } catch (error) {
-  //     return res.status(400).json({
-  //       success: false,
-  //       message: "bad request",
-  //     });
-  //   }
-  // }
+    return res.status(200).json({
+      success:true,
+      message: 'Succesfully added violations to record'
+    })
+  }
 }

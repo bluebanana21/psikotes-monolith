@@ -237,7 +237,16 @@ export class authController {
         role: string;
         modul1Auth: number;
         modul2Auth: number;
+        violations: number;
       };
+
+      if (user.violations == 2) {
+        console.warn("User has accumulated too many violations");
+        return res.status(403).json({
+          success: false,
+          message: "User has accumulated too many violations",
+        });
+      }
 
       // check if password exists in database
       if (!user.password) {

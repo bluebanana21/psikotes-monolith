@@ -15,7 +15,7 @@ export default function QuizCheckboxList({
 
   return (
     <>
-      <p className="text-sm mb-2">
+      <p className="mb-2 text-lg">
         Pilih tepat {max} opsi ({selectedCount}/{max})
       </p>
       <div className="grid auto-cols-fr grid-flow-col w-full gap-3">
