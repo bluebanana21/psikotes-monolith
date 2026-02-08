@@ -342,7 +342,7 @@
   background-color: var(--discord-primary-active);
 }
 
-/* Edit button */
+/* View button */
 .btn-custom-animated-view {
   position: relative;
   display: flex;
@@ -404,7 +404,7 @@
 /* RIGHT-direction (arrow from right) */
 .btn-custom-animated-view.right .arr-1 { right: 10px; }     /* main arrow right */
 .btn-custom-animated-view.right .arr-2 { left: -25%; }      /* secondary arrow offscreen left */
-.btn-custom-animated-view.right .text  { transform: translateX(0px); }
+.btn-custom-animated-view.right .text  { transform: translateX(5px); }
 
 /* ---------- hover state: use per-element hover vars ---------- */
 .btn-custom-animated-view:hover {

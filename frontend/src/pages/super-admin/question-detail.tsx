@@ -1,5 +1,5 @@
 import type { responseType } from "../../interfaces/interfaces";
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import QuizImage from "../user/quiz/components/QuizCard/QuestionsType/QuizImage";
 import QuizCardBase from "../user/quiz/components/QuizCard/QuizCardBase";
 import { useModal } from "../../components/modal/Modal_alert";
@@ -19,6 +19,7 @@ const questionDetail = () => {
   const { setBreadcrumbs } = useBreadcrumb();
   const { questionId } = useParams();
   const { modulId, quizId } = useParams();
+  const MAX_INSTRUCTION = 300;
 
   useEffect(() => {
     setBreadcrumbs([
@@ -118,6 +119,29 @@ const questionDetail = () => {
     }
   };
 
+  function handleInstructionChange(e: React.ChangeEvent<HTMLTextAreaElement>) {
+    const value = e.target.value;
+
+    if (value.length <= MAX_INSTRUCTION) {
+      setInstruction(value);
+    } else {
+      setInstruction(value.slice(0, MAX_INSTRUCTION));
+    }
+  }
+
+  function handleInstructionPaste(
+    e: React.ClipboardEvent<HTMLTextAreaElement>,
+  ) {
+    const paste = e.clipboardData.getData("text");
+    const allowed = MAX_INSTRUCTION - (instruction ? instruction.length : 0);
+    if (paste.length > allowed) {
+      e.preventDefault();
+      const truncated = paste.slice(0, Math.max(0, allowed));
+      const newVal = (instruction || "") + truncated;
+      setInstruction(newVal.slice(0, MAX_INSTRUCTION));
+    }
+  }
+
   const openUpdateInstructionModal = () => {
     setInstruction(question.questionInstructions);
     updateInstructionRef.current?.showModal();
@@ -127,7 +151,7 @@ const questionDetail = () => {
     <>
       <dialog
         ref={updateInstructionRef}
-        id="Edit_Client_Modal"
+        id="Edit_Instruction_Modal"
         className="modal modal-bottom sm:modal-middle"
       >
         <form
@@ -147,19 +171,35 @@ const questionDetail = () => {
               ✕
             </button>
           </div>
+
           <form
-            method="dialog"
-            className="px-6 py-6 space-y-4"
+            className="px-6 py-4 space-y-6 max-h-[70vh] overflow-y-auto"
             onSubmit={() => handleUpdate()}
           >
-            <textarea
-              placeholder="Instructions"
-              value={instruction}
-              onChange={(e) => setInstruction(e.target.value)}
-              className="textarea textarea-bordered w-full"
-            />
+            <section>
+              <h4 className="font-medium opacity-70">Instruction Text</h4>
+              <textarea
+                placeholder="Write instruction here (max 300 characters)"
+                value={instruction}
+                onChange={handleInstructionChange}
+                onPaste={handleInstructionPaste}
+                maxLength={300}
+                rows={6}
+                className="textarea textarea-bordered w-full min-h-30 resize-y"
+              />
+
+              <div className="flex items-center justify-between text-sm opacity-70">
+                <span>{instruction?.length || 0}/300 characters</span>
+                <span>{300 - (instruction?.length || 0)} left</span>
+              </div>
+            </section>
+
             <div className="pt-4">
-              <button className="btn btn-custom w-full" type="submit">
+              <button
+                className="btn btn-custom w-full"
+                type="submit"
+                disabled={!instruction || instruction.trim().length === 0}
+              >
                 Update Instruction
               </button>
             </div>
