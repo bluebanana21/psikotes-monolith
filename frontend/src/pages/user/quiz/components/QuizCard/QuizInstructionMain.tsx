@@ -37,12 +37,14 @@ export default function QuizInstructionCard({
         )}
       </div>
       <div className=" flex items-start justify-start mb-2 gap-5 p-4">
-        <h3 className="font-medium mb-2">
+        <h1 className="font-medium mb-2 text-xl">
           {question.noSoal || question.noSoal}.
-        </h3>
-        {info && <p className="text-xs text-base-content/60 mb-4">{info}</p>}
+        </h1>
+        {/* {info && <h1 className="text-xs text-base-content/60 mb-4">{info}</h1>} */}
 
-        {question.question_text && <p>{question.question_text}</p>}
+        {question.question_text && (
+          <h1 className="text-xl">{question.question_text}</h1>
+        )}
       </div>
 
       {question.image && <QuizImage src={question.image} />}
