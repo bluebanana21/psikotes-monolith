@@ -328,8 +328,6 @@ export class authController {
           role: user.role,
           modul1Auth: user.modul1Auth,
           modul2Auth: user.modul2Auth,
-          // modul1Done,
-          // modul2Done,
         },
       });
     } catch (error) {
