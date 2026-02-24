@@ -454,6 +454,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     console.log("No unanswered questions found in current section");
     return false;
   };
+
   const clearSavedProgress = () => {
     if (!quizId) return;
 

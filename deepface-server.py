@@ -6,7 +6,7 @@ import tempfile
 import traceback
 
 app = Flask(__name__)
-CORS(app)  # Enable CORS for all routes
+CORS(app)
 
 @app.route('/', methods=['GET'])
 def home():
@@ -29,14 +29,12 @@ def verify():
     - distance_metric: Distance metric (default: cosine)
     """
     try:
-        # Get uploaded files
         img1 = request.files.get('img1')
         img2 = request.files.get('img2')
         
         if not img1 or not img2:
             return jsonify({"error": "Both img1 and img2 are required"}), 400
         
-        # Get optional parameters
         model_name = request.form.get('model_name', 'Facenet512')
         detector_backend = request.form.get('detector_backend', 'opencv')
         distance_metric = request.form.get('distance_metric', 'cosine')
@@ -46,7 +44,6 @@ def verify():
         print(f"  Detector: {detector_backend}")
         print(f"  Metric: {distance_metric}")
         
-        # Save files temporarily
         with tempfile.NamedTemporaryFile(delete=False, suffix='.jpg') as tmp1:
             img1.save(tmp1.name)
             img1_path = tmp1.name
@@ -56,7 +53,6 @@ def verify():
             img2_path = tmp2.name
         
         try:
-            # Perform verification
             print("Running DeepFace.verify...")
             result = DeepFace.verify(
                 img1_path=img1_path,
@@ -93,13 +89,11 @@ def analyze():
     - detector_backend: Face detector (default: opencv)
     """
     try:
-        # Get uploaded file
         img = request.files.get('img')
         
         if not img:
             return jsonify({"error": "img is required"}), 400
         
-        # Get optional parameters
         actions_str = request.form.get('actions', '["age", "gender", "emotion", "race"]')
         detector_backend = request.form.get('detector_backend', 'opencv')
         
@@ -111,13 +105,11 @@ def analyze():
         import json
         actions = json.loads(actions_str)
         
-        # Save file temporarily
         with tempfile.NamedTemporaryFile(delete=False, suffix='.jpg') as tmp:
             img.save(tmp.name)
             img_path = tmp.name
         
         try:
-            # Perform analysis
             print("Running DeepFace.analyze...")
             result = DeepFace.analyze(
                 img_path=img_path,
@@ -152,13 +144,11 @@ def represent():
     - detector_backend: Face detector (default: opencv)
     """
     try:
-        # Get uploaded file
         img = request.files.get('img')
         
         if not img:
             return jsonify({"error": "img is required"}), 400
         
-        # Get optional parameters
         model_name = request.form.get('model_name', 'Facenet512')
         detector_backend = request.form.get('detector_backend', 'opencv')
         
@@ -166,13 +156,11 @@ def represent():
         print(f"  Model: {model_name}")
         print(f"  Detector: {detector_backend}")
         
-        # Save file temporarily
         with tempfile.NamedTemporaryFile(delete=False, suffix='.jpg') as tmp:
             img.save(tmp.name)
             img_path = tmp.name
         
         try:
-            # Get face embedding
             print("Running DeepFace.represent...")
             embedding = DeepFace.represent(
                 img_path=img_path,
@@ -184,7 +172,6 @@ def represent():
             return jsonify(embedding)
         
         finally:
-            # Clean up temp file
             try:
                 os.unlink(img_path)
             except:
@@ -221,5 +208,5 @@ if __name__ == '__main__':
     print("=" * 70)
     print()
     
-    # Run the Flask app
+    # Run flask app
     app.run(host='0.0.0.0', port=5005, debug=True, threaded=True)

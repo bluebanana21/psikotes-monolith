@@ -13,25 +13,19 @@ import path from "path";
 import CIFTRouter from "../routes/CIFTRoutes.ts";
 import userRouter from "../routes/userRoutes.ts";
 import { authController } from "../controllers/auth.controllers.ts";
+import { fileURLToPath } from "url";
 
 const app = express();
 const PORT = process.env.PORT;
-
-// Create HTTP server
 const server = createServer(app);
 
 // Create WebSocket server
 const wss = new WebSocketServer({ server });
-
-// Store connected WS clients
 const clients = new Set<WebSocket>();
 
-// Get the directory of the current module
-import { fileURLToPath } from "url";
+// Uploads path based to file
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-
-// Uploads path relative to this file (backend/src/server/index.ts)
 const uploadsPath = path.join(__dirname, "..", "uploads");
 console.log("Server directory (__dirname):", __dirname);
 console.log("Uploads directory path:", uploadsPath);
@@ -55,9 +49,10 @@ app.use("/api", [
   userRouter,
 ]);
 
+// Check API status
 app.get("/api/health", (req: Request, res: Response) => {
   res.json({
-    message: "Welcome to Node.js + TypeScript API",
+    message: "Welcome to API Server",
     status: "healthy",
   });
 });
@@ -128,10 +123,10 @@ if (process.env.NODE_ENV === "production") {
   });
 }
 
-// clean up OTP's every hour
+// Clean up OTP
 setInterval(() => {
   authController.cleanupExpiredOTPS();
-}, 3600000);
+}, 3600000); // 1 hour
 
 async function startServer() {
   try {

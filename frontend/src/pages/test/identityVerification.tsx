@@ -98,7 +98,7 @@ export function useIdentityVerification(
               violations: 1,
             }),
           });
-          
+
           const response = await fetch("http://localhost:3005/api/logout", {
             method: "POST",
             headers: {
@@ -131,7 +131,7 @@ export function useIdentityVerification(
   }, [webcamRef, referenceImage]);
 
   useEffect(() => {
-    // Don't start if not enabled or missing reference image
+    // Dont start if not enabled or missing reference image
     if (!enabled || !referenceImage) {
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
@@ -140,7 +140,7 @@ export function useIdentityVerification(
       return;
     }
 
-    // Run once immediately, then every 8 seconds
+    // Run evey 8 seconds
     void verify();
     intervalRef.current = setInterval(() => void verify(), VERIFY_INTERVAL_MS);
 

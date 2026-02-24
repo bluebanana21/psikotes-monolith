@@ -123,7 +123,6 @@ export class userController {
 
       await dbUserService.deleteUser(userId);
 
-      // Broadcast user deletion to all connected clients
       const allUsers = await dbUserService.getAllUsers();
       broadcastUpdate("USERS_UPDATED", {
         success: true,
@@ -200,7 +199,6 @@ export class userController {
         { expiresIn: "24h" },
       );
 
-      // Broadcast new user registration to all connected clients
       const allUsers = await dbUserService.getAllUsers();
       broadcastUpdate("USERS_UPDATED", {
         success: true,

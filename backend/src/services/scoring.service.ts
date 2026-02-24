@@ -208,6 +208,7 @@ export class scoringService {
         .catch(reject);
     });
   }
+
   static async createReview(rawResults: resultsFromDb): Promise<number> {
     return new Promise((resolve, reject) => {
       let IQ = 0,

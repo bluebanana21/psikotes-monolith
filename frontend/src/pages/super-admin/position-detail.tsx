@@ -119,11 +119,11 @@ const positionDetail = () => {
       .replaceAll(/dayaTangkap/gi, "daya tangkap ")
       .replaceAll(/DTStandard/gi, "nilai standar daya tangkap ")
       .replaceAll(/unmetStandards/gi, "angka dibawah standar ")
-      .replaceAll(/>=/gi, "lebih dari atau sama dengan ")
-      .replaceAll(/>/gi, "lebih dari ")
-      .replaceAll(/<=/gi, "kurang dari atau sama dengan ")
-      .replaceAll(/</gi, "kurang dari ")
-      .replaceAll(/==/gi, "sama dengan ");
+      .replaceAll(/>=/gi, " lebih dari atau sama dengan ")
+      .replaceAll(/>/gi, " lebih dari ")
+      .replaceAll(/<=/gi, " kurang dari atau sama dengan ")
+      .replaceAll(/</gi, " kurang dari ")
+      .replaceAll(/==/gi, " sama dengan ");
 
     return value;
   };

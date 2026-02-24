@@ -320,7 +320,7 @@ function Profile() {
               </div>
             </div>
 
-            <div className="p-6 border-t border-base-300 grid grid-cols-2 gap-4">
+            {/* <div className="p-6 border-t border-base-300 grid grid-cols-2 gap-4">
               <div>
                 <p className="text-xs uppercase tracking-wide opacity-60 mb-1">
                   Password
@@ -340,7 +340,7 @@ function Profile() {
                   Ubah Password
                 </button>
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

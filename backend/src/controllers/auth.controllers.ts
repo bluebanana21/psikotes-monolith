@@ -203,7 +203,6 @@ export class authController {
     try {
       const { email, password } = req.body;
 
-      // input validation
       if (!email || !password) {
         return res.status(400).json({
           success: false,
@@ -213,7 +212,6 @@ export class authController {
 
       const query = `select * from users where email = ?`;
 
-      // promise database query to use async
       const results: RowDataPacket[] = await new Promise((resolve, reject) => {
         legacyQuery(query, [email], (err: any, results: any) => {
           if (err) reject(err);
@@ -248,7 +246,6 @@ export class authController {
         });
       }
 
-      // check if password exists in database
       if (!user.password) {
         console.error(`User ${user.email} has null password`);
         return res.status(500).json({

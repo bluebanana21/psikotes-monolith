@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 
-// Dynamic authorization based on quizId
+// Dynamic auth based on quizId
 export const authorizeQuizDynamic = (req: any, res: any, next: any) => {
   const authHeader = req.headers["authorization"];
   const { quizId } = req.params;
@@ -12,7 +12,6 @@ export const authorizeQuizDynamic = (req: any, res: any, next: any) => {
     });
   }
 
-  // Extract token from "Bearer TOKEN" format
   const token = authHeader.startsWith("Bearer ")
     ? authHeader.slice(7)
     : authHeader;
@@ -24,7 +23,6 @@ export const authorizeQuizDynamic = (req: any, res: any, next: any) => {
     });
   }
 
-  // Verify the token (this also decodes it)
   jwt.verify(token, "ourSecretKey", function (err: any, decoded: any) {
     if (err) {
       console.log(err);
@@ -34,8 +32,6 @@ export const authorizeQuizDynamic = (req: any, res: any, next: any) => {
       });
     }
 
-    // Determine which module based on quizId
-    // quizId "1" = modul1, quizId "2" = modul2
     let requiredModule: string;
 
     if (quizId === "1") {
@@ -49,7 +45,6 @@ export const authorizeQuizDynamic = (req: any, res: any, next: any) => {
       });
     }
 
-    // Check permission for the required module
     const permissionKey = `${requiredModule}Auth`;
     if (decoded[permissionKey] !== 1) {
       return res.status(403).json({
@@ -58,9 +53,8 @@ export const authorizeQuizDynamic = (req: any, res: any, next: any) => {
       });
     }
 
-    // Attach decoded token to request for use in next middleware/controller
     req.user = decoded;
-    req.quizModule = requiredModule; // Optional: attach module info
+    req.quizModule = requiredModule;
     next();
   });
 };

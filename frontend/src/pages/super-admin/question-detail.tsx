@@ -127,16 +127,6 @@ const questionDetail = () => {
     }
   };
 
-  // function handleInstructionChange(e: React.ChangeEvent<HTMLTextAreaElement>) {
-  //   const value = e.target.value;
-
-  //   if (value.length <= MAX_INSTRUCTION) {
-  //     setInstruction(value);
-  //   } else {
-  //     setInstruction(value.slice(0, MAX_INSTRUCTION));
-  //   }
-  // }
-
   function handleInstructionPaste(
     e: React.ClipboardEvent<HTMLTextAreaElement>,
   ) {
@@ -149,8 +139,6 @@ const questionDetail = () => {
       setInstruction(newVal.slice(0, MAX_INSTRUCTION));
     }
   }
-
-  // console.log("Question ID is ", questionId);
 
   return (
     <>
@@ -282,15 +270,7 @@ const questionDetail = () => {
                           key={choice.id}
                           className={`quiz-option flex flex-col items-center justify-center rounded-lg w-full p-2 transition "" `}
                         >
-                          <input
-                            type="checkbox"
-                            disabled
-                            // checked={isChecked}
-                            // disabled={isDisabled}
-                            // onChange={(e) =>
-                            //   onCheckboxChange(question.id, choice.id, e.target.checked)
-                            // }
-                          />
+                          <input type="checkbox" disabled />
 
                           {choice.imagePath && (
                             <img

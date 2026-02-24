@@ -26,7 +26,6 @@ connection.connect(function (err: any) {
   }
 });
 
-// Callback version (for existing code)
 export const legacyQuery = <T = any>(
   sql: string,
   params: any,

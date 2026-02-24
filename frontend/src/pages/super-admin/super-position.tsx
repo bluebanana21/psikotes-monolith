@@ -15,14 +15,14 @@ import { BiSolidEditAlt } from "react-icons/bi";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { AiOutlineEye } from "react-icons/ai";
 
-  const buttonStyle: CSSProperties = {
-    "--btn-text": "#E0B607",
-    "--btn-text-hover": "#fff9e6",
-    "--btn-icon": "#EBBF08",
-    "--btn-icon-hover": "#fff9e6",
-    "--btn-bg": "#E0B607",
-    "--btn-bg-hover": "#7645FF",
-  } as CSSProperties;
+const buttonStyle: CSSProperties = {
+  "--btn-text": "#E0B607",
+  "--btn-text-hover": "#fff9e6",
+  "--btn-icon": "#EBBF08",
+  "--btn-icon-hover": "#fff9e6",
+  "--btn-bg": "#E0B607",
+  "--btn-bg-hover": "#7645FF",
+} as CSSProperties;
 
 const initialAspect = [
   { aspect: "GS", Standard: 0 },
@@ -174,7 +174,7 @@ const superPosition = () => {
 
   const editData = (positionId: number, position: positionType) => {
     setPositionName(position.positionName);
-    setPositionRole(position.positionDesc);
+    setPositionRole(position.positionRole);
     setPositionDesc(position.positionDesc);
     setKecerdasanUmum(position.KUStandard);
     setDayaTangkap(position.DTStandard);
@@ -473,10 +473,10 @@ const superPosition = () => {
                 navigate(`/super-admin/position-detail/${row.id}`);
               }}
             >
-                <FaArrowRightLong className="arr-2 " />
-                <span className="text arr-2">View</span>
-                <span className="circle"></span>
-                <AiOutlineEye className="arr-1" />
+              <FaArrowRightLong className="arr-2 " />
+              <span className="text arr-2">View</span>
+              <span className="circle"></span>
+              <AiOutlineEye className="arr-1" />
             </button>
             <button
               className="btn btn-outline btn-sm btn-info"

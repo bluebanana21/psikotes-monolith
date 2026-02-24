@@ -27,7 +27,7 @@ const runDelete = async () => {
 
   try {
     await runner.runOperation(deletePath);
-    console.log("✓ Operation process completed");
+    console.log("Operation process completed");
     process.exit(0);
   } catch (error) {
     console.error("Operation error:", error);

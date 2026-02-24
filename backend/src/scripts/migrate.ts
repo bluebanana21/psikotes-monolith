@@ -9,20 +9,16 @@ const runMigrations = async () => {
   const __filename = fileURLToPath(import.meta.url);
   const __dirname = dirname(__filename);
 
+  const possiblePaths = "backend/src/database/migrations";
   // possible file paths
-  const possiblePaths = [
-    "backend/src/database/migrations",
-    "./backend/src/database/migrations",
-    path.join(process.cwd(), "backend/src/database/migrations"),
-    path.join(__dirname, "../database/migrations"),
-  ];
+  // "./backend/src/database/migrations",
+  // path.join(process.cwd(), "backend/src/database/migrations"),
+  // path.join(__dirname, "../database/migrations"),
 
   console.log("Current working directory:", process.cwd());
   console.log("__dirname:", __dirname);
 
-  let migrationsPath = possiblePaths[0];
-
-  // Find the first path that exists
+  let migrationsPath = possiblePaths;
 
   for (const p of possiblePaths) {
     const resolved = path.resolve(p);

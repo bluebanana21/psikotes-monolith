@@ -62,10 +62,8 @@ export class surveyController {
         });
       }
 
-      // get survey basic info
       const surveyQuery = `select * from surveys where id = ?`;
 
-      // promise database queries for easier async handling
       const queryAsync = (query: string, params: any[]) => {
         return new Promise((resolve, reject) => {
           legacyQuery(query, params, (err: any, results: any) => {

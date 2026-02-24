@@ -113,6 +113,7 @@ const quizDetail = () => {
   };
 
   const updateData = async () => {
+    updateModulRef.current?.close();
     const ok = await confirm({
       intent: "info",
       title: "Update modul data",
