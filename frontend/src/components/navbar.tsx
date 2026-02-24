@@ -112,7 +112,7 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
       {/* Start */}
       <div className="navbar-start">
         <img
-          src="https://persada.id/assets/img/logo_persada.png"
+          src="/src/pic/logo persada.png"
           alt="Logo"
           className="ml-16 w-30"
         />
