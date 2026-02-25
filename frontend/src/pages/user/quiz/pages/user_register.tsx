@@ -29,7 +29,9 @@ function UserRegister() {
   };
 
   useEffect(() => {
-    fetch("http://localhost:3005/verify/" + token + "/" + email);
+    fetch("http://localhost:3005/verify/" + token + "/" + email).catch(
+      (error) => navigate("/404"),
+    );
     console.log(token);
     localStorage.clear();
     localStorage.setItem("token", token!);

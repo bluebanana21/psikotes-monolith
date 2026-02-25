@@ -14,6 +14,8 @@ import CIFTRouter from "../routes/CIFTRoutes.ts";
 import userRouter from "../routes/userRoutes.ts";
 import { authController } from "../controllers/auth.controllers.ts";
 import { fileURLToPath } from "url";
+import { useNavigate, useParams } from "react-router-dom";
+import authenticateToken from "../middleware/token.middleware";
 
 const app = express();
 const PORT = process.env.PORT;
@@ -49,8 +51,10 @@ app.use("/api", [
   userRouter,
 ]);
 
+const navigate = useNavigate();
+
 // Check API status
-app.get("/api/health", (req: Request, res: Response) => {
+app.get("/api/health", authenticateToken, (req: Request, res: Response) => {
   res.json({
     message: "Welcome to API Server",
     status: "healthy",
@@ -66,11 +70,17 @@ app.get("/verify/:token/:email", (req, res) => {
       message: `invalid token`,
     });
   }
+
   const email = decoded["email"];
   jwt.verify(token, "ourSecretKey", function (err, decoded) {
     if (err) {
       console.log(err);
       res.send("email validation failed, link is possibly invalid or expired");
+      if (err.name == "TokenExpiredError") {
+        return res.status(401).json({
+          message: "verification link has expired",
+        });
+      }
     } else {
       const query = `update users set status='verified' where email = ?`;
       legacyQuery(query, email, (err: any, res: any) => {

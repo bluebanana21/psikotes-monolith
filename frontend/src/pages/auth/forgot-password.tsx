@@ -292,7 +292,7 @@ export default function ForgotPassword() {
                   transition={{ delay: 0.2 }}
                 >
                   Reset Password
-                  <p className="text-sm text-gray-600 mt-2 text-center">
+                  <p className="text-sm font-light mt-2 text-center">
                     Masukkan email yang terdaftar. Kami akan mengirim kode
                     verifikasi.
                   </p>
@@ -305,7 +305,7 @@ export default function ForgotPassword() {
                   transition={{ delay: 0.3, duration: 0.5 }}
                 >
                   <img
-                    src="https://persada.id/assets/img/logo_persada.png"
+                    src="/src/pic/logo persada.png"
                     alt="Logo"
                     className="w-40"
                   />
@@ -317,21 +317,40 @@ export default function ForgotPassword() {
                     animate={{ x: 0, opacity: 1 }}
                     transition={{ delay: 0.4 }}
                   >
-                    <label className="block text-sm font-medium text-gray-700">
-                      Email
-                    </label>
-
-                    <input
-                      type="email"
-                      inputMode="email"
-                      placeholder="you@example.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className=" input input-bordered w-full  rounded-md"
-                      required
-                      aria-label="email"
-                      minLength={5}
-                    />
+                    <fieldset className="fieldset">
+                      <legend className="fieldset-legend text-start">
+                        Email
+                      </legend>
+                      <div className="input input-bordered flex item-center validator w-full">
+                        <svg
+                          className="h-[1em] opacity-50"
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                        >
+                          <g
+                            strokeLinejoin="round"
+                            strokeLinecap="round"
+                            strokeWidth="2.5"
+                            fill="none"
+                            stroke="currentColor"
+                          >
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                          </g>
+                        </svg>
+                        <input
+                          type="text"
+                          placeholder="Email"
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          className="grow peer validator"
+                          required
+                          minLength={3}
+                          maxLength={30}
+                          pattern="[A-Za-z0-9-]+"
+                        />
+                      </div>
+                    </fieldset>
                   </motion.div>
 
                   <motion.button
@@ -385,7 +404,7 @@ export default function ForgotPassword() {
                   transition={{ delay: 0.3, duration: 0.5 }}
                 >
                   <img
-                    src="https://persada.id/assets/img/logo_persada.png"
+                    src="/src/pic/logo persada.png"
                     alt="Logo"
                     className="w-40"
                   />
@@ -549,7 +568,7 @@ export default function ForgotPassword() {
                   transition={{ delay: 0.3, duration: 0.5 }}
                 >
                   <img
-                    src="https://persada.id/assets/img/logo_persada.png"
+                    src="/src/pic/logo persada.png"
                     alt="Logo"
                     className="w-40"
                   />

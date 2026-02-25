@@ -360,17 +360,26 @@ export class authController {
 
       const trimmedMail = email.trim();
 
-      const userExists = await queryPromise(
-        `Select id from users where email = ?`,
+      const user = await queryPromise(
+        `Select id, status from users where email = ?`,
         [trimmedMail],
       );
 
-      if (userExists.length == 0) {
+      if (user.length == 0) {
         return res.status(400).json({
           success: false,
           message: "email not found",
         });
       }
+
+      if (user.status != "verified") {
+        return res.status(400).json({
+          success: false,
+          message: "email unverified",
+        });
+      }
+
+      console.log("user data is ", user);
 
       const otp = Math.floor(100000 + Math.random() * 900000);
       console.log(`OTP ${otp} generated for ${email}`);

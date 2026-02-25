@@ -109,7 +109,7 @@ function Login() {
 
         <div className="flex justify-center">
           <img
-            src="https://persada.id/assets/img/logo_persada.png"
+            src="/src/pic/logo persada.png"
             alt="Logo"
             className="justify-center w-40"
           />
@@ -183,9 +183,8 @@ function Login() {
                 title="Must be more than 8 characters, including number, lowercase letter, uppercase letter"
               />
             </div>
-            <a href="/forgot_password" target="_blank">
-              Forgot your password?
-            </a>
+
+            <a href="/forgot_password">Forgot your password?</a>
           </fieldset>
 
           <button type="submit" className="btn btn-primary w-1/2 rounded-3xl">

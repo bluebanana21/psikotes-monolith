@@ -78,8 +78,6 @@ const questionDetail = () => {
 
   const question = questionResponse?.data;
 
-  const editData = () => {};
-
   const openUpdateInstructionModal = () => {
     setInstruction(question.questionInstructions);
     updateInstructionRef.current?.showModal();
@@ -117,6 +115,7 @@ const questionDetail = () => {
       );
 
       if (response.ok) {
+        console.log("updated instructions");
         showAlert("Instructions succesfully updated", "success");
       } else {
         showAlert("Instructions failed to update", "error");
