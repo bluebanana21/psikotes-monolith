@@ -1,21 +1,6 @@
 services:
   mysql:
     image: mysql:8.0
-    container_name: psikotes_mysql
-    restart: unless-stopped
-    environment:
-      MYSQL_ROOT_PASSWORD: ""
-      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
-      MYSQL_DATABASE: psikotes_mono
-    ports:
-      - "3306:3306"
-    volumes:
-      - mysql_data:/var/lib/mysql
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
 
   backend:
     build:
@@ -33,11 +18,9 @@ services:
       DATABASE_PORT: 3306
       DATABASE_NAME: psikotes_mono
       PORT: 3005
-      SMTP_USER: m.affanfahrozi@gmail.com
-      SMTP_PASS: lquf hequ itai rniy
-      JWT_SECRET: ourSecretKey
-    ports:
-      - "3005:3005"
+      JWT_SECRET: ${JWT_SECRET}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASS: ${SMTP_PASS}
 
   frontend:
     build:
@@ -47,10 +30,3 @@ services:
     restart: unless-stopped
     depends_on:
       - backend
-    environment:
-      PORT: 3000
-    ports:
-      - "3000:3000"
-
-volumes:
-  mysql_data:
