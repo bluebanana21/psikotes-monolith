@@ -51,8 +51,6 @@ app.use("/api", [
   userRouter,
 ]);
 
-const navigate = useNavigate();
-
 // Check API status
 app.get("/api/health", authenticateToken, (req: Request, res: Response) => {
   res.json({

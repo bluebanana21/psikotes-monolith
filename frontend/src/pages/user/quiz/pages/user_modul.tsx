@@ -7,11 +7,13 @@ import type {
   modulType,
   responseType,
 } from "../../../../interfaces/interfaces";
+import { useModal } from "../../../../components/modal/Modal_alert";
 
 function UserModul() {
   const [userResponse, setUserResponse] = useState<responseType>();
   const [modulResponse, setModulResponse] = useState<responseType>();
   const { showAlert } = useAlert();
+  const { confirm } = useModal();
   const navigate = useNavigate();
   const userId = localStorage.getItem("userId");
 
@@ -85,6 +87,21 @@ function UserModul() {
     };
   }, []);
 
+  useEffect(() => {
+    if (progress.modul2Done) {
+      confirm({
+        intent: "finish",
+        title: "All moduls finished",
+        message: "Please click the button below.",
+        confirmText: "Ok",
+      }).then((result) => {
+        if (result) {
+          navigate("/");
+        }
+      });
+    }
+  }, [progress.modul2Done]);
+
   return (
     <div className="flex flex-col items-center px-6 md:px-20 py-10 space-y-10">
       {/* UPPER */}
@@ -150,22 +167,6 @@ function UserModul() {
           currentStep={progress.modul2Done ? 3 : progress.modul1Done ? 2 : 1}
         />
       </div>
-
-      {progress.modul2Done && (
-        <div className="flex justify-center mt-6">
-          <button
-            className="btn btn-error"
-            onClick={() => {
-              // localStorage.removeItem("modul1Done");
-              // localStorage.removeItem("modul2Done");
-              navigate("/user_register");
-              window.location.reload();
-            }}
-          >
-            Go Back To Login
-          </button>
-        </div>
-      )}
     </div>
   );
 }

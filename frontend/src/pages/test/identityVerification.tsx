@@ -13,13 +13,12 @@ interface VerificationResult {
 }
 
 const DEEPFACE_API_URL = "http://localhost:5005";
-const VERIFY_INTERVAL_MS = 8000; // 8 seconds
+const VERIFY_INTERVAL_MS = 15000; // 15 seconds
 
 function base64ToBlob(base64: string): Blob {
   const base64Data = base64.split(",")[1];
   const byteCharacters = atob(base64Data);
   const byteNumbers = new Array(byteCharacters.length);
-  const userId = localStorage.getItem("userId");
 
   for (let i = 0; i < byteCharacters.length; i++) {
     byteNumbers[i] = byteCharacters.charCodeAt(i);
@@ -32,16 +31,20 @@ function base64ToBlob(base64: string): Blob {
 export function useIdentityVerification(
   webcamRef: React.RefObject<Webcam | null>,
   referenceImage: string | null | undefined,
-  enabled: boolean = true,
+  enabled: boolean,
+  // userId: string | null,
 ) {
   const navigate = useNavigate();
   const { showAlert } = useAlert();
+  const userId = localStorage.getItem("userId");
+  console.log("Component is ", enabled);
 
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   // Prevent overlapping requests if one is still in-flight
   const isVerifyingRef = useRef(false);
 
   const verify = useCallback(async () => {
+    console.log("[IV] verify called — isVerifying:", isVerifyingRef.current);
     if (isVerifyingRef.current) return;
     if (!webcamRef.current || !referenceImage) {
       console.warn(
@@ -65,6 +68,7 @@ export function useIdentityVerification(
       formData.append("model_name", "Facenet");
       formData.append("detector_backend", "opencv");
       formData.append("distance_metric", "cosine");
+      console.log("Sending data to API");
 
       const response = await fetch(`${DEEPFACE_API_URL}/verify`, {
         method: "POST",
@@ -131,6 +135,12 @@ export function useIdentityVerification(
   }, [webcamRef, referenceImage]);
 
   useEffect(() => {
+    console.log(
+      "[IV] effect fired — enabled:",
+      enabled,
+      "refImage:",
+      !referenceImage,
+    );
     // Dont start if not enabled or missing reference image
     if (!enabled || !referenceImage) {
       if (intervalRef.current) {
@@ -141,6 +151,7 @@ export function useIdentityVerification(
     }
 
     // Run evey 8 seconds
+    console.log("[IV] Starting verification interval");
     void verify();
     intervalRef.current = setInterval(() => void verify(), VERIFY_INTERVAL_MS);
 

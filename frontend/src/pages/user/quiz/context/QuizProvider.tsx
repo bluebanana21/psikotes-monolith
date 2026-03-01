@@ -105,14 +105,6 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   const currentView: QuizView =
     isInstructionStep || currentStep == 0 ? "instruction" : "quiz";
 
-  const referenceImage = userResponse?.data?.verificationImage || null;
-
-  useIdentityVerification(
-    webcamRef,
-    referenceImage,
-    currentView === "instruction",
-  );
-
   // Prevent back button
   useEffect(() => {
     window.history.pushState(null, "", window.location.href);
@@ -549,12 +541,25 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
+  const referenceImage = userResponse?.data?.verificationImage;
+
+  useIdentityVerification(
+    webcamRef,
+    referenceImage,
+    currentView == "quiz",
+    // userId,
+  );
+
   if (!userResponse) {
     return (
       <div className="flex justify-center items-center min-h-screen">
         <span className="loading loading-spinner loading-xl"></span>
       </div>
     );
+  }
+
+  if (!userId) {
+    return <div className="">User Id not available</div>;
   }
 
   // pauseTimer();
