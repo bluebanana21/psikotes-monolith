@@ -4,7 +4,7 @@ WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm install:all
+RUN npm run install:all
 
 RUN npm run migrate
 
