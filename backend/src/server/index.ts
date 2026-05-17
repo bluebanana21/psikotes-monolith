@@ -14,11 +14,11 @@ import CIFTRouter from "../routes/CIFTRoutes.ts";
 import userRouter from "../routes/userRoutes.ts";
 import { authController } from "../controllers/auth.controllers.ts";
 import { fileURLToPath } from "url";
-import { useNavigate, useParams } from "react-router-dom";
-import authenticateToken from "../middleware/token.middleware";
+import { loadEnvFile } from "node:process";
+
+loadEnvFile("./.env");
 
 const app = express();
-const PORT = process.env.PORT;
 const server = createServer(app);
 
 // Create WebSocket server
@@ -52,7 +52,7 @@ app.use("/api", [
 ]);
 
 // Check API status
-app.get("/api/health", authenticateToken, (req: Request, res: Response) => {
+app.get("/api/health", (req: Request, res: Response) => {
   res.json({
     message: "Welcome to API Server",
     status: "healthy",
@@ -136,6 +136,8 @@ setInterval(() => {
   authController.cleanupExpiredOTPS();
 }, 3600000); // 1 hour
 
+const PORT = process.env.PORT || 3005;
+
 async function startServer() {
   try {
     console.log("Initializing database...");
@@ -143,7 +145,7 @@ async function startServer() {
     console.log("Database initialized successfully");
 
     server.listen(Number(PORT), "0.0.0.0", () => {
-      console.log(`Server is running at Port: ${PORT}`);
+      console.log(`Server running at Port: ${PORT}`);
       console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
       console.log(`WebSocket server is running`);
     });
