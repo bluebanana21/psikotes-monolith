@@ -41,14 +41,14 @@ function UserModul() {
   // -----------------------
 
   useEffect(() => {
-    fetch("http://localhost:3005/api/get-module/")
+    fetch("/api/get-module/")
       .then((res) => res.json())
       .then((data) => {
         setModulResponse(data);
       })
       .catch((error) => console.error(`error fetching modules ${error}`));
 
-    fetch(`http://localhost:3005/api/get-users/${userId}`)
+    fetch(`/api/get-users/${userId}`)
       .then((res) => res.json())
       .then((data) => {
         setUserResponse(data);

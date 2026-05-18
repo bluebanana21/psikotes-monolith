@@ -146,15 +146,12 @@ const superPosition = () => {
     if (!ok) return;
 
     try {
-      const response = await fetch(
-        `http://localhost:3005/api/delete-position/${positionId}`,
-        {
-          method: "DELETE",
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
+      const response = await fetch(`/api/delete-position/${positionId}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
-      );
+      });
 
       if (response.ok) {
         showAlert("Position deleted successfully", "success");
@@ -208,30 +205,27 @@ const superPosition = () => {
         aspectsData[aspect.aspect] = aspect.Standard;
       });
 
-      const response = await fetch(
-        `http://localhost:3005/api/update-position/${positionId}`,
-        {
-          method: "PATCH",
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            position: positionName,
-            role: positionRole,
-            desc: positionDesc,
-            KU: kecerdasanUmum,
-            DT: dayaTangkap,
-            ...aspectsData,
-            DS1: combineConditionParts(conditions.firstCond),
-            DS2: combineConditionParts(conditions.secondCond),
-            DI1: combineConditionParts(conditions.thirdCond),
-            DI2: combineConditionParts(conditions.fourthCond),
-            TD1: combineConditionParts(conditions.fifthCond),
-            TD2: combineConditionParts(conditions.sixthCond),
-          }),
+      const response = await fetch(`/api/update-position/${positionId}`, {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+          "Content-Type": "application/json",
         },
-      );
+        body: JSON.stringify({
+          position: positionName,
+          role: positionRole,
+          desc: positionDesc,
+          KU: kecerdasanUmum,
+          DT: dayaTangkap,
+          ...aspectsData,
+          DS1: combineConditionParts(conditions.firstCond),
+          DS2: combineConditionParts(conditions.secondCond),
+          DI1: combineConditionParts(conditions.thirdCond),
+          DI2: combineConditionParts(conditions.fourthCond),
+          TD1: combineConditionParts(conditions.fifthCond),
+          TD2: combineConditionParts(conditions.sixthCond),
+        }),
+      });
 
       if (response.ok) {
         showAlert("Position updated successfully", "success");
@@ -286,7 +280,7 @@ const superPosition = () => {
       },
     ]);
 
-    fetch("http://localhost:3005/api/get-positions/")
+    fetch("/api/get-positions/")
       .then((res) => res.json())
       .then((data) => setPositionResponse(data))
       .catch((error) => console.error(`Error fetching positions: ${error}`));

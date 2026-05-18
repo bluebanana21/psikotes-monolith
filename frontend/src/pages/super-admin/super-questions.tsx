@@ -44,7 +44,7 @@ const superQuestions = () => {
   }, [setBreadcrumbs]);
 
   (useEffect(() => {
-    fetch(`http://localhost:3005/api/question-instructions-by-quiz/${quizId}`)
+    fetch(`/api/question-instructions-by-quiz/${quizId}`)
       .then((res) => res.json())
       .then((data) => setQuestionResponse(data))
       .catch((error) => console.error(`error fetching questions${error}`));

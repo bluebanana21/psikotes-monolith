@@ -24,9 +24,7 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
   const wsRef = useRef<WebSocket | null>(null);
 
   useEffect(() => {
-    fetch(
-      `http://localhost:3005/api/get-users/${localStorage.getItem("userId")}`,
-    )
+    fetch(`/api/get-users/${localStorage.getItem("userId")}`)
       .then((res) => res.json())
       .then((data) => {
         setUserResponse(data);
@@ -82,7 +80,7 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
     e.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:3005/api/logout", {
+      const response = await fetch("/api/logout", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

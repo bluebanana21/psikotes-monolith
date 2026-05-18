@@ -101,7 +101,7 @@ const SuperDashboard = () => {
       { label: "Dashboard", path: "/super-admin/super-dashboard" },
     ]);
 
-    fetch(`http://localhost:3005/api/get-user-scores`)
+    fetch(`/api/get-user-scores`)
       .then((res) => res.json())
       .then((data) => {
         setScoresResponse(data);

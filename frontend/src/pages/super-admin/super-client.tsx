@@ -35,15 +35,12 @@ const superClient = () => {
     }
 
     try {
-      const response = await fetch(
-        `http://localhost:3005/api/delete-client/${clientId}`,
-        {
-          method: "DELETE",
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
+      const response = await fetch(`/api/delete-client/${clientId}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
-      );
+      });
 
       if (response.ok) {
         showAlert("Client berhasil dihapus", "success");
@@ -79,17 +76,14 @@ const superClient = () => {
       return;
     }
     try {
-      const response = await fetch(
-        `http://localhost:3005/api/update-client/${clientId}`,
-        {
-          method: "PATCH",
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ clientName: clientName }),
+      const response = await fetch(`/api/update-client/${clientId}`, {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+          "Content-Type": "application/json",
         },
-      );
+        body: JSON.stringify({ clientName: clientName }),
+      });
       if (response.ok) {
         showAlert("Client berhasil diedit", "success");
         console.log(`updated User`, "error");
@@ -117,7 +111,7 @@ const superClient = () => {
       { label: "Client Data", path: "/super-admin/super-client" },
     ]);
 
-    fetch("http://localhost:3005/api/get-clients/")
+    fetch("/api/get-clients/")
       .then((res) => res.json())
       .then((data) => {
         setClientResponse(data);

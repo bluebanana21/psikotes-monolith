@@ -29,9 +29,7 @@ function UserRegister() {
   };
 
   useEffect(() => {
-    fetch("http://localhost:3005/verify/" + token + "/" + email).catch(
-      (error) => navigate("/404"),
-    );
+    fetch("/verify/" + token + "/" + email).catch((error) => navigate("/404"));
     console.log(token);
     localStorage.clear();
     localStorage.setItem("token", token!);
@@ -58,7 +56,7 @@ function UserRegister() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     await wrap(async () => {
-      const response = await fetch("http://localhost:3005/api/user-register", {
+      const response = await fetch("/api/user-register", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

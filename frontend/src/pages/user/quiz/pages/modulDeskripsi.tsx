@@ -1,4 +1,7 @@
-import type { modulType, responseType } from "../../../../interfaces/interfaces";
+import type {
+  modulType,
+  responseType,
+} from "../../../../interfaces/interfaces";
 import ModulDeskripsiLayout from "../../../../layout/ModulDeskripsiLayout";
 import { useEffect, useState } from "react";
 import { LiaChartBar, LiaClock, LiaSuitcaseSolid } from "react-icons/lia";
@@ -11,7 +14,7 @@ function ModulDeskripsi() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const response = fetch(`http://localhost:3005/api/get-module/${id}`)
+    const response = fetch(`/api/get-module/${id}`)
       .then((res) => res.json())
       .then((data) => {
         setModulResponse(data);

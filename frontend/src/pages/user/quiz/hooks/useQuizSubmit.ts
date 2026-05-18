@@ -33,7 +33,7 @@
 
 //     try {
 //       const response = await fetch(
-//         `http://localhost:3005/api/send-quiz/${quizId}`,
+//         `/api/send-quiz/${quizId}`,
 //         {
 //           method: "POST",
 //           headers: {

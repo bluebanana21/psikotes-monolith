@@ -60,9 +60,7 @@ function ProfileEdit() {
   const wsRef = useRef<WebSocket | null>(null);
 
   useEffect(() => {
-    fetch(
-      `http://localhost:3005/api/get-users/${localStorage.getItem("userId")}`,
-    )
+    fetch(`/api/get-users/${localStorage.getItem("userId")}`)
       .then((res) => res.json())
       .then((data) => {
         setUserResponse(data);
@@ -165,23 +163,20 @@ function ProfileEdit() {
     setIsLoading(true);
 
     try {
-      const response = await fetch(
-        `http://localhost:3005/api/update-user/${userId}`,
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            name: fullName,
-            education: education,
-            jenisKelamin: gender,
-            PoB: placeOfBirth,
-            DoB: dateOfBirth,
-            profileImage: avatar,
-          }),
+      const response = await fetch(`/api/update-user/${userId}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
         },
-      );
+        body: JSON.stringify({
+          name: fullName,
+          education: education,
+          jenisKelamin: gender,
+          PoB: placeOfBirth,
+          DoB: dateOfBirth,
+          profileImage: avatar,
+        }),
+      });
 
       if (response.ok) {
         showAlert("User profile updated successfully", "success");

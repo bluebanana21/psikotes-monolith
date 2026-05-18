@@ -109,7 +109,7 @@ export default function ForgotPassword() {
     e?.preventDefault();
     setLoading(true);
     try {
-      const response = await fetch("http://localhost:3005/api/send-OTP", {
+      const response = await fetch("/api/send-OTP", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
@@ -149,7 +149,7 @@ export default function ForgotPassword() {
 
     setLoading(true);
     try {
-      const response = await fetch("http://localhost:3005/api/verify-OTP", {
+      const response = await fetch("/api/verify-OTP", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, otpCode: otp }),
@@ -179,7 +179,7 @@ export default function ForgotPassword() {
     }
     setLoading(true);
     try {
-      const response = await fetch("http://localhost:3005/api/verify-OTP", {
+      const response = await fetch("/api/verify-OTP", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, otpCode: otp }),
@@ -208,14 +208,11 @@ export default function ForgotPassword() {
     // optional: password strength check here
     setLoading(true);
     try {
-      const response = await fetch(
-        "http://localhost:3005/api/change-password",
-        {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, password: newPassword }),
-        },
-      );
+      const response = await fetch("/api/change-password", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password: newPassword }),
+      });
       if (response.ok) {
         showAlert("Password successfully changed", "success");
         setTimeout(() => navigate("/"), 1000);
@@ -242,7 +239,7 @@ export default function ForgotPassword() {
     }
     setLoading(true);
     try {
-      const response = await fetch("http://localhost:3005/api/send-OTP", {
+      const response = await fetch("/api/send-OTP", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),

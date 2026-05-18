@@ -93,7 +93,7 @@ export function useIdentityVerification(
 
         // Log user out of session if identity unverified
         try {
-          await fetch(`http://localhost:3005/api/put-violations/${userId}`, {
+          await fetch(`/api/put-violations/${userId}`, {
             method: "PATCH",
             headers: {
               "Content-Type": "application/json",
@@ -103,7 +103,7 @@ export function useIdentityVerification(
             }),
           });
 
-          const response = await fetch("http://localhost:3005/api/logout", {
+          const response = await fetch("/api/logout", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",

@@ -39,7 +39,7 @@ const questionDetail = () => {
   }, [setBreadcrumbs]);
 
   useEffect(() => {
-    fetch(`http://localhost:3005/api/question-instructions/${questionId}`)
+    fetch(`/api/question-instructions/${questionId}`)
       .then((res) => res.json())
       .then((data) => {
         setQuestionResponse(data);
@@ -100,19 +100,16 @@ const questionDetail = () => {
     }
 
     try {
-      const response = await fetch(
-        `http://localhost:3005/api/question-instructions/${questionId}`,
-        {
-          method: "PATCH",
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            instructions: instruction,
-          }),
+      const response = await fetch(`/api/question-instructions/${questionId}`, {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+          "Content-Type": "application/json",
         },
-      );
+        body: JSON.stringify({
+          instructions: instruction,
+        }),
+      });
 
       if (response.ok) {
         console.log("updated instructions");

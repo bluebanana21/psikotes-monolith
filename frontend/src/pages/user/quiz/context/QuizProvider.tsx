@@ -125,7 +125,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    fetch(`http://localhost:3005/api/get-users/${userId}`)
+    fetch(`/api/get-users/${userId}`)
       .then((res) => res.json())
       .then((data) => {
         setUserResponse(data);
@@ -136,7 +136,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!quizId) return;
 
-    fetch(`http://localhost:3005/api/quiz/${quizId}`, {
+    fetch(`/api/quiz/${quizId}`, {
       headers: {
         Authorization: `Bearer ${localStorage.getItem("token")}`,
       },
@@ -491,22 +491,19 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
           token: localStorage.getItem("token"),
         });
 
-        const response = await fetch(
-          `http://localhost:3005/api/send-quiz/${quizId}`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${localStorage.getItem("token")}`,
-            },
-            body: JSON.stringify({
-              time: timeToFinish.current,
-              answerData: {
-                answers: combinedAnswers,
-              },
-            }),
+        const response = await fetch(`/api/send-quiz/${quizId}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
-        );
+          body: JSON.stringify({
+            time: timeToFinish.current,
+            answerData: {
+              answers: combinedAnswers,
+            },
+          }),
+        });
 
         if (response.ok) {
           const data = await response.json();

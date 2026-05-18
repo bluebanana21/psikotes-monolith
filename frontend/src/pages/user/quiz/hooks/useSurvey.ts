@@ -16,7 +16,7 @@
 //     useEffect(() => {
 //         if (!surveyId) return;
 
-//         fetch(`http://localhost:3005/api/get-survey/${surveyId}`)
+//         fetch(`/api/get-survey/${surveyId}`)
 //             .then((res) => res.json())
 //             .then((data) => setSurvey(data))
 //             .catch((err) => console.log("Error fetching survey", err))

@@ -59,7 +59,7 @@ const quizDetail = () => {
       },
     ]);
 
-    fetch(`http://localhost:3005/api/get-module/${modulId}`)
+    fetch(`/api/get-module/${modulId}`)
       .then((res) => res.json())
       .then((data) => {
         setModulResponse(data);
@@ -127,25 +127,22 @@ const quizDetail = () => {
     }
 
     try {
-      const response = await fetch(
-        `http://localhost:3005/api/update-module/${modulId}`,
-        {
-          method: "PATCH",
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            title,
-            desc,
-            tujuanAssessment,
-            elemOfMeasurement,
-            measuredCapabilities,
-            waktuPengerjaan,
-            jumlahSoal,
-          }),
+      const response = await fetch(`/api/update-module/${modulId}`, {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+          "Content-Type": "application/json",
         },
-      );
+        body: JSON.stringify({
+          title,
+          desc,
+          tujuanAssessment,
+          elemOfMeasurement,
+          measuredCapabilities,
+          waktuPengerjaan,
+          jumlahSoal,
+        }),
+      });
       if (response.ok) {
         showAlert("quiz berhasil di updated", "success");
       } else {

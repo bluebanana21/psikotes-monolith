@@ -28,13 +28,13 @@ function TableExport() {
   const { userId } = useParams();
 
   useEffect(() => {
-    fetch(`http://localhost:3005/api/get-users/${userId}`)
+    fetch(`/api/get-users/${userId}`)
       .then((res) => res.json())
       .then((data) => {
         setUserR(data);
       });
 
-    fetch(`http://localhost:3005/api/get-user-scores/${userId}`)
+    fetch(`/api/get-user-scores/${userId}`)
       .then((res) => res.json())
       .then((data) => {
         setScoresR(data);
@@ -54,14 +54,14 @@ function TableExport() {
     const userData: any = userR.data;
     const positionId: any = userData.positionId;
 
-    fetch(`http://localhost:3005/api/get-position-detail/${positionId}`)
+    fetch(`/api/get-position-detail/${positionId}`)
       .then((res) => res.json())
       .then((data) => {
         setConditionsR(data);
       })
       .catch((error) => console.error(`error fetching conditions:`, error));
 
-    fetch(`http://localhost:3005/api/get-clients/${userData.clientId}`)
+    fetch(`/api/get-clients/${userData.clientId}`)
       .then((res) => res.json())
       .then((data) => {
         setClient(data);

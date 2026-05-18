@@ -1,7 +1,6 @@
-import type React from "react"
+import type React from "react";
 import { useState } from "react";
 import readXlsxFile from "read-excel-file";
-
 
 function UploadExcelPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -25,37 +24,40 @@ function UploadExcelPage() {
     e.preventDefault();
 
     if (!file) {
-      throw new Error(`error reading file`)
+      throw new Error(`error reading file`);
     }
 
     readXlsxFile(file, { schema: excelSchema }).then((rows) => {
       console.log(rows.rows);
 
       rows.rows.map(async (userData) => {
-        const name = userData.name
-        const email = userData.email
+        const name = userData.name;
+        const email = userData.email;
 
-        const response = await fetch("http://localhost:3005/api/register", {
+        const response = await fetch("/api/register", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ name, email, role: "user", clientId: 1, positionId: 1 })
-        })
+          body: JSON.stringify({
+            name,
+            email,
+            role: "user",
+            clientId: 1,
+            positionId: 1,
+          }),
+        });
+      });
 
-      })
-
-      console.log(`successfully sent emails to all the different users`)
-
+      console.log(`successfully sent emails to all the different users`);
     });
-  }
+  };
 
   const handleChangeFile = (event: any) => {
     const file = event.target.files[0];
     setFile(file);
-
-  }
+  };
 
   return (
     <div>
@@ -64,7 +66,7 @@ function UploadExcelPage() {
         <input type="submit" />
       </form>
     </div>
-  )
+  );
 }
 
-export default UploadExcelPage
+export default UploadExcelPage;

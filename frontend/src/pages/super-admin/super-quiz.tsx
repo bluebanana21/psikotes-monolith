@@ -24,7 +24,7 @@ const superQuiz = () => {
   useEffect(() => {
     setBreadcrumbs([{ label: "Quiz Data", path: "/super-admin/super-quiz" }]);
 
-    fetch("http://localhost:3005/api/get-module/")
+    fetch("/api/get-module/")
       .then((res) => res.json())
       .then((data) => {
         setModulResponse(data);
@@ -72,10 +72,10 @@ const superQuiz = () => {
               style={buttonStyle}
               onClick={() => navigate(`${row.id}`)}
             >
-                <FaArrowRightLong className="arr-2 " />
-                <span className="text arr-2">Edit</span>
-                <span className="circle"></span>
-                <BiSolidEditAlt className="arr-1" />
+              <FaArrowRightLong className="arr-2 " />
+              <span className="text arr-2">Edit</span>
+              <span className="circle"></span>
+              <BiSolidEditAlt className="arr-1" />
             </button>
           </>
         )}

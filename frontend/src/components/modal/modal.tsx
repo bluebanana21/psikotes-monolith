@@ -204,7 +204,7 @@ const Modal = () => {
         console.log("position is ", userPosition.id);
         console.log("role is ", userData?.role);
 
-        const response = await fetch("http://localhost:3005/api/register", {
+        const response = await fetch("/api/register", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -271,7 +271,7 @@ const Modal = () => {
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
 
-      xhr.open("POST", "http://localhost:3005/api/register");
+      xhr.open("POST", "/api/register");
       xhr.setRequestHeader(
         "Authorization",
         `Bearer ${localStorage.getItem("token")}`,
@@ -353,7 +353,7 @@ const Modal = () => {
       };
 
       await wrap(async () => {
-        const response = await fetch("http://localhost:3005/api/create-P-C", {
+        const response = await fetch("/api/create-P-C", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -393,7 +393,7 @@ const Modal = () => {
     }
 
     await wrap(async () => {
-      const response = await fetch("http://localhost:3005/api/create-client", {
+      const response = await fetch("/api/create-client", {
         method: "POST",
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -423,7 +423,7 @@ const Modal = () => {
     }
 
     await wrap(async () => {
-      const response = await fetch("http://localhost:3005/api/register", {
+      const response = await fetch("/api/register", {
         method: "POST",
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -458,14 +458,14 @@ const Modal = () => {
   };
 
   useEffect(() => {
-    fetch(`http://localhost:3005/api/get-positions`)
+    fetch(`/api/get-positions`)
       .then((res) => res.json())
       .then((data) => {
         setPosition(data);
       })
       .catch((error) => console.error(`error fetching positions ${error}`));
 
-    fetch(`http://localhost:3005/api/get-clients`)
+    fetch(`/api/get-clients`)
       .then((res) => res.json())
       .then((data) => {
         setClient(data);

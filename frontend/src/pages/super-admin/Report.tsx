@@ -17,21 +17,21 @@ const Report = () => {
   useEffect(() => {
     setBreadcrumbs([{ label: "Report", path: "/super-admin/super-report" }]);
 
-    fetch(`http://localhost:3005/api/get-user-scores`)
+    fetch(`/api/get-user-scores`)
       .then((res) => res.json())
       .then((data) => {
         setScoresResponse(data);
       })
       .catch((error) => console.error(`error fetching clients ${error}`));
 
-    fetch(`http://localhost:3005/api/get-clients`)
+    fetch(`/api/get-clients`)
       .then((res) => res.json())
       .then((data) => {
         setClientResponse(data);
       })
       .catch((error) => console.error(`error fetching clients ${error}`));
 
-    fetch(`http://localhost:3005/api/get-positions`)
+    fetch(`/api/get-positions`)
       .then((res) => res.json())
       .then((data) => {
         setPositionResponse(data);

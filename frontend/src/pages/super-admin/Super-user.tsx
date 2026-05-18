@@ -44,15 +44,12 @@ const Superuser = () => {
     if (!ok) return;
 
     try {
-      const response = await fetch(
-        `http://localhost:3005/api/delete-user/${userId}`,
-        {
-          method: "DELETE",
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
+      const response = await fetch(`/api/delete-user/${userId}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
-      );
+      });
 
       if (response.ok) {
         showAlert("User berhasil dihapus", "success");
@@ -67,7 +64,7 @@ const Superuser = () => {
 
   useEffect(() => {
     setBreadcrumbs([{ label: "User Data", path: "/super-admin/super-user" }]);
-    fetch("http://localhost:3005/api/get-users/")
+    fetch("/api/get-users/")
       .then((res) => res.json())
       .then((data) => {
         setUserResponse(data);

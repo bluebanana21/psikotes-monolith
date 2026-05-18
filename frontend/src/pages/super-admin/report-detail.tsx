@@ -26,7 +26,7 @@ const SurveyDetail = () => {
       { label: `User ${id}`, path: `/super-admin/Survey/${id}` },
     ]);
 
-    fetch(`http://localhost:3005/api/get-user-scores/${id}`)
+    fetch(`/api/get-user-scores/${id}`)
       .then((res) => res.json())
       .then((data) => {
         setUserData(data);
