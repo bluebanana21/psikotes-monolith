@@ -10,5 +10,5 @@ function setUser(setUserResponse: any) {
     .then((data) => {
       setUserResponse(data);
     })
-    .catch((error) => console.error(`error fetching data: `, error));
+  .catch((error) => console.error(`error fetching data: `, error));
 }

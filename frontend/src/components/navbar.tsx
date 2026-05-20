@@ -161,6 +161,9 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
               <div className="avatar">
                 <div className="w-8 rounded-full bg-neutral text-neutral-content flex items-centers justify-between">
                   <img src={`${userResponse?.data.profileImage}`} alt="" />
+                  <span className="text-sm font-bold">
+                    {userResponse?.data?.name?.[0]}
+                  </span>
                 </div>
               </div>
 

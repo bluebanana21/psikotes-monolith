@@ -13,7 +13,6 @@ import { useLoading } from "../../context/LoadingContext";
 import { BiSolidEditAlt } from "react-icons/bi";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { AiOutlineEye } from "react-icons/ai";
-import readXlsxFile from "read-excel-file";
 import { wsURL } from "../../types/sharedCode";
 
 const buttonStyle: CSSProperties = {
@@ -131,10 +130,6 @@ const superPosition = () => {
       UploadExcelRef.current.close();
       setTimeout(() => UploadExcelRef.current?.showModal(), 0);
     }
-  };
-
-  const readExcel = async (e: React.FormEvent) => {
-    console.log("test");
   };
 
   const handleDrop = (e: React.DragEvent<HTMLLabelElement>) => {
@@ -303,6 +298,8 @@ const superPosition = () => {
       const rows: any[] = XLSX.utils.sheet_to_json(worksheet);
 
       for (const row of rows) {
+        console.log("HIVE MIND");
+
         const payload = {
           position: row["positionName"],
           role: row["role"], // adjust if your sheet has a separate "role" column
@@ -337,9 +334,12 @@ const superPosition = () => {
           TD2: row["TD2"],
         };
 
-        await fetch("/api/positions", {
+        await fetch("/api/create-P-C", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+            "Content-Type": "application/json",
+          },
           body: JSON.stringify(payload),
         });
       }
