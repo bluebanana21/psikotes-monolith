@@ -282,7 +282,7 @@ const superPosition = () => {
   };
 
   const handleImport = async (e: React.FormEvent) => {
-    e.preventDefault;
+    e.preventDefault();
     if (!file) {
       showAlert("please select an excel file first", "warning");
       return;
@@ -297,9 +297,10 @@ const superPosition = () => {
       const worksheet: any = workbook.Sheets[sheetName];
       const rows: any[] = XLSX.utils.sheet_to_json(worksheet);
 
+      console.log("rows is ", rows);
+
       for (const row of rows) {
         console.log("HIVE MIND");
-
         const payload = {
           position: row["positionName"],
           role: row["role"], // adjust if your sheet has a separate "role" column
