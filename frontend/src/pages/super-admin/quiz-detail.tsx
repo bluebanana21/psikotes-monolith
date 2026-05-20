@@ -66,7 +66,7 @@ const quizDetail = () => {
       })
       .catch((error) => console.error(`error fetching clients${error}`));
 
-    const ws = new WebSocket("ws://localhost:3005");
+    const ws = new WebSocket(wsURL);
     wsRef.current = ws;
 
     ws.onopen = () => {

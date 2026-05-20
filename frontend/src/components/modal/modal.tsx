@@ -19,6 +19,7 @@ import {
 } from "../../interfaces/inistialState";
 import { IoMdAdd, IoMdClose } from "react-icons/io";
 import { useLoading } from "../../context/LoadingContext";
+import { wsURL } from "../../types/sharedCode";
 
 const Modal = () => {
   const InviteRef = useRef<any>(null);
@@ -168,7 +169,7 @@ const Modal = () => {
     e.preventDefault();
 
     if (!file) {
-      showAlert("Please select an exel file first", "warning");
+      showAlert("Please select an excel file first", "warning");
       return;
     }
 
@@ -473,7 +474,7 @@ const Modal = () => {
       .catch((error) => console.error(`error fetching clients ${error}`));
 
     // Initilialize websocket
-    const ws = new WebSocket("ws://localhost:3005");
+    const ws = new WebSocket(wsURL);
     wsRef.current = ws;
 
     ws.onopen = () => {

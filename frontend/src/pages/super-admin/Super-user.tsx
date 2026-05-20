@@ -12,6 +12,7 @@ import type {
 } from "@/interfaces/interfaces";
 import { AiTwotoneDelete } from "react-icons/ai";
 import { MdDelete } from "react-icons/md";
+import { wsURL } from "../../types/sharedCode";
 
 const Superuser = () => {
   const { setBreadcrumbs } = useBreadcrumb();
@@ -71,7 +72,7 @@ const Superuser = () => {
       })
       .catch((error) => console.error(`error fetching users ${error}`));
 
-    const ws = new WebSocket("ws://localhost:3005");
+    const ws = new WebSocket(wsURL);
     wsRef.current = ws;
 
     ws.onopen = () => {
@@ -129,6 +130,7 @@ const Superuser = () => {
         searchable
         onSearch={(query) => setSearchQuery(query)}
         onExport={handleExport}
+        onImport={""}
         data={filteredUserArray}
         columns={[
           { header: "Id", accessor: "id" },

@@ -7,6 +7,7 @@ import { useParams } from "react-router-dom";
 import { useAlert } from "../../components/alert";
 import { useBreadcrumb } from "../../context/breadcrumbContext";
 import { BiSolidEditAlt } from "react-icons/bi";
+import { wsURL } from "../../types/sharedCode";
 
 const questionDetail = () => {
   const [questionResponse, setQuestionResponse] = useState<responseType>();
@@ -46,7 +47,7 @@ const questionDetail = () => {
       })
       .catch((error) => console.error(`error fetching questions: ${error}`));
 
-    const ws = new WebSocket("ws://localhost:3005");
+    const ws = new WebSocket(wsURL);
     wsRef.current = ws;
 
     ws.onopen = () => {

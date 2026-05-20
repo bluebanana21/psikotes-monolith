@@ -7,13 +7,14 @@ import ConditionInput from "../../components/conditionInput";
 import * as XLSX from "xlsx";
 import type { positionType, responseType } from "../../interfaces/interfaces";
 import { useModal } from "../../components/modal/Modal_alert";
-import { MdDelete, MdEditSquare } from "react-icons/md";
-import { IoMdEye } from "react-icons/io";
-import { Navigate, useNavigate } from "react-router-dom";
+import { MdDelete } from "react-icons/md";
+import { useNavigate } from "react-router-dom";
 import { useLoading } from "../../context/LoadingContext";
 import { BiSolidEditAlt } from "react-icons/bi";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { AiOutlineEye } from "react-icons/ai";
+import readXlsxFile from "read-excel-file";
+import { wsURL } from "../../types/sharedCode";
 
 const buttonStyle: CSSProperties = {
   "--btn-text": "#E0B607",
@@ -111,10 +112,59 @@ const superPosition = () => {
 
   const updateAspectStandard = (index: number, value: number) => {
     setAspectStandard((prev) => {
-      const newArr = [...prev];
+      const newArr: any = [...prev];
       newArr[index] = { ...newArr[index], Standard: value };
       return newArr;
     });
+  };
+
+  const UploadExcelRef = useRef<any>(null);
+
+  const [dragActive, setDragActive] = useState(false);
+  const [exelError, setExelError] = useState<string | null>(null);
+
+  const [file, setFile] = useState<File | null>(null);
+  // const [conditions, setConditions] = useState(initialConditions);
+
+  const openExcelModal = () => {
+    if (UploadExcelRef.current) {
+      UploadExcelRef.current.close();
+      setTimeout(() => UploadExcelRef.current?.showModal(), 0);
+    }
+  };
+
+  const readExcel = async (e: React.FormEvent) => {
+    console.log("test");
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLLabelElement>) => {
+    e.preventDefault();
+    setDragActive(false);
+
+    const droppedFile = e.dataTransfer.files[0];
+    if (!droppedFile) return;
+
+    if (!droppedFile.name.match(/\.(xlsx|xls)$/)) {
+      setExelError("File must be an Exel (.xlsx / .xls)");
+      return;
+    }
+
+    setExelError(null);
+    setFile(droppedFile);
+  };
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    setDragActive(true);
+  };
+
+  const handleDragLeave = () => {
+    setDragActive(false);
+  };
+
+  const handleChangeFile = (e: any) => {
+    const file = e.target.files[0];
+    setFile(file);
   };
 
   const handleOnChange = (
@@ -236,6 +286,68 @@ const superPosition = () => {
     });
   };
 
+  const handleImport = async (e: React.FormEvent) => {
+    e.preventDefault;
+    if (!file) {
+      showAlert("please select an excel file first", "warning");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = async (event) => {
+      const data = new Uint8Array(event.target?.result as ArrayBuffer);
+      const workbook = XLSX.read(data, { type: "array" });
+
+      const sheetName: any = workbook.SheetNames[0];
+      const worksheet: any = workbook.Sheets[sheetName];
+      const rows: any[] = XLSX.utils.sheet_to_json(worksheet);
+
+      for (const row of rows) {
+        const payload = {
+          position: row["positionName"],
+          role: row["role"], // adjust if your sheet has a separate "role" column
+          desc: row["desc"] ?? "", // adjust if your sheet has a "desc" column
+          KU: row["norma_Kecerdasan_Umum"],
+          DT: row["norma_daya_tangkap"],
+          GS: row["norma_G"],
+          LS: row["norma_L"],
+          IS: row["norma_I"],
+          TS: row["norma_T"],
+          VS: row["norma_V"],
+          SS: row["norma_S"],
+          RS: row["norma_R"],
+          DS: row["norma_D"],
+          CS: row["norma_C"],
+          ES: row["norma_E"],
+          NS: row["norma_N"],
+          AS: row["norma_A"],
+          PS: row["norma_P"],
+          XS: row["norma_X"],
+          BS: row["norma_B"],
+          OS: row["norma_O"],
+          ZS: row["norma_Z"],
+          KS: row["norma_K"],
+          FS: row["norma_F"],
+          WS: row["norma_W"],
+          DS1: row["DS1"],
+          DS2: row["DS2"],
+          DI1: row["DI1"],
+          DI2: row["DI2"],
+          TD1: row["TD1"],
+          TD2: row["TD2"],
+        };
+
+        await fetch("/api/positions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+      }
+    };
+
+    reader.readAsArrayBuffer(file);
+  };
+
   const handleExport = () => {
     const exportData = positionResponse?.data?.map(
       (position: positionType) => ({
@@ -285,7 +397,7 @@ const superPosition = () => {
       .then((data) => setPositionResponse(data))
       .catch((error) => console.error(`Error fetching positions: ${error}`));
 
-    const ws = new WebSocket("ws://localhost:3005");
+    const ws = new WebSocket(wsURL);
     wsRef.current = ws;
 
     ws.onopen = () => {
@@ -336,6 +448,126 @@ const superPosition = () => {
 
   return (
     <div>
+      <dialog
+        ref={UploadExcelRef}
+        id="uploadExcel_Modal"
+        className="modal modal-bottom sm:modal-middle"
+      >
+        <form
+          method="dialog"
+          className="modal-backdrop"
+          onClick={() => UploadExcelRef.current?.close()}
+        />
+
+        <div className="modal-box max-w-xl relative">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold">Upload Exel</h3>
+            <button
+              type="button"
+              className="btn btn-sm btn-circle btn-ghost"
+              onClick={() => UploadExcelRef.current?.close()}
+            >
+              ✕
+            </button>
+          </div>
+
+          <form onSubmit={handleImport} className="flex flex-col gap-4">
+            <label
+              htmlFor="exel-upload"
+              onDrop={handleDrop}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              className={`border-2 border-dashed opacity-40 rounded-xl p-8 cursor-pointer flex flex-col items-center justify-center gap-2 hover:bg-base-200 transition
+                  ${dragActive ? "border-primary bg-primary/10" : "hover:bg-base-200"}`}
+            >
+              <div className="text-4xl opacity-60">
+                <img
+                  width="100"
+                  height="100"
+                  src="https://img.icons8.com/papercut/60/upload-to-cloud.png"
+                  alt="upload-to-cloud"
+                />
+              </div>
+              <p className="font-medium">
+                {file ? file.name : "Select an Exel file to upload"}
+              </p>
+
+              <p className="text-sm opacity-60">
+                {file
+                  ? `${(file.size / 1024 / 1024).toFixed(2)} MB`
+                  : "or drag and drop it here"}
+              </p>
+
+              <input
+                id="exel-upload"
+                type="file"
+                accept=".xlsx,.xls"
+                className="hidden"
+                onChange={handleChangeFile}
+              />
+            </label>
+
+            {exelError && (
+              <div className="alert alert-error text-sm">{exelError}</div>
+            )}
+
+            {file && (
+              <div className="flex items-center gap-3 border border-base-300 rounded-lg p-3">
+                <div className="text-xl">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    x="0px"
+                    y="0px"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 48 48"
+                  >
+                    <path
+                      fill="#1b5e20"
+                      d="M9,17.139c0-2.624,2.126-4.75,4.749-4.75H41v27.444C41,41.582,39.583,43,37.834,43H15.332	C11.835,43,9,40.164,9,36.667C9,36.667,9,17.139,9,17.139z"
+                    ></path>
+                    <path
+                      fill="#43a047"
+                      d="M9,22.75C9,20.126,11.126,18,13.749,18h14.418c-1.749,0-3.166,1.418-3.166,3.167v6	c0,1.749-1.417,3.167-3.166,3.167h-6.502c-3.497,0-6.332,2.836-6.332,6.333L9,22.75L9,22.75z"
+                    ></path>
+                    <path
+                      fill="#9ccc65"
+                      d="M9,11.333C9,7.836,11.835,5,15.332,5h12.941v13H15.332C11.835,18,9,20.836,9,24.333	C9,24.333,9,11.333,9,11.333z"
+                    ></path>
+                    <path
+                      fill="#ccff90"
+                      d="M28.166,5h9.668C39.582,5,41,6.418,41,8.166v6.668C41,16.582,39.582,18,37.834,18h-9.668	C26.417,18,25,16.582,25,14.834V8.166C25,6.418,26.417,5,28.166,5z"
+                    ></path>
+                    <path
+                      fill="#2e7d32"
+                      d="M7.5,23h10c1.933,0,3.5,1.567,3.5,3.5v10c0,1.933-1.567,3.5-3.5,3.5h-10C5.567,40,4,38.433,4,36.5	v-10C4,24.567,5.567,23,7.5,23z"
+                    ></path>
+                    <path
+                      fill="#fff"
+                      d="M16.965,36.357h-2.62L12.7,33.261c-0.059-0.109-0.104-0.194-0.135-0.258	c-0.027-0.067-0.057-0.145-0.088-0.23H12.45c-0.041,0.109-0.079,0.197-0.115,0.264c-0.036,0.068-0.079,0.151-0.129,0.251	l-1.706,3.068H8.03l2.965-4.864l-2.762-4.85h2.586l1.462,2.764c0.059,0.113,0.109,0.213,0.149,0.298	c0.045,0.081,0.09,0.178,0.135,0.291h0.027c0.063-0.131,0.112-0.235,0.149-0.311c0.041-0.076,0.095-0.178,0.162-0.304l1.516-2.736	h2.464l-2.802,4.776L16.965,36.357L16.965,36.357z"
+                    ></path>
+                  </svg>
+                </div>
+                <div className="flex-1">
+                  <p className="text-sm font-medium">{file.name}</p>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-xs btn-ghost"
+                  onClick={() => setFile(null)}
+                >
+                  ✕
+                </button>
+              </div>
+            )}
+
+            <button className="btn btn-custom" type="submit">
+              upload excel file
+            </button>
+          </form>
+        </div>
+      </dialog>
+
       <dialog
         ref={updatePositionRef}
         id="Invite_Modal"
@@ -453,6 +685,7 @@ const superPosition = () => {
         searchable
         onSearch={(query) => setSearchQuery(query)}
         onExport={handleExport}
+        onImport={openExcelModal}
         data={filteredPositionData}
         columns={[
           { header: "Id", accessor: "id" },

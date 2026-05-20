@@ -7,6 +7,7 @@ import type { clientType, responseType } from "@/interfaces/interfaces";
 import { useModal } from "../../components/modal/Modal_alert";
 import { HiOutlineTrash, HiTrash } from "react-icons/hi2";
 import { BiSolidEditAlt } from "react-icons/bi";
+import { wsURL } from "../../types/sharedCode";
 
 const superClient = () => {
   const { setBreadcrumbs } = useBreadcrumb();
@@ -103,7 +104,7 @@ const superClient = () => {
 
     XLSX.utils.book_append_sheet(wb, ws, "MySheet1");
 
-    XLSX.writeFile(wb, "MyExcel.xlsx");
+    XLSX.writeFile(wb, "client-export.xlsx");
   };
 
   useEffect(() => {
@@ -118,7 +119,7 @@ const superClient = () => {
       })
       .catch((error) => console.error(`error fetching clients${error}`));
 
-    const ws = new WebSocket("ws://localhost:3005");
+    const ws = new WebSocket(wsURL);
     wsRef.current = ws;
 
     ws.onopen = () => {
@@ -217,6 +218,7 @@ const superClient = () => {
         searchable
         onSearch={(query) => setSearchQuery(query)}
         onExport={handleExport}
+        onImport={""}
         data={filteredClientsData}
         columns={[
           { header: "Id", accessor: "id" },

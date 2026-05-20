@@ -1,7 +1,7 @@
 import TableData from "../../components/tables";
 import { useBreadcrumb } from "../../context/breadcrumbContext";
 import { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import * as XLSX from "xlsx";
 import type { responseType } from "../../interfaces/interfaces";
 
@@ -108,7 +108,7 @@ const Report = () => {
       ws = XLSX.utils.json_to_sheet(UserDataTest);
 
     XLSX.utils.book_append_sheet(wb, ws, "MySheet1");
-    XLSX.writeFile(wb, "MyExcel.xlsx");
+    XLSX.writeFile(wb, "user-export.xlsx");
   };
 
   if (!scoresResponse) {
@@ -122,6 +122,7 @@ const Report = () => {
         searchable
         onSearch={(query) => setSearchQuery(query)}
         onExport={handleExport}
+        onImport={''}
         data={filteredUserData}
         columns={[
           { header: "Id", accessor: "id" },

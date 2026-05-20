@@ -58,7 +58,7 @@ const superQuestions = () => {
 
     XLSX.utils.book_append_sheet(wb, ws, "MySheet1");
 
-    XLSX.writeFile(wb, "MyExcel.xlsx");
+    XLSX.writeFile(wb, "questions-export.xlsx");
   };
 
   var questionData: any = questionResponse?.data?.map((question: any) => ({
@@ -95,6 +95,7 @@ const superQuestions = () => {
         onSearch={(query) => setSearchQuery(query)}
         data={filteredQuestionData}
         onExport={handleExport}
+        onImport={''}
         columns={[
           { header: "Id", accessor: "id" },
           { header: "Question text", accessor: "text" },

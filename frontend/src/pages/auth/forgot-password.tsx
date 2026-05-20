@@ -46,9 +46,6 @@ export default function ForgotPassword() {
 
   const [serverMaskedEmail, setServerMaskedEmail] = useState("");
 
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-
   const { showAlert } = useAlert();
   const navigate = useNavigate();
 

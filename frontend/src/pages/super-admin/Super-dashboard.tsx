@@ -9,6 +9,7 @@ import {
   PiUserMinusLight,
   PiUserPlusLight,
 } from "react-icons/pi";
+import { wsURL } from "../../types/sharedCode";
 
 type DateFilter = "all" | "week" | "month" | "3months" | "6months";
 
@@ -108,7 +109,7 @@ const SuperDashboard = () => {
       })
       .catch((error) => console.error(`error fetching clients ${error}`));
 
-    const ws = new WebSocket("ws://localhost:3005");
+    const ws = new WebSocket(wsURL);
     wsRef.current = ws;
 
     ws.onopen = () => {

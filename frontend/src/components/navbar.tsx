@@ -6,6 +6,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { IoIosArrowDown } from "react-icons/io";
 import { CiLogout } from "react-icons/ci";
 import { HiOutlineUserCircle } from "react-icons/hi2";
+import { wsURL } from "../types/sharedCode";
 
 interface NavbarProps {
   open: boolean;
@@ -31,7 +32,7 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
       })
       .catch((error) => console.error(`error fetching data: `, error));
 
-    const ws = new WebSocket("ws://localhost:3005");
+    const ws = new WebSocket(wsURL);
     wsRef.current = ws;
 
     ws.onopen = () => {
@@ -160,9 +161,6 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
               <div className="avatar">
                 <div className="w-8 rounded-full bg-neutral text-neutral-content flex items-centers justify-between">
                   <img src={`${userResponse?.data.profileImage}`} alt="" />
-                  {/* <span className="text-sm font-bold">
-                    {userResponse?.data?.name?.[0]}
-                  </span> */}
                 </div>
               </div>
 

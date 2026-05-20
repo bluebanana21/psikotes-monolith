@@ -1,5 +1,3 @@
-import { div } from "framer-motion/client";
-import React from "react";
 import type { CSSProperties } from "react";
 import myGif from "../../pic/gif/brain.gif";
 import { FaArrowLeftLong } from "react-icons/fa6";

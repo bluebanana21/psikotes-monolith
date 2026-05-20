@@ -1,10 +1,8 @@
-import * as dotenv from "dotenv";
 import type { QueryError, QueryResult, FieldPacket } from "mysql2";
 import { createConnection } from "mysql2";
+import { loadEnvFile } from "node:process";
 
-export const dotenvPath = "../../.env";
-
-dotenv.config({ path: dotenvPath });
+loadEnvFile("./.env");
 
 const host = process.env.DATABASE_HOST;
 const db = process.env.DATABASE_NAME;
@@ -12,10 +10,10 @@ const db_user = process.env.DATABASE_USER;
 const db_pass = process.env.DATABASE_PASSWORD;
 
 export const connection = createConnection({
-  host: host || "127.0.0.1",
-  database: db || "psikotes_mono",
-  user: db_user || "root",
-  password: 'password',
+  host: host,
+  database: db,
+  user: db_user,
+  password: db_pass,
   multipleStatements: true,
 });
 

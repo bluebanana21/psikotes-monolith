@@ -21,10 +21,6 @@ loadEnvFile("./.env");
 const app = express();
 const server = createServer(app);
 
-// Create WebSocket server
-const wss = new WebSocketServer({ server });
-const clients = new Set<WebSocket>();
-
 // Uploads path based to file
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -89,6 +85,10 @@ app.get("/verify/:token/:email", (req, res) => {
   });
 });
 
+// Create WebSocket server
+const wss = new WebSocketServer({ server, path: "/ws" });
+const clients = new Set<WebSocket>();
+
 // WebSocket connection handler
 wss.on("connection", (ws: WebSocket) => {
   console.log("New WebSocket client connected");
@@ -136,7 +136,7 @@ setInterval(() => {
   authController.cleanupExpiredOTPS();
 }, 3600000); // 1 hour
 
-const PORT = process.env.PORT || 3005;
+const PORT = process.env.PORT;
 
 async function startServer() {
   try {

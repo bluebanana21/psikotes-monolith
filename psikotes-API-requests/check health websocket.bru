@@ -1,0 +1,19 @@
+meta {
+  name: check health websocket
+  type: ws
+  seq: 12
+}
+
+ws {
+  url: ws://localhost:3005/api/health
+  body: ws
+  auth: inherit
+}
+
+body:ws {
+  name: message 1
+  type: json
+  content: '''
+    {}
+  '''
+}
