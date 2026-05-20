@@ -1,6 +1,6 @@
 import TableData from "../../components/tables";
 import { useBreadcrumb } from "../../context/breadcrumbContext";
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
 import * as XLSX from "xlsx";
 import type { clientType, responseType } from "@/interfaces/interfaces";
@@ -8,6 +8,7 @@ import { useModal } from "../../components/modal/Modal_alert";
 import { HiOutlineTrash, HiTrash } from "react-icons/hi2";
 import { BiSolidEditAlt } from "react-icons/bi";
 import { wsURL } from "../../types/sharedCode";
+import UploadExcelModal from "../../components/excel_upload";
 
 const superClient = () => {
   const { setBreadcrumbs } = useBreadcrumb();
@@ -17,9 +18,18 @@ const superClient = () => {
   const updateClientRef = useRef<any>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const wsRef = useRef<WebSocket | null>(null);
+  const UploadExcelRef = useRef<any>(null);
+  const [file, setFile] = useState<File | null>(null);
 
   const { showAlert } = useAlert();
   const { confirm } = useModal();
+
+  const openExcelModal = () => {
+    if (UploadExcelRef.current) {
+      UploadExcelRef.current.close();
+      setTimeout(() => UploadExcelRef.current?.showModal(), 0);
+    }
+  };
 
   const handleDelete = async (clientId: number) => {
     const ok = await confirm({
@@ -152,6 +162,42 @@ const superClient = () => {
     clientName: client.clientName,
   }));
 
+  const handleImport = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!file) {
+      showAlert("Please select an excel file first", "warning");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = async (event) => {
+      const data = new Uint8Array(event.target?.result as ArrayBuffer);
+      const workbook = XLSX.read(data, { type: "array" });
+
+      const sheetName: any = workbook.SheetNames[0];
+      const workSheet: any = workbook.Sheets[sheetName];
+      const rows: any = XLSX.utils.sheet_to_json(workSheet);
+
+      for (const row of rows) {
+        const payload = {
+          clientName: row["nama client"],
+        };
+
+        await fetch("/api/create-client", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+      }
+    };
+
+    reader.readAsArrayBuffer(file);
+  };
+
   const filteredClientsData = clientsData?.filter((client: clientType) => {
     if (!searchQuery) {
       return true;
@@ -170,6 +216,13 @@ const superClient = () => {
 
   return (
     <div>
+      <UploadExcelModal
+        excelRef={UploadExcelRef}
+        handleImport={handleImport}
+        fileState={file}
+        setFileState={setFile}
+      />
+
       <dialog
         ref={updateClientRef}
         id="Edit_Client_Modal"
@@ -218,7 +271,7 @@ const superClient = () => {
         searchable
         onSearch={(query) => setSearchQuery(query)}
         onExport={handleExport}
-        onImport={""}
+        onImport={openExcelModal}
         data={filteredClientsData}
         columns={[
           { header: "Id", accessor: "id" },
