@@ -195,6 +195,9 @@ const Modal = () => {
             userData?.position.trim().toLowerCase(),
         );
 
+        console.log("client is ", userClient);
+        console.log("position is ", userPosition);
+
         if (!userClient || !userPosition) {
           throw new Error("Undefined position or client");
         }

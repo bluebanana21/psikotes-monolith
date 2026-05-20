@@ -13,15 +13,31 @@ import type {
 import { AiTwotoneDelete } from "react-icons/ai";
 import { MdDelete } from "react-icons/md";
 import { wsURL } from "../../types/sharedCode";
+import UploadExcelModal from "../../components/excel_upload";
+import readXlsxFile from "read-excel-file";
+import { excelSchema } from "../../interfaces/inistialState";
 
 const Superuser = () => {
   const { setBreadcrumbs } = useBreadcrumb();
   const [userResponse, setUserResponse] = useState<responseType>();
   const [searchQuery, setSearchQuery] = useState("");
   const wsRef = useRef<WebSocket | null>(null);
+  const UploadExcelRef = useRef<any>(null);
+  const InviteRef = useRef<any>(null);
+  const [file, setFile] = useState<File | null>(null);
+
+  const [position, setPosition] = useState<responseType>();
+  const [client, setClient] = useState<responseType>();
 
   const { showAlert } = useAlert();
   const { confirm } = useModal();
+
+  const openExcelModal = () => {
+    if (UploadExcelRef.current) {
+      UploadExcelRef.current.close();
+      setTimeout(() => UploadExcelRef.current?.showModal(), 0);
+    }
+  };
 
   const handleExport = () => {
     var wb = XLSX.utils.book_new(),
@@ -72,6 +88,20 @@ const Superuser = () => {
       })
       .catch((error) => console.error(`error fetching users ${error}`));
 
+    fetch(`/api/get-positions`)
+      .then((res) => res.json())
+      .then((data) => {
+        setPosition(data);
+      })
+      .catch((error) => console.error(`error fetching positions ${error}`));
+
+    fetch(`/api/get-clients`)
+      .then((res) => res.json())
+      .then((data) => {
+        setClient(data);
+      })
+      .catch((error) => console.error(`error fetching clients ${error}`));
+
     const ws = new WebSocket(wsURL);
     wsRef.current = ws;
 
@@ -99,6 +129,79 @@ const Superuser = () => {
     };
   }, [setBreadcrumbs]);
 
+  const handleImport = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!file) {
+      showAlert("Please select an excel file first", "warning");
+      return;
+    }
+
+    // setUploadProgress(0);
+
+    try {
+      const rows = await readXlsxFile(file, { schema: excelSchema });
+      const data = rows.rows;
+      const total = data.length;
+
+      for (let i = 0; i < total; i++) {
+        const userData = data[i];
+
+        const userClient = client?.data.find(
+          ({ clientName }) =>
+            clientName.trim().toLowerCase() ===
+            userData?.client.trim().toLowerCase(),
+        );
+
+        const userPosition = position?.data.find(
+          ({ positionName }) =>
+            positionName.trim().toLowerCase() ===
+            userData?.position.trim().toLowerCase(),
+        );
+
+        if (!userClient || !userPosition) {
+          throw new Error("Undefined position or client");
+        }
+
+        console.log("name is ", userData?.name);
+        console.log("EMAIL is ", userData?.email);
+        console.log("client is ", userClient.id);
+        console.log("position is ", userPosition.id);
+        console.log("role is ", userData?.role);
+
+        const response = await fetch("/api/register", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            name: userData?.name,
+            email: userData?.email,
+            role: userData?.role,
+            clientId: userClient.id,
+            positionId: userPosition.id,
+          }),
+        });
+
+        if (!response.ok) {
+          showAlert(
+            `Error occured ${response.status} ${response.statusText}`,
+            "error",
+            InviteRef.current!,
+          );
+          return;
+        }
+      }
+
+      showAlert("Successfully sent emails to users", "success");
+      UploadExcelRef.current?.close();
+    } catch (error) {
+      console.error(`User registration error: ${error}`);
+      showAlert("Something went wrong please try again", "error");
+    }
+  };
+
   var userArray: any = userResponse?.data?.map((user: userType) => ({
     ...user,
     DoB: user.DoB ? new Date(user.DoB).toLocaleDateString("CA-en") : user.DoB,
@@ -125,12 +228,19 @@ const Superuser = () => {
   if (!userResponse) return <div>users not found</div>;
   return (
     <div>
+      <UploadExcelModal
+        excelRef={UploadExcelRef}
+        fileState={file}
+        setFileState={setFile}
+        handleImport={handleImport}
+      />
+
       <TableData
         title="User Online"
         searchable
         onSearch={(query) => setSearchQuery(query)}
         onExport={handleExport}
-        onImport={""}
+        onImport={openExcelModal}
         data={filteredUserArray}
         columns={[
           { header: "Id", accessor: "id" },
