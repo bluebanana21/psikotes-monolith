@@ -20,6 +20,7 @@ import {
 import { IoMdAdd, IoMdClose } from "react-icons/io";
 import { useLoading } from "../../context/LoadingContext";
 import { wsURL } from "../../types/sharedCode";
+import { useWebSocketData } from "@/types/useWebsocketData";
 
 const Modal = () => {
   const InviteRef = useRef<any>(null);
@@ -38,10 +39,6 @@ const Modal = () => {
   const { showAlert } = useAlert();
 
   const { wrap } = useLoading();
-
-  // ------ fetch data ------
-  const [position, setPosition] = useState<responseType>();
-  const [client, setClient] = useState<responseType>();
 
   // ------ User Values ------
   const [name, setName] = useState(initialUser.name);
@@ -461,75 +458,17 @@ const Modal = () => {
     setUserClient(initialUser.userClient);
   };
 
-  useEffect(() => {
-    fetch(`/api/get-positions`)
-      .then((res) => res.json())
-      .then((data) => {
-        setPosition(data);
-      })
-      .catch((error) => console.error(`error fetching positions ${error}`));
+  const { data: position } = useWebSocketData<responseType>({
+    fetchUrl: "/api/get-positions",
+    wsUrl: wsURL,
+    messageTypes: ["POSITIONS_UPDATED"],
+  });
 
-    fetch(`/api/get-clients`)
-      .then((res) => res.json())
-      .then((data) => {
-        setClient(data);
-      })
-      .catch((error) => console.error(`error fetching clients ${error}`));
-
-    // Initilialize websocket
-    const ws = new WebSocket(wsURL);
-    wsRef.current = ws;
-
-    ws.onopen = () => {
-      console.log("WebSocket Connected in Modal");
-      // Request initial data
-      ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
-    };
-
-    ws.onmessage = (e) => {
-      try {
-        const data = JSON.parse(e.data);
-
-        switch (data.type) {
-          case "POSITIONS_UPDATED":
-            console.log("Positions updated:", data.payload);
-            setPosition(data.payload);
-            break;
-          case "CLIENTS_UPDATED":
-            console.log("Clients updated:", data.payload);
-            setClient(data.payload);
-            break;
-          case "INITIAL_DATA":
-            if (data.payload.positions) {
-              setPosition(data.payload.positions);
-            }
-            if (data.payload.clients) {
-              setClient(data.payload.clients);
-            }
-            break;
-          default:
-            console.log("Unknown message type:", data.type);
-        }
-      } catch (error) {
-        console.error("Error parsing WebSocket message:", error);
-      }
-    };
-
-    ws.onerror = (error) => {
-      console.error("WebSocket error:", error);
-    };
-
-    ws.onclose = () => {
-      console.log("WebSocket disconnected");
-    };
-
-    // // Cleanup on unmount
-    // return () => {
-    //   if (wsRef.current) {
-    //     wsRef.current.close();
-    //   }
-    // };
-  }, []);
+  const { data: client } = useWebSocketData<responseType>({
+    fetchUrl: "/api/get-positions",
+    wsUrl: wsURL,
+    messageTypes: ["CLIENTS_UPDATED"],
+  });
 
   if (!position) return <div>Position not found</div>;
   if (!client) return <div>Client not found</div>;

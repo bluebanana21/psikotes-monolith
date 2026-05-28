@@ -15,6 +15,7 @@ import { FaArrowRightLong } from "react-icons/fa6";
 import { AiOutlineEye } from "react-icons/ai";
 import { wsURL } from "../../types/sharedCode";
 import UploadExcelModal from "../../components/excel_upload";
+import { useWebSocketData } from "@/types/useWebsocketData";
 
 const buttonStyle: CSSProperties = {
   "--btn-text": "#E0B607",
@@ -76,7 +77,6 @@ const superPosition = () => {
   const { confirm } = useModal();
   const { wrap } = useLoading();
 
-  const [positionResponse, setPositionResponse] = useState<responseType>();
   const [positionName, setPositionName] = useState("");
   const [positionDesc, setPositionDesc] = useState("");
   const [positionRole, setPositionRole] = useState("");
@@ -352,6 +352,12 @@ const superPosition = () => {
     XLSX.writeFile(wb, "positions-export.xlsx");
   };
 
+  const { data: positionResponse } = useWebSocketData<responseType>({
+    fetchUrl: "/api/get-positions/",
+    wsUrl: wsURL,
+    messageTypes: ["POSITIONS_UPDATED", "INITIAL_DATA"],
+  });
+
   useEffect(() => {
     setBreadcrumbs([
       {
@@ -359,43 +365,6 @@ const superPosition = () => {
         path: "/super-admin/super-position",
       },
     ]);
-
-    fetch("/api/get-positions/")
-      .then((res) => res.json())
-      .then((data) => setPositionResponse(data))
-      .catch((error) => console.error(`Error fetching positions: ${error}`));
-
-    const ws = new WebSocket(wsURL);
-    wsRef.current = ws;
-
-    ws.onopen = () => {
-      console.log("WebSocket Connected");
-      ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
-    };
-
-    ws.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-
-        if (data.type === "POSITIONS_UPDATED" || data.type === "INITIAL_DATA") {
-          setPositionResponse(
-            data.type === "INITIAL_DATA"
-              ? data.payload.positions
-              : data.payload,
-          );
-        }
-      } catch (error) {
-        console.error("Error parsing WebSocket message:", error);
-      }
-    };
-
-    ws.onerror = (error) => {
-      console.error("WebSocket error:", error);
-    };
-
-    return () => {
-      ws.close();
-    };
   }, [setBreadcrumbs]);
 
   const filteredPositionData = positionResponse?.data?.filter(

@@ -4,6 +4,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useModal } from "./modal/Modal_alert";
 import { useBreadcrumb } from "../context/breadcrumbContext";
+import { useWebSocketData } from "@/types/useWebsocketData";
+import { wsURL } from "@/types/sharedCode";
 
 const AVATAR_LIST = [
   "https://placehold.co/100x100?text=A",
@@ -32,7 +34,6 @@ const formatDate = (givenDate: Date) => {
 };
 
 function ProfileEdit() {
-  const [userResponse, setUserResponse] = useState<responseType>();
   const [avatarList] = useState<string[]>(AVATAR_LIST);
 
   const [firstName, setFirstName] = useState("");
@@ -57,42 +58,12 @@ function ProfileEdit() {
   const avatarModalRef = useRef<HTMLDialogElement | null>(null);
 
   const [isLoading, setIsLoading] = useState(false);
-  const wsRef = useRef<WebSocket | null>(null);
 
-  useEffect(() => {
-    fetch(`/api/get-users/${localStorage.getItem("userId")}`)
-      .then((res) => res.json())
-      .then((data) => {
-        setUserResponse(data);
-      })
-      .catch((error) => console.error(`error fetching data: `, error));
-
-    const ws = new WebSocket(wsURL);
-    wsRef.current = ws;
-
-    ws.onopen = () => {
-      console.log("Websocket connecto to user table");
-      ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
-    };
-
-    ws.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-
-        switch (data.type) {
-          case "USERS_UPDATED":
-            console.log("useers updated");
-            setUserResponse(data.payload);
-            break;
-          case "INITIAL_DATA":
-            setUserResponse(data.payload);
-            break;
-          default:
-            break;
-        }
-      } catch (error) {}
-    };
-  }, []);
+  const { data: userResponse } = useWebSocketData<responseType>({
+    fetchUrl: `/api/get-users/${localStorage.getItem("userId")}`,
+    wsUrl: wsURL,
+    messageTypes: ["INITIAL_DATA", "USERS_UPDATED"],
+  });
 
   const userData = userResponse?.data;
 

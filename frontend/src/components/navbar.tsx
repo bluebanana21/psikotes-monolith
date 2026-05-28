@@ -7,6 +7,7 @@ import { IoIosArrowDown } from "react-icons/io";
 import { CiLogout } from "react-icons/ci";
 import { HiOutlineUserCircle } from "react-icons/hi2";
 import { wsURL } from "../types/sharedCode";
+import { useWebSocketData } from "@/types/useWebsocketData";
 
 interface NavbarProps {
   open: boolean;
@@ -17,47 +18,14 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
   const [dark, setDark] = useState(
     localStorage.getItem("theme") === "business",
   );
-
-  const [userResponse, setUserResponse] = useState<responseType>();
   const { showAlert } = useAlert();
   const navigate = useNavigate();
 
-  const wsRef = useRef<WebSocket | null>(null);
-
-  useEffect(() => {
-    fetch(`/api/get-users/${localStorage.getItem("userId")}`)
-      .then((res) => res.json())
-      .then((data) => {
-        setUserResponse(data);
-      })
-      .catch((error) => console.error(`error fetching data: `, error));
-
-    const ws = new WebSocket(wsURL);
-    wsRef.current = ws;
-
-    ws.onopen = () => {
-      console.log("Websocket connecto to user table");
-      ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
-    };
-
-    ws.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-
-        switch (data.type) {
-          case "USERS_UPDATED":
-            console.log("useers updated");
-            setUserResponse(data.payload);
-            break;
-          case "INITIAL_DATA":
-            setUserResponse(data.payload);
-            break;
-          default:
-            break;
-        }
-      } catch (error) {}
-    };
-  }, []);
+  const { data: userResponse } = useWebSocketData<responseType>({
+    fetchUrl: `/api/get-users/${localStorage.getItem("userId")}`,
+    wsUrl: wsURL,
+    messageTypes: ["INITIAL_DATA", "USERS_UPDATED"],
+  });
 
   useEffect(() => {
     document.documentElement.setAttribute(

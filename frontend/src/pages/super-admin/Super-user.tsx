@@ -16,10 +16,11 @@ import { wsURL } from "../../types/sharedCode";
 import UploadExcelModal from "../../components/excel_upload";
 import readXlsxFile from "read-excel-file";
 import { excelSchema } from "../../interfaces/inistialState";
+import { useWebSocketData } from "@/types/useWebsocketData";
 
 const Superuser = () => {
   const { setBreadcrumbs } = useBreadcrumb();
-  const [userResponse, setUserResponse] = useState<responseType>();
+
   const [searchQuery, setSearchQuery] = useState("");
   const wsRef = useRef<WebSocket | null>(null);
   const UploadExcelRef = useRef<any>(null);
@@ -79,14 +80,14 @@ const Superuser = () => {
     }
   };
 
+  const { data: userResponse } = useWebSocketData<responseType>({
+    fetchUrl: "/api/get-users/",
+    wsUrl: wsURL,
+    messageTypes: ["USERS_UPDATED", "INITIAL_DATA"],
+  });
+
   useEffect(() => {
     setBreadcrumbs([{ label: "User Data", path: "/super-admin/super-user" }]);
-    fetch("/api/get-users/")
-      .then((res) => res.json())
-      .then((data) => {
-        setUserResponse(data);
-      })
-      .catch((error) => console.error(`error fetching users ${error}`));
 
     fetch(`/api/get-positions`)
       .then((res) => res.json())
@@ -101,32 +102,6 @@ const Superuser = () => {
         setClient(data);
       })
       .catch((error) => console.error(`error fetching clients ${error}`));
-
-    const ws = new WebSocket(wsURL);
-    wsRef.current = ws;
-
-    ws.onopen = () => {
-      console.log("Websocket connecto to user table");
-      ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
-    };
-
-    ws.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-
-        switch (data.type) {
-          case "USERS_UPDATED":
-            console.log("useers updated");
-            setUserResponse(data.payload);
-            break;
-          case "INITIAL_DATA":
-            setUserResponse(data.payload);
-            break;
-          default:
-            break;
-        }
-      } catch (error) {}
-    };
   }, [setBreadcrumbs]);
 
   const handleImport = async (e: React.FormEvent) => {

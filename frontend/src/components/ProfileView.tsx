@@ -4,9 +4,10 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useModal } from "./modal/Modal_alert";
 import { useBreadcrumb } from "../context/breadcrumbContext";
+import { useWebSocketData } from "@/types/useWebsocketData";
+import { wsURL } from "@/types/sharedCode";
 
 function Profile() {
-  const [userResponse, setUserResponse] = useState<responseType>();
   const [name, setName] = useState("");
   const { setBreadcrumbs } = useBreadcrumb();
   const [email, setEmail] = useState("");
@@ -35,45 +36,11 @@ function Profile() {
 
   const [avatarList] = useState<string[]>(AVATAR_LIST);
 
-  useEffect(() => {
-    fetch(`/api/get-users/${localStorage.getItem("userId")}`)
-      .then((res) => res.json())
-      .then((data) => {
-        setUserResponse(data);
-
-        if (data?.data?.avatar) {
-          setAvatar(data.data.avatar);
-        }
-      })
-      .catch((error) => console.error(`error fetching data: `, error));
-
-    const ws = new WebSocket(wsURL);
-    wsRef.current = ws;
-
-    ws.onopen = () => {
-      console.log("Websocket connecto to user table");
-      ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
-    };
-
-    ws.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-
-        switch (data.type) {
-          case "USERS_UPDATED":
-            console.log("useers updated");
-            setUserResponse(data.payload);
-            break;
-          case "INITIAL_DATA":
-            setUserResponse(data.payload);
-            break;
-          default:
-            break;
-        }
-      } catch (error) {}
-    };
-  }, []);
-
+  const { data: userResponse } = useWebSocketData<responseType>({
+    fetchUrl: `/api/get-users/${localStorage.getItem("userId")}`,
+    wsUrl: wsURL,
+    messageTypes: ["INITIAL_DATA", "USERS_UPDATED"],
+  });
   const userData = userResponse?.data;
 
   useEffect(() => {

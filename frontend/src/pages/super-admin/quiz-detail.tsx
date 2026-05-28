@@ -11,10 +11,11 @@ import Editor from "react-simple-wysiwyg";
 import { GrEdit } from "react-icons/gr";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { BiSolidEditAlt } from "react-icons/bi";
+import { useWebSocketData } from "@/types/useWebsocketData";
+import { wsURL } from "@/types/sharedCode";
 
 const quizDetail = () => {
   const { setBreadcrumbs } = useBreadcrumb();
-  const [modulResponse, setModulResponse] = useState<responseType>();
   const [title, setTitle] = useState("");
   const [desc, setDesc] = useState("");
   const [tujuanAssessment, setTujuanAssessment] = useState("");
@@ -50,6 +51,12 @@ const quizDetail = () => {
   const { showAlert } = useAlert();
   const { confirm } = useModal();
 
+  const { data: modulResponse } = useWebSocketData<responseType>({
+    fetchUrl: `/api/get-module/${modulId}`,
+    wsUrl: wsURL,
+    messageTypes: ["MODULE_UPDATED", "INITIAL_DATA"],
+  });
+
   useEffect(() => {
     setBreadcrumbs([
       { label: "quiz", path: "/super-admin/super-quiz" },
@@ -58,39 +65,6 @@ const quizDetail = () => {
         path: "/super-admin/modul/",
       },
     ]);
-
-    fetch(`/api/get-module/${modulId}`)
-      .then((res) => res.json())
-      .then((data) => {
-        setModulResponse(data);
-      })
-      .catch((error) => console.error(`error fetching clients${error}`));
-
-    const ws = new WebSocket(wsURL);
-    wsRef.current = ws;
-
-    ws.onopen = () => {
-      console.log("Websocket connecto to user table");
-      ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
-    };
-
-    ws.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-
-        switch (data.type) {
-          case "MODULE_UPDATED":
-            console.log("useers updated");
-            setModulResponse(data.payload);
-            break;
-          case "INITIAL_DATA":
-            setModulResponse(data.payload);
-            break;
-          default:
-            break;
-        }
-      } catch (error) {}
-    };
   }, [setBreadcrumbs, modulId]);
 
   if (!modulId) {

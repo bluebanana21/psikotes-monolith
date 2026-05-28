@@ -8,9 +8,9 @@ import { useAlert } from "../../components/alert";
 import { useBreadcrumb } from "../../context/breadcrumbContext";
 import { BiSolidEditAlt } from "react-icons/bi";
 import { wsURL } from "../../types/sharedCode";
+import { useWebSocketData } from "@/types/useWebsocketData";
 
 const questionDetail = () => {
-  const [questionResponse, setQuestionResponse] = useState<responseType>();
   const [instruction, setInstruction] = useState<string>();
   const updateInstructionRef = useRef<any>(null);
   const wsRef = useRef<WebSocket | null>(null);
@@ -39,38 +39,10 @@ const questionDetail = () => {
     ]);
   }, [setBreadcrumbs]);
 
-  useEffect(() => {
-    fetch(`/api/question-instructions/${questionId}`)
-      .then((res) => res.json())
-      .then((data) => {
-        setQuestionResponse(data);
-      })
-      .catch((error) => console.error(`error fetching questions: ${error}`));
-
-    const ws = new WebSocket(wsURL);
-    wsRef.current = ws;
-
-    ws.onopen = () => {
-      console.log("websocket connected in modal");
-
-      ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
-    };
-
-    ws.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-
-        switch (data.type) {
-          case "QUESTION_UPDATED":
-            console.log("clients updated", data.payload);
-            setQuestionResponse(data.payload);
-            break;
-
-          default:
-            break;
-        }
-      } catch (error) {}
-    };
+  const { data: questionResponse } = useWebSocketData<responseType>({
+    fetchUrl: `/api/question-instructions/${questionId}`,
+    wsUrl: wsURL,
+    messageTypes: ["QUESTION_UPDATED"],
   });
 
   if (!questionResponse) {

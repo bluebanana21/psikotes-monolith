@@ -10,12 +10,12 @@ import {
   PiUserPlusLight,
 } from "react-icons/pi";
 import { wsURL } from "../../types/sharedCode";
+import { useWebSocketData } from "@/types/useWebsocketData";
 
 type DateFilter = "all" | "week" | "month" | "3months" | "6months";
 
 const SuperDashboard = () => {
   const { setBreadcrumbs } = useBreadcrumb();
-  const [scoresResponse, setScoresResponse] = useState<responseType>();
   const [filteredScores, setFilteredScores] = useState<responseType>();
   const [kostickCount, setKostickCount] = useState<any>();
   const [CIFTCount, setCIFTCount] = useState<any>();
@@ -76,6 +76,12 @@ const SuperDashboard = () => {
     }
   };
 
+  const { data: scoresResponse } = useWebSocketData<responseType>({
+    fetchUrl: `/api/get-user-scores`,
+    wsUrl: wsURL,
+    messageTypes: ["USER_SCORES"],
+  });
+
   // Apply filters whenever scoresResponse or dateFilter changes
   useEffect(() => {
     if (scoresResponse?.data) {
@@ -101,64 +107,7 @@ const SuperDashboard = () => {
     setBreadcrumbs([
       { label: "Dashboard", path: "/super-admin/super-dashboard" },
     ]);
-
-    fetch(`/api/get-user-scores`)
-      .then((res) => res.json())
-      .then((data) => {
-        setScoresResponse(data);
-      })
-      .catch((error) => console.error(`error fetching clients ${error}`));
-
-    const ws = new WebSocket(wsURL);
-    wsRef.current = ws;
-
-    ws.onopen = () => {
-      console.log("WebSocket connected");
-      ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
-    };
-
-    ws.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-
-        switch (data.type) {
-          case "USER_SCORES":
-            setScoresResponse(data.payload);
-            break;
-          case "INITIAL_DATA":
-            setScoresResponse(data.payload.userScores);
-            break;
-          default:
-            console.log(`Unknown message type: ${data.type}`);
-            break;
-        }
-      } catch (error) {
-        console.error(`error parsing websocket message: ${error}`);
-      }
-    };
-
-    ws.onerror = (error) => {
-      console.error(`WebSocket error: ${error}`);
-    };
-
-    ws.onclose = () => {
-      console.log("websocket disconnected");
-    };
-
-    return () => {
-      if (wsRef.current) {
-        wsRef.current.close();
-      }
-    };
   }, [setBreadcrumbs]);
-
-  const formatDate = (isoDate: string) => {
-    const date = new Date(isoDate);
-    const day = String(date.getDate()).padStart(2, "0");
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const year = date.getFullYear();
-    return `${day}-${month}-${year}`;
-  };
 
   return (
     <div className="h-full flex flex-col gap-5 z-30 p-1">

@@ -9,10 +9,10 @@ import { HiOutlineTrash, HiTrash } from "react-icons/hi2";
 import { BiSolidEditAlt } from "react-icons/bi";
 import { wsURL } from "../../types/sharedCode";
 import UploadExcelModal from "../../components/excel_upload";
+import { useWebSocketData } from "@/types/useWebsocketData";
 
 const superClient = () => {
   const { setBreadcrumbs } = useBreadcrumb();
-  const [clientResponse, setClientResponse] = useState<responseType>();
   const [clientName, setClientName] = useState("");
   const [selectedClient, setSelectedClient] = useState(0);
   const updateClientRef = useRef<any>(null);
@@ -117,44 +117,16 @@ const superClient = () => {
     XLSX.writeFile(wb, "client-export.xlsx");
   };
 
+  const { data: clientResponse } = useWebSocketData<responseType>({
+    fetchUrl: "/api/get-clients/",
+    wsUrl: wsURL,
+    messageTypes: ["CLIENTS_UPDATED"],
+  });
+
   useEffect(() => {
     setBreadcrumbs([
       { label: "Client Data", path: "/super-admin/super-client" },
     ]);
-
-    fetch("/api/get-clients/")
-      .then((res) => res.json())
-      .then((data) => {
-        setClientResponse(data);
-      })
-      .catch((error) => console.error(`error fetching clients${error}`));
-
-    const ws = new WebSocket(wsURL);
-    wsRef.current = ws;
-
-    ws.onopen = () => {
-      console.log("websocket connected in modal");
-
-      ws.send(JSON.stringify({ type: "GET_INITIAL_DATA" }));
-    };
-
-    ws.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-
-        switch (data.type) {
-          case "CLIENTS_UPDATED":
-            console.log("clients updated", data.payload);
-            setClientResponse(data.payload);
-            break;
-          case "INITIAL_DATA":
-            setClientResponse(data.payload);
-            break;
-          default:
-            break;
-        }
-      } catch (error) {}
-    };
   }, [setBreadcrumbs]);
 
   var clientsData: any = clientResponse?.data?.map((client: clientType) => ({

@@ -40,7 +40,7 @@ const DetailList: React.FC<Props> = ({
                 <span className="w-2 h-2 rounded-sm bg-primary inline-block" />
                 <span>{it.key}</span>
               </dt>
-              <dd className="text-sm font-medium text-base-content max-w-[60%] break-words">
+              <dd className="text-sm font-medium text-base-content max-w-[60%] wrap-break-word">
                 {it.value}
               </dd>
             </div>
