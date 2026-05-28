@@ -30,10 +30,7 @@ const Modal = () => {
 
   // exel const
   const UploadExcelRef = useRef<any>(null);
-  const wsRef = useRef<WebSocket | null>(null);
   const [dragActive, setDragActive] = useState(false);
-  const [uploadProgress, setUploadProgress] = useState(0);
-  const [previewExel, setPreviewExel] = useState<any[]>([]);
   const [exelError, setExelError] = useState<string | null>(null);
 
   const { showAlert } = useAlert();
@@ -152,10 +149,6 @@ const Modal = () => {
     }
   };
 
-  const closeModal = (ref: React.RefObject<HTMLDialogElement>) => {
-    ref.current?.close();
-  };
-
   const changeRole = (newRole: string): void => {
     setRole(newRole);
   };
@@ -169,8 +162,6 @@ const Modal = () => {
       showAlert("Please select an excel file first", "warning");
       return;
     }
-
-    setUploadProgress(0);
 
     try {
       const rows = await readXlsxFile(file, { schema: excelSchema });
@@ -266,34 +257,6 @@ const Modal = () => {
   const handleChangeFile = (e: any) => {
     const file = e.target.files[0];
     setFile(file);
-  };
-
-  const uploadWithProgress = (payload: any) => {
-    return new Promise((resolve, reject) => {
-      const xhr = new XMLHttpRequest();
-
-      xhr.open("POST", "/api/register");
-      xhr.setRequestHeader(
-        "Authorization",
-        `Bearer ${localStorage.getItem("token")}`,
-      );
-      xhr.setRequestHeader("Content-Type", "application/json");
-
-      xhr.upload.onprogress = (e) => {
-        if (e.lengthComputable) {
-          const percent = Math.round((e.loaded / e.total) * 100);
-          setUploadProgress(percent);
-        }
-      };
-
-      xhr.onload = () => {
-        xhr.status === 200 ? resolve(xhr.response) : reject(xhr.statusText);
-      };
-
-      xhr.onerror = reject;
-
-      xhr.send(JSON.stringify(payload));
-    });
   };
 
   const handlePositionSubmit = async (e: React.FormEvent) => {

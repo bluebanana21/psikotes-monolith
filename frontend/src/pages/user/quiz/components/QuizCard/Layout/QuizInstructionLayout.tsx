@@ -1,8 +1,3 @@
-import React from "react";
-import Timer from "../../../components/Timer";
-import ProgressBar from "../../progresbar";
-import Pagination from "../../Pagination";
-import { useQuiz } from "../../../context/QuizProvider";
 import type { QuizinstructionLayoutProps } from "../types";
 import QuizInstructionCardBase from "../QuizInstructionCardBase";
 

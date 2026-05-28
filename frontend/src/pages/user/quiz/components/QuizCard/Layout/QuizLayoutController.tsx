@@ -1,5 +1,4 @@
 import React from "react";
-import { useState } from "react";
 import type { QuizControllerProps } from "../types";
 import QuizInstructionLayout from "./QuizInstructionLayout";
 import QuizLayout from "./QuizLayout";

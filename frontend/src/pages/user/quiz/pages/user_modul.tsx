@@ -12,7 +12,6 @@ import { useModal } from "../../../../components/modal/Modal_alert";
 function UserModul() {
   const [userResponse, setUserResponse] = useState<responseType>();
   const [modulResponse, setModulResponse] = useState<responseType>();
-  const { showAlert } = useAlert();
   const { confirm } = useModal();
   const navigate = useNavigate();
   const userId = localStorage.getItem("userId");

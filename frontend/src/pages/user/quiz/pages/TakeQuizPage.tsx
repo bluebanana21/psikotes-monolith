@@ -42,23 +42,6 @@ export default function TakeQuizPage() {
   const currentQuestion = currentQuestions[currentQuestionIndex];
   const instructionCount = currentInstructions?.length ?? 0;
 
-  const handleNextWithConfirm = async () => {
-    if (currentView === "instruction") {
-      const ok = await confirm({
-        title: "Mulai section",
-        message:
-          "Waktu akan langsung berjalan. Anda tidak bisa kembali ke instruksi",
-        intent: "warning",
-        confirmText: "Mulai mengerjakan",
-        cancelText: "Lihat instruksi",
-      });
-
-      if (!ok) return;
-    }
-
-    handleNext();
-  };
-
   const handleSubmitWithConfirm = async () => {
     const ok = await confirm({
       title: "Submit Quiz",
@@ -71,12 +54,6 @@ export default function TakeQuizPage() {
     if (!ok) return;
 
     await submitQuiz();
-  };
-
-  const handleNextInstruction = () => {
-    if (!isLastInstruction) {
-      setInstructonIndex((prev) => prev + 1);
-    }
   };
 
   useEffect(() => {
@@ -125,10 +102,6 @@ export default function TakeQuizPage() {
     if (!ok) return;
     handleNext();
   };
-
-  const isLastInstruction = instructionIndex === instructionCount - 1;
-
-  const isLastStep = currentStep === quiz.sections.length - 1;
 
   const isLastQuestion = currentQuestionIndex === currentQuestions.length - 1;
 

@@ -15,15 +15,12 @@ function Profile() {
   const [education, setEducation] = useState("");
   const [gender, setGender] = useState("");
   const [avatar, setAvatar] = useState("");
-  const [selectedAvatar, setSelectedAvatar] = useState<string | null>(null);
   const { showAlert } = useAlert();
   const navigate = useNavigate();
   const updateUserRef = useRef<any>(null);
-  const avatarModalRef = useRef<HTMLDialogElement | null>(null);
   const { userId } = useParams();
   const { confirm } = useModal();
   const [isLoading, setIsLoading] = useState(false);
-  const wsRef = useRef<WebSocket | null>(null);
 
   const AVATAR_LIST = [
     "https://placehold.co/100x100?text=A",

@@ -89,7 +89,6 @@ const superPosition = () => {
   const [file, setFile] = useState<File | null>(null);
 
   const updatePositionRef = useRef<any>(null);
-  const wsRef = useRef<WebSocket | null>(null);
 
   const combineConditionParts = (condition: any) => {
     if (condition.media !== "") {
@@ -120,7 +119,6 @@ const superPosition = () => {
   };
 
   const UploadExcelRef = useRef<any>(null);
-  // const [conditions, setConditions] = useState(initialConditions);
 
   const openExcelModal = () => {
     if (UploadExcelRef.current) {

@@ -22,7 +22,6 @@ const Superuser = () => {
   const { setBreadcrumbs } = useBreadcrumb();
 
   const [searchQuery, setSearchQuery] = useState("");
-  const wsRef = useRef<WebSocket | null>(null);
   const UploadExcelRef = useRef<any>(null);
   const InviteRef = useRef<any>(null);
   const [file, setFile] = useState<File | null>(null);

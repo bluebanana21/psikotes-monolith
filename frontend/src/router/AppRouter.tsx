@@ -2,7 +2,6 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Login from "../pages/auth/login";
 import AdminLayout from "../layout/AdminLayout";
 import SuperAdminLayout from "../layout/SuperAdminLayout";
-// import Dashboard from "../pages/admin/dashboard";
 import SuperDashboard from "../pages/super-admin/Super-dashboard";
 import SuperUser from "../pages/super-admin/Super-user";
 import SuperClient from "../pages/super-admin/super-client";
@@ -19,8 +18,6 @@ import { BreadcrumbProvider } from "../context/breadcrumbContext";
 import UserRegister from "../pages/user/quiz/pages/user_register";
 import UserModul from "../pages/user/quiz/pages/user_modul";
 import UserLayout from "../layout/UserLayout";
-// import Modul1 from "../pages/user/quiz/pages/modul1";
-// import Modul2 from "../pages/user/quiz/pages/modul2";
 import ModulDeskripsi from "../pages/user/quiz/pages/modulDeskripsi";
 import TableExport from "../pages/test/tableForExport";
 import { QuizProvider } from "../pages/user/quiz/context/QuizProvider";
@@ -55,15 +52,6 @@ function AppRouter() {
                   </ProtectedRoute>
                 }
               />
-              {/* <Route
-                  path="dashboard"
-                  element={
-                    <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
-                      <Dashboard />
-                    </ProtectedRoute>
-                  }
-                />
-              </Route> */}
 
               {/* Super Admin */}
               <Route
@@ -268,29 +256,6 @@ function AppRouter() {
                     </ProtectedRoute>
                   }
                 />
-
-                {/* <Route
-                  path="/user/modul1"
-                  element={
-                    <ProtectedRoute
-                      allowedRoles={["user", "super_admin", "admin"]}
-                    >
-                      <Modul1 />
-                    </ProtectedRoute>
-                  }
-                /> */}
-                {/* 
-                <Route
-                  path="/user/modul2"
-                  element={
-                    <ProtectedRoute
-                      allowedRoles={["user", "super_admin", "admin"]}
-                    >
-                      <Modul2 />
-                    </ProtectedRoute>
-                  }
-                />
-                 */}
               </Route>
 
               <Route

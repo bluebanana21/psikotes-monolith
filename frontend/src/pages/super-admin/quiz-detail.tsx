@@ -8,7 +8,6 @@ import { useAlert } from "../../components/alert";
 import { useModal } from "../../components/modal/Modal_alert";
 import DOMPurify from "dompurify";
 import Editor from "react-simple-wysiwyg";
-import { GrEdit } from "react-icons/gr";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { BiSolidEditAlt } from "react-icons/bi";
 import { useWebSocketData } from "@/types/useWebsocketData";
@@ -25,7 +24,6 @@ const quizDetail = () => {
   const [jumlahSoal, setJumlahSoal] = useState(0);
   const { modulId } = useParams();
   const updateModulRef = useRef<any>(null);
-  const wsRef = useRef<WebSocket | null>(null);
   const navigate = useNavigate();
 
   const buttonStyle: CSSProperties = {

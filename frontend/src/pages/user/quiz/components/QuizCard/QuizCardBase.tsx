@@ -1,5 +1,3 @@
-import { div } from "framer-motion/client";
-import React from "react";
 import ProgressBar from "../progresbar";
 import type { QuizCardBaseProps } from "./types";
 
@@ -8,8 +6,6 @@ export default function QuizCardBase({
   description,
   progressValue,
   progressLabel,
-  rightContent,
-  leftContent,
   children,
   navigation,
 }: QuizCardBaseProps) {

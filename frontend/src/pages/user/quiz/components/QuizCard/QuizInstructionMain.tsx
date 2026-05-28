@@ -1,13 +1,7 @@
-import React from "react";
 import QuizCheckboxList from "./QuizCheckboxList";
 import QuizChoiceList from "./QuizChoiceList";
-import QuizCardBase from "./QuizCardBase";
 import QuizImage from "./QuestionsType/QuizImage";
-import { defaultValueTypes } from "framer-motion";
-import type { QuestionType } from "./types";
-import Question from "./QuestionsType/Questions";
 import type { QuizInstructionMainProps } from "./types";
-import { div } from "framer-motion/client";
 
 export default function QuizInstructionCard({
   question,

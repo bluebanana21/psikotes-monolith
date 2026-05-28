@@ -1,4 +1,4 @@
-import { p } from "framer-motion/client";
+
 import React from "react";
 
 type ProgressBarProps = {

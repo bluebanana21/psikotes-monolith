@@ -7,7 +7,7 @@ import { useBreadcrumb } from "../../context/breadcrumbContext";
 const positionDetail = () => {
   const { setBreadcrumbs } = useBreadcrumb();
   const [positionResponse, setPositionResponse] = useState<responseType>();
-  const { positionId, positionName } = useParams();
+  const { positionId } = useParams();
 
   useEffect(() => {
     setBreadcrumbs([

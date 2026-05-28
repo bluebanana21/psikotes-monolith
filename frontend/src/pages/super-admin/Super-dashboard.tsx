@@ -23,7 +23,6 @@ const SuperDashboard = () => {
   const [DICount, setDICount] = useState<any>();
   const [TDCount, setTDCount] = useState<any>();
   const [dateFilter, setDateFilter] = useState<DateFilter>("all");
-  const wsRef = useRef<WebSocket | null>(null);
 
   const secondsToTime = (e: number) => {
     const m = Math.floor((e % 3600) / 60)

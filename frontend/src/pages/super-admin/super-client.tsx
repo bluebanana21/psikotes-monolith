@@ -17,7 +17,6 @@ const superClient = () => {
   const [selectedClient, setSelectedClient] = useState(0);
   const updateClientRef = useRef<any>(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const wsRef = useRef<WebSocket | null>(null);
   const UploadExcelRef = useRef<any>(null);
   const [file, setFile] = useState<File | null>(null);
 

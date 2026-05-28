@@ -13,12 +13,11 @@ import { useWebSocketData } from "@/types/useWebsocketData";
 const questionDetail = () => {
   const [instruction, setInstruction] = useState<string>();
   const updateInstructionRef = useRef<any>(null);
-  const wsRef = useRef<WebSocket | null>(null);
   const { confirm } = useModal();
   const { showAlert } = useAlert();
   const { setBreadcrumbs } = useBreadcrumb();
   const { questionId } = useParams();
-  const { modulId, quizId } = useParams();
+  const { quizId } = useParams();
   const MAX_INSTRUCTION = 300;
 
   useEffect(() => {

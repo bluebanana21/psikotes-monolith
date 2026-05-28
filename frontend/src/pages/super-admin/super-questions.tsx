@@ -21,9 +21,9 @@ const buttonStyle: CSSProperties = {
 const superQuestions = () => {
   const { setBreadcrumbs } = useBreadcrumb();
   const [questionResponse, setQuestionResponse] = useState<responseType>();
-  const { positionId } = useParams();
+
   const { modulId, quizId } = useParams();
-  const wsRef = useRef<WebSocket | null>(null);
+
   const [searchQuery, setSearchQuery] = useState("");
   const navigate = useNavigate();
 

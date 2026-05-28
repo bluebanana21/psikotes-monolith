@@ -7,7 +7,6 @@ import Footer from "../components/footer";
 
 const UserLayout = () => {
   const [open, setOpen] = useState(true);
-  const { showAlert } = useAlert();
   const location = useLocation();
 
   const getStepFromPath = () => {
