@@ -422,19 +422,21 @@ const Modal = () => {
   };
 
   const { data: position } = useWebSocketData<responseType>({
-    fetchUrl: "/api/get-positions",
+    fetchUrl: "/api/get-positions/",
     wsUrl: wsURL,
-    messageTypes: ["POSITIONS_UPDATED"],
+    messageTypes: ["POSITIONS_UPDATED", "INITIAL_DATA"],
   });
 
   const { data: client } = useWebSocketData<responseType>({
-    fetchUrl: "/api/get-positions",
+    fetchUrl: "/api/get-clients/",
     wsUrl: wsURL,
-    messageTypes: ["CLIENTS_UPDATED"],
+    messageTypes: ["CLIENTS_UPDATED", "INITIAL_DATA"],
   });
 
   if (!position) return <div>Position not found</div>;
   if (!client) return <div>Client not found</div>;
+
+  console.log(position);
 
   return (
     <div>
@@ -981,11 +983,11 @@ const Modal = () => {
                 value={userPosition}
               >
                 <option hidden={true}>Select Position</option>
-                {position.data?.map((position: positionType) => {
+                {position.data?.map((position: positionType) => (
                   <option key={position.id} value={position.id}>
                     {position.positionName}
-                  </option>;
-                })}
+                  </option>
+                ))}
               </select>
             </div>
 

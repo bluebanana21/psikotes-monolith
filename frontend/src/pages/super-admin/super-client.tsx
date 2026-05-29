@@ -5,11 +5,11 @@ import { useAlert } from "../../components/alert";
 import * as XLSX from "xlsx";
 import type { clientType, responseType } from "@/interfaces/interfaces";
 import { useModal } from "../../components/modal/Modal_alert";
-import { HiOutlineTrash, HiTrash } from "react-icons/hi2";
 import { BiSolidEditAlt } from "react-icons/bi";
 import { wsURL } from "../../types/sharedCode";
 import UploadExcelModal from "../../components/excel_upload";
 import { useWebSocketData } from "../../types/useWebsocketData";
+import { HiTrash } from "react-icons/hi2";
 
 const superClient = () => {
   const { setBreadcrumbs } = useBreadcrumb();
