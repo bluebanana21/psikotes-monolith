@@ -4,6 +4,9 @@ import tailwindcss from "@tailwindcss/vite";
 export default {
   plugins: [react(), tailwindcss()],
   server: {
+    hmr: {
+      path: "/vite-hmr",
+    },
     host: true,
     port: 3000,
     allowedHosts: ["raking-handmade-cleaver.ngrok-free.dev", "10.0.0.60"],
@@ -20,6 +23,7 @@ export default {
         target: "ws://localhost:3005",
         ws: true,
         changeOrigin: true,
+        rewriteWsOrigin: true,
       },
     },
   },
