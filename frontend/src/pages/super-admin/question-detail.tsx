@@ -8,7 +8,7 @@ import { useAlert } from "../../components/alert";
 import { useBreadcrumb } from "../../context/breadcrumbContext";
 import { BiSolidEditAlt } from "react-icons/bi";
 import { wsURL } from "../../types/sharedCode";
-import { useWebSocketData } from "@/types/useWebsocketData";
+import { useWebSocketData } from "../../types/useWebsocketData";
 
 const questionDetail = () => {
   const [instruction, setInstruction] = useState<string>();

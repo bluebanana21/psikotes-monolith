@@ -4,19 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { useAlert } from "../../components/alert";
 import { useModal } from "../../components/modal/Modal_alert";
 import * as XLSX from "xlsx";
-import type {
-  clientType,
-  positionType,
-  responseType,
-  userType,
-} from "@/interfaces/interfaces";
-import { AiTwotoneDelete } from "react-icons/ai";
+import type { responseType, userType } from "@/interfaces/interfaces";
 import { MdDelete } from "react-icons/md";
 import { wsURL } from "../../types/sharedCode";
 import UploadExcelModal from "../../components/excel_upload";
 import readXlsxFile from "read-excel-file";
 import { excelSchema } from "../../interfaces/inistialState";
-import { useWebSocketData } from "@/types/useWebsocketData";
+import { useWebSocketData } from "../../types/useWebsocketData";
 
 const Superuser = () => {
   const { setBreadcrumbs } = useBreadcrumb();

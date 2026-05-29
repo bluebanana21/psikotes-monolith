@@ -15,7 +15,7 @@ import { FaArrowRightLong } from "react-icons/fa6";
 import { AiOutlineEye } from "react-icons/ai";
 import { wsURL } from "../../types/sharedCode";
 import UploadExcelModal from "../../components/excel_upload";
-import { useWebSocketData } from "@/types/useWebsocketData";
+import { useWebSocketData } from "../../types/useWebsocketData";
 
 const buttonStyle: CSSProperties = {
   "--btn-text": "#E0B607",

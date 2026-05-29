@@ -20,7 +20,7 @@ import {
 import { IoMdAdd, IoMdClose } from "react-icons/io";
 import { useLoading } from "../../context/LoadingContext";
 import { wsURL } from "../../types/sharedCode";
-import { useWebSocketData } from "@/types/useWebsocketData";
+import { useWebSocketData } from "../../types/useWebsocketData";
 
 const Modal = () => {
   const InviteRef = useRef<any>(null);

@@ -1,6 +1,5 @@
 import { dbResultsService } from "../services/database/db.results.service";
 
-
 export class CIFTController {
   static async getCIFTResults(req: any, res: any) {
     try {

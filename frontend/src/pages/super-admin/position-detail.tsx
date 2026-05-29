@@ -1,4 +1,3 @@
-import { div, label } from "framer-motion/client";
 import type { responseType } from "../../interfaces/interfaces";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
@@ -146,7 +145,7 @@ const positionDetail = () => {
         </div>
 
         <div className="overflow-x-auto ">
-          <div className="flex flex-col justify-between items-center prose border-1 border-info/60 bg-info/20 rounded-2xl max-w-none mt-5 p-2">
+          <div className="flex flex-col justify-between items-center prose border border-info/60 bg-info/20 rounded-2xl max-w-none mt-5 p-2">
             <thead>
               <tr>
                 {standards.map((item) => (

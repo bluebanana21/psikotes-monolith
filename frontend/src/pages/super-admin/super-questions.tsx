@@ -1,10 +1,8 @@
 import { useBreadcrumb } from "../../context/breadcrumbContext";
 import type { responseType } from "../../interfaces/interfaces";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import type { QuestionType } from "../user/quiz/components/QuizCard/types";
+import { useEffect, useState, type CSSProperties } from "react";
 import TableData from "../../components/tables";
 import { useNavigate, useParams } from "react-router-dom";
-import modulDetail from "./quiz-detail";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { BiSolidEditAlt } from "react-icons/bi";
 import * as XLSX from "xlsx";
@@ -95,7 +93,7 @@ const superQuestions = () => {
         onSearch={(query) => setSearchQuery(query)}
         data={filteredQuestionData}
         onExport={handleExport}
-        onImport={''}
+        onImport={""}
         columns={[
           { header: "Id", accessor: "id" },
           { header: "Question text", accessor: "text" },

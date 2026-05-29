@@ -4,8 +4,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useModal } from "./modal/Modal_alert";
 import { useBreadcrumb } from "../context/breadcrumbContext";
-import { useWebSocketData } from "@/types/useWebsocketData";
-import { wsURL } from "@/types/sharedCode";
+import { useWebSocketData } from "../types/useWebsocketData";
+import { wsURL } from "../types/sharedCode";
 
 function Profile() {
   const [name, setName] = useState("");

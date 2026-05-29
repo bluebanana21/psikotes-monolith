@@ -10,8 +10,8 @@ import DOMPurify from "dompurify";
 import Editor from "react-simple-wysiwyg";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { BiSolidEditAlt } from "react-icons/bi";
-import { useWebSocketData } from "@/types/useWebsocketData";
-import { wsURL } from "@/types/sharedCode";
+import { useWebSocketData } from "../../types/useWebsocketData";
+import { wsURL } from "../../types/sharedCode";
 
 const quizDetail = () => {
   const { setBreadcrumbs } = useBreadcrumb();

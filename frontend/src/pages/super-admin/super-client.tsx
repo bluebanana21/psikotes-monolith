@@ -9,7 +9,7 @@ import { HiOutlineTrash, HiTrash } from "react-icons/hi2";
 import { BiSolidEditAlt } from "react-icons/bi";
 import { wsURL } from "../../types/sharedCode";
 import UploadExcelModal from "../../components/excel_upload";
-import { useWebSocketData } from "@/types/useWebsocketData";
+import { useWebSocketData } from "../../types/useWebsocketData";
 
 const superClient = () => {
   const { setBreadcrumbs } = useBreadcrumb();

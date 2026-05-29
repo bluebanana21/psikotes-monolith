@@ -7,7 +7,7 @@ import { IoIosArrowDown } from "react-icons/io";
 import { CiLogout } from "react-icons/ci";
 import { HiOutlineUserCircle } from "react-icons/hi2";
 import { wsURL } from "../types/sharedCode";
-import { useWebSocketData } from "@/types/useWebsocketData";
+import { useWebSocketData } from "../types/useWebsocketData";
 
 interface NavbarProps {
   open: boolean;

@@ -10,7 +10,7 @@ import {
   PiUserPlusLight,
 } from "react-icons/pi";
 import { wsURL } from "../../types/sharedCode";
-import { useWebSocketData } from "@/types/useWebsocketData";
+import { useWebSocketData } from "../../types/useWebsocketData";
 
 type DateFilter = "all" | "week" | "month" | "3months" | "6months";
 
