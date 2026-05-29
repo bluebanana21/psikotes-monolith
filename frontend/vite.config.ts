@@ -6,10 +6,10 @@ export default {
   server: {
     host: true,
     port: 3000,
-    allowedHosts: ["raking-handmade-cleaver.ngrok-free.dev"],
+    allowedHosts: ["raking-handmade-cleaver.ngrok-free.dev", "10.0.0.60"],
     headers: {
       "Content-Security-Policy":
-        "connect-src 'self' ws://localhost:3005 wss://raking-handmade-cleaver.ngrok-free.dev; default-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';",
+        "connect-src 'self' ws://localhost:3005 ws://10.0.0.60:3000 wss://raking-handmade-cleaver.ngrok-free.dev; default-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';",
     },
     proxy: {
       "/api": {
