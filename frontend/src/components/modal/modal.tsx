@@ -980,16 +980,12 @@ const Modal = () => {
                 onChange={(e) => setUserPosition(e.target.value)}
                 value={userPosition}
               >
-                <div>
-                  <option hidden={true}>Select Position</option>
-                  {position.data?.map((position: positionType) => {
-                    return (
-                      <option key={position.id} value={position.id}>
-                        {position.positionName}
-                      </option>
-                    );
-                  })}
-                </div>
+                <option hidden={true}>Select Position</option>
+                {position.data?.map((position: positionType) => {
+                  <option key={position.id} value={position.id}>
+                    {position.positionName}
+                  </option>;
+                })}
               </select>
             </div>
 
