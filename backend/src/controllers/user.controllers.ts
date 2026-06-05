@@ -152,7 +152,7 @@ export class userController {
         pendidikan,
         email,
         role,
-        verificationImage,
+        // verificationImage,
       } = req.body;
 
       if (
@@ -162,8 +162,8 @@ export class userController {
         !DoB ||
         !pendidikan ||
         !email ||
-        !role ||
-        !verificationImage
+        !role
+        // !verificationImage
       ) {
         return res.status(400).json({
           success: false,
@@ -184,7 +184,7 @@ export class userController {
         pendidikan,
         email,
         role,
-        verificationImage,
+        // verificationImage,
       );
 
       const token = jwt.sign(
@@ -311,8 +311,8 @@ export class userController {
     );
 
     return res.status(200).json({
-      success:true,
-      message: 'Succesfully added violations to record'
-    })
+      success: true,
+      message: "Succesfully added violations to record",
+    });
   }
 }

@@ -146,10 +146,19 @@ export class dbUserService {
     pendidikan: string,
     email: string,
     role: string,
-    verificationImage: string,
+    // verificationImage: string,
   ) {
     return new Promise((resolve, reject) => {
-      const query = `update users set name = ?, password = ?, jenisKelamin = ?, DoB= ?, education= ?, verificationImage = ? where email = ? and role = ?`;
+      const query = `update 
+      users set name = ?, 
+      password = ?, 
+      jenisKelamin = ?, 
+      DoB= ?, 
+      education= ?,
+      
+      status = 'verified'
+      where email = ? and role = ?`;
+      // verificationImage on line 158
 
       legacyQuery(
         query,
@@ -159,7 +168,7 @@ export class dbUserService {
           gender,
           DoB,
           pendidikan,
-          verificationImage,
+          // verificationImage,
           email,
           role,
         ],
