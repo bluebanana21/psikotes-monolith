@@ -33,7 +33,7 @@ export function VerifyEmail({
     <Html>
       <body
         style={{
-          // margin: 0,
+          margin: 0,
           padding: 0,
           background: "#ffffff",
           fontFamily:
