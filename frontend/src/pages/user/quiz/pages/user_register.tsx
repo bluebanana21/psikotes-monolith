@@ -291,6 +291,7 @@ function UserRegister() {
                   <option value="S2">S2</option>
                   <option value="S3">S3</option>
                   <option value="D4">D4</option>
+                  <option value="D3">D3</option>
                 </select>
               </label>
             </fieldset>
@@ -311,7 +312,6 @@ function UserRegister() {
           >
             Register
           </button>
-
         </form>
       </div>
       {role == "user" ? (

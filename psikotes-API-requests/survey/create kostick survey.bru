@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{local_url}}/api/create-quiz
+  url: {{network_url}}/api/create-quiz
   body: json
   auth: bearer
 }
@@ -21,6 +21,7 @@ body:json {
       "description": "ACAB",
       "startDate": "2024-01-01",
       "endDate": "2024-12-31",
+      
       "sections": [
         {
           "questions": [
@@ -28,13 +29,14 @@ body:json {
               "quizInstructions": "Pada quiz ini, Anda akan melihat 2 (dua) pilihan. Pilih jawaban yang paling menggambarkan kepribadian Anda.",
               "question_text": "Pilih yang paling menggambarkan saya. Ini hanya contoh soal dan tidak berpengaruh pada penilaian akhir",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya orang optimis",
                   "status": 1,
                   "image": null
                 },
+                
                 {
                   "answer_choice": "Saya orang pesimis",
                   "status": 0,
@@ -52,7 +54,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya seorang pekerja keras",
@@ -69,7 +71,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka menghasilkan pekerjaan yang lebih baik daripada orang lain",
@@ -86,7 +88,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka menunjukan pada orang lain cara melakukan sesuatu",
@@ -103,7 +105,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka melucu",
@@ -120,7 +122,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka bergabung dengan kelompok",
@@ -137,7 +139,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka menjalin hubungan pribadi yang akrab",
@@ -154,7 +156,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya dapat cepat berubah jika merasa perlu",
@@ -171,7 +173,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka menyerang kembali jika benar-benar disakiti",
@@ -188,7 +190,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya ingin agar atasan saya menyukai saya",
@@ -205,7 +207,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya ska mengikuti petunjuk-petunjuk yang diberikan pada saya",
@@ -228,7 +230,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya berusaha keras sekali",
@@ -245,7 +247,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya dapat membuat orang lain melakukan apa yang saya inginkan",
@@ -262,7 +264,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka memberitahu kelompok, hal-hal yang harus mereka kerjakan",
@@ -279,7 +281,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya ingin menjadi orang yang penuh gairah dan menarik",
@@ -296,7 +298,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya ingin menjadi bagian dalam kelompok",
@@ -313,7 +315,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya cemas bila seseorang tidak menyukai saya",
@@ -330,7 +332,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka mencoba hal-hal baru",
@@ -347,7 +349,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Kadang-kadang saya menyalahkan orang lain jika ada yang tidak beres",
@@ -364,7 +366,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka menyenangkan orang yang menjadi atasan saya",
@@ -381,7 +383,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya menyukai petunjuk-petunjuk terperinci untuk melaksanakan tugas",
@@ -404,7 +406,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya selalu berusaha keras",
@@ -421,7 +423,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya seorang pemimpin yang baik",
@@ -438,7 +440,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya mudah marah",
@@ -455,7 +457,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka mengerjakan beberapa tugas pada saat yang bersamaan",
@@ -472,7 +474,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya senang sekali bila diundang",
@@ -489,7 +491,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka menjalin hubungan pribadi yang akrab",
@@ -506,7 +508,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka melakukan hal-hal baru dan berbeda",
@@ -523,7 +525,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Apabila pendapat saya benar, saya suka mempertahankannya",
@@ -540,7 +542,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya tidak mau berbeda dari orang lain",
@@ -557,7 +559,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya senang diberitahu bagaimana melakukan suatu pekerjaan",
@@ -580,7 +582,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya bekerja keras",
@@ -597,7 +599,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya memimpin kelompok",
@@ -614,7 +616,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya membuat keputusan dengan mudah dan cepat",
@@ -631,7 +633,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya membuat keputusan dengan mudah dan cepat",
@@ -648,7 +650,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya ingin menjadi bagian dalam kelompok",
@@ -665,7 +667,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya berusaha berteman secara akrab",
@@ -682,7 +684,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka gaya terbaru dalam hal pakaian dan mobil",
@@ -699,7 +701,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya senang berdebat",
@@ -716,7 +718,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka menyenangkan orang yang menjadi atasan saya",
@@ -733,7 +735,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka mengikuti peraturan dengan hati-hati",
@@ -756,7 +758,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya berusaha keras sekali",
@@ -773,7 +775,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Orang lain berpendapat bahwa saya pemimpin yang baik",
@@ -790,7 +792,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya sering memanfaatkan kesempatan",
@@ -807,7 +809,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Orang lain berpendapat bahwa saya bekerja cepat",
@@ -824,7 +826,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya meenyukai permainan dan olah raga",
@@ -841,7 +843,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya senang bila orang lain bersikap akrab dan amarah",
@@ -858,7 +860,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka bereksperimen dan mencoba hal-hal baru",
@@ -875,7 +877,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka diperlakukan secara adil",
@@ -892,7 +894,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya melakukan hal-hal yang diharapkan dari saya",
@@ -909,7 +911,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka petunjuk-petunjuk terperinci untuk melaksanakan sautu tugas",
@@ -932,7 +934,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya selalu berusaha melakukan pekerjaan secara sempurna",
@@ -949,7 +951,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya tipe seorang pemimpin",
@@ -966,7 +968,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya memanfaatkan kesempatan",
@@ -983,7 +985,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya bekerja dengan tempo yang cepat dan mantap",
@@ -1000,7 +1002,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya memiliki banyak tenaga untuk permainan dan olah raga",
@@ -1017,7 +1019,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya bergaul dengan semua orang",
@@ -1034,7 +1036,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "saya ingin bertemu orang-orang baru dan melakukan hal-hal baru",
@@ -1051,7 +1053,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya biasanya suka mempertahankan keyakinan saya",
@@ -1068,7 +1070,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya menyukai saran-saran dari orang-orang yang saya kagumi",
@@ -1085,7 +1087,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya membiarkan orang lain mempengaruhi diri saya secara kuat",
@@ -1108,7 +1110,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya biasanya bekerja keras sekali",
@@ -1125,7 +1127,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Apabila saya berbicara, kelompok menyimak",
@@ -1142,7 +1144,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya lambat dalam berteman",
@@ -1159,7 +1161,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya biasanya makan dengan cepat",
@@ -1176,7 +1178,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya menyukai pekerjaan yang membuat saya banyak bergerak",
@@ -1193,7 +1195,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya berteman dengan sebanyak mungkin orang",
@@ -1210,7 +1212,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya merencana jauh di muka",
@@ -1227,7 +1229,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya sangat bangga akan nama baik saya",
@@ -1244,7 +1246,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka  menyenangkan orang-orang yang saya kagumi",
@@ -1261,7 +1263,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka orang-orang lain membuat keputusan-keputusan untuk kelompok",
@@ -1284,7 +1286,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya selalu berusaha sangat keras",
@@ -1301,7 +1303,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Kelompok biasanya melaksanakan keinginan saya",
@@ -1318,7 +1320,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya sering merasa lelah",
@@ -1335,7 +1337,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "saya bekerja cepat",
@@ -1352,7 +1354,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya biasanya bersemangat atau bergairah",
@@ -1369,7 +1371,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya sangat ramah terhadap orang lain",
@@ -1386,7 +1388,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya banyak berpikir dan merencana",
@@ -1403,7 +1405,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya menyukai pekerjaan yang menuntut hal-hal yang memadai",
@@ -1420,7 +1422,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka mengikuti orang-orang yang saya kagumi",
@@ -1437,7 +1439,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya menyukai petunjuk-petunjuk yang jelas",
@@ -1460,7 +1462,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya mengejar hal-hal yang menjadi keinginan saya",
@@ -1477,7 +1479,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya membuat orang lain bekerja keras",
@@ -1494,7 +1496,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya membuat keputusan dengan cepat",
@@ -1511,7 +1513,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya biasanya bekerja secara tergesa-gesa",
@@ -1528,7 +1530,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya tidak suka betemu orang-orang lain",
@@ -1545,7 +1547,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya berteman dengan banyak orang sekali",
@@ -1562,7 +1564,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka bekerja dengan teori",
@@ -1579,7 +1581,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya suka melaksanakan pekerjaan detail",
@@ -1596,7 +1598,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya meletakan segala sesuatu pada tempatnya",
@@ -1613,7 +1615,7 @@ body:json {
             {
               "question_text": "Pilih yang paling menggambarkan saya",
               "question_type": "choice",
-              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
+              "image": "{{network_be_url}}/uploads/soal-CIFT/1-page/soal-blank.png",
               "choices": [
                 {
                   "answer_choice": "Saya senang diberitahu hal-hal yang harus saya kerjakan",

@@ -953,7 +953,7 @@ const Modal = () => {
 
               <select
                 defaultValue={"admin"}
-                className="select select-bordered w-full"
+                className="select select-bordered w-full appearance-none"
                 onChange={(e) => changeRole(e.target.value)}
                 value={role}
               >
@@ -967,7 +967,7 @@ const Modal = () => {
               <select
                 onChange={(e) => setUserClient(Number(e.target.value))}
                 value={userClient}
-                className="select select-bordered w-full"
+                className="select select-bordered w-full appearance-none"
               >
                 <option hidden={true}>select client</option>
                 {client.data.map((client: clientType) => (
@@ -978,7 +978,7 @@ const Modal = () => {
               </select>
 
               <select
-                className="select select-bordered w-full"
+                className="select select-bordered w-full appearance-none"
                 onChange={(e) => setUserPosition(e.target.value)}
                 value={userPosition}
               >
