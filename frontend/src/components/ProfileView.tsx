@@ -218,9 +218,9 @@ function Profile() {
                     y2="20.006"
                     fill="none"
                     stroke="#fff"
-                    stroke-linecap="round"
-                    stroke-miterlimit="10"
-                    stroke-width="3"
+                    strokeLinecap="round"
+                    strokeMiterlimit="10"
+                    strokeWidth="3"
                   ></line>
                 </svg>
               </button>

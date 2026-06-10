@@ -69,7 +69,7 @@ function UserRegister() {
           pendidikan,
           email,
           role,
-          verificationImage: capturedImage,
+          // verificationImage: capturedImage,
         }),
       });
 
@@ -132,7 +132,7 @@ function UserRegister() {
         </svg>
       </div>
       {/* Webcam Dialog*/}
-
+      {/* 
       <dialog ref={openCameraRef} className="modal">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="card bg-base-100 shadow-xl">
@@ -161,7 +161,8 @@ function UserRegister() {
               </div>
             </div>
           </div>
-          {/* Captured image section */}
+          
+
           <div className="card bg-base-100 shadow-xl">
             <div className="card-body">
               <h2 className="card-title">Captured Image</h2>
@@ -195,7 +196,7 @@ function UserRegister() {
         >
           Register
         </button>
-      </dialog>
+      </dialog> */}
 
       {/*  */}
 
@@ -290,17 +291,26 @@ function UserRegister() {
                   <option value="S2">S2</option>
                   <option value="S3">S3</option>
                   <option value="D4">D4</option>
+                  <option value="D3">D3</option>
                 </select>
               </label>
             </fieldset>
           </div>
-
+          {/* 
           <button
             type="button"
             onClick={openCameraModal}
             className="btn btn-primary  rounded-3xl w-full mt-5"
           >
             verify identity
+          </button> */}
+
+          <button
+            type="button"
+            onClick={handleSubmit}
+            className="btn btn-primary"
+          >
+            Register
           </button>
         </form>
       </div>

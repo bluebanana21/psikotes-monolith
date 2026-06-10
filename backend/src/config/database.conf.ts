@@ -1,8 +1,12 @@
 import type { QueryError, QueryResult, FieldPacket } from "mysql2";
 import { createConnection } from "mysql2";
-import { loadEnvFile } from "node:process";
+import { fileURLToPath } from "url";
+import { dirname, join } from "path";
 
-loadEnvFile("./.env");
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+process.loadEnvFile(join(__dirname, "../../.env"));
 
 const host = process.env.DATABASE_HOST;
 const db = process.env.DATABASE_NAME;
