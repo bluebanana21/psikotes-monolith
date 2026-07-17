@@ -85,6 +85,8 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
         />
       </div>
 
+      <h1 className="font-extrabold text-xl">Psikotes</h1>
+
       {/* End */}
       <div className="navbar-end">
         <label className="swap swap-rotate">
