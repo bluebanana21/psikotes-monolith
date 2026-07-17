@@ -4,6 +4,10 @@ import { broadcastUpdate } from "../server/index";
 import { dbUserService } from "../services/database/db.user.service";
 import { dbMiscService } from "../services/database/db.misc.service";
 
+const validatePassword = (password: string) => {
+  return /^(.{0,7}|[^0-9]*|[^A-Z]*|[^a-z]*|[a-zA-Z0-9]*)$/.test(password);
+};
+
 export class userController {
   static async getUser(req: any, res: any) {
     const { userId } = req.params;
@@ -149,6 +153,7 @@ export class userController {
         password,
         gender,
         DoB,
+        PoB,
         pendidikan,
         email,
         role,
@@ -160,6 +165,7 @@ export class userController {
         !password ||
         !gender ||
         !DoB ||
+        !PoB ||
         !pendidikan ||
         !email ||
         !role
@@ -171,6 +177,17 @@ export class userController {
         });
       }
 
+      if (!validatePassword(password)) {
+        console.log("invalid password");
+
+        return res.status(400).json({
+          success: false,
+          message: "Password is not valid",
+        });
+      }
+
+      console.log("valid password");
+
       const userData: any = await dbUserService.getUserByEmail(email);
 
       const saltRounds = 10;
@@ -181,6 +198,7 @@ export class userController {
         hashedPassword,
         gender,
         DoB,
+        PoB,
         pendidikan,
         email,
         role,

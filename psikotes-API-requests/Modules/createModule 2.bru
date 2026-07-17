@@ -1,0 +1,33 @@
+meta {
+  name: createModule 2
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{local_url}}/api/create-module
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "title": "Personality test",
+    "desc": "Pada test ini akan terdiri dari 90 pasang pernyataan. Pernyataan tersebut berisi tentang sikap dalam situasi kerja.  Tidak ada jawaban yang benar ataupun jawaban yang salah dalam tes ini. Silahkan menjawab setiap pernyataan yang ada secara “SPONTAN” dan “SECEPAT MUNGKIN”.",
+    "tujuanAssessment": "Test ini bertujuan untuk menentukan tipe kepribadian anda.",
+    "elemOfMeasurement": "1. Kemampuan berpikir abstrak 2. Penalaran logis nonverbal 3. Pola, bentuk, dan hubungan visual",
+    "waktuPengerjaan": 40,
+    "jumlahSoal": 90,
+    "quizId": 2
+    
+    
+    
+    
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

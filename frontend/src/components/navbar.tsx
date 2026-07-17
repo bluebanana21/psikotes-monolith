@@ -85,10 +85,7 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
         />
       </div>
 
-      {/* Center */}
-      <div className="navbar-center">
-        <a className="btn btn-ghost text-xl">daisyUI</a>
-      </div>
+      <h1 className="font-extrabold text-xl">Psikotes</h1>
 
       {/* End */}
       <div className="navbar-end">
@@ -153,15 +150,17 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
               tabIndex={0}
               className="dropdown-content z-60 menu p-2 shadow bg-base-100 border border-base-200 rounded-box w-52 mt-4"
             >
-              <li>
-                <NavLink
-                  to={`/super-admin/profile/${userResponse?.data.id}`}
-                  className=""
-                >
-                  <HiOutlineUserCircle className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
-                  Profile settings
-                </NavLink>
-              </li>
+              {localStorage.getItem("role")?.replace("_", "") != "user" && (
+                <li>
+                  <NavLink
+                    to={`/super-admin/profile/${userResponse?.data.id}`}
+                    className=""
+                  >
+                    <HiOutlineUserCircle className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
+                    Profile settings
+                  </NavLink>
+                </li>
+              )}
 
               <li>
                 <button
