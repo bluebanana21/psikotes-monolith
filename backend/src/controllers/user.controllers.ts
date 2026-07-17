@@ -149,6 +149,7 @@ export class userController {
         password,
         gender,
         DoB,
+        PoB,
         pendidikan,
         email,
         role,
@@ -160,6 +161,7 @@ export class userController {
         !password ||
         !gender ||
         !DoB ||
+        !PoB ||
         !pendidikan ||
         !email ||
         !role
@@ -181,6 +183,7 @@ export class userController {
         hashedPassword,
         gender,
         DoB,
+        PoB,
         pendidikan,
         email,
         role,

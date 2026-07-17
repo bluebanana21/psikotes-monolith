@@ -1,0 +1,34 @@
+meta {
+  name: createModule 1
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{local_url}}/api/create-module
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "title": "Cognitive Ability Test",
+    
+    "desc": "  Tes ini akan terdiri dari 4 bagian. Sebelum setiap bagian dimulai, akan ada petunjuk dan contoh untuk mengerjakannya. Setiap bagian akan memiliki batas waktu yang berbeda-beda. Waktu tidak akan diinformasikan. Untuk itu, bekerjalah secara cepat dan tepat dan pastikan memulai tes setelah memahami petunjuk dan contoh mengerjakannya.",
+    "tujuanAssessment": "Cognitive Ability bertujuan untuk mengukur kecerdasan umum dan kemampuan Cognitive",
+    "elemOfMeasurement": "1. Kemampuan berpikir abstrak 2. Penalaran logis nonverbal 3. Pola, bentuk, dan hubungan visual",
+    "waktuPengerjaan": 40,
+    "jumlahSoal": 50,
+    "quizId": 1
+    
+    
+    
+    
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

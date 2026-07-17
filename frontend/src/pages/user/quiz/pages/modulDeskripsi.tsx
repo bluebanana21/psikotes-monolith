@@ -68,20 +68,6 @@ function ModulDeskripsi() {
                 />
               }
             </div>
-
-            <div className="card bg-base-100 rounded-xl shadow-sm p-6 gap-1">
-              <h2 className="card-title text-lg font-semibold">
-                Measured Capabilites
-              </h2>
-              {
-                <div
-                  className="module"
-                  dangerouslySetInnerHTML={{
-                    __html: DOMPurify.sanitize(modulData.measuredCapabilities),
-                  }}
-                />
-              }
-            </div>
           </>
         }
         rightContent={

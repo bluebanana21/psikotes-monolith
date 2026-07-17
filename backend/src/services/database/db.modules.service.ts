@@ -38,18 +38,16 @@ export class dbModulesService {
     desc: string,
     tujuanAssessment: string,
     elemOfMeasurement: string,
-    measuredCapabilities: string,
     waktuPengerjaan: number,
     jumlahSoal: number,
-    quizId: number
+    quizId: number,
   ) {
     return new Promise((resolve, reject) => {
       const query = `insert into modulInfo (
           title, 
           description, 
           tujuanAssessment, 
-          elemOfMeasurement, 
-          measuredCapabilities, 
+          elemOfMeasurement,  
           waktuPengerjaan, 
           jumlahSoal, 
           quizId
@@ -58,8 +56,7 @@ export class dbModulesService {
           ?,
           ?,
           ?,
-          ?,
-          ?,
+          ?, 
           ?,
           ?,
           ?
@@ -72,7 +69,6 @@ export class dbModulesService {
           desc,
           tujuanAssessment,
           elemOfMeasurement,
-          measuredCapabilities,
           waktuPengerjaan,
           jumlahSoal,
           quizId,
@@ -83,7 +79,7 @@ export class dbModulesService {
           } else {
             resolve(results);
           }
-        }
+        },
       );
     });
   }
@@ -93,10 +89,9 @@ export class dbModulesService {
     desc: string,
     tujuanAssessment: string,
     elemOfMeasurement: string,
-    measuredCapabilities: string,
     waktuPengerjaan: number,
     jumlahSoal: number,
-    id: number
+    id: number,
   ) {
     return new Promise((resolve, reject) => {
       const query = `update modulInfo set
@@ -104,7 +99,6 @@ export class dbModulesService {
           description = ? , 
           tujuanAssessment = ? , 
           elemOfMeasurement = ? , 
-          measuredCapabilities = ? , 
           waktuPengerjaan = ? , 
           jumlahSoal = ?
           where id = ?
@@ -117,7 +111,6 @@ export class dbModulesService {
           desc,
           tujuanAssessment,
           elemOfMeasurement,
-          measuredCapabilities,
           waktuPengerjaan,
           jumlahSoal,
 
@@ -131,7 +124,7 @@ export class dbModulesService {
           } else {
             resolve(results);
           }
-        }
+        },
       );
     });
   }

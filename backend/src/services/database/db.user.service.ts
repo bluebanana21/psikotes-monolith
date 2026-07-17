@@ -143,6 +143,7 @@ export class dbUserService {
     password: string,
     gender: string,
     DoB: any,
+    PoB: string,
     pendidikan: string,
     email: string,
     role: string,
@@ -154,6 +155,7 @@ export class dbUserService {
       password = ?, 
       jenisKelamin = ?, 
       DoB= ?, 
+      PoB = ?,
       education= ?,
       
       status = 'verified'
@@ -167,6 +169,7 @@ export class dbUserService {
           password,
           gender,
           DoB,
+          PoB,
           pendidikan,
           // verificationImage,
           email,

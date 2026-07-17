@@ -291,7 +291,7 @@ export class surveyController {
         desc,
         tujuanAssessment,
         elemOfMeasurement,
-        measuredCapabilities,
+
         waktuPengerjaan,
         jumlahSoal,
         quizId,
@@ -302,7 +302,6 @@ export class surveyController {
         !desc ||
         !tujuanAssessment ||
         !elemOfMeasurement ||
-        !measuredCapabilities ||
         !waktuPengerjaan ||
         !jumlahSoal ||
         !quizId
@@ -318,7 +317,7 @@ export class surveyController {
         desc,
         tujuanAssessment,
         elemOfMeasurement,
-        measuredCapabilities,
+
         waktuPengerjaan,
         jumlahSoal,
         quizId,
@@ -372,7 +371,6 @@ export class surveyController {
         desc,
         tujuanAssessment,
         elemOfMeasurement,
-        measuredCapabilities,
         waktuPengerjaan,
         jumlahSoal,
         Number(modulId),
