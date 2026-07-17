@@ -7,11 +7,13 @@ import { useEffect, useState } from "react";
 import { LiaChartBar, LiaClock, LiaSuitcaseSolid } from "react-icons/lia";
 import { useParams, useNavigate } from "react-router-dom";
 import DOMPurify from "dompurify";
+import { useModal } from "../../../../components/modal/Modal_alert";
 
 function ModulDeskripsi() {
   const [modulResponse, setModulResponse] = useState<responseType>();
   const { id } = useParams();
   const navigate = useNavigate();
+  const { confirm } = useModal();
 
   useEffect(() => {
     const response = fetch(`/api/get-module/${id}`)
@@ -28,7 +30,22 @@ function ModulDeskripsi() {
 
   const modulData: modulType = modulResponse.data;
 
-  const handleMulai = () => {
+  const handleMulai = async () => {
+    if (modulData.quizId == 2) {
+      const ok = await confirm({
+        intent: "info",
+        title: "Instruksi",
+        message:
+          "Pada test ini akan terdiri dari 90 pasang pernyataan. Pernyataan tersebut berisi tentang sikap dalam situasi kerja.  Anda akan diminta untuk memilih satu pernyataan yang sesuai dengan diri Anda. Jika Anda merasa keduanya tidak sesuai atau keduanya sesuai, Anda tetap diminta untuk memilih satu jawaban. Tidak ada jawaban yang benar ataupun jawaban yang salah dalam tes ini. Silahkan menjawab setiap pernyataan yang ada secara “SPONTAN” dan “SECEPAT MUNGKIN”. Sebelum menjawab coba pikirkan diri Anda dalam situasi bekerja.",
+        confirmText: "Lanjut",
+        cancelText: "Cancel",
+      });
+
+      if (!ok) {
+        return;
+      }
+    }
+
     navigate(`/Quiz/${modulData.quizId}`);
   };
 

@@ -152,8 +152,8 @@ export default function TakeQuizPage() {
   return (
     <QuizLayoutController
       stage={isInstructionStep ? "instruction" : "quiz"}
-      title={quiz.title}
-      description={quiz.description}
+      title={""}
+      description={""}
       progressValue={progressValue}
       progressLabel={progressLabel}
       instruction={instructionNode}

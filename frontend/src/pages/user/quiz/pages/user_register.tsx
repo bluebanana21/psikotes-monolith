@@ -22,7 +22,6 @@ function UserRegister() {
   const [capturedImage, setCapturedImage] = useState<string | null>(null);
   const { showAlert } = useAlert();
   const navigate = useNavigate();
-
   const { wrap } = useLoading();
 
   const openCameraModal = () => {
@@ -166,16 +165,10 @@ function UserRegister() {
                 onChange={(e) => setPassword(e.target.value)}
                 minLength={8}
                 pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                title="Must be at least 8 characters, including number, lowercase letter, uppercase letter"
               />
             </label>
           </fieldset>
-          <p className="validator-hint hidden">
-            Must be at least 8 characters, including
-            <br />
-            At least one number <br />
-            At least one lowercase letter <br />
-            At least one uppercase letter
-          </p>
 
           <fieldset className="fieldset">
             <legend className="fieldset-legend text-start">
@@ -245,11 +238,7 @@ function UserRegister() {
             </label>
           </fieldset>
 
-          <button
-            type="button"
-            onClick={handleSubmit}
-            className="btn btn-primary"
-          >
+          <button type="submit" className="btn btn-primary">
             Register
           </button>
         </form>
