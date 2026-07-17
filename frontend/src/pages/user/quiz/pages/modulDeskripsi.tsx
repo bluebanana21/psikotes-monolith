@@ -52,7 +52,7 @@ function ModulDeskripsi() {
   return (
     <div className="px-6 md:px-20 py-10">
       <div id="header" className="text-center mb-8">
-        <h1 className="text-3xl font-bold">{modulResponse?.data.title}</h1>
+        {/* <h1 className="text-3xl font-bold">{modulResponse?.data.title}</h1> */}
       </div>
 
       <ModulDeskripsiLayout
@@ -72,15 +72,29 @@ function ModulDeskripsi() {
               }
             </div>
 
+            {modulData.quizId != 2 && (
+              <div className="card bg-base-100 rounded-xl shadow-sm p-6 gap-2">
+                <h2 className="card-title text-lg font-semibold">
+                  Element of Measurement
+                </h2>
+                {
+                  <div
+                    className="module"
+                    dangerouslySetInnerHTML={{
+                      __html: DOMPurify.sanitize(modulData.elemOfMeasurement),
+                    }}
+                  />
+                }
+              </div>
+            )}
+
             <div className="card bg-base-100 rounded-xl shadow-sm p-6 gap-2">
-              <h2 className="card-title text-lg font-semibold">
-                Element of Measurement
-              </h2>
+              <h2 className="card-title text-lg font-semibold">Deskripsi</h2>
               {
                 <div
                   className="module"
                   dangerouslySetInnerHTML={{
-                    __html: DOMPurify.sanitize(modulData.elemOfMeasurement),
+                    __html: DOMPurify.sanitize(modulData.description),
                   }}
                 />
               }
@@ -92,7 +106,7 @@ function ModulDeskripsi() {
             <h2 className="card-title text-lg font-semibold">
               {modulData.title}
             </h2>
-            <p>{modulData.description}</p>
+
             <div className="flex flex-col text-sm text-base-content p-1 space-y-2">
               <span className="flex items-center gap-2">
                 <LiaChartBar size="24" /> waktu pengerjaan:{" "}
