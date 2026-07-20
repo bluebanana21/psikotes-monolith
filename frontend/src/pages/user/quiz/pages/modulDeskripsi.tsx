@@ -108,13 +108,9 @@ function ModulDeskripsi() {
             </h2>
 
             <div className="flex flex-col text-sm text-base-content p-1 space-y-2">
+              
               <span className="flex items-center gap-2">
-                <LiaChartBar size="24" /> waktu pengerjaan:{" "}
-                {modulData.waktuPengerjaan}
-              </span>
-
-              <span className="flex items-center gap-2">
-                <LiaClock size="24" /> jumlah soal: {modulData.jumlahSoal}
+                <LiaChartBar size="24" /> jumlah soal: {modulData.jumlahSoal}
               </span>
             </div>
 
