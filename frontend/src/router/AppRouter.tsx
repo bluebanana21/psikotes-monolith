@@ -30,7 +30,8 @@ import SuperQuiz from "../pages/super-admin/super-quiz";
 import ModulDetail from "../pages/super-admin/quiz-detail";
 import Page404 from "../pages/404/Page404";
 import WebcamCapture from "../pages/test/WebcamCapture";
-import Board from "../pages/test/addQuiz";
+import Board from "../pages/test/tictactoe";
+import AddQuiz from "../pages/test/addQuiz";
 
 function AppRouter() {
   return (
@@ -290,7 +291,8 @@ function AppRouter() {
                 element={<Profile />}
               />
               <Route path="/camera-verif" element={<WebcamCapture />} />
-              <Route path="/add-quiz" element={<Board />} />
+              <Route path="/tictactoe-test" element={<Board />} />
+              <Route path="/add-quiz" element={<AddQuiz />} />
             </Routes>
           </Router>
         </BreadcrumbProvider>
