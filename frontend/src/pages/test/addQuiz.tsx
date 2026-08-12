@@ -1,5 +1,6 @@
 import { li } from "framer-motion/client";
 import { useState } from "react";
+import { IoMdClose } from "react-icons/io";
 
 const question = {
   text: "the question?",
@@ -11,11 +12,13 @@ function QuestionCard({
   question,
   choices,
   otherQuestions,
+  handleDelete,
 }: {
   num: number;
   question: string;
   choices: any;
   otherQuestions: any;
+  handleDelete: any;
 }) {
   const [text, setText] = useState(question);
 
@@ -30,9 +33,14 @@ function QuestionCard({
 
   return (
     <div className="card-body">
-      <h1 className="card-title">
-        no {num}. {text}
-      </h1>
+      <div className="flex justify-between">
+        <h1 className="card-title">
+          no {num}. {text}
+        </h1>
+        <button type="button" onClick={handleDelete} className="btn">
+          <IoMdClose size={24} />
+        </button>
+      </div>
       <input
         type="text"
         className="input"
@@ -77,17 +85,48 @@ export default function addQuiz() {
   const [questions, setQuestions] = useState([Object.create(question)]);
   // const [currentQuestion, setCurrentQuestion] = useState(0);
 
+  function updateQuestions(questions: any) {
+    setQuestions(questions);
+  }
+
   function addQuestion() {
     const newQuestion = questions.slice();
 
     newQuestion.push({
-      text: "are you feeling it now",
       answers: ["A", "B", "C", "D"],
+      text: "are you feeling it now",
     });
 
     const nextQuestion = [...newQuestion];
-    setQuestions(nextQuestion);
-    setCurrentQuestion(nextQuestion.length - 1);
+    updateQuestions(nextQuestion);
+    // setCurrentQuestion(nextQuestion.length - 1);
+  }
+
+  function removeQuestion(i: any) {
+    var newQuestions = questions.slice();
+
+    const targetQuestion = {
+      answers: newQuestions[i].answers,
+      text: newQuestions[i].text,
+    };
+
+    // if (JSON.stringify(questions[i]) === JSON.stringify(targetQuestion)) {
+    //   console.log("EXACTLY THE SAME");
+    // }
+
+    const iterator = newQuestions.values();
+
+    for (const value of iterator) {
+      if (JSON.stringify(value) == JSON.stringify(targetQuestion)) {
+        const index = newQuestions.indexOf(value);
+        console.log("Delete question index:" + index);
+
+        const newOne = newQuestions.filter((_, i) => i !== index);
+        updateQuestions(newOne);
+      }
+    }
+
+    return console.log("questions is now: " + newQuestions);
   }
 
   function handleAddQuestion() {
@@ -101,6 +140,7 @@ export default function addQuiz() {
   }
 
   const entries = questions.map((question, i) => {
+    console.log("text: " + question.text);
     return (
       <div key={i} className="card w-96 bg-base-100 card-sm shadow-sm">
         <QuestionCard
@@ -108,6 +148,7 @@ export default function addQuiz() {
           question={question.text}
           choices={question.answers}
           otherQuestions={questions}
+          handleDelete={() => removeQuestion(i)}
         />
       </div>
     );
@@ -127,6 +168,13 @@ export default function addQuiz() {
           </button>
           <button type="submit" className="btn btn-primary">
             Submit
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => console.log(questions)}
+          >
+            SHow questions json
           </button>
           <div className="">
             <ol>{entries}</ol>
