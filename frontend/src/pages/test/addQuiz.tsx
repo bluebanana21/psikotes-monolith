@@ -1,8 +1,8 @@
-import { li } from "framer-motion/client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { IoMdClose } from "react-icons/io";
 
 const question = {
+  id: crypto.randomUUID(),
   text: "the question?",
   answers: ["A", "B", "C", "D"],
 };
@@ -11,31 +11,24 @@ function QuestionCard({
   num,
   question,
   choices,
-  otherQuestions,
+  onChange,
   handleDelete,
 }: {
   num: number;
   question: string;
-  choices: any;
-  otherQuestions: any;
-  handleDelete: any;
+  choices: any[];
+  onChange: (value: string) => void;
+  handleDelete: () => void;
 }) {
-  const [text, setText] = useState(question);
-
   function handleClick(value: string) {
     console.log("chose answer: " + value);
-  }
-
-  function handleChange(e: any) {
-    otherQuestions[num - 1].text = e.target.value;
-    setText(e.target.value);
   }
 
   return (
     <div className="card-body">
       <div className="flex justify-between">
         <h1 className="card-title">
-          no {num}. {text}
+          no {num}. {question}
         </h1>
         <button type="button" onClick={handleDelete} className="btn">
           <IoMdClose size={24} />
@@ -44,38 +37,20 @@ function QuestionCard({
       <input
         type="text"
         className="input"
-        value={text}
-        onChange={(e) => handleChange(e)}
+        value={question}
+        onChange={(e) => onChange(e.target.value)}
       />
       <div className="flex">
-        <button
-          type="button"
-          className="btn btn-active"
-          onClick={() => handleClick(choices[0])}
-        >
-          {choices[0]}
-        </button>
-        <button
-          type="button"
-          className="btn btn-active"
-          onClick={() => handleClick(choices[1])}
-        >
-          {choices[1]}
-        </button>
-        <button
-          type="button"
-          className="btn btn-active"
-          onClick={() => handleClick(choices[2])}
-        >
-          {choices[2]}
-        </button>
-        <button
-          type="button"
-          className="btn btn-active"
-          onClick={() => handleClick(choices[3])}
-        >
-          {choices[3]}
-        </button>
+        {choices.map((choice) => (
+          <button
+            key={choice}
+            type="button"
+            className="btn btn-active"
+            onClick={() => handleClick(choice)}
+          >
+            {choice}
+          </button>
+        ))}
       </div>
     </div>
   );
@@ -83,50 +58,31 @@ function QuestionCard({
 
 export default function addQuiz() {
   const [questions, setQuestions] = useState([Object.create(question)]);
-  // const [currentQuestion, setCurrentQuestion] = useState(0);
 
-  function updateQuestions(questions: any) {
-    setQuestions(questions);
+  function updateQuestion(id: string, text: string) {
+    setQuestions((prev) =>
+      prev.map((question) =>
+        question.id === id ? { ...question, text } : question,
+      ),
+    );
   }
 
   function addQuestion() {
     const newQuestion = questions.slice();
 
     newQuestion.push({
+      id: crypto.randomUUID(),
       answers: ["A", "B", "C", "D"],
       text: "are you feeling it now",
     });
 
     const nextQuestion = [...newQuestion];
-    updateQuestions(nextQuestion);
-    // setCurrentQuestion(nextQuestion.length - 1);
+    setQuestions(nextQuestion);
   }
 
-  function removeQuestion(i: any) {
-    var newQuestions = questions.slice();
-
-    const targetQuestion = {
-      answers: newQuestions[i].answers,
-      text: newQuestions[i].text,
-    };
-
-    // if (JSON.stringify(questions[i]) === JSON.stringify(targetQuestion)) {
-    //   console.log("EXACTLY THE SAME");
-    // }
-
-    const iterator = newQuestions.values();
-
-    for (const value of iterator) {
-      if (JSON.stringify(value) == JSON.stringify(targetQuestion)) {
-        const index = newQuestions.indexOf(value);
-        console.log("Delete question index:" + index);
-
-        const newOne = newQuestions.filter((_, i) => i !== index);
-        updateQuestions(newOne);
-      }
-    }
-
-    return console.log("questions is now: " + newQuestions);
+  function removeQuestion(id: any) {
+    console.log("question id: " + id);
+    setQuestions((prev) => prev.filter((question) => question.id !== id));
   }
 
   function handleAddQuestion() {
@@ -142,13 +98,16 @@ export default function addQuiz() {
   const entries = questions.map((question, i) => {
     console.log("text: " + question.text);
     return (
-      <div key={i} className="card w-96 bg-base-100 card-sm shadow-sm">
+      <div
+        key={question.id}
+        className="card w-96 bg-base-100 card-sm shadow-sm"
+      >
         <QuestionCard
           num={i + 1}
           question={question.text}
           choices={question.answers}
-          otherQuestions={questions}
-          handleDelete={() => removeQuestion(i)}
+          onChange={(text) => updateQuestion(question.id, text)}
+          handleDelete={() => removeQuestion(question.id)}
         />
       </div>
     );
