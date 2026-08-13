@@ -15,7 +15,9 @@ function QuestionCard({
   choices,
   onChange,
   onImgChange,
+  onChangeAnswers,
   handleDelete,
+  showData,
 }: {
   num: number;
   question: string;
@@ -23,7 +25,9 @@ function QuestionCard({
   choices: any[];
   onChange: (value: string) => void;
   onImgChange: (value: any) => void;
+  onChangeAnswers: (value: any, value2: any) => void;
   handleDelete: () => void;
+  showData: () => void;
 }) {
   const [image, setImg] = useState<string>();
   function handleClick(value: string) {
@@ -41,6 +45,7 @@ function QuestionCard({
         </button>
       </div>
       <img src={image} alt={"img-name-" + img} />
+
       <input
         type="file"
         className="file-input"
@@ -54,6 +59,15 @@ function QuestionCard({
           );
         }}
       />
+
+      <button
+        type="button"
+        className="btn btn-active"
+        onClick={() => showData()}
+      >
+        Show data
+      </button>
+
       <input
         type="text"
         className="input"
@@ -61,15 +75,23 @@ function QuestionCard({
         onChange={(e) => onChange(e.target.value)}
       />
       <div className="flex">
-        {choices.map((choice) => (
-          <button
-            key={choice}
-            type="button"
-            className="btn btn-active"
-            onClick={() => handleClick(choice)}
-          >
-            {choice}
-          </button>
+        {choices.map((choice, i) => (
+          <>
+            <button
+              key={choice}
+              type="button"
+              className="btn btn-active"
+              onClick={() => handleClick(choice)}
+            >
+              {choice}
+            </button>
+            <input
+              type="text"
+              className="input"
+              value={choice}
+              onChange={(e) => onChangeAnswers(i, e.target.value)}
+            />
+          </>
         ))}
       </div>
     </div>
@@ -86,13 +108,41 @@ export default function addQuiz() {
       ),
     );
   }
-  function updateImage(id: any, img: any) {
+
+  function updateImage(id: string, img: any) {
     console.log("imgggg lol: " + img.name);
     setQuestions((prev) =>
       prev.map((question) =>
         question.id === id ? { ...question, img } : question,
       ),
     );
+  }
+
+  function updateAnswes(id: string, choiceIndex: number, text: string) {
+    const targetQuestion = questions.filter((question) => question.id === id);
+    console.log("target question is " + JSON.stringify(targetQuestion[0]));
+
+    if (!targetQuestion || !targetQuestion[0]) {
+      return;
+    }
+
+    const choices = targetQuestion[0].answers;
+    const newChoices = choices?.slice();
+
+    newChoices[choiceIndex] = text;
+
+    console.log("test: ", newChoices);
+
+    setQuestions((prev) =>
+      prev.map((question) =>
+        question.id === id ? { ...question, answers: newChoices } : question,
+      ),
+    );
+  }
+
+  function showQuestionData(id: string) {
+    const targetQuestion = questions.filter((question) => question.id === id);
+    console.log("target question is " + JSON.stringify(targetQuestion[0]));
   }
 
   function addQuestion() {
@@ -130,7 +180,7 @@ export default function addQuiz() {
     return (
       <div
         key={question.id}
-        className="card w-96 bg-base-100 card-sm shadow-sm"
+        className="card w-full bg-base-100 card-sm shadow-sm mb-3"
       >
         <QuestionCard
           num={i + 1}
@@ -139,7 +189,11 @@ export default function addQuiz() {
           choices={question.answers}
           onChange={(text) => updateQuestion(question.id, text)}
           onImgChange={(img) => updateImage(question.id, img)}
+          onChangeAnswers={(choiceIndex: any, text: any) =>
+            updateAnswes(question.id, choiceIndex, text)
+          }
           handleDelete={() => removeQuestion(question.id)}
+          showData={() => showQuestionData(question.id)}
         />
       </div>
     );
