@@ -3,6 +3,7 @@ import { IoMdClose } from "react-icons/io";
 
 const question = {
   id: crypto.randomUUID(),
+  img: null,
   text: "the question?",
   answers: ["A", "B", "C", "D"],
 };
@@ -10,14 +11,18 @@ const question = {
 function QuestionCard({
   num,
   question,
+  img,
   choices,
   onChange,
+  onImgChange,
   handleDelete,
 }: {
   num: number;
   question: string;
+  img: any;
   choices: any[];
   onChange: (value: string) => void;
+  onImgChange: (value: any) => void;
   handleDelete: () => void;
 }) {
   function handleClick(value: string) {
@@ -34,6 +39,13 @@ function QuestionCard({
           <IoMdClose size={24} />
         </button>
       </div>
+      <img src={img} alt={"img-name-" + img} />
+      <input
+        type="file"
+        className="file-input"
+        id=""
+        onChange={(e) => onImgChange(e.target.files![0])}
+      />
       <input
         type="text"
         className="input"
@@ -57,12 +69,19 @@ function QuestionCard({
 }
 
 export default function addQuiz() {
-  const [questions, setQuestions] = useState([Object.create(question)]);
+  const [questions, setQuestions] = useState<(typeof question)[]>([question]);
 
   function updateQuestion(id: string, text: string) {
     setQuestions((prev) =>
       prev.map((question) =>
         question.id === id ? { ...question, text } : question,
+      ),
+    );
+  }
+  function updateImage(id: any, img: any) {
+    setQuestions((prev) =>
+      prev.map((question) =>
+        question.id === id ? { ...question, img } : question,
       ),
     );
   }
@@ -72,6 +91,7 @@ export default function addQuiz() {
 
     newQuestion.push({
       id: crypto.randomUUID(),
+      img: null,
       answers: ["A", "B", "C", "D"],
       text: "are you feeling it now",
     });
@@ -97,6 +117,7 @@ export default function addQuiz() {
 
   const entries = questions.map((question, i) => {
     console.log("text: " + question.text);
+    console.log("img:" + question.img);
     return (
       <div
         key={question.id}
@@ -105,8 +126,10 @@ export default function addQuiz() {
         <QuestionCard
           num={i + 1}
           question={question.text}
+          img={null}
           choices={question.answers}
           onChange={(text) => updateQuestion(question.id, text)}
+          onImgChange={(img) => updateImage(question.id, img)}
           handleDelete={() => removeQuestion(question.id)}
         />
       </div>
