@@ -25,6 +25,7 @@ function QuestionCard({
   onImgChange: (value: any) => void;
   handleDelete: () => void;
 }) {
+  const [image, setImg] = useState<string>();
   function handleClick(value: string) {
     console.log("chose answer: " + value);
   }
@@ -39,12 +40,19 @@ function QuestionCard({
           <IoMdClose size={24} />
         </button>
       </div>
-      <img src={img} alt={"img-name-" + img} />
+      <img src={image} alt={"img-name-" + img} />
       <input
         type="file"
         className="file-input"
         id=""
-        onChange={(e) => onImgChange(e.target.files![0])}
+        onChange={(e) => {
+          onImgChange(e.target.files![0]);
+          setImg(
+            e.target.files![0]
+              ? URL.createObjectURL(e.target.files![0])
+              : undefined,
+          );
+        }}
       />
       <input
         type="text"
@@ -79,6 +87,7 @@ export default function addQuiz() {
     );
   }
   function updateImage(id: any, img: any) {
+    console.log("imgggg lol: " + img.name);
     setQuestions((prev) =>
       prev.map((question) =>
         question.id === id ? { ...question, img } : question,
