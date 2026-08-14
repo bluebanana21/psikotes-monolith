@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { IoMdClose } from "react-icons/io";
+import { IoIosCheckmark, IoMdClose } from "react-icons/io";
 
 const choice = {
   img: "",
@@ -11,10 +11,10 @@ const question = {
   img: null,
   text: "the question?",
   answers: [
-    { img: "", value: "A" },
-    { img: "", value: "B" },
-    { img: "", value: "C" },
-    { img: "", value: "D" },
+    { img: "", value: "A", isCorrect: true },
+    { img: "", value: "B", isCorrect: false },
+    { img: "", value: "C", isCorrect: false },
+    { img: "", value: "D", isCorrect: false },
   ],
 };
 
@@ -27,6 +27,7 @@ function QuestionCard({
   onImgChange,
   onChangeAnswers,
   onChangeAnswerImg,
+  onChangeAnswerStatus,
   handleDelete,
   showData,
 }: {
@@ -38,6 +39,7 @@ function QuestionCard({
   onImgChange: (value: any) => void;
   onChangeAnswers: (value: any, value2: any) => void;
   onChangeAnswerImg: (value: any, value2: any) => void;
+  onChangeAnswerStatus: (value: any, value2: boolean) => void;
   handleDelete: () => void;
   showData: () => void;
 }) {
@@ -45,6 +47,7 @@ function QuestionCard({
   function handleClick(value: string) {
     console.log("chose answer: " + value);
   }
+
   return (
     <div className="card-body">
       <div className="flex justify-between">
@@ -112,6 +115,17 @@ function QuestionCard({
               src={URL.createObjectURL(new Blob([choice.img]))}
               alt="Image-here"
             />
+            <label className="toggle text-base-content">
+              <input
+                type="checkbox"
+                // value={choice.isCorrect}
+                checked={choice.isCorrect}
+                onChange={(e) => onChangeAnswerStatus(i, e.target.checked)}
+              />
+              <IoMdClose size={16} />
+              <IoIosCheckmark size={16} />
+            </label>
+            <h1>hi {choice.isCorrect.toString()}</h1>
           </div>
         ))}
       </div>
@@ -151,7 +165,6 @@ export default function addQuiz() {
     const newChoices = choices?.slice();
 
     newChoices[choiceIndex]!.value = text;
-
     console.log("test: ", newChoices);
 
     setQuestions((prev) =>
@@ -173,7 +186,31 @@ export default function addQuiz() {
     const newChoices = choices?.slice();
 
     newChoices[choiceIndex]!.img = img;
+    console.log("test: ", newChoices);
 
+    setQuestions((prev) =>
+      prev.map((question) =>
+        question.id === id ? { ...question, answers: newChoices } : question,
+      ),
+    );
+  }
+
+  function updateCorrectAnswe(
+    id: string,
+    choiceIndex: number,
+    answer: boolean,
+  ) {
+    const targetQuestion = questions.filter((question) => question.id === id);
+    console.log("target question is " + JSON.stringify(targetQuestion[0]));
+
+    if (!targetQuestion || !targetQuestion[0]) {
+      return;
+    }
+
+    const choices = targetQuestion[0].answers;
+    const newChoices = choices?.slice();
+
+    newChoices[choiceIndex]!.isCorrect = answer;
     console.log("test: ", newChoices);
 
     setQuestions((prev) =>
@@ -195,10 +232,10 @@ export default function addQuiz() {
       id: crypto.randomUUID(),
       img: null,
       answers: [
-        { img: "", value: "A" },
-        { img: "", value: "B" },
-        { img: "", value: "C" },
-        { img: "", value: "D" },
+        { img: "", value: "A", isCorrect: true },
+        { img: "", value: "B", isCorrect: false },
+        { img: "", value: "C", isCorrect: false },
+        { img: "", value: "D", isCorrect: false },
       ],
       text: "are you feeling it now",
     });
@@ -242,6 +279,9 @@ export default function addQuiz() {
           }
           onChangeAnswerImg={(choiceIndex: any, img: any) =>
             updateAnswerImages(question.id, choiceIndex, img)
+          }
+          onChangeAnswerStatus={(choiceIndex: any, bool: boolean) =>
+            updateCorrectAnswe(question.id, choiceIndex, bool)
           }
           handleDelete={() => removeQuestion(question.id)}
           showData={() => showQuestionData(question.id)}
