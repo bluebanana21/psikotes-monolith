@@ -1,11 +1,21 @@
 import { useEffect, useState } from "react";
 import { IoMdClose } from "react-icons/io";
 
+const choice = {
+  img: "",
+  value: "",
+};
+
 const question = {
   id: crypto.randomUUID(),
   img: null,
   text: "the question?",
-  answers: ["A", "B", "C", "D"],
+  answers: [
+    { img: "", value: "A" },
+    { img: "", value: "B" },
+    { img: "", value: "C" },
+    { img: "", value: "D" },
+  ],
 };
 
 function QuestionCard({
@@ -16,6 +26,7 @@ function QuestionCard({
   onChange,
   onImgChange,
   onChangeAnswers,
+  onChangeAnswerImg,
   handleDelete,
   showData,
 }: {
@@ -26,6 +37,7 @@ function QuestionCard({
   onChange: (value: string) => void;
   onImgChange: (value: any) => void;
   onChangeAnswers: (value: any, value2: any) => void;
+  onChangeAnswerImg: (value: any, value2: any) => void;
   handleDelete: () => void;
   showData: () => void;
 }) {
@@ -33,7 +45,6 @@ function QuestionCard({
   function handleClick(value: string) {
     console.log("chose answer: " + value);
   }
-
   return (
     <div className="card-body">
       <div className="flex justify-between">
@@ -74,24 +85,34 @@ function QuestionCard({
         value={question}
         onChange={(e) => onChange(e.target.value)}
       />
-      <div className="flex">
+      <div className="grid grid-cols-2">
         {choices.map((choice, i) => (
-          <>
+          <div>
             <button
-              key={choice}
+              key={choice.value}
               type="button"
               className="btn btn-active"
-              onClick={() => handleClick(choice)}
+              onClick={() => handleClick(choice.value)}
             >
-              {choice}
+              {choice.value}
             </button>
             <input
               type="text"
               className="input"
-              value={choice}
+              value={choice.value}
               onChange={(e) => onChangeAnswers(i, e.target.value)}
             />
-          </>
+            <input
+              type="file"
+              className="file-input"
+              // value={choice}
+              onChange={(e) => onChangeAnswerImg(i, e.target.files![0])}
+            />
+            <img
+              src={URL.createObjectURL(new Blob([choice.img]))}
+              alt="Image-here"
+            />
+          </div>
         ))}
       </div>
     </div>
@@ -129,7 +150,29 @@ export default function addQuiz() {
     const choices = targetQuestion[0].answers;
     const newChoices = choices?.slice();
 
-    newChoices[choiceIndex] = text;
+    newChoices[choiceIndex]!.value = text;
+
+    console.log("test: ", newChoices);
+
+    setQuestions((prev) =>
+      prev.map((question) =>
+        question.id === id ? { ...question, answers: newChoices } : question,
+      ),
+    );
+  }
+
+  function updateAnswerImages(id: string, choiceIndex: number, img: any) {
+    const targetQuestion = questions.filter((question) => question.id === id);
+    console.log("target question is " + JSON.stringify(targetQuestion[0]));
+
+    if (!targetQuestion || !targetQuestion[0]) {
+      return;
+    }
+
+    const choices = targetQuestion[0].answers;
+    const newChoices = choices?.slice();
+
+    newChoices[choiceIndex]!.img = img;
 
     console.log("test: ", newChoices);
 
@@ -151,7 +194,12 @@ export default function addQuiz() {
     newQuestion.push({
       id: crypto.randomUUID(),
       img: null,
-      answers: ["A", "B", "C", "D"],
+      answers: [
+        { img: "", value: "A" },
+        { img: "", value: "B" },
+        { img: "", value: "C" },
+        { img: "", value: "D" },
+      ],
       text: "are you feeling it now",
     });
 
@@ -180,7 +228,7 @@ export default function addQuiz() {
     return (
       <div
         key={question.id}
-        className="card w-full bg-base-100 card-sm shadow-sm mb-3"
+        className="card w-full bg-base-100 card-sm shadow-sm m-4 p-2"
       >
         <QuestionCard
           num={i + 1}
@@ -191,6 +239,9 @@ export default function addQuiz() {
           onImgChange={(img) => updateImage(question.id, img)}
           onChangeAnswers={(choiceIndex: any, text: any) =>
             updateAnswes(question.id, choiceIndex, text)
+          }
+          onChangeAnswerImg={(choiceIndex: any, img: any) =>
+            updateAnswerImages(question.id, choiceIndex, img)
           }
           handleDelete={() => removeQuestion(question.id)}
           showData={() => showQuestionData(question.id)}
