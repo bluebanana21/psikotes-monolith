@@ -26,8 +26,6 @@ function QuestionCard({
   onChange,
   onImgChange,
   onChangeAnswers,
-  onChangeAnswerImg,
-  onChangeAnswerStatus,
   handleDelete,
   showData,
 }: {
@@ -38,8 +36,6 @@ function QuestionCard({
   onChange: (value: string) => void;
   onImgChange: (value: any) => void;
   onChangeAnswers: (value: any, value2: any) => void;
-  onChangeAnswerImg: (value: any, value2: any) => void;
-  onChangeAnswerStatus: (value: any, value2: boolean) => void;
   handleDelete: () => void;
   showData: () => void;
 }) {
@@ -109,7 +105,7 @@ function QuestionCard({
               type="file"
               className="file-input"
               // value={choice}
-              onChange={(e) => onChangeAnswerImg(i, e.target.files![0])}
+              onChange={(e) => onChangeAnswers(i, e.target.files![0])}
             />
             <img
               src={URL.createObjectURL(new Blob([choice.img]))}
@@ -120,7 +116,7 @@ function QuestionCard({
                 type="checkbox"
                 // value={choice.isCorrect}
                 checked={choice.isCorrect}
-                onChange={(e) => onChangeAnswerStatus(i, e.target.checked)}
+                onChange={(e) => onChangeAnswers(i, e.target.checked)}
               />
               <IoMdClose size={16} />
               <IoIosCheckmark size={16} />
@@ -153,7 +149,8 @@ export default function addQuiz() {
     );
   }
 
-  function updateAnswes(id: string, choiceIndex: number, text: string) {
+  function updateAnswersUniv(id: string, choiceIndex: number, data: any) {
+    console.log("data type is: " + typeof data);
     const targetQuestion = questions.filter((question) => question.id === id);
     console.log("target question is " + JSON.stringify(targetQuestion[0]));
 
@@ -164,53 +161,22 @@ export default function addQuiz() {
     const choices = targetQuestion[0].answers;
     const newChoices = choices?.slice();
 
-    newChoices[choiceIndex]!.value = text;
-    console.log("test: ", newChoices);
+    switch (typeof data) {
+      case "string":
+        newChoices[choiceIndex]!.value = data;
+        break;
 
-    setQuestions((prev) =>
-      prev.map((question) =>
-        question.id === id ? { ...question, answers: newChoices } : question,
-      ),
-    );
-  }
+      case "object":
+        newChoices[choiceIndex]!.img = data;
+        break;
 
-  function updateAnswerImages(id: string, choiceIndex: number, img: any) {
-    const targetQuestion = questions.filter((question) => question.id === id);
-    console.log("target question is " + JSON.stringify(targetQuestion[0]));
-
-    if (!targetQuestion || !targetQuestion[0]) {
-      return;
+      case "boolean":
+        newChoices[choiceIndex]!.isCorrect = data;
+        break;
+      default:
+        break;
     }
 
-    const choices = targetQuestion[0].answers;
-    const newChoices = choices?.slice();
-
-    newChoices[choiceIndex]!.img = img;
-    console.log("test: ", newChoices);
-
-    setQuestions((prev) =>
-      prev.map((question) =>
-        question.id === id ? { ...question, answers: newChoices } : question,
-      ),
-    );
-  }
-
-  function updateCorrectAnswe(
-    id: string,
-    choiceIndex: number,
-    answer: boolean,
-  ) {
-    const targetQuestion = questions.filter((question) => question.id === id);
-    console.log("target question is " + JSON.stringify(targetQuestion[0]));
-
-    if (!targetQuestion || !targetQuestion[0]) {
-      return;
-    }
-
-    const choices = targetQuestion[0].answers;
-    const newChoices = choices?.slice();
-
-    newChoices[choiceIndex]!.isCorrect = answer;
     console.log("test: ", newChoices);
 
     setQuestions((prev) =>
@@ -274,14 +240,8 @@ export default function addQuiz() {
           choices={question.answers}
           onChange={(text) => updateQuestion(question.id, text)}
           onImgChange={(img) => updateImage(question.id, img)}
-          onChangeAnswers={(choiceIndex: any, text: any) =>
-            updateAnswes(question.id, choiceIndex, text)
-          }
-          onChangeAnswerImg={(choiceIndex: any, img: any) =>
-            updateAnswerImages(question.id, choiceIndex, img)
-          }
-          onChangeAnswerStatus={(choiceIndex: any, bool: boolean) =>
-            updateCorrectAnswe(question.id, choiceIndex, bool)
+          onChangeAnswers={(choiceIndex: any, value: any) =>
+            updateAnswersUniv(question.id, choiceIndex, value)
           }
           handleDelete={() => removeQuestion(question.id)}
           showData={() => showQuestionData(question.id)}
