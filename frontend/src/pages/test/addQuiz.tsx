@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { h1, tr } from "framer-motion/client";
+import React, { useEffect, useState } from "react";
 import { IoIosCheckmark, IoMdClose } from "react-icons/io";
 
 const choice = {
@@ -130,7 +131,15 @@ function QuestionCard({
 }
 
 export default function addQuiz() {
+  const [title, setTitle] = useState();
+  const [description, setDescription] = useState();
   const [questions, setQuestions] = useState<(typeof question)[]>([question]);
+  const section = {
+    id: crypto.randomUUID(),
+    questions: [...questions],
+  };
+
+  const [sections, setSections] = useState<(typeof section)[]>([section]);
 
   function updateQuestion(id: string, text: string) {
     setQuestions((prev) =>
@@ -192,7 +201,9 @@ export default function addQuiz() {
   }
 
   function addQuestion() {
-    const newQuestion = questions.slice();
+    const lastSection = sections.length - 1;
+    const newSections = sections.splice(0);
+    const newQuestion = newSections[lastSection]!.questions.slice();
 
     newQuestion.push({
       id: crypto.randomUUID(),
@@ -208,11 +219,24 @@ export default function addQuiz() {
 
     const nextQuestion = [...newQuestion];
     setQuestions(nextQuestion);
+
+    newSections[lastSection]!.questions = nextQuestion;
+    setSections(newSections);
   }
 
   function removeQuestion(id: any) {
     console.log("question id: " + id);
     setQuestions((prev) => prev.filter((question) => question.id !== id));
+  }
+
+  function handleAddSection() {
+    console.log("add new section");
+    const newSection = sections.slice();
+
+    newSection.push({ id: crypto.randomUUID(), questions: [{ ...question }] });
+
+    const nextSections = [...newSection];
+    setSections(nextSections);
   }
 
   function handleAddQuestion() {
@@ -222,8 +246,150 @@ export default function addQuiz() {
 
   function handleSubmit(form: any) {
     form.preventDefault();
-    console.log("form data is: " + JSON.stringify(questions));
+    const quiz = {
+      title: title,
+      description: description,
+      sections: sections,
+    };
+
+    console.log("form data is: " + JSON.stringify(quiz));
   }
+
+  const testData = {
+    sections: [
+      {
+        id: "d3cb1c9f-6608-4858-b5f2-453af1bc6058",
+        questions: [
+          {
+            id: "ddef05fd-a2fb-4cd7-9c25-44352a2d660e",
+            img: null,
+            text: "the question?",
+            answers: [
+              {
+                img: "",
+                value: "A",
+                isCorrect: true,
+              },
+              {
+                img: "",
+                value: "B",
+                isCorrect: false,
+              },
+              {
+                img: "",
+                value: "C",
+                isCorrect: false,
+              },
+              {
+                img: "",
+                value: "D",
+                isCorrect: false,
+              },
+            ],
+          },
+          {
+            id: "ddef05fd-a2fb-4cd7-9c25-44352a2d660e",
+            img: null,
+            text: "the question?",
+            answers: [
+              {
+                img: "",
+                value: "A",
+                isCorrect: true,
+              },
+              {
+                img: "",
+                value: "B",
+                isCorrect: false,
+              },
+              {
+                img: "",
+                value: "C",
+                isCorrect: false,
+              },
+              {
+                img: "",
+                value: "D",
+                isCorrect: false,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "d603f266-21e2-4704-9012-25e5221c4828",
+        questions: [
+          {
+            id: "ddef05fd-a2fb-4cd7-9c25-44352a2d660e",
+            img: null,
+            text: "the question?",
+            answers: [
+              {
+                img: "",
+                value: "A",
+                isCorrect: true,
+              },
+              {
+                img: "",
+                value: "B",
+                isCorrect: false,
+              },
+              {
+                img: "",
+                value: "C",
+                isCorrect: false,
+              },
+              {
+                img: "",
+                value: "D",
+                isCorrect: false,
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+
+  sections.forEach((section, i) => {
+    console.log("section index: " + i);
+    section.questions.forEach((q, i) => {
+      console.log("index: " + i);
+      console.log("question: " + q);
+    });
+  });
+
+  const sectionUI = (
+    <div className="flex gap-4">
+      {sections.map((section) => (
+        <div className="card bg-amber-300 flex flex-col gap-2">
+          {section.questions.map((question: any, i: any) => (
+            <div
+              key={question.id}
+              className="card w-full bg-base-100 card-sm shadow-sm m-4 p-2"
+            >
+              <QuestionCard
+                num={i + 1}
+                question={question.text}
+                img={null}
+                choices={question.answers}
+                onChange={(text) => updateQuestion(question.id, text)}
+                onImgChange={(img) => updateImage(question.id, img)}
+                onChangeAnswers={(choiceIndex: any, value: any) =>
+                  updateAnswersUniv(question.id, choiceIndex, value)
+                }
+                handleDelete={() => removeQuestion(question.id)}
+                showData={() => showQuestionData(question.id)}
+              />
+            </div>
+            // <div className="bg-blue-200">
+            //   <h1>{question.text}</h1>
+            // </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
 
   const entries = questions.map((question, i) => {
     console.log("text: " + question.text);
@@ -254,7 +420,28 @@ export default function addQuiz() {
     <>
       <form action="" onSubmit={handleSubmit}>
         <h1>Hello!</h1>
+        <h1 className="font-bold text-lg">{title}</h1>
+        <p className="text-lg">{description}</p>
+        <input
+          type="text"
+          placeholder="title"
+          className="input"
+          onChange={(e: any) => setTitle(e.target.value)}
+        />
+        <input
+          type="text"
+          placeholder="desc"
+          className="input"
+          onChange={(e: any) => setDescription(e.target.value)}
+        />
         <div className="bg-base-200 h-full w-full">
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={handleAddSection}
+          >
+            New Section
+          </button>
           <button
             type="button"
             className="btn btn-primary"
@@ -270,10 +457,11 @@ export default function addQuiz() {
             className="btn btn-primary"
             onClick={() => console.log(questions)}
           >
-            SHow questions json
+            Show questions json
           </button>
           <div className="">
-            <ol>{entries}</ol>
+            <ol>{sectionUI}</ol>
+            {/* <ol>{entries}</ol> */}
           </div>
         </div>
       </form>
