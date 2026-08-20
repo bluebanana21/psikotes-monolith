@@ -1,6 +1,5 @@
-import { h1, tr } from "framer-motion/client";
 import React, { useEffect, useState } from "react";
-import { IoIosCheckmark, IoMdClose } from "react-icons/io";
+import QuestionCard from "./add-quiz-comp/QuestionCard";
 
 const choice = {
   img: "",
@@ -19,132 +18,48 @@ const question = {
   ],
 };
 
-function QuestionCard({
-  num,
-  question,
-  img,
-  choices,
-  onChange,
-  onImgChange,
-  onChangeAnswers,
-  handleDelete,
-  showData,
-}: {
-  num: number;
-  question: string;
-  img: any;
-  choices: any[];
-  onChange: (value: string) => void;
-  onImgChange: (value: any) => void;
-  onChangeAnswers: (value: any, value2: any) => void;
-  handleDelete: () => void;
-  showData: () => void;
-}) {
-  const [image, setImg] = useState<string>();
-  function handleClick(value: string) {
-    console.log("chose answer: " + value);
-  }
+type Question = {
+  id: string;
+  img: string | null;
+  text: string;
+  answers: {
+    img: string;
+    value: string;
+    isCorrect: boolean;
+  }[];
+};
 
-  return (
-    <div className="card-body">
-      <div className="flex justify-between">
-        <h1 className="card-title">
-          no {num}. {question}
-        </h1>
-        <button type="button" onClick={handleDelete} className="btn">
-          <IoMdClose size={24} />
-        </button>
-      </div>
-      <img src={image} alt={"img-name-" + img} />
-
-      <input
-        type="file"
-        className="file-input"
-        id=""
-        onChange={(e) => {
-          onImgChange(e.target.files![0]);
-          setImg(
-            e.target.files![0]
-              ? URL.createObjectURL(e.target.files![0])
-              : undefined,
-          );
-        }}
-      />
-
-      <button
-        type="button"
-        className="btn btn-active"
-        onClick={() => showData()}
-      >
-        Show data
-      </button>
-
-      <input
-        type="text"
-        className="input"
-        value={question}
-        onChange={(e) => onChange(e.target.value)}
-      />
-      <div className="grid grid-cols-2">
-        {choices.map((choice, i) => (
-          <div>
-            <button
-              key={choice.value}
-              type="button"
-              className="btn btn-active"
-              onClick={() => handleClick(choice.value)}
-            >
-              {choice.value}
-            </button>
-            <input
-              type="text"
-              className="input"
-              value={choice.value}
-              onChange={(e) => onChangeAnswers(i, e.target.value)}
-            />
-            <input
-              type="file"
-              className="file-input"
-              // value={choice}
-              onChange={(e) => onChangeAnswers(i, e.target.files![0])}
-            />
-            <img
-              src={URL.createObjectURL(new Blob([choice.img]))}
-              alt="Image-here"
-            />
-            <label className="toggle text-base-content">
-              <input
-                type="checkbox"
-                // value={choice.isCorrect}
-                checked={choice.isCorrect}
-                onChange={(e) => onChangeAnswers(i, e.target.checked)}
-              />
-              <IoMdClose size={16} />
-              <IoIosCheckmark size={16} />
-            </label>
-            <h1>hi {choice.isCorrect.toString()}</h1>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+type Section = {
+  id: string;
+  questions: Question[];
+};
 
 export default function addQuiz() {
   const [title, setTitle] = useState();
   const [description, setDescription] = useState();
-  const [questions, setQuestions] = useState<(typeof question)[]>([question]);
-  const section = {
-    id: crypto.randomUUID(),
-    questions: [...questions],
-  };
+  const [questions, setQuestions] = useState<Question[]>([question]);
+  const [sections, setSections] = useState<Section[]>([
+    {
+      id: crypto.randomUUID(),
+      questions: [question],
+    },
+  ]);
 
-  const [sections, setSections] = useState<(typeof section)[]>([section]);
+  function updateQuestion(sectionId: string, questionId: string, text: string) {
+    console.log("section id: " + sectionId);
+    console.log("question id: " + questionId);
+    console.log("text" + text);
 
-  function updateQuestion(id: string, text: string) {
-    setQuestions((prev) =>
-      prev.map((question) =>
-        question.id === id ? { ...question, text } : question,
+    setSections((prev) =>
+      prev.map((section) =>
+        section.id === sectionId
+          ? {
+              ...section,
+              questions: section.questions.map((question) =>
+                question.id === questionId ? { ...question, text } : question,
+              ),
+            }
+          : section,
       ),
     );
   }
@@ -158,10 +73,24 @@ export default function addQuiz() {
     );
   }
 
-  function updateAnswersUniv(id: string, choiceIndex: number, data: any) {
+  function updateAnswersUniv(
+    sectionId: string,
+    questionId: string,
+    choiceIndex: number,
+    data: any,
+  ) {
     console.log("data type is: " + typeof data);
-    const targetQuestion = questions.filter((question) => question.id === id);
-    console.log("target question is " + JSON.stringify(targetQuestion[0]));
+    const targetSection = sections.filter(
+      (section) => section.id === sectionId,
+    );
+
+    console.log("Target section:" + JSON.stringify(targetSection[0]));
+
+    const targetQuestion = targetSection[0]?.questions.filter(
+      (question) => question.id === questionId,
+    );
+
+    console.log("target question: " + JSON.stringify(targetQuestion));
 
     if (!targetQuestion || !targetQuestion[0]) {
       return;
@@ -188,9 +117,18 @@ export default function addQuiz() {
 
     console.log("test: ", newChoices);
 
-    setQuestions((prev) =>
-      prev.map((question) =>
-        question.id === id ? { ...question, answers: newChoices } : question,
+    setSections((prev) =>
+      prev.map((section) =>
+        section.id === sectionId
+          ? {
+              ...section,
+              questions: section.questions.map((question) =>
+                question.id === questionId
+                  ? { ...question, answers: newChoices }
+                  : question,
+              ),
+            }
+          : section,
       ),
     );
   }
@@ -198,6 +136,31 @@ export default function addQuiz() {
   function showQuestionData(id: string) {
     const targetQuestion = questions.filter((question) => question.id === id);
     console.log("target question is " + JSON.stringify(targetQuestion[0]));
+  }
+
+  function AddSection() {
+    console.log("add new section");
+    const newSection = sections.slice();
+
+    newSection.push({
+      id: crypto.randomUUID(),
+      questions: [
+        {
+          id: crypto.randomUUID(),
+          img: null,
+          text: "the question?",
+          answers: [
+            { img: "", value: "A", isCorrect: true },
+            { img: "", value: "B", isCorrect: false },
+            { img: "", value: "C", isCorrect: false },
+            { img: "", value: "D", isCorrect: false },
+          ],
+        },
+      ],
+    });
+
+    const nextSections = [...newSection];
+    setSections(nextSections);
   }
 
   function addQuestion() {
@@ -217,26 +180,41 @@ export default function addQuiz() {
       text: "are you feeling it now",
     });
 
-    const nextQuestion = [...newQuestion];
+    const nextQuestion = newQuestion;
     setQuestions(nextQuestion);
 
     newSections[lastSection]!.questions = nextQuestion;
     setSections(newSections);
   }
 
-  function removeQuestion(id: any) {
-    console.log("question id: " + id);
-    setQuestions((prev) => prev.filter((question) => question.id !== id));
+  function removeQuestion(sectionId: any, questionId: any) {
+    console.log("section id: " + sectionId);
+    console.log("question id: " + questionId);
+
+    // const targetSection = sections.find((section) => section.id === sectionId);
+    // console.log("target section: " + JSON.stringify(targetSection));
+
+    // const targetQuestion = targetSection?.questions.find(
+    //   (question) => question.id === questionId,
+    // );
+    // console.log("Target question: ", targetQuestion);
+
+    setSections((prev) =>
+      prev.map((section) =>
+        section.id === sectionId
+          ? {
+              ...section,
+              questions: section.questions.filter(
+                (question) => question.id !== questionId,
+              ),
+            }
+          : section,
+      ),
+    );
   }
 
   function handleAddSection() {
-    console.log("add new section");
-    const newSection = sections.slice();
-
-    newSection.push({ id: crypto.randomUUID(), questions: [{ ...question }] });
-
-    const nextSections = [...newSection];
-    setSections(nextSections);
+    AddSection();
   }
 
   function handleAddQuestion() {
@@ -255,166 +233,38 @@ export default function addQuiz() {
     console.log("form data is: " + JSON.stringify(quiz));
   }
 
-  const testData = {
-    sections: [
-      {
-        id: "d3cb1c9f-6608-4858-b5f2-453af1bc6058",
-        questions: [
-          {
-            id: "ddef05fd-a2fb-4cd7-9c25-44352a2d660e",
-            img: null,
-            text: "the question?",
-            answers: [
-              {
-                img: "",
-                value: "A",
-                isCorrect: true,
-              },
-              {
-                img: "",
-                value: "B",
-                isCorrect: false,
-              },
-              {
-                img: "",
-                value: "C",
-                isCorrect: false,
-              },
-              {
-                img: "",
-                value: "D",
-                isCorrect: false,
-              },
-            ],
-          },
-          {
-            id: "ddef05fd-a2fb-4cd7-9c25-44352a2d660e",
-            img: null,
-            text: "the question?",
-            answers: [
-              {
-                img: "",
-                value: "A",
-                isCorrect: true,
-              },
-              {
-                img: "",
-                value: "B",
-                isCorrect: false,
-              },
-              {
-                img: "",
-                value: "C",
-                isCorrect: false,
-              },
-              {
-                img: "",
-                value: "D",
-                isCorrect: false,
-              },
-            ],
-          },
-        ],
-      },
-      {
-        id: "d603f266-21e2-4704-9012-25e5221c4828",
-        questions: [
-          {
-            id: "ddef05fd-a2fb-4cd7-9c25-44352a2d660e",
-            img: null,
-            text: "the question?",
-            answers: [
-              {
-                img: "",
-                value: "A",
-                isCorrect: true,
-              },
-              {
-                img: "",
-                value: "B",
-                isCorrect: false,
-              },
-              {
-                img: "",
-                value: "C",
-                isCorrect: false,
-              },
-              {
-                img: "",
-                value: "D",
-                isCorrect: false,
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  };
-
-  sections.forEach((section, i) => {
-    console.log("section index: " + i);
-    section.questions.forEach((q, i) => {
-      console.log("index: " + i);
-      console.log("question: " + q);
-    });
-  });
-
   const sectionUI = (
-    <div className="flex gap-4">
-      {sections.map((section) => (
-        <div className="card bg-amber-300 flex flex-col gap-2">
+    <div className="grid grid-cols-3">
+      {sections.map((section, i) => (
+        <div className="card bg-amber-300 flex flex-col gap-2" key={i}>
+          <h1 className="text-blue-500">{section.id}</h1>
           {section.questions.map((question: any, i: any) => (
             <div
               key={question.id}
               className="card w-full bg-base-100 card-sm shadow-sm m-4 p-2"
             >
               <QuestionCard
+                id={question.id}
                 num={i + 1}
                 question={question.text}
                 img={null}
                 choices={question.answers}
-                onChange={(text) => updateQuestion(question.id, text)}
+                onChange={(text) =>
+                  updateQuestion(section.id, question.id, text)
+                }
                 onImgChange={(img) => updateImage(question.id, img)}
                 onChangeAnswers={(choiceIndex: any, value: any) =>
-                  updateAnswersUniv(question.id, choiceIndex, value)
+                  updateAnswersUniv(section.id, question.id, choiceIndex, value)
                 }
-                handleDelete={() => removeQuestion(question.id)}
+                handleDelete={() => removeQuestion(section.id, question.id)}
                 showData={() => showQuestionData(question.id)}
               />
             </div>
-            // <div className="bg-blue-200">
-            //   <h1>{question.text}</h1>
-            // </div>
           ))}
         </div>
       ))}
     </div>
   );
-
-  const entries = questions.map((question, i) => {
-    console.log("text: " + question.text);
-    console.log("img:" + question.img);
-    return (
-      <div
-        key={question.id}
-        className="card w-full bg-base-100 card-sm shadow-sm m-4 p-2"
-      >
-        <QuestionCard
-          num={i + 1}
-          question={question.text}
-          img={null}
-          choices={question.answers}
-          onChange={(text) => updateQuestion(question.id, text)}
-          onImgChange={(img) => updateImage(question.id, img)}
-          onChangeAnswers={(choiceIndex: any, value: any) =>
-            updateAnswersUniv(question.id, choiceIndex, value)
-          }
-          handleDelete={() => removeQuestion(question.id)}
-          showData={() => showQuestionData(question.id)}
-        />
-      </div>
-    );
-  });
 
   return (
     <>
@@ -459,10 +309,8 @@ export default function addQuiz() {
           >
             Show questions json
           </button>
-          <div className="">
-            <ol>{sectionUI}</ol>
-            {/* <ol>{entries}</ol> */}
-          </div>
+          {sectionUI}
+          {/* <div className=""><ol>{entries}</ol></div> */}
         </div>
       </form>
     </>
