@@ -199,6 +199,32 @@ export default function addQuiz() {
     setSections(newSections);
   }
 
+  function addQuestionToSection(sectionId: string) {
+    setSections((prev) =>
+      prev.map((section) =>
+        section.id === sectionId
+          ? {
+              ...section,
+              questions: [
+                ...section.questions,
+                {
+                  id: crypto.randomUUID(),
+                  img: null,
+                  answers: [
+                    { img: "", value: "A", isCorrect: true },
+                    { img: "", value: "B", isCorrect: false },
+                    { img: "", value: "C", isCorrect: false },
+                    { img: "", value: "D", isCorrect: false },
+                  ],
+                  text: "are you feeling it now",
+                },
+              ],
+            }
+          : section,
+      ),
+    );
+  }
+
   function removeQuestion(sectionId: any, questionId: any) {
     console.log("section id: " + sectionId);
     console.log("question id: " + questionId);
@@ -259,6 +285,13 @@ export default function addQuiz() {
             onClick={() => removeSection(section.id)}
           >
             delete section
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => addQuestionToSection(section.id)}
+          >
+            Add question
           </button>
           <h1 className="text-blue-500">{section.id}</h1>
           {section.questions.map((question: any, i: any) => (
