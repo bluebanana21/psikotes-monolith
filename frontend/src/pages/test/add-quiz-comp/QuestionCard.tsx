@@ -91,7 +91,6 @@ export default function QuestionCard({
             <input
               type="file"
               className="file-input"
-              // value={choice}
               onChange={(e) => onChangeAnswers(i, e.target.files![0])}
             />
             <img
@@ -101,7 +100,6 @@ export default function QuestionCard({
             <label className="toggle text-base-content">
               <input
                 type="checkbox"
-                // value={choice.isCorrect}
                 checked={choice.isCorrect}
                 onChange={(e) => onChangeAnswers(i, e.target.checked)}
               />

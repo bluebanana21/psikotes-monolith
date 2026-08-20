@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import QuestionCard from "./add-quiz-comp/QuestionCard";
+import { section } from "framer-motion/client";
 
 const choice = {
   img: "",
@@ -44,6 +45,17 @@ export default function addQuiz() {
       questions: [question],
     },
   ]);
+
+  useEffect(() => {
+    console.log("section data: ");
+    for (let i = 0; i < sections.length; i++) {
+      const section = sections[i];
+      if (!section?.questions.length) {
+        console.log(`section ${section?.id} has no questions found lol`);
+        removeSection(section?.id);
+      }
+    }
+  }, [sections]);
 
   function updateQuestion(sectionId: string, questionId: string, text: string) {
     console.log("section id: " + sectionId);
@@ -213,6 +225,10 @@ export default function addQuiz() {
     );
   }
 
+  function removeSection(sectionId: any) {
+    setSections((prev) => prev.filter((section) => section.id !== sectionId));
+  }
+
   function handleAddSection() {
     AddSection();
   }
@@ -237,6 +253,13 @@ export default function addQuiz() {
     <div className="grid grid-cols-3">
       {sections.map((section, i) => (
         <div className="card bg-amber-300 flex flex-col gap-2" key={i}>
+          <button
+            type="button"
+            className="btn btn-error"
+            onClick={() => removeSection(section.id)}
+          >
+            delete section
+          </button>
           <h1 className="text-blue-500">{section.id}</h1>
           {section.questions.map((question: any, i: any) => (
             <div
