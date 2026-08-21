@@ -1,11 +1,5 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import QuestionCard from "./add-quiz-comp/QuestionCard";
-import { section } from "framer-motion/client";
-
-const choice = {
-  img: "",
-  value: "",
-};
 
 const question = {
   id: crypto.randomUUID(),
@@ -91,18 +85,13 @@ export default function addQuiz() {
     choiceIndex: number,
     data: any,
   ) {
-    console.log("data type is: " + typeof data);
     const targetSection = sections.filter(
       (section) => section.id === sectionId,
     );
 
-    console.log("Target section:" + JSON.stringify(targetSection[0]));
-
     const targetQuestion = targetSection[0]?.questions.filter(
       (question) => question.id === questionId,
     );
-
-    console.log("target question: " + JSON.stringify(targetQuestion));
 
     if (!targetQuestion || !targetQuestion[0]) {
       return;
@@ -111,6 +100,7 @@ export default function addQuiz() {
     const choices = targetQuestion[0].answers;
     const newChoices = choices?.slice();
 
+    console.log("data type is: " + typeof data);
     switch (typeof data) {
       case "string":
         newChoices[choiceIndex]!.value = data;
@@ -264,6 +254,70 @@ export default function addQuiz() {
     addQuestion();
   }
 
+  function addAnswerChoice(sectionId: string, questionId: string) {
+    console.log("add answer choice");
+
+    setSections((prev) =>
+      prev.map((section) =>
+        section.id === sectionId
+          ? {
+              ...section,
+              questions: section.questions.filter((question) =>
+                question.id === questionId
+                  ? question.answers.push({
+                      img: "",
+                      value: "X",
+                      isCorrect: false,
+                    })
+                  : question,
+              ),
+            }
+          : section,
+      ),
+    );
+  }
+
+  function removeAnswerChoice(
+    sectionId: string,
+    questionId: string,
+    choiceIndex: any,
+  ) {
+    console.log("remove answer choice");
+    const targetSection = sections.filter(
+      (section) => section.id === sectionId,
+    );
+    const targetQuestion = targetSection[0]?.questions.filter(
+      (q) => q.id === questionId,
+    );
+
+    if (!targetQuestion || !targetQuestion[0]) {
+      return;
+    }
+
+    const choices = targetQuestion[0]?.answers;
+    console.log("choice index: " + choiceIndex);
+    console.log("choices: " + JSON.stringify(choices));
+
+    choices?.splice(choiceIndex, 1);
+
+    console.log("New choices: " + JSON.stringify(choices));
+
+    setSections((prev) =>
+      prev.map((section) =>
+        section.id === sectionId
+          ? {
+              ...section,
+              questions: section.questions.map((question) =>
+                question.id === questionId
+                  ? { ...question, answers: choices }
+                  : question,
+              ),
+            }
+          : section,
+      ),
+    );
+  }
+
   function handleSubmit(form: any) {
     form.preventDefault();
     const quiz = {
@@ -276,9 +330,9 @@ export default function addQuiz() {
   }
 
   const sectionUI = (
-    <div className="grid grid-cols-3">
+    <div className="bg-base-100 grid grid-cols-1 border shadow-xl rounded-xl p-4">
       {sections.map((section, i) => (
-        <div className="card bg-amber-300 flex flex-col gap-2" key={i}>
+        <div className="card flex flex-col" key={i}>
           <button
             type="button"
             className="btn btn-error"
@@ -309,6 +363,10 @@ export default function addQuiz() {
                   updateQuestion(section.id, question.id, text)
                 }
                 onImgChange={(img) => updateImage(question.id, img)}
+                onAddAnswer={() => addAnswerChoice(section.id, question.id)}
+                onRemoveAnswer={(choiceIndex: any) =>
+                  removeAnswerChoice(section.id, question.id, choiceIndex)
+                }
                 onChangeAnswers={(choiceIndex: any, value: any) =>
                   updateAnswersUniv(section.id, question.id, choiceIndex, value)
                 }
@@ -323,7 +381,7 @@ export default function addQuiz() {
   );
 
   return (
-    <>
+    <div className="p-5">
       <form action="" onSubmit={handleSubmit}>
         <h1>Hello!</h1>
         <h1 className="font-bold text-lg">{title}</h1>
@@ -340,35 +398,40 @@ export default function addQuiz() {
           className="input"
           onChange={(e: any) => setDescription(e.target.value)}
         />
-        <div className="bg-base-200 h-full w-full">
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={handleAddSection}
-          >
-            New Section
-          </button>
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={handleAddQuestion}
-          >
-            New Question
-          </button>
-          <button type="submit" className="btn btn-primary">
-            Submit
-          </button>
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => console.log(questions)}
-          >
-            Show questions json
-          </button>
-          {sectionUI}
-          {/* <div className=""><ol>{entries}</ol></div> */}
+
+        {/* FORM UI */}
+        <div className="h-full bg-amber-100 border shadow-xl rounded-xl justify-center text-center p-4 flex flex-col gap-4">
+          <div className="">
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={handleAddSection}
+            >
+              New Section
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={handleAddQuestion}
+            >
+              New Question
+            </button>
+            <button type="submit" className="btn btn-primary">
+              Submit
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => console.log(questions)}
+            >
+              Show questions json
+            </button>
+          </div>
+
+          {/* SECTION UI */}
+          <>{sectionUI}</>
         </div>
       </form>
-    </>
+    </div>
   );
 }

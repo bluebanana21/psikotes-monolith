@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { IoIosCheckmark, IoMdClose } from "react-icons/io";
+import { IoIosCheckmark, IoMdAdd, IoMdClose } from "react-icons/io";
 
 export default function QuestionCard({
   id,
@@ -9,6 +9,8 @@ export default function QuestionCard({
   choices,
   onChange,
   onImgChange,
+  onAddAnswer,
+  onRemoveAnswer,
   onChangeAnswers,
   handleDelete,
   showData,
@@ -20,6 +22,8 @@ export default function QuestionCard({
   choices: any[];
   onChange: (value: string) => void;
   onImgChange: (value: any) => void;
+  onAddAnswer: (value: any) => void;
+  onRemoveAnswer: (value: any) => void;
   onChangeAnswers: (value: any, value2: any) => void;
   handleDelete: () => void;
   showData: () => void;
@@ -56,14 +60,6 @@ export default function QuestionCard({
         }}
       />
 
-      <button
-        type="button"
-        className="btn btn-active"
-        onClick={() => showData()}
-      >
-        Show data
-      </button>
-
       <input
         type="text"
         className="input"
@@ -71,9 +67,23 @@ export default function QuestionCard({
         onChange={(e) => onChange(e.target.value)}
       />
 
-      <div className="grid grid-cols-2">
+      <div className="grid grid-cols-2 gap-2">
         {choices.map((choice, i) => (
-          <div key={i}>
+          <div
+            key={i}
+            className={`rounded p-1 ${choice.isCorrect ? "bg-green-100" : "bg-red-100"}`}
+          >
+            <img
+              src={URL.createObjectURL(new Blob([choice.img]))}
+              alt="Image-here"
+            />
+            <button
+              type="button"
+              className="btn btn-error"
+              onClick={() => onRemoveAnswer(i)}
+            >
+              <IoMdClose />
+            </button>
             <button
               key={choice.value}
               type="button"
@@ -93,10 +103,7 @@ export default function QuestionCard({
               className="file-input"
               onChange={(e) => onChangeAnswers(i, e.target.files![0])}
             />
-            <img
-              src={URL.createObjectURL(new Blob([choice.img]))}
-              alt="Image-here"
-            />
+
             <label className="toggle text-base-content">
               <input
                 type="checkbox"
@@ -109,6 +116,11 @@ export default function QuestionCard({
             <h1>hi {choice.isCorrect.toString()}</h1>
           </div>
         ))}
+        <div className="">
+          <button type="button" className="btn" onClick={onAddAnswer}>
+            <IoMdAdd />
+          </button>
+        </div>
       </div>
     </div>
   );
