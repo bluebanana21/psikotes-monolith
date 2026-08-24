@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import QuestionCard from "./add-quiz-comp/QuestionCard";
 import { IoMdAdd } from "react-icons/io";
 import { FaRegTrashAlt } from "react-icons/fa";
@@ -34,6 +34,7 @@ type Section = {
 export default function addQuiz() {
   const [title, setTitle] = useState();
   const [description, setDescription] = useState();
+  const sectionRefs = useRef<Array<HTMLDivElement | null>>([]!);
   const [questions, setQuestions] = useState<Question[]>([question]);
   const [sections, setSections] = useState<Section[]>([
     {
@@ -52,6 +53,18 @@ export default function addQuiz() {
       }
     }
   }, [sections]);
+
+  function scrollToIndex(index: number) {
+    console.log("navigate to " + index);
+
+    if (sectionRefs == null) return;
+
+    sectionRefs.current[index]?.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+      // inline: "center",
+    });
+  }
 
   function updateQuestion(sectionId: string, questionId: string, text: string) {
     console.log("section id: " + sectionId);
@@ -332,33 +345,37 @@ export default function addQuiz() {
   }
 
   const sectionUI = (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3" id="section-list">
       {sections.map((section, i) => (
-        <div className="bg-base-100 grid grid-cols-1 border shadow-xl rounded-xl p-4">
+        <div
+          ref={(e) => {
+            sectionRefs.current[i] = e;
+          }}
+          key={section.id}
+          id={`section-${i}`}
+          className="bg-base-100 grid grid-cols-1 border shadow-xl rounded-xl p-4"
+        >
+          {" "}
           <div className="card flex flex-col" key={i}>
+            {" "}
             <div className="w-full flex justify-end">
+              {" "}
               <button
                 type="button"
                 className="btn btn-error tooltip"
                 data-tip="Delete section"
                 onClick={() => removeSection(section.id)}
               >
-                <FaRegTrashAlt size={20} />
-              </button>
-            </div>
-            {/* <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => addQuestionToSection(section.id)}
-            >
-              <IoMdAdd />
-            </button> */}
-            {/* <h1 className="text-blue-500">{section.id}</h1> */}
+                {" "}
+                <FaRegTrashAlt size={20} />{" "}
+              </button>{" "}
+            </div>{" "}
             {section.questions.map((question: any, i: any) => (
               <div
                 key={question.id}
                 className="card w-full bg-base-100 card-sm shadow-sm m-4 p-2"
               >
+                {" "}
                 <QuestionCard
                   id={question.id}
                   num={i + 1}
@@ -383,26 +400,29 @@ export default function addQuiz() {
                   }
                   handleDelete={() => removeQuestion(section.id, question.id)}
                   showData={() => showQuestionData(question.id)}
-                />
+                />{" "}
               </div>
-            ))}
-            <div className="">
+            ))}{" "}
+            <div>
+              {" "}
               <button
                 type="button"
-                className="btn btn-primary"
+                className="btn btn-primary tooltip"
                 onClick={handleAddQuestion}
+                data-tip="Add question"
               >
-                <IoMdAdd size={18} />
-              </button>
-            </div>
-          </div>
+                {" "}
+                <IoMdAdd size={18} />{" "}
+              </button>{" "}
+            </div>{" "}
+          </div>{" "}
         </div>
-      ))}
+      ))}{" "}
     </div>
   );
 
   return (
-    <div className="p-5 bg-primary-slate">
+    <div className="p-5 bg-primary-slate flex gap-4">
       <form
         action=""
         onSubmit={handleSubmit}
@@ -450,6 +470,20 @@ export default function addQuiz() {
           </div>
         </div>
       </form>
+      <div className="rounded-xl bg-white shadow h-96 w-96 p-2">
+        <div className="">
+          {sections.map((section, i) => (
+            <button
+              key={`btn-${section.id}`}
+              type="button"
+              className="btn btn-primary"
+              onClick={() => scrollToIndex(i)}
+            >
+              {i}
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
