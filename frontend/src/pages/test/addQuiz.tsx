@@ -34,6 +34,7 @@ type Section = {
 export default function addQuiz() {
   const [title, setTitle] = useState();
   const [description, setDescription] = useState();
+  // Need to learn what this is ⬇︎
   const sectionRefs = useRef<Array<HTMLDivElement | null>>([]!);
   const [questions, setQuestions] = useState<Question[]>([question]);
   const [sections, setSections] = useState<Section[]>([
@@ -358,8 +359,8 @@ export default function addQuiz() {
           {" "}
           <div className="card flex flex-col" key={i}>
             {" "}
-            <div className="w-full flex justify-end">
-              {" "}
+            <div className="w-full flex justify-between">
+              <h1 className="font-bold text-lg">Section #{i + 1}</h1>{" "}
               <button
                 type="button"
                 className="btn btn-error tooltip"
@@ -408,7 +409,7 @@ export default function addQuiz() {
               <button
                 type="button"
                 className="btn btn-primary tooltip"
-                onClick={handleAddQuestion}
+                onClick={() => addQuestionToSection(section.id)}
                 data-tip="Add question"
               >
                 {" "}
@@ -422,11 +423,11 @@ export default function addQuiz() {
   );
 
   return (
-    <div className="p-5 bg-primary-slate flex gap-4">
+    <div className="p-5 bg-primary-slate grid grid-cols-4 gap-4 w-full">
       <form
         action=""
         onSubmit={handleSubmit}
-        className="flex flex-col gap-3 bg-white rounded-lg"
+        className="flex flex-col gap-3 bg-white rounded-lg col-span-3"
       >
         {/* FORM INFO */}
         <div className="flex flex-col shadow p-4 rounded-lg">
@@ -470,8 +471,8 @@ export default function addQuiz() {
           </div>
         </div>
       </form>
-      <div className="rounded-xl bg-white shadow h-96 w-96 p-2">
-        <div className="">
+      <div className="rounded-xl bg-white shadow h-96 w-full p-2 top-5 sticky">
+        <div className="grid grid-cols-8 gap-2 p-4">
           {sections.map((section, i) => (
             <button
               key={`btn-${section.id}`}
@@ -479,7 +480,7 @@ export default function addQuiz() {
               className="btn btn-primary"
               onClick={() => scrollToIndex(i)}
             >
-              {i}
+              {i + 1}
             </button>
           ))}
         </div>

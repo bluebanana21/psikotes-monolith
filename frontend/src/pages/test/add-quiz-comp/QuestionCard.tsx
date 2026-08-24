@@ -140,11 +140,14 @@ export default function QuestionCard({
             </div>
           </div>
         ))}
-        <div className="">
-          <button type="button" className="btn" onClick={onAddAnswer}>
-            <IoMdAdd />
-          </button>
-        </div>
+        <button
+          type="button"
+          className="btn tooltip"
+          onClick={onAddAnswer}
+          data-tip="Add answer choice"
+        >
+          <IoMdAdd />
+        </button>
       </div>
     </div>
   );
