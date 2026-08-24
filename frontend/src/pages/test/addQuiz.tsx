@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import QuestionCard from "./add-quiz-comp/QuestionCard";
+import { IoMdAdd } from "react-icons/io";
+import { FaRegTrashAlt } from "react-icons/fa";
 
 const question = {
   id: crypto.randomUUID(),
@@ -330,106 +332,122 @@ export default function addQuiz() {
   }
 
   const sectionUI = (
-    <div className="bg-base-100 grid grid-cols-1 border shadow-xl rounded-xl p-4">
+    <div className="flex flex-col gap-3">
       {sections.map((section, i) => (
-        <div className="card flex flex-col" key={i}>
-          <button
-            type="button"
-            className="btn btn-error"
-            onClick={() => removeSection(section.id)}
-          >
-            delete section
-          </button>
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => addQuestionToSection(section.id)}
-          >
-            Add question
-          </button>
-          <h1 className="text-blue-500">{section.id}</h1>
-          {section.questions.map((question: any, i: any) => (
-            <div
-              key={question.id}
-              className="card w-full bg-base-100 card-sm shadow-sm m-4 p-2"
-            >
-              <QuestionCard
-                id={question.id}
-                num={i + 1}
-                question={question.text}
-                img={null}
-                choices={question.answers}
-                onChange={(text) =>
-                  updateQuestion(section.id, question.id, text)
-                }
-                onImgChange={(img) => updateImage(question.id, img)}
-                onAddAnswer={() => addAnswerChoice(section.id, question.id)}
-                onRemoveAnswer={(choiceIndex: any) =>
-                  removeAnswerChoice(section.id, question.id, choiceIndex)
-                }
-                onChangeAnswers={(choiceIndex: any, value: any) =>
-                  updateAnswersUniv(section.id, question.id, choiceIndex, value)
-                }
-                handleDelete={() => removeQuestion(section.id, question.id)}
-                showData={() => showQuestionData(question.id)}
-              />
+        <div className="bg-base-100 grid grid-cols-1 border shadow-xl rounded-xl p-4">
+          <div className="card flex flex-col" key={i}>
+            <div className="w-full flex justify-end">
+              <button
+                type="button"
+                className="btn btn-error tooltip"
+                data-tip="Delete section"
+                onClick={() => removeSection(section.id)}
+              >
+                <FaRegTrashAlt size={20} />
+              </button>
             </div>
-          ))}
+            {/* <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => addQuestionToSection(section.id)}
+            >
+              <IoMdAdd />
+            </button> */}
+            {/* <h1 className="text-blue-500">{section.id}</h1> */}
+            {section.questions.map((question: any, i: any) => (
+              <div
+                key={question.id}
+                className="card w-full bg-base-100 card-sm shadow-sm m-4 p-2"
+              >
+                <QuestionCard
+                  id={question.id}
+                  num={i + 1}
+                  question={question.text}
+                  img={null}
+                  choices={question.answers}
+                  onChange={(text) =>
+                    updateQuestion(section.id, question.id, text)
+                  }
+                  onImgChange={(img) => updateImage(question.id, img)}
+                  onAddAnswer={() => addAnswerChoice(section.id, question.id)}
+                  onRemoveAnswer={(choiceIndex: any) =>
+                    removeAnswerChoice(section.id, question.id, choiceIndex)
+                  }
+                  onChangeAnswers={(choiceIndex: any, value: any) =>
+                    updateAnswersUniv(
+                      section.id,
+                      question.id,
+                      choiceIndex,
+                      value,
+                    )
+                  }
+                  handleDelete={() => removeQuestion(section.id, question.id)}
+                  showData={() => showQuestionData(question.id)}
+                />
+              </div>
+            ))}
+            <div className="">
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={handleAddQuestion}
+              >
+                <IoMdAdd size={18} />
+              </button>
+            </div>
+          </div>
         </div>
       ))}
     </div>
   );
 
   return (
-    <div className="p-5">
-      <form action="" onSubmit={handleSubmit}>
-        <h1>Hello!</h1>
-        <h1 className="font-bold text-lg">{title}</h1>
-        <p className="text-lg">{description}</p>
-        <input
-          type="text"
-          placeholder="title"
-          className="input"
-          onChange={(e: any) => setTitle(e.target.value)}
-        />
-        <input
-          type="text"
-          placeholder="desc"
-          className="input"
-          onChange={(e: any) => setDescription(e.target.value)}
-        />
+    <div className="p-5 bg-primary-slate">
+      <form
+        action=""
+        onSubmit={handleSubmit}
+        className="flex flex-col gap-3 bg-white rounded-lg"
+      >
+        {/* FORM INFO */}
+        <div className="flex flex-col shadow p-4 rounded-lg">
+          <input
+            type="text"
+            placeholder="Untitled Quiz"
+            className="input input-ghost input-lg w-full"
+            defaultValue={"Untitled Quiz"}
+            onChange={(e: any) => setTitle(e.target.value)}
+          />
+          <input
+            type="text"
+            placeholder="Form description"
+            className="textarea textarea-ghost w-full"
+            onChange={(e: any) => setDescription(e.target.value)}
+          />
+        </div>
+        <div className="flex gap-2">
+          <button type="submit" className="btn btn-primary">
+            Submit
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => console.log(questions)}
+          >
+            Show questions json
+          </button>
+        </div>
 
         {/* FORM UI */}
-        <div className="h-full bg-amber-100 border shadow-xl rounded-xl justify-center text-center p-4 flex flex-col gap-4">
-          <div className="">
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={handleAddSection}
-            >
-              New Section
-            </button>
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={handleAddQuestion}
-            >
-              New Question
-            </button>
-            <button type="submit" className="btn btn-primary">
-              Submit
-            </button>
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => console.log(questions)}
-            >
-              Show questions json
-            </button>
-          </div>
-
+        <div className="h-full flex flex-col gap-3">
           {/* SECTION UI */}
           <>{sectionUI}</>
+          <div
+            className="bg-blue-200 border-3 border-blue-400 border-dashed rounded-xl h-96 flex justify-center items-center cursor-pointer text-blue-400 font-bold"
+            onClick={handleAddSection}
+          >
+            <IoMdAdd size={36} />
+            Add new Section
+          </div>
         </div>
       </form>
     </div>

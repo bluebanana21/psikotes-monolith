@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { FaFileImage, FaRegImage } from "react-icons/fa6";
 import { IoIosCheckmark, IoMdAdd, IoMdClose } from "react-icons/io";
+import { FaRegTrashAlt } from "react-icons/fa";
 
 export default function QuestionCard({
   id,
@@ -39,81 +41,103 @@ export default function QuestionCard({
         <h1 className="card-title">
           no {num}. {question}
         </h1>
-        <h1>{id}</h1>
-        <button type="button" onClick={handleDelete} className="btn">
-          <IoMdClose size={24} />
-        </button>
+
+        <div className="tooltip" data-tip="Delete question">
+          <button type="button" onClick={handleDelete} className="btn">
+            <IoMdClose size={24} />
+          </button>
+        </div>
       </div>
       <img src={image} alt={"img-name-" + img} />
 
-      <input
-        type="file"
-        className="file-input"
-        id=""
-        onChange={(e) => {
-          onImgChange(e.target.files![0]);
-          setImg(
-            e.target.files![0]
-              ? URL.createObjectURL(e.target.files![0])
-              : undefined,
-          );
-        }}
-      />
+      <div className="">
+        <input
+          type="text"
+          className="input"
+          value={question}
+          onChange={(e) => onChange(e.target.value)}
+        />
 
-      <input
-        type="text"
-        className="input"
-        value={question}
-        onChange={(e) => onChange(e.target.value)}
-      />
+        <div className="tooltip" data-tip="Add Image">
+          <label className="btn btn-primary">
+            <FaRegImage />
+            <input
+              type="file"
+              className="hidden"
+              id=""
+              onChange={(e) => {
+                onImgChange(e.target.files![0]);
+                setImg(
+                  e.target.files![0]
+                    ? URL.createObjectURL(e.target.files![0])
+                    : undefined,
+                );
+              }}
+            />
+          </label>
+        </div>
+      </div>
 
       <div className="grid grid-cols-2 gap-2">
         {choices.map((choice, i) => (
           <div
             key={i}
-            className={`rounded p-1 ${choice.isCorrect ? "bg-green-100" : "bg-red-100"}`}
+            className={`rounded p-1 ${choice.isCorrect ? "bg-green-100" : "bg-red-100"} flex flex-col justify-center items-center`}
           >
             <img
               src={URL.createObjectURL(new Blob([choice.img]))}
               alt="Image-here"
             />
-            <button
-              type="button"
-              className="btn btn-error"
-              onClick={() => onRemoveAnswer(i)}
-            >
-              <IoMdClose />
-            </button>
-            <button
+
+            {/* <button
               key={choice.value}
               type="button"
               className="btn btn-active"
               onClick={() => handleClick(choice.value)}
             >
               {choice.value}
-            </button>
-            <input
-              type="text"
-              className="input"
-              value={choice.value}
-              onChange={(e) => onChangeAnswers(i, e.target.value)}
-            />
-            <input
-              type="file"
-              className="file-input"
-              onChange={(e) => onChangeAnswers(i, e.target.files![0])}
-            />
-
-            <label className="toggle text-base-content">
+            </button> */}
+            <div className="flex justify-center items-center">
               <input
-                type="checkbox"
-                checked={choice.isCorrect}
-                onChange={(e) => onChangeAnswers(i, e.target.checked)}
+                type="text"
+                className="input"
+                value={choice.value}
+                onChange={(e) => onChangeAnswers(i, e.target.value)}
               />
-              <IoMdClose size={16} />
-              <IoIosCheckmark size={16} />
-            </label>
-            <h1>hi {choice.isCorrect.toString()}</h1>
+
+              <div className="tooltip" data-tip="Add image">
+                <label className="btn btn-ghost btn-sm">
+                  <FaRegImage />
+                  <input
+                    type="file"
+                    className="hidden"
+                    onChange={(e) => onChangeAnswers(i, e.target.files![0])}
+                  />
+                </label>
+              </div>
+
+              <div className="tooltip" data-tip="Remove answer">
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={() => onRemoveAnswer(i)}
+                >
+                  <FaRegTrashAlt />
+                </button>
+              </div>
+            </div>
+
+            <div className="">
+              <label className="toggle text-base-content">
+                <input
+                  type="checkbox"
+                  checked={choice.isCorrect}
+                  onChange={(e) => onChangeAnswers(i, e.target.checked)}
+                />
+                <IoMdClose size={16} />
+                <IoIosCheckmark size={16} />
+              </label>
+            </div>
           </div>
         ))}
         <div className="">
