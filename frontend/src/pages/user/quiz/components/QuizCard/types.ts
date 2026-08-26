@@ -134,3 +134,23 @@ export interface QuizCardProps {
   leftContent?: React.ReactNode;
   navigation?: React.ReactNode;
 }
+
+export type Question = {
+  id: string;
+  question_text: string;
+  question_type: string
+  quizInstructions: string | undefined;
+  image: any | null;
+  answers: {
+    image: any | null;
+    answer_choice: string;
+    status: boolean;
+  }[];
+};
+
+export type Section = {
+  id: string;
+  time: number;
+  stage: 'instruction'| 'quiz';
+  questions: Question[];
+};

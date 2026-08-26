@@ -82,21 +82,12 @@ export default function QuestionCard({
         {choices.map((choice, i) => (
           <div
             key={i}
-            className={`rounded p-1 ${choice.isCorrect ? "bg-green-100" : "bg-red-100"} flex flex-col justify-center items-center`}
+            className={`rounded p-1 ${choice.status ? "bg-green-100" : "bg-red-100"} flex flex-col justify-center items-center`}
           >
             <img
               src={URL.createObjectURL(new Blob([choice.img]))}
               alt="Image-here"
             />
-
-            {/* <button
-              key={choice.value}
-              type="button"
-              className="btn btn-active"
-              onClick={() => handleClick(choice.value)}
-            >
-              {choice.value}
-            </button> */}
             <div className="flex justify-center items-center">
               <input
                 type="text"
@@ -131,7 +122,7 @@ export default function QuestionCard({
               <label className="toggle text-base-content">
                 <input
                   type="checkbox"
-                  checked={choice.isCorrect}
+                  checked={choice.status}
                   onChange={(e) => onChangeAnswers(i, e.target.checked)}
                 />
                 <IoMdClose size={16} />

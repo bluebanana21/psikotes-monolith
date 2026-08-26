@@ -14,6 +14,10 @@ auth:bearer {
   token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjcsImVtYWlsIjoibS5hZmZhbmZhaHJvemlAZ21haWwuY29tIiwicm9sZSI6InVzZXIiLCJtb2R1bDFBdXRoIjoxLCJtb2R1bDJBdXRoIjowLCJpYXQiOjE3NzAxNzQwMjQsImV4cCI6MTc3MDI2MDQyNH0.zHYRFPJzb0pMsJny-ri0cDNWD_C0YqSJDRL0FMSx1NI
 }
 
+vars:pre-request {
+  local_url: http://localhost:3000
+}
+
 settings {
   encodeUrl: true
   timeout: 0

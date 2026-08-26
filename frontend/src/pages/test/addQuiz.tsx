@@ -2,33 +2,21 @@ import { useEffect, useRef, useState } from "react";
 import QuestionCard from "./add-quiz-comp/QuestionCard";
 import { IoMdAdd } from "react-icons/io";
 import { FaRegTrashAlt } from "react-icons/fa";
+import type { Question, Section } from "../user/quiz/components/QuizCard/types";
+import { useAlert } from "../../components/alert";
 
 const question = {
   id: crypto.randomUUID(),
-  img: null,
-  text: "the question?",
+  question_text: "Ketik pertanyaan soal.",
+  question_type: "choice",
+  quizInstructions: "Instructions here",
+  image: null,
   answers: [
-    { img: "", value: "A", isCorrect: true },
-    { img: "", value: "B", isCorrect: false },
-    { img: "", value: "C", isCorrect: false },
-    { img: "", value: "D", isCorrect: false },
+    { image: "", answer_choice: "A", status: true },
+    { image: "", answer_choice: "B", status: false },
+    { image: "", answer_choice: "C", status: false },
+    { image: "", answer_choice: "D", status: false },
   ],
-};
-
-type Question = {
-  id: string;
-  img: string | null;
-  text: string;
-  answers: {
-    img: string;
-    value: string;
-    isCorrect: boolean;
-  }[];
-};
-
-type Section = {
-  id: string;
-  questions: Question[];
 };
 
 export default function addQuiz() {
@@ -40,9 +28,12 @@ export default function addQuiz() {
   const [sections, setSections] = useState<Section[]>([
     {
       id: crypto.randomUUID(),
+      time: 300,
+      stage: "instruction",
       questions: [question],
     },
   ]);
+  const { showAlert } = useAlert();
 
   useEffect(() => {
     console.log("section data: ");
@@ -78,7 +69,9 @@ export default function addQuiz() {
           ? {
               ...section,
               questions: section.questions.map((question) =>
-                question.id === questionId ? { ...question, text } : question,
+                question.id === questionId
+                  ? { ...question, question_text: text }
+                  : question,
               ),
             }
           : section,
@@ -90,7 +83,7 @@ export default function addQuiz() {
     console.log("imgggg lol: " + img.name);
     setQuestions((prev) =>
       prev.map((question) =>
-        question.id === id ? { ...question, img } : question,
+        question.id === id ? { ...question, image: img } : question,
       ),
     );
   }
@@ -119,15 +112,15 @@ export default function addQuiz() {
     console.log("data type is: " + typeof data);
     switch (typeof data) {
       case "string":
-        newChoices[choiceIndex]!.value = data;
+        newChoices[choiceIndex]!.answer_choice = data;
         break;
 
       case "object":
-        newChoices[choiceIndex]!.img = data;
+        newChoices[choiceIndex]!.image = data;
         break;
 
       case "boolean":
-        newChoices[choiceIndex]!.isCorrect = data;
+        newChoices[choiceIndex]!.status = data;
         break;
       default:
         break;
@@ -162,16 +155,20 @@ export default function addQuiz() {
 
     newSection.push({
       id: crypto.randomUUID(),
+      time: 300,
+      stage: "quiz",
       questions: [
         {
           id: crypto.randomUUID(),
-          img: null,
-          text: "the question?",
+          image: null,
+          question_text: "Ketik pertanyaan soal.",
+          question_type: "choice",
+          quizInstructions: "test",
           answers: [
-            { img: "", value: "A", isCorrect: true },
-            { img: "", value: "B", isCorrect: false },
-            { img: "", value: "C", isCorrect: false },
-            { img: "", value: "D", isCorrect: false },
+            { image: "", answer_choice: "A", status: true },
+            { image: "", answer_choice: "B", status: false },
+            { image: "", answer_choice: "C", status: false },
+            { image: "", answer_choice: "D", status: false },
           ],
         },
       ],
@@ -179,30 +176,6 @@ export default function addQuiz() {
 
     const nextSections = [...newSection];
     setSections(nextSections);
-  }
-
-  function addQuestion() {
-    const lastSection = sections.length - 1;
-    const newSections = sections.splice(0);
-    const newQuestion = newSections[lastSection]!.questions.slice();
-
-    newQuestion.push({
-      id: crypto.randomUUID(),
-      img: null,
-      answers: [
-        { img: "", value: "A", isCorrect: true },
-        { img: "", value: "B", isCorrect: false },
-        { img: "", value: "C", isCorrect: false },
-        { img: "", value: "D", isCorrect: false },
-      ],
-      text: "are you feeling it now",
-    });
-
-    const nextQuestion = newQuestion;
-    setQuestions(nextQuestion);
-
-    newSections[lastSection]!.questions = nextQuestion;
-    setSections(newSections);
   }
 
   function addQuestionToSection(sectionId: string) {
@@ -215,14 +188,16 @@ export default function addQuiz() {
                 ...section.questions,
                 {
                   id: crypto.randomUUID(),
-                  img: null,
+                  image: null,
+                  question_text: "Ketik pertanyaan soal.",
+                  question_type: "choice",
+                  quizInstructions: "test",
                   answers: [
-                    { img: "", value: "A", isCorrect: true },
-                    { img: "", value: "B", isCorrect: false },
-                    { img: "", value: "C", isCorrect: false },
-                    { img: "", value: "D", isCorrect: false },
+                    { image: "", answer_choice: "A", status: true },
+                    { image: "", answer_choice: "B", status: false },
+                    { image: "", answer_choice: "C", status: false },
+                    { image: "", answer_choice: "D", status: false },
                   ],
-                  text: "are you feeling it now",
                 },
               ],
             }
@@ -234,14 +209,6 @@ export default function addQuiz() {
   function removeQuestion(sectionId: any, questionId: any) {
     console.log("section id: " + sectionId);
     console.log("question id: " + questionId);
-
-    // const targetSection = sections.find((section) => section.id === sectionId);
-    // console.log("target section: " + JSON.stringify(targetSection));
-
-    // const targetQuestion = targetSection?.questions.find(
-    //   (question) => question.id === questionId,
-    // );
-    // console.log("Target question: ", targetQuestion);
 
     setSections((prev) =>
       prev.map((section) =>
@@ -265,10 +232,18 @@ export default function addQuiz() {
     AddSection();
   }
 
-  function handleAddQuestion() {
-    console.log("add new question");
-    addQuestion();
+  function updateSectionTimer(sectionId: string, time: any) {
+    console.log("section id: " + sectionId);
+    console.log("data: " + time);
+
+    setSections((prev) =>
+      prev.map((section) =>
+        section.id === sectionId ? { ...section, time } : section,
+      ),
+    );
   }
+
+  function updateSectionStage() {}
 
   function addAnswerChoice(sectionId: string, questionId: string) {
     console.log("add answer choice");
@@ -281,9 +256,9 @@ export default function addQuiz() {
               questions: section.questions.filter((question) =>
                 question.id === questionId
                   ? question.answers.push({
-                      img: "",
-                      value: "X",
-                      isCorrect: false,
+                      image: "",
+                      answer_choice: "X",
+                      status: false,
                     })
                   : question,
               ),
@@ -334,13 +309,39 @@ export default function addQuiz() {
     );
   }
 
-  function handleSubmit(form: any) {
+  async function handleSubmit(form: any) {
     form.preventDefault();
+
     const quiz = {
-      title: title,
-      description: description,
-      sections: sections,
+      surveyData: {
+        title: title,
+        description: description,
+        startDate: "2024-01-01",
+        endDate: "2024-12-31",
+        sections: sections,
+      },
     };
+
+    try {
+      const resp = await fetch("/api/create-quiz", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(quiz),
+      });
+
+      if (resp.ok) {
+        const data = await resp.json();
+        showAlert("It worked", "success");
+      } else {
+        const msg = await resp.text();
+        console.log(msg);
+        showAlert("Error!", "error");
+      }
+    } catch (error) {
+      showAlert(`Error: ${error}`, "error");
+    }
 
     console.log("form data is: " + JSON.stringify(quiz));
   }
@@ -371,6 +372,23 @@ export default function addQuiz() {
                 <FaRegTrashAlt size={20} />{" "}
               </button>{" "}
             </div>{" "}
+            <select
+              defaultValue="Pick a color"
+              className="select"
+              value={section.stage}
+              onChange={() => updateSectionStage}
+            >
+              <option disabled={true}>Pilih jenis section</option>
+              <option>instruction</option>
+              <option>quiz</option>
+              {/* <option>Velvet</option> */}
+            </select>
+            <input
+              type="number"
+              className="input"
+              value={section.time}
+              onChange={(e) => updateSectionTimer(section.id, e.target.value)}
+            />
             {section.questions.map((question: any, i: any) => (
               <div
                 key={question.id}
