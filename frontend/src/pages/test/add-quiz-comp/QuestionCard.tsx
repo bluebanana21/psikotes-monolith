@@ -9,12 +9,14 @@ export default function QuestionCard({
   question,
   img,
   choices,
+  onAddInstructions,
   onChange,
-  onImgChange,
   onAddAnswer,
   onRemoveAnswer,
   onChangeAnswers,
   handleDelete,
+  sectionStage,
+  questionInstructions,
   showData,
 }: {
   id: string;
@@ -22,12 +24,14 @@ export default function QuestionCard({
   question: string;
   img: any;
   choices: any[];
-  onChange: (value: string) => void;
-  onImgChange: (value: any) => void;
+  onAddInstructions: (value: any) => void;
+  onChange: (value: any) => void;
   onAddAnswer: (value: any) => void;
   onRemoveAnswer: (value: any) => void;
   onChangeAnswers: (value: any, value2: any) => void;
   handleDelete: () => void;
+  sectionStage: string;
+  questionInstructions: string | undefined;
   showData: () => void;
 }) {
   const [image, setImg] = useState<string>();
@@ -66,7 +70,7 @@ export default function QuestionCard({
               className="hidden"
               id=""
               onChange={(e) => {
-                onImgChange(e.target.files![0]);
+                onChange(e.target.files![0]);
                 setImg(
                   e.target.files![0]
                     ? URL.createObjectURL(e.target.files![0])
@@ -77,6 +81,15 @@ export default function QuestionCard({
           </label>
         </div>
       </div>
+      {sectionStage === "instruction" ? (
+        <>
+          <textarea
+            className="textarea"
+            value={questionInstructions}
+            onChange={(e) => onAddInstructions(e.target.value)}
+          />
+        </>
+      ) : null}
 
       <div className="grid grid-cols-2 gap-2">
         {choices.map((choice, i) => (
@@ -85,7 +98,7 @@ export default function QuestionCard({
             className={`rounded p-1 ${choice.status ? "bg-green-100" : "bg-red-100"} flex flex-col justify-center items-center`}
           >
             <img
-              src={URL.createObjectURL(new Blob([choice.img]))}
+              src={URL.createObjectURL(new Blob([choice.image]))}
               alt="Image-here"
             />
             <div className="flex justify-center items-center">

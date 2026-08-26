@@ -58,34 +58,49 @@ export default function addQuiz() {
     });
   }
 
-  function updateQuestion(sectionId: string, questionId: string, text: string) {
+  function updateQuestionData(
+    sectionId: string,
+    questionId: string,
+    data: string,
+  ) {
     console.log("section id: " + sectionId);
     console.log("question id: " + questionId);
-    console.log("text" + text);
+    console.log("text" + data);
 
-    setSections((prev) =>
-      prev.map((section) =>
-        section.id === sectionId
-          ? {
-              ...section,
-              questions: section.questions.map((question) =>
-                question.id === questionId
-                  ? { ...question, question_text: text }
-                  : question,
-              ),
-            }
-          : section,
-      ),
-    );
-  }
-
-  function updateImage(id: string, img: any) {
-    console.log("imgggg lol: " + img.name);
-    setQuestions((prev) =>
-      prev.map((question) =>
-        question.id === id ? { ...question, image: img } : question,
-      ),
-    );
+    if (typeof data == "string") {
+      setSections((prev) =>
+        prev.map((section) =>
+          section.id === sectionId
+            ? {
+                ...section,
+                questions: section.questions.map((question) =>
+                  question.id === questionId
+                    ? { ...question, question_text: data }
+                    : question,
+                ),
+              }
+            : section,
+        ),
+      );
+    } else if (typeof data == "object") {
+      setSections((prev) =>
+        prev.map((section) =>
+          section.id === sectionId
+            ? {
+                ...section,
+                questions: section.questions.map((question) =>
+                  question.id === questionId
+                    ? {
+                        ...question,
+                        image: data,
+                      }
+                    : question,
+                ),
+              }
+            : section,
+        ),
+      );
+    }
   }
 
   function updateAnswersUniv(
@@ -243,7 +258,13 @@ export default function addQuiz() {
     );
   }
 
-  function updateSectionStage() {}
+  function updateSectionStage(sectionId: string, data: any) {
+    setSections((prev) =>
+      prev.map((section) =>
+        section.id === sectionId ? { ...section, stage: data } : section,
+      ),
+    );
+  }
 
   function addAnswerChoice(sectionId: string, questionId: string) {
     console.log("add answer choice");
@@ -301,6 +322,26 @@ export default function addQuiz() {
               questions: section.questions.map((question) =>
                 question.id === questionId
                   ? { ...question, answers: choices }
+                  : question,
+              ),
+            }
+          : section,
+      ),
+    );
+  }
+
+  function onAddInstructions(sectionId: any, questionId: any, data: any) {
+    setSections((prev) =>
+      prev.map((section) =>
+        section.id === sectionId
+          ? {
+              ...section,
+              questions: section.questions.map((question) =>
+                question.id === questionId
+                  ? {
+                      ...question,
+                      quizInstructions: data,
+                    }
                   : question,
               ),
             }
@@ -376,7 +417,7 @@ export default function addQuiz() {
               defaultValue="Pick a color"
               className="select"
               value={section.stage}
-              onChange={() => updateSectionStage}
+              onChange={(e) => updateSectionStage(section.id, e.target.value)}
             >
               <option disabled={true}>Pilih jenis section</option>
               <option>instruction</option>
@@ -389,7 +430,7 @@ export default function addQuiz() {
               value={section.time}
               onChange={(e) => updateSectionTimer(section.id, e.target.value)}
             />
-            {section.questions.map((question: any, i: any) => (
+            {section.questions.map((question: Question, i: any) => (
               <div
                 key={question.id}
                 className="card w-full bg-base-100 card-sm shadow-sm m-4 p-2"
@@ -398,13 +439,16 @@ export default function addQuiz() {
                 <QuestionCard
                   id={question.id}
                   num={i + 1}
-                  question={question.text}
+                  question={question.question_text}
                   img={null}
+                  questionInstructions={question.quizInstructions}
                   choices={question.answers}
-                  onChange={(text) =>
-                    updateQuestion(section.id, question.id, text)
+                  onAddInstructions={(data) =>
+                    onAddInstructions(section.id, question.id, data)
                   }
-                  onImgChange={(img) => updateImage(question.id, img)}
+                  onChange={(data) =>
+                    updateQuestionData(section.id, question.id, data)
+                  }
                   onAddAnswer={() => addAnswerChoice(section.id, question.id)}
                   onRemoveAnswer={(choiceIndex: any) =>
                     removeAnswerChoice(section.id, question.id, choiceIndex)
@@ -417,6 +461,7 @@ export default function addQuiz() {
                       value,
                     )
                   }
+                  sectionStage={section.stage}
                   handleDelete={() => removeQuestion(section.id, question.id)}
                   showData={() => showQuestionData(question.id)}
                 />{" "}
@@ -470,7 +515,7 @@ export default function addQuiz() {
           <button
             type="button"
             className="btn btn-primary"
-            onClick={() => console.log(questions)}
+            onClick={() => console.log(sections)}
           >
             Show questions json
           </button>
