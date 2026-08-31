@@ -141,9 +141,9 @@ function Login() {
                 onChange={(e) => setEmail(e.target.value)}
                 className="grow peer validator"
                 required
-                minLength={3}
+                // minLength={3}
                 maxLength={30}
-                pattern="[A-Za-z0-9-]+"
+                // pattern="[A-Za-z0-9-]+"
               />
             </div>
           </fieldset>

@@ -4,9 +4,10 @@ import { IoMdAdd } from "react-icons/io";
 import { FaRegTrashAlt } from "react-icons/fa";
 import type { Question, Section } from "../user/quiz/components/QuizCard/types";
 import { useAlert } from "../../components/alert";
+import { v4 as uuidv4 } from "uuid";
 
 const question = {
-  id: crypto.randomUUID(),
+  id: uuidv4(),
   question_text: "Ketik pertanyaan soal.",
   question_type: "choice",
   quizInstructions: "Instructions here",
@@ -27,7 +28,7 @@ export default function addQuiz() {
   const [questions, setQuestions] = useState<Question[]>([question]);
   const [sections, setSections] = useState<Section[]>([
     {
-      id: crypto.randomUUID(),
+      id: uuidv4(),
       time: 300,
       stage: "instruction",
       questions: [question],
@@ -169,12 +170,12 @@ export default function addQuiz() {
     const newSection = sections.slice();
 
     newSection.push({
-      id: crypto.randomUUID(),
+      id: uuidv4(),
       time: 300,
       stage: "quiz",
       questions: [
         {
-          id: crypto.randomUUID(),
+          id: uuidv4(),
           image: null,
           question_text: "Ketik pertanyaan soal.",
           question_type: "choice",
@@ -202,7 +203,7 @@ export default function addQuiz() {
               questions: [
                 ...section.questions,
                 {
-                  id: crypto.randomUUID(),
+                  id: uuidv4(),
                   image: null,
                   question_text: "Ketik pertanyaan soal.",
                   question_type: "choice",
