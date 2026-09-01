@@ -284,7 +284,7 @@ export default function addQuiz() {
                     })
                   : question,
               ),
-            }
+          }
           : section,
       ),
     );

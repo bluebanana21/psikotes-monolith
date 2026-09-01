@@ -387,6 +387,16 @@ const Modal = () => {
     }
 
     await wrap(async () => {
+      console.log(
+        JSON.stringify({
+          name: name,
+          email: email,
+          role: role,
+          clientId: userClient,
+          positionId: userPosition,
+        }),
+      );
+
       const response = await fetch("/api/register", {
         method: "POST",
         headers: {
@@ -604,7 +614,7 @@ const Modal = () => {
             <section className="space-y-2">
               <h4 className="font-medium opacity-70">Deskripsi Jabatan</h4>
               <textarea
-                className="textarea textarea-bordered w-full min-h-[80px]"
+                className="textarea textarea-bordered w-full min-h-20"
                 placeholder="Deskripsi singkat jabatan"
                 value={positionDesc}
                 onChange={(e) => setPositionDesc(e.target.value)}

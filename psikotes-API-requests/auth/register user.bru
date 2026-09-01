@@ -16,12 +16,16 @@ auth:bearer {
 
 body:json {
   {
-    "name":"affan",
-    "email":"m.affanfahrozi@gmail.com",
+    "name": "affan",
+    "email": "m.affanfahrozi@gmail.com",
     "role": "user",
     "clientId": 1,
-    "positionId": 1
+    "positionId": "1"
   }
+}
+
+vars:pre-request {
+  local_url: https://raking-handmade-cleaver.ngrok-free.dev
 }
 
 settings {

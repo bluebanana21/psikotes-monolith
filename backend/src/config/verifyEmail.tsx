@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { Html } from "@react-email/components";
 import React from "react";
 
@@ -19,7 +20,7 @@ export function VerifyEmail({
   role,
   position,
 }: VerifyEmailProps) {
-  const verifyLink = `${URL}:3000/user/register/${verifyUrl}/${email}/${role}`;
+  const verifyLink = `${URL}/user/register/${verifyUrl}/${email}/${role}`;
 
   const spacer = (h: number) => (
     <tr>
