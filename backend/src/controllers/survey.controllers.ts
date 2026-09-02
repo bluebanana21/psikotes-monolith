@@ -1,3 +1,4 @@
+import path from "node:path";
 import db, { legacyQuery } from "../config/database.conf.ts";
 import type { Survey } from "../interfaces/survey.interface.ts";
 import { broadcastUpdate } from "../server/index.ts";
@@ -6,6 +7,25 @@ import { dbResultsService } from "../services/database/db.results.service.ts";
 import { dbSurveyService } from "../services/database/db.survey.service.ts";
 import { evalService } from "../services/eval.service.ts";
 import { surveyService } from "../services/survey.service.ts";
+import { mkdir, writeFile } from "node:fs/promises";
+import formidable from "formidable";
+
+async function storeFile(file: File, name: string) {
+  if (!file) return null;
+
+  const buffer = Buffer.from(await file.arrayBuffer());
+  const uniqueName = name + ".pdf";
+
+  console.log("name is ", uniqueName);
+
+  const uploadDir = path.join(process.cwd(), "public/employee-documents");
+  await mkdir(uploadDir, { recursive: true });
+
+  const filePath = path.join(uploadDir, uniqueName);
+  await writeFile(filePath, buffer);
+
+  return uniqueName as string;
+}
 
 export class surveyController {
   static async createSurvey(req: any, res: any) {
@@ -48,6 +68,24 @@ export class surveyController {
         success: false,
         message: `survey creation failed: ${error}`,
       });
+    }
+  }
+
+  static async createSurveyAlt(req: any, res: any) {
+    const formData = formidable({});
+    try {
+      // const formData = await req.json();
+      formData.parse(req, (err, fields, files) => {
+        console.log("fields:", fields);
+        console.log("files:", files);
+      });
+
+      return console.log("sigma bpy", formData);
+    } catch (error) {
+      return console.log(
+        "MEMMEEOOOOOOWOWOOWOOOROROROOWOOWOWOOQOOMMMMMMOWWWWW: ",
+        error,
+      );
     }
   }
 

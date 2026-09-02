@@ -107,6 +107,10 @@ export class dbSurveyService {
     });
   }
 
+  static async createQuestionAlt(){
+    
+  }
+
   static async getQuestionByNumber(noSoal: number): Promise<Question> {
     return new Promise((resolve, reject) => {
       const query = `select * from questions where noSoal = ?`;

@@ -7,11 +7,12 @@ import authorizeQuiz, {
 const surveyRouter = Router();
 
 surveyRouter.post("/create-quiz", surveyController.createSurvey);
+surveyRouter.post("/create-quiz-alt", surveyController.createSurveyAlt);
 
 // Get quiz data like questions and stuff
 surveyRouter.get(
   "/quiz/:quizId",
-  authorizeQuizDynamic,
+  // authorizeQuizDynamic,
   surveyController.getSurvey,
 );
 

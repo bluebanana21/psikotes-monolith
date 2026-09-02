@@ -284,7 +284,7 @@ export default function addQuiz() {
                     })
                   : question,
               ),
-          }
+            }
           : section,
       ),
     );
@@ -351,8 +351,22 @@ export default function addQuiz() {
     );
   }
 
-  async function handleSubmit(form: any) {
-    form.preventDefault();
+  function makeid(length: number) {
+    var result = "";
+    var characters =
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    var charactersLength = characters.length;
+    for (var i = 0; i < length; i++) {
+      result += characters.charAt(Math.floor(Math.random() * charactersLength));
+    }
+    return result as string;
+  }
+
+  async function handleSubmit(data: any) {
+    // form.preventDefault();
+    data.preventDefault();
+
+    const formData = new FormData();
 
     const quiz = {
       surveyData: {
@@ -364,13 +378,66 @@ export default function addQuiz() {
       },
     };
 
+    formData.append("title", quiz.surveyData.title! as string);
+    formData.append("description", quiz.surveyData.description! as string);
+    formData.append("startDate", "2024-01-01");
+    formData.append("endDate", "2024-12-31");
+    formData.append("sections", JSON.stringify(quiz.surveyData.sections));
+
+    for (let dataKey in quiz.surveyData) {
+      if (dataKey == "sections") {
+        for (let sectionkey in quiz.surveyData["sections"]) {
+          const sectionId = quiz.surveyData["sections"][sectionkey]?.id;
+          formData.append(
+            `section-[${quiz.surveyData["sections"][sectionkey]?.id}]`,
+            quiz.surveyData[dataKey][sectionkey]!.id,
+          );
+          for (let questionKey in quiz.surveyData["sections"][sectionkey]
+            ?.questions) {
+            formData.append(
+              `section-${sectionkey}-question-${
+                quiz.surveyData["sections"][sectionkey]?.questions[
+                  questionKey as any
+                ]?.id
+              }`,
+              JSON.stringify(
+                quiz.surveyData["sections"][sectionkey]?.questions[
+                  questionKey as any
+                ],
+              ),
+            );
+
+            // This is for the image append thing
+            formData.append(
+              `section-${sectionkey}-question-${
+                quiz.surveyData["sections"][sectionkey]?.questions[
+                  questionKey as any
+                ]?.id
+              }-img`,
+              quiz.surveyData["sections"][sectionkey]?.questions[
+                questionKey as any
+              ]?.image,
+            );
+
+            console.log(
+              "image: ",
+              quiz.surveyData["sections"][sectionkey]?.questions[
+                questionKey as any
+              ]?.image,
+            );
+          }
+        }
+      }
+    }
+
+    for (var pair of formData.entries()) {
+      console.log("arigato: ", pair[0] + ", " + pair[1]);
+    }
+
     try {
-      const resp = await fetch("/api/create-quiz", {
+      const resp = await fetch("/api/create-quiz-alt", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(quiz),
+        body: formData,
       });
 
       if (resp.ok) {
@@ -385,7 +452,7 @@ export default function addQuiz() {
       showAlert(`Error: ${error}`, "error");
     }
 
-    console.log("form data is: " + JSON.stringify(quiz));
+    // console.log("form data is: " + JSON.stringify(quiz));
   }
 
   const sectionUI = (
@@ -516,7 +583,7 @@ export default function addQuiz() {
           <button
             type="button"
             className="btn btn-primary"
-            onClick={() => console.log(sections)}
+            onClick={() => console.log(JSON.stringify(sections))}
           >
             Show questions json
           </button>

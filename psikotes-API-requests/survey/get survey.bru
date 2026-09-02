@@ -5,17 +5,17 @@ meta {
 }
 
 get {
-  url: {{local_url}}/api/quiz/1
+  url: {{local_url}}/api/quiz/2
   body: none
   auth: bearer
 }
 
 auth:bearer {
-  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjcsImVtYWlsIjoibS5hZmZhbmZhaHJvemlAZ21haWwuY29tIiwicm9sZSI6InVzZXIiLCJtb2R1bDFBdXRoIjoxLCJtb2R1bDJBdXRoIjowLCJpYXQiOjE3NzAxNzQwMjQsImV4cCI6MTc3MDI2MDQyNH0.zHYRFPJzb0pMsJny-ri0cDNWD_C0YqSJDRL0FMSx1NI
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsImVtYWlsIjoibS5hZmZhbmZhaHJvemlAZ21haWwuY29tIiwicm9sZSI6InVzZXIiLCJtb2R1bDFBdXRoIjoxLCJtb2R1bDJBdXRoIjowLCJpYXQiOjE3ODgyMzMwNDAsImV4cCI6MTc4ODMxOTQ0MH0.VvSCxmcgbfnRtnmaHE7xQPGkjZoj4G-h6N1MNxN0tFI
 }
 
 vars:pre-request {
-  local_url: https://raking-handmade-cleaver.ngrok-free.dev
+  local_url: http://localhost:3001
 }
 
 settings {
