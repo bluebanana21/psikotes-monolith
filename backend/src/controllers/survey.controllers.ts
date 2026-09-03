@@ -9,16 +9,18 @@ import { evalService } from "../services/eval.service.ts";
 import { surveyService } from "../services/survey.service.ts";
 import { mkdir, writeFile } from "node:fs/promises";
 import formidable from "formidable";
+import { v4 as uuidv4 } from "uuid";
+import * as fs from "node:fs";
 
-async function storeFile(file: File, name: string) {
+async function storeFile(file: any) {
   if (!file) return null;
 
   const buffer = Buffer.from(await file.arrayBuffer());
-  const uniqueName = name + ".pdf";
+  const uniqueName = uuidv4() + ".pdf";
 
   console.log("name is ", uniqueName);
 
-  const uploadDir = path.join(process.cwd(), "public/employee-documents");
+  const uploadDir = path.join(process.cwd(), "uploads/assets/uploads");
   await mkdir(uploadDir, { recursive: true });
 
   const filePath = path.join(uploadDir, uniqueName);
@@ -78,6 +80,24 @@ export class surveyController {
       formData.parse(req, (err, fields, files) => {
         console.log("fields:", fields);
         console.log("files:", files);
+
+        for (const [key, value] of Object.entries(files)) {
+          let oldPath = value![0]?.filepath;
+          let newPath = path.join(
+            process.cwd(),
+            `src/uploads/assets/${key}.png`,
+          );
+          let rawData = fs.readFileSync(oldPath!);
+
+          console.log("rawdogg: ", rawData);
+
+          fs.writeFile(newPath, rawData, function (err) {
+            if (err) {
+              console.log("sussy baka: ", err);
+            }
+            return res.send("successfully uploaded");
+          });
+        }
       });
 
       return console.log("sigma bpy", formData);

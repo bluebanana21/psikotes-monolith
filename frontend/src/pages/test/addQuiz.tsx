@@ -388,10 +388,8 @@ export default function addQuiz() {
       if (dataKey == "sections") {
         for (let sectionkey in quiz.surveyData["sections"]) {
           const sectionId = quiz.surveyData["sections"][sectionkey]?.id;
-          formData.append(
-            `section-[${quiz.surveyData["sections"][sectionkey]?.id}]`,
-            quiz.surveyData[dataKey][sectionkey]!.id,
-          );
+          formData.append(`section-[${sectionId}]`, sectionId!);
+
           for (let questionKey in quiz.surveyData["sections"][sectionkey]
             ?.questions) {
             formData.append(
@@ -419,12 +417,20 @@ export default function addQuiz() {
               ]?.image,
             );
 
-            console.log(
-              "image: ",
-              quiz.surveyData["sections"][sectionkey]?.questions[
-                questionKey as any
-              ]?.image,
-            );
+            for (let answerKey in quiz.surveyData["sections"][sectionkey]
+              ?.questions[questionKey as any]?.answers) {
+              formData.append(
+                `q-${
+                  quiz.surveyData["sections"][sectionkey]?.questions[
+                    questionKey as any
+                  ]?.id
+                }-answer-${answerKey}-img`,
+
+                quiz.surveyData["sections"][sectionkey]?.questions[
+                  questionKey as any
+                ]?.answers[answerKey as any]?.image,
+              );
+            }
           }
         }
       }
