@@ -32,6 +32,7 @@ import Page404 from "../pages/404/Page404";
 import WebcamCapture from "../pages/test/WebcamCapture";
 import Board from "../pages/test/tictactoe";
 import AddQuiz from "../pages/test/addQuiz";
+import ViewAltQuiz from "../pages/test/altViewQuiz";
 
 function AppRouter() {
   return (
@@ -272,6 +273,8 @@ function AppRouter() {
                   </ProtectedRoute>
                 }
               />
+
+              <Route path="alt-quiz" element={<ViewAltQuiz />} />
 
               {/* Route buat testing */}
               <Route

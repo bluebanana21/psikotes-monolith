@@ -468,7 +468,7 @@ export class surveyController {
           data: questions,
         });
       } else {
-        if (isNaN(questionId)) {
+        if (!questionId) {
           return res.status(400).json({
             success: false,
             message: "Bad request",

@@ -9,6 +9,7 @@ const surveyRouter = Router();
 
 surveyRouter.post("/create-quiz", surveyController.createSurvey);
 surveyRouter.post("/create-quiz-alt", altController.createQuizAlt);
+// surveyRouter.get("/view-quiz-alt", surveyController.getSurvey);
 
 // Get quiz data like questions and stuff
 surveyRouter.get(

@@ -85,7 +85,6 @@ export class altController {
     try {
       const form = formidable({});
       const filePaths: string[] = [];
-      const backendUrl = process.env.URL as string;
 
       form.parse(req, async (err, fields, files) => {
         for (const [key, value] of Object.entries(files)) {
@@ -94,7 +93,8 @@ export class altController {
             process.cwd(),
             `src/uploads/assets/${key}.png`,
           );
-          let apiPath = path.join(backendUrl, `uploads/assets/${key}`);
+
+          let apiPath = path.join(`/uploads/assets/${key}.png`);
           let rawData = fs.readFileSync(oldPath!);
 
           console.log("rawdogg: ", rawData);
