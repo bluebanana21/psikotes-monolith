@@ -3,11 +3,12 @@ import { surveyController } from "../controllers/survey.controllers.ts";
 import authorizeQuiz, {
   authorizeQuizDynamic,
 } from "../middleware/quiz.middleware.ts";
+import { altController } from "../controllers/alt.controller.ts";
 
 const surveyRouter = Router();
 
 surveyRouter.post("/create-quiz", surveyController.createSurvey);
-surveyRouter.post("/create-quiz-alt", surveyController.createSurveyAlt);
+surveyRouter.post("/create-quiz-alt", altController.createQuizAlt);
 
 // Get quiz data like questions and stuff
 surveyRouter.get(

@@ -17,7 +17,7 @@ export default function QuestionCard({
   handleDelete,
   sectionStage,
   questionInstructions,
-  showData,
+  // showData,
 }: {
   id: string;
   num: number;
@@ -32,7 +32,7 @@ export default function QuestionCard({
   handleDelete: () => void;
   sectionStage: string;
   questionInstructions: string | undefined;
-  showData: () => void;
+  // showData: () => void;
 }) {
   const [image, setImg] = useState<string>();
   function handleClick(value: string) {

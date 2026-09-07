@@ -1,10 +1,10 @@
 create table if not exists questions(
-    id int PRIMARY KEY AUTO_INCREMENT,
+    id UUID PRIMARY KEY default(uuid()),
     noSoal int,
     noSoalOverall int,
     questionText varchar(255),
     questionType ENUM('choice', 'essay', 'multi-choice'),
-    sectionId int ,
+    sectionId UUID,
     imagePath LONGTEXT,
     questionInstructions TEXT,
     CONSTRAINT FK_questionSection FOREIGN KEY (sectionId) REFERENCES sections(id) ON DELETE CASCADE 

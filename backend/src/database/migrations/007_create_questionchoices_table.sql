@@ -2,8 +2,8 @@
 create table if not exists questionchoices(
     id int PRIMARY KEY AUTO_INCREMENT,
     choiceText varchar(255),
-    questionId int ,
+    questionId UUID,
     status int, 
     imagePath LONGTEXT,
-    CONSTRAINT FK_questionChoiceQuestion FOREIGN KEY (questionId) REFERENCES questions(id) ON DELETE CASCADE 
+    FOREIGN KEY (questionId) REFERENCES questions(id) ON DELETE CASCADE 
 );

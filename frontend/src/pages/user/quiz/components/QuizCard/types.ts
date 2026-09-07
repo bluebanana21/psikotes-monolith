@@ -1,6 +1,7 @@
 import React from "react";
 import QuizCardBase from "./QuizCardBase";
 import { title } from "framer-motion/client";
+import type { UUID } from "crypto";
 
 export interface ChoiceType {
   id: number | string;
@@ -37,7 +38,7 @@ export interface QuizControllerProps {
 export interface QuestionType {
   id: number | string;
   noSoal: number;
-  noSoalOverAll:number;
+  noSoalOverAll: number;
   question_text: string;
   question_type?: string;
   info: string;
@@ -138,10 +139,11 @@ export interface QuizCardProps {
 export type Question = {
   id: string;
   question_text: string;
-  question_type: string
+  question_type: string;
   quizInstructions: string | undefined;
   image: any | null;
   answers: {
+    id: any;
     image: any | null;
     answer_choice: string;
     status: boolean;
@@ -151,6 +153,6 @@ export type Question = {
 export type Section = {
   id: string;
   time: number;
-  stage: 'instruction'| 'quiz';
+  stage: "instruction" | "quiz";
   questions: Question[];
 };

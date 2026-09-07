@@ -46,6 +46,34 @@ export class dbSurveyService {
     });
   }
 
+  static async createSurveyAlt(
+    title: any,
+    desc: any,
+    startDate: any,
+    endDate: any,
+  ): Promise<number> {
+    return new Promise((resolve, reject) => {
+      const query =
+        "INSERT INTO surveys (title, description, startDate, endDate) values (?,?,?,?)";
+
+      if (!title || !desc || !startDate || !endDate) {
+        throw new Error(`All survey fields are required!`);
+      }
+
+      legacyQuery(
+        query,
+        [title, desc, startDate, endDate],
+        (err: any, results: any) => {
+          if (err) {
+            reject(err);
+          } else {
+            resolve(results.insertId);
+          }
+        },
+      );
+    });
+  }
+
   //########################
   //## SECTION OPERATIONS ##
   //########################
@@ -107,9 +135,7 @@ export class dbSurveyService {
     });
   }
 
-  static async createQuestionAlt(){
-    
-  }
+  static async createQuestionAlt() {}
 
   static async getQuestionByNumber(noSoal: number): Promise<Question> {
     return new Promise((resolve, reject) => {

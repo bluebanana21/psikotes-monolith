@@ -13,10 +13,10 @@ const question = {
   quizInstructions: "Instructions here",
   image: null,
   answers: [
-    { image: "", answer_choice: "A", status: true },
-    { image: "", answer_choice: "B", status: false },
-    { image: "", answer_choice: "C", status: false },
-    { image: "", answer_choice: "D", status: false },
+    { id: uuidv4(), image: "", answer_choice: "A", status: true },
+    { id: uuidv4(), image: "", answer_choice: "B", status: false },
+    { id: uuidv4(), image: "", answer_choice: "C", status: false },
+    { id: uuidv4(), image: "", answer_choice: "D", status: false },
   ],
 };
 
@@ -25,7 +25,7 @@ export default function addQuiz() {
   const [description, setDescription] = useState();
   // Need to learn what this is ⬇︎
   const sectionRefs = useRef<Array<HTMLDivElement | null>>([]!);
-  const [questions, setQuestions] = useState<Question[]>([question]);
+  // const [questions, setQuestions] = useState<Question[]>([question]);
   const [sections, setSections] = useState<Section[]>([
     {
       id: uuidv4(),
@@ -160,10 +160,10 @@ export default function addQuiz() {
     );
   }
 
-  function showQuestionData(id: string) {
-    const targetQuestion = questions.filter((question) => question.id === id);
-    console.log("target question is " + JSON.stringify(targetQuestion[0]));
-  }
+  // function showQuestionData(id: string) {
+  //   const targetQuestion = questions.filter((question) => question.id === id);
+  //   console.log("target question is " + JSON.stringify(targetQuestion[0]));
+  // }
 
   function AddSection() {
     console.log("add new section");
@@ -181,10 +181,10 @@ export default function addQuiz() {
           question_type: "choice",
           quizInstructions: "test",
           answers: [
-            { image: "", answer_choice: "A", status: true },
-            { image: "", answer_choice: "B", status: false },
-            { image: "", answer_choice: "C", status: false },
-            { image: "", answer_choice: "D", status: false },
+            { id: uuidv4(), image: "", answer_choice: "A", status: true },
+            { id: uuidv4(), image: "", answer_choice: "B", status: false },
+            { id: uuidv4(), image: "", answer_choice: "C", status: false },
+            { id: uuidv4(), image: "", answer_choice: "D", status: false },
           ],
         },
       ],
@@ -209,10 +209,30 @@ export default function addQuiz() {
                   question_type: "choice",
                   quizInstructions: "test",
                   answers: [
-                    { image: "", answer_choice: "A", status: true },
-                    { image: "", answer_choice: "B", status: false },
-                    { image: "", answer_choice: "C", status: false },
-                    { image: "", answer_choice: "D", status: false },
+                    {
+                      id: uuidv4(),
+                      image: "",
+                      answer_choice: "A",
+                      status: true,
+                    },
+                    {
+                      id: uuidv4(),
+                      image: "",
+                      answer_choice: "B",
+                      status: false,
+                    },
+                    {
+                      id: uuidv4(),
+                      image: "",
+                      answer_choice: "C",
+                      status: false,
+                    },
+                    {
+                      id: uuidv4(),
+                      image: "",
+                      answer_choice: "D",
+                      status: false,
+                    },
                   ],
                 },
               ],
@@ -278,6 +298,7 @@ export default function addQuiz() {
               questions: section.questions.filter((question) =>
                 question.id === questionId
                   ? question.answers.push({
+                      id: uuidv4(),
                       image: "",
                       answer_choice: "X",
                       status: false,
@@ -366,6 +387,7 @@ export default function addQuiz() {
     // form.preventDefault();
     data.preventDefault();
 
+    console.log("sections raw: ", sections);
     const formData = new FormData();
 
     const quiz = {
@@ -378,36 +400,41 @@ export default function addQuiz() {
       },
     };
 
+    console.log("quiz: ", quiz);
+
     formData.append("title", quiz.surveyData.title! as string);
     formData.append("description", quiz.surveyData.description! as string);
     formData.append("startDate", "2024-01-01");
     formData.append("endDate", "2024-12-31");
+    sections.forEach((section) =>
+      formData.append("sections", JSON.stringify(section)),
+    );
     formData.append("sections", JSON.stringify(quiz.surveyData.sections));
 
     for (let dataKey in quiz.surveyData) {
       if (dataKey == "sections") {
         for (let sectionkey in quiz.surveyData["sections"]) {
           const sectionId = quiz.surveyData["sections"][sectionkey]?.id;
-          formData.append(`section-[${sectionId}]`, sectionId!);
+          // formData.append(`section-[${sectionId}]`, sectionId!);
 
           for (let questionKey in quiz.surveyData["sections"][sectionkey]
             ?.questions) {
-            formData.append(
-              `section-${sectionkey}-question-${
-                quiz.surveyData["sections"][sectionkey]?.questions[
-                  questionKey as any
-                ]?.id
-              }`,
-              JSON.stringify(
-                quiz.surveyData["sections"][sectionkey]?.questions[
-                  questionKey as any
-                ],
-              ),
-            );
+            // formData.append(
+            //   `section-${sectionkey}-question-${
+            //     quiz.surveyData["sections"][sectionkey]?.questions[
+            //       questionKey as any
+            //     ]?.id
+            //   }`,
+            //   JSON.stringify(
+            //     quiz.surveyData["sections"][sectionkey]?.questions[
+            //       questionKey as any
+            //     ],
+            //   ),
+            // );
 
             // This is for the image append thing
             formData.append(
-              `section-${sectionkey}-question-${
+              `section-${sectionId}-question-${
                 quiz.surveyData["sections"][sectionkey]?.questions[
                   questionKey as any
                 ]?.id
@@ -424,7 +451,11 @@ export default function addQuiz() {
                   quiz.surveyData["sections"][sectionkey]?.questions[
                     questionKey as any
                   ]?.id
-                }-answer-${answerKey}-img`,
+                }-answer-${
+                  quiz.surveyData["sections"][sectionkey]?.questions[
+                    questionKey as any
+                  ]?.answers[answerKey as any]?.id
+                }-img`,
 
                 quiz.surveyData["sections"][sectionkey]?.questions[
                   questionKey as any
@@ -436,9 +467,9 @@ export default function addQuiz() {
       }
     }
 
-    for (var pair of formData.entries()) {
-      console.log("arigato: ", pair[0] + ", " + pair[1]);
-    }
+    // for (var pair of formData.entries()) {
+    //   console.log("arigato: ", pair[0] + ", " + pair[1]);
+    // }
 
     try {
       const resp = await fetch("/api/create-quiz-alt", {
@@ -455,6 +486,7 @@ export default function addQuiz() {
         showAlert("Error!", "error");
       }
     } catch (error) {
+      console.log("error", error);
       showAlert(`Error: ${error}`, "error");
     }
 
@@ -537,7 +569,7 @@ export default function addQuiz() {
                   }
                   sectionStage={section.stage}
                   handleDelete={() => removeQuestion(section.id, question.id)}
-                  showData={() => showQuestionData(question.id)}
+                  // showData={() => showQuestionData(question.id)}
                 />{" "}
               </div>
             ))}{" "}

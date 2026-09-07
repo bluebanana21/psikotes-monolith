@@ -95,7 +95,9 @@ export class surveyController {
             if (err) {
               console.log("sussy baka: ", err);
             }
-            return res.send("successfully uploaded");
+            return res.status(200).json({
+              success: true,
+            });
           });
         }
       });
