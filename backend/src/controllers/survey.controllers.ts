@@ -12,22 +12,22 @@ import formidable from "formidable";
 import { v4 as uuidv4 } from "uuid";
 import * as fs from "node:fs";
 
-async function storeFile(file: any) {
-  if (!file) return null;
+// async function storeFile(file: any) {
+//   if (!file) return null;
 
-  const buffer = Buffer.from(await file.arrayBuffer());
-  const uniqueName = uuidv4() + ".pdf";
+//   const buffer = Buffer.from(await file.arrayBuffer());
+//   const uniqueName = uuidv4() + ".pdf";
 
-  console.log("name is ", uniqueName);
+//   console.log("name is ", uniqueName);
 
-  const uploadDir = path.join(process.cwd(), "uploads/assets/uploads");
-  await mkdir(uploadDir, { recursive: true });
+//   const uploadDir = path.join(process.cwd(), "uploads/assets/uploads");
+//   await mkdir(uploadDir, { recursive: true });
 
-  const filePath = path.join(uploadDir, uniqueName);
-  await writeFile(filePath, buffer);
+//   const filePath = path.join(uploadDir, uniqueName);
+//   await writeFile(filePath, buffer);
 
-  return uniqueName as string;
-}
+//   return uniqueName as string;
+// }
 
 export class surveyController {
   static async createSurvey(req: any, res: any) {

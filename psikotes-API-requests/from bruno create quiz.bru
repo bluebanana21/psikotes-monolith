@@ -1,0 +1,69 @@
+meta {
+  name: from bruno create quiz
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{local_url}}/api/create-quiz
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "surveyData": {
+      "title": "CIFTa",
+      "description": "ACAB",
+      "startDate": "2024-01-01",
+      "endDate": "2024-12-31",
+      "sections": [
+        {
+          "time": 300,
+          "stage": "instruction",
+          "questions": [
+            {
+              "question_text": "Pilih 1 opsi",
+              "question_type": "choice",
+              "questionInstructions": "Perhatikan kotak 1, 2, dan 3. Setiap kotak menunjukkan perubahan pola gambar. Kotak ke-4 masih kosong. Tugas Anda adalah menentukan gambar yang tepat untuk kotak ke-4 berdasarkan pola perubahan tersebut. Untuk soal nomor 1, gambar yang benar adalah pilihan C. Silhakn Anda klik pada huruf C",
+              "image": "{{backend_url}}/uploads/soal-CIFT/1-page/o-soal.png",
+              "choices": [
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "{{backend_url}}/uploads/soal-CIFT/1-page/o1.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "{{backend_url}}/uploads/soal-CIFT/1-page/o2.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "{{backend_url}}/uploads/soal-CIFT/1-page/o3.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "{{backend_url}}/uploads/soal-CIFT/1-page/o4.png"
+                },
+                {
+                  "answer_choice": "",
+                  "status": 0,
+                  "image": "{{backend_url}}/uploads/soal-CIFT/1-page/o5.png"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
