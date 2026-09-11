@@ -7,6 +7,7 @@ create table if not exists questions(
     sectionId UUID,
     imagePath LONGTEXT,
     questionInstructions TEXT,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT FK_questionSection FOREIGN KEY (sectionId) REFERENCES sections(id) ON DELETE CASCADE 
    
 );

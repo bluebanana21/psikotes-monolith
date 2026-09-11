@@ -35,6 +35,8 @@ import AddQuiz from "../pages/test/addQuiz";
 import ViewAltQuiz from "../pages/test/altViewQuiz";
 import { AltQuizProvider } from "../pages/test/altQuizProvider";
 import TestTable from "../pages/test/testTable";
+import QuizList from "../pages/test/quizList";
+import TestUserModul from "../pages/test/testUserModul";
 
 function AppRouter() {
   return (
@@ -304,6 +306,11 @@ function AppRouter() {
                 path="/super-admin/profile/:userId"
                 element={<Profile />}
               />
+
+              <Route path="/quiz-list" element={<QuizList />} />
+
+              <Route path="/test-user-modul" element={<TestUserModul />} />
+
               <Route path="/camera-verif" element={<WebcamCapture />} />
               <Route path="/tictactoe-test" element={<Board />} />
               <Route path="/add-quiz" element={<AddQuiz />} />

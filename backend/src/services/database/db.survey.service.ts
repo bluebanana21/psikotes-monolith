@@ -75,6 +75,20 @@ export class dbSurveyService {
     });
   }
 
+  static async getAllQuizzes() {
+    return new Promise((resolve, reject) => {
+      const q = "select * from surveys";
+
+      legacyQuery(q, "", (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
   //########################
   //## SECTION OPERATIONS ##
   //########################

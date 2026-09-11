@@ -1,0 +1,29 @@
+meta {
+  name: createModule miscccc
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{local_url}}/api/create-module
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "title": "Raawrrr",
+    "desc": "amongus",
+    "tujuanAssessment": "Test ini bertujuan untuk menentukan tipe kepribadian anda.",
+    "elemOfMeasurement": "1. Kemampuan berpikir abstrak 2. Penalaran logis nonverbal 3. Pola, bentuk, dan hubungan visual",
+    "waktuPengerjaan": 40,
+    "jumlahSoal": 90,
+    "quizId": 3
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

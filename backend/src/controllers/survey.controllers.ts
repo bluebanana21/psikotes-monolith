@@ -11,6 +11,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import formidable from "formidable";
 import { v4 as uuidv4 } from "uuid";
 import * as fs from "node:fs";
+import { dbUserService } from "../services/database/db.user.service.ts";
 
 // async function storeFile(file: any) {
 //   if (!file) return null;
@@ -111,6 +112,23 @@ export class surveyController {
     }
   }
 
+  static async getQuizzes(req: any, res: any) {
+    try {
+      const resp = dbSurveyService.getAllQuizzes();
+
+      return res.status(200).json({
+        success: true,
+        message: "successfully fetched data",
+        data: resp,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: "internal server error",
+      });
+    }
+  }
+
   static async getSurvey(req: any, res: any) {
     try {
       const surveyId = req.params.quizId.split("#")[0];
@@ -143,12 +161,12 @@ export class surveyController {
 
       const survey = surveyResults[0];
 
-      const sectionQuery = `select * from sections where surveyId = ?`;
+      const sectionQuery = `select * from sections where surveyId = ? order by created_at ASC`;
       const sectionResults: any = await queryAsync(sectionQuery, [surveyId]);
 
       const sectionsWithQuestions = await Promise.all(
         sectionResults.map(async (section: any) => {
-          const questionQuery = `SELECT * FROM questions where sectionId = ?`;
+          const questionQuery = `SELECT * FROM questions where sectionId = ? order by created_at ASC`;
           const questionResults: any = await queryAsync(questionQuery, [
             section.id,
           ]);
@@ -166,7 +184,7 @@ export class surveyController {
               };
 
               if (question.questionType !== "essay") {
-                const choiceQuery = `select * from questionchoices where questionId = ?`;
+                const choiceQuery = `select * from questionchoices where questionId = ? order by created_at ASC`;
                 const choiceResults: any = await queryAsync(choiceQuery, [
                   question.id,
                 ]);
