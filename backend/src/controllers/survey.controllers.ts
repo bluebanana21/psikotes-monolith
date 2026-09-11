@@ -131,14 +131,17 @@ export class surveyController {
 
   static async getSurvey(req: any, res: any) {
     try {
-      const surveyId = req.params.quizId.split("#")[0];
+      if (!req.params.quizId) {
+        const resp = await dbSurveyService.getAllQuizzes();
 
-      if (!surveyId) {
-        return res.status(400).json({
-          success: false,
-          error: "Required parameters missing",
+        return res.status(200).json({
+          success: true,
+          message: "fetched data",
+          data: resp,
         });
       }
+
+      const surveyId = req.params.quizId.split("#")[0];
 
       const surveyQuery = `select * from surveys where id = ?`;
 

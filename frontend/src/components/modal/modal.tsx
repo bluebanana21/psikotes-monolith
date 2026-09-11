@@ -21,6 +21,8 @@ import { IoMdAdd, IoMdClose } from "react-icons/io";
 import { useLoading } from "../../context/LoadingContext";
 import { wsURL } from "../../types/sharedCode";
 import { useWebSocketData } from "../../types/useWebsocketData";
+import Select from "react-select";
+import { useQuery } from "@tanstack/react-query";
 
 const Modal = () => {
   const InviteRef = useRef<any>(null);
@@ -32,10 +34,6 @@ const Modal = () => {
   const UploadExcelRef = useRef<any>(null);
   const [dragActive, setDragActive] = useState(false);
   const [exelError, setExelError] = useState<string | null>(null);
-
-  const { showAlert } = useAlert();
-
-  const { wrap } = useLoading();
 
   // ------ User Values ------
   const [name, setName] = useState(initialUser.name);
@@ -77,6 +75,27 @@ const Modal = () => {
   // ------ Excel File ------
   const [file, setFile] = useState<File | null>(null);
   const [conditions, setConditions] = useState(initialConditions);
+
+  const { showAlert } = useAlert();
+
+  const { wrap } = useLoading();
+
+  // quizData.data.map((q: any) => new Object({ value: q.id, label: q.title }));
+
+  const getQuizR = () => {
+    return useQuery({
+      queryKey: ["quiz"],
+      queryFn: async () => {
+        const res = await fetch("/api/quiz");
+
+        return await res.json();
+      },
+    });
+  };
+
+  const { data: quizData, isLoading: quizLoading } = getQuizR();
+
+  console.log(quizData?.data[0]?.id);
 
   const handleOnChange = (
     text: string,
@@ -445,6 +464,14 @@ const Modal = () => {
 
   if (!position) return <div>Position not found</div>;
   if (!client) return <div>Client not found</div>;
+  if (quizLoading) {
+    return <h1>loading...</h1>;
+  }
+
+  const quizArr = quizData.data.slice();
+  const mapped = quizArr.map(
+    (q: any) => new Object({ value: q.id, label: q.title }),
+  );
 
   console.log(position);
 
@@ -999,6 +1026,36 @@ const Modal = () => {
                   </option>
                 ))}
               </select>
+
+              <Select
+                // defaultValue={}
+                isMulti
+                styles={{
+                  control: (baseStyle: any, state: any) => ({
+                    ...baseStyle,
+                    marginBottom: 100,
+                  }),
+                  menu: (baseStyles, state) => ({
+                    ...baseStyles,
+                    zIndex: 10,
+                    border: 1,
+                    borderColor: "#880808",
+                    marginBottom: 100,
+                  }),
+                  // menuList: (baseStyle) => ({
+                  //   ...baseStyle,
+                  //   marginBottom: 100,
+                  // }),
+                  // option: (baseStyle, state) => ({
+                  //   ...baseStyle,
+                  //   backgroundColor: "#880808",
+                  // }),
+                }}
+                name="colors"
+                options={mapped}
+                className="basic-multi-select"
+                classNamePrefix="select"
+              />
             </div>
 
             <button className="btn btn-custom w-full" type="submit">

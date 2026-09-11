@@ -13,7 +13,7 @@ surveyRouter.post("/create-quiz-alt", altController.createQuizAlt);
 
 // Get quiz data like questions and stuff
 surveyRouter.get(
-  "/quiz/:quizId",
+  "/quiz/:quizId?",
   // authorizeQuizDynamic,
   surveyController.getSurvey,
 );
