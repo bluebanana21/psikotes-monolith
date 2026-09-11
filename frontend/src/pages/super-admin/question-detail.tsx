@@ -193,7 +193,7 @@ const questionDetail = () => {
                   {question.questionInstructions &&
                   typeof question.questionInstructions === "string" ? (
                     <div
-                      className="prose border-1 border-red-700 bg-red-200/50 opacity-90 rounded-2xl max-w-none mt-5 p-2"
+                      className="prose border border-red-700 bg-red-200/50 opacity-90 rounded-2xl max-w-none mt-5 p-2"
                       dangerouslySetInnerHTML={{
                         __html: question.questionInstructions,
                       }}
@@ -259,7 +259,7 @@ const questionDetail = () => {
             </QuizCardBase>
           </div>
 
-          <aside className="hidden lg:flex flex-col w-[230px] shrink-0 space-y-4">
+          <aside className="hidden lg:flex flex-col w-57.5 shrink-0 space-y-4">
             <button
               className="btn btn-custom w-full"
               onClick={() => {

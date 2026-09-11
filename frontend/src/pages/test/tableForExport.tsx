@@ -52,6 +52,7 @@ function TableExport() {
     }
 
     const userData: any = userR.data;
+    console.log("user data:", userData);
     const positionId: any = userData.positionId;
 
     fetch(`/api/get-position-detail/${positionId}`)

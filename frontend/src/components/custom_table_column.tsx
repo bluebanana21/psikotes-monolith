@@ -1,3 +1,5 @@
+import { v4 as uuidv4 } from "uuid";
+
 interface customColumnProps {
   title: string;
   desc: string;
@@ -18,25 +20,30 @@ export default function CustomTableColumn({
   }
 
   return (
-    <>
-      <tr className="hover:bg-gray-50 border-black">
-        <td className="py-3 px-4 border-l border-b border-r border-black font-medium">
-          {title}
+    <tr className="hover:bg-gray-50 border-black" key={uuidv4()}>
+      <td
+        className="py-3 px-4 border-l border-b border-r border-black font-medium"
+        key={uuidv4()}
+      >
+        {title}
+      </td>
+      <td
+        className="py-3 px-4 border-b border-r border-black font-medium"
+        key={uuidv4()}
+      >
+        <p>{desc}</p>
+      </td>
+      {[1, 2, 3, 4, 5, 6, 7].map((scale) => (
+        <td
+          className={
+            "py-3 px-4 border border-black " +
+            (minScore == scale ? "bg-gray-300" : "")
+          }
+          key={uuidv4()}
+        >
+          <p className="font-bold">{userScore == scale ? "X" : ""}</p>
         </td>
-        <td className="py-3 px-4 border-b border-r border-black font-medium">
-          <p>{desc}</p>
-        </td>
-        {[1, 2, 3, 4, 5, 6, 7].map((scale) => (
-          <td
-            className={
-              "py-3 px-4 border border-black " +
-              (minScore == scale ? "bg-gray-300" : "")
-            }
-          >
-            <p className="font-bold">{userScore == scale ? "X" : ""}</p>
-          </td>
-        ))}
-      </tr>
-    </>
+      ))}
+    </tr>
   );
 }

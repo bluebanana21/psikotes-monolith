@@ -12,4 +12,6 @@ answerRouter.post(
   answerController.testSendAnswers,
 );
 
+answerRouter.post("/alt-send-quiz", answerController.altSendAnswers)
+
 export default answerRouter;

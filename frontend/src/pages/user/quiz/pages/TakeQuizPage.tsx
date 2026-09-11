@@ -1,5 +1,6 @@
 import QuizInstructionCard from "../components/QuizCard/QuizInstructionMain";
 import QuizLayoutController from "../components/QuizCard/Layout/QuizLayoutController";
+// import { useQuiz } from "../../../../pages/test/altQuizProvider";
 import { useQuiz } from "../context/QuizProvider";
 import { useModal } from "../../../../components/modal/Modal_alert";
 import Pagination from "../components/Pagination";
@@ -25,6 +26,26 @@ export default function TakeQuizPage() {
     currentView,
     isInstructionStep,
   } = useQuiz();
+
+  // const {
+  //   quiz,
+  //   quizId,
+  //   currentStep,
+  //   currentQuestionIndex,
+  //   handleNext,
+  //   handlePrevious,
+  //   submitQuiz,
+  //   handleQuestionChange,
+  //   handleSectionChange,
+  //   selectedAnswers,
+  //   selectedCheckboxes,
+  //   handleChoiceChange,
+  //   handleCheckboxChange,
+  //   progressValue,
+  //   progressLabel,
+  //   currentView,
+  //   isInstructionStep,
+  // } = useQuiz();
 
   if (!quiz) return <div>Loading...</div>;
   if (!quizId) {

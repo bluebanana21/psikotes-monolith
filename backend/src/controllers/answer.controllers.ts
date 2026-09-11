@@ -127,4 +127,31 @@ export class answerController {
       });
     }
   }
+
+  static async altSendAnswers(req: any, res: any) {
+    // let time;
+    let totalQuestions = 0;
+    let correctAnswers = 0;
+    console.log("body: " + req.body);
+    console.log("answers", req.body.answerData.answers);
+
+    for (let answer in req.body.answerData.answers) {
+      totalQuestions++;
+      const answerData = req.body.answerData.answers[answer];
+
+      if (answerData.status) {
+        console.log("this is correct");
+        correctAnswers++;
+      }
+    }
+
+    const score = (correctAnswers / totalQuestions) * 100;
+
+    console.log("Total # of questions: " + totalQuestions);
+    console.log("# of correct answers: " + correctAnswers);
+    console.log(`=== SCORE IS ${score} ===`);
+    return res.status(200).json({
+      score: score,
+    });
+  }
 }

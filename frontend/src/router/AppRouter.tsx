@@ -33,6 +33,8 @@ import WebcamCapture from "../pages/test/WebcamCapture";
 import Board from "../pages/test/tictactoe";
 import AddQuiz from "../pages/test/addQuiz";
 import ViewAltQuiz from "../pages/test/altViewQuiz";
+import { AltQuizProvider } from "../pages/test/altQuizProvider";
+import TestTable from "../pages/test/testTable";
 
 function AppRouter() {
   return (
@@ -264,17 +266,24 @@ function AppRouter() {
               <Route
                 path="Quiz/:quizId"
                 element={
-                  <ProtectedRoute
-                    allowedRoles={["user", "super_admin", "admin"]}
-                  >
-                    <QuizProvider>
-                      <TakeQuizPage />
-                    </QuizProvider>
-                  </ProtectedRoute>
+                  // <ProtectedRoute
+                  //   allowedRoles={["user", "super_admin", "admin"]}
+                  // >
+                  <QuizProvider>
+                    <TakeQuizPage />
+                  </QuizProvider>
+                  // </ProtectedRoute>
                 }
               />
 
-              <Route path="alt-quiz" element={<ViewAltQuiz />} />
+              <Route
+                path="alt-quiz/:quizId"
+                element={
+                  <AltQuizProvider>
+                    <TakeQuizPage />
+                  </AltQuizProvider>
+                }
+              />
 
               {/* Route buat testing */}
               <Route
@@ -287,6 +296,8 @@ function AppRouter() {
               {/* <Route path="/modul2" element={<Modul2 />} /> */}
 
               <Route path="/TableForExp/:userId" element={<TableExport />} />
+              <Route path="/TestTable/" element={<TestTable />} />
+
               <Route path="/uploadExcel" element={<UploadExcelPage />} />
               {/* <Route path="/super-admin/profile/:userId" element={<Profile />} /> */}
               <Route
