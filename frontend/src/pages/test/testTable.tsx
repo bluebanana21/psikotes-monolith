@@ -38,12 +38,13 @@ const getUserScore = (userId: string) => {
   });
 };
 
-const getPositionDetail = (id: any, secId: any) => {
+const getPositionDetail = (id: any) => {
   return useQuery({
-    queryKey: ["positionDetail", id, secId],
+    queryKey: ["positionDetail", id],
     queryFn: async () => {
       // setFn(id);
-      const res = await fetch(`/api/get-position-detail/${secId ? secId : id}`);
+      // const res = await fetch(`/api/get-position-detail/${secId ? secId : id}`);
+      const res = await fetch(`/api/get-position-detail/${id}`);
 
       return await res.json();
     },
@@ -81,13 +82,13 @@ function getSafe(fn: any, defaultVal: any) {
 }
 
 function TestTable() {
+  const userId = 3;
   const [infoSection, setInfoSection] = useState(false);
   const [buttonIsVisible, setButtonIsVisible] = useState(true);
-  const [secPositionId, setPositionId] = useState<string>();
+  const [positionIdState, setPositionId] = useState<string>();
   const infoSectionRef = useRef(null);
 
   // const { userId } = useParams<{ userId: string }>();
-  const userId = 3;
 
   const { data: userR, isLoading: userLoading } = getUserR(userId.toString());
   const { data: scoresR, isLoading: scoresLoading } = getUserScore(
@@ -97,12 +98,17 @@ function TestTable() {
 
   // set
   const positionId = userR?.data?.positionId;
+
+  useEffect(() => {
+    setPositionId(positionId);
+  }, [positionId]);
+
   console.log("positionId: ", positionId);
   const clientId = userR?.data?.clientId;
 
   const { data: positionCondR, isLoading: condLoading } = getPositionDetail(
-    positionId,
-    secPositionId,
+    positionIdState,
+    // positionId,
   );
 
   const { data: clientR, isLoading: clientLoading } = getClients(clientId);
@@ -246,7 +252,7 @@ function TestTable() {
           <Select
             isSearchable={true}
             options={mapped}
-            defaultValue={mapped.find((e: any) => e.value == positionId)}
+            defaultValue={mapped.find((e: any) => e.value == positionIdState)}
             onChange={(e: any) => {
               setPositionId(e.value);
             }}
@@ -259,7 +265,7 @@ function TestTable() {
           <div className="text-center">
             <h1 className="title">PSIKOGRAM</h1>
           </div>
-          {/* <h1>{secPositionId}</h1> */}
+          <h1>{positionIdState}</h1>
           <div className="info-section flex justify-between">
             <table className="info-table">
               <tbody>
