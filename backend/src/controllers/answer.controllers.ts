@@ -5,6 +5,7 @@ import { dbResultsService } from "../services/database/db.results.service.ts";
 import { dbUserService } from "../services/database/db.user.service.ts";
 import { evalService } from "../services/eval.service.ts";
 import jwt from "jsonwebtoken";
+import "dotenv/config";
 
 export class answerController {
   static async testSendAnswers(req: any, res: any) {
@@ -72,7 +73,7 @@ export class answerController {
               modul1Auth: 0, // Cant access modul 1 anymore
               modul2Auth: 1, // Can only access modul 2 now
             },
-            process.env.JWT_SECRET || "ourSecretKey",
+            process.env.JWT_SECRET as string,
             { expiresIn: "24h" },
           );
 
@@ -97,7 +98,7 @@ export class answerController {
               modul1Auth: 0, // Cant access modul 1
               modul2Auth: 0, // Cant access modul 2
             },
-            process.env.JWT_SECRET || "ourSecretKey",
+            process.env.JWT_SECRET as string,
             { expiresIn: "24h" },
           );
 

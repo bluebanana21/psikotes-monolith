@@ -1,18 +1,19 @@
 import jwt from "jsonwebtoken";
 import nodemailer from "nodemailer";
-import dotenv from "dotenv";
+// import dotenv from "dotenv";
 import { Html, render } from "@react-email/components";
 import VerifyEmail from "./verifyEmail";
 import OtpMail from "./OTPMail";
-
-dotenv.config();
+import "dotenv/config";
+// dotenv.config();
 
 export class tokenSender {
   static async sendEmail(
     name: string,
     email: string,
     role: string,
-    position: string
+    position: string,
+    assignedQuizzes: any,
   ): Promise<void> {
     console.info("sending email to:", email);
 
@@ -24,15 +25,15 @@ export class tokenSender {
       logger: true,
       debug: true,
       auth: {
-        user: process.env.SMTP_USER || "m.affanfahrozi@gmail.com",
-        pass: process.env.SMTP_PASS || "lquf hequ itai rniy",
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
       },
     });
 
     const token = jwt.sign(
-      { email: email, role: role },
-      process.env.JWT_SECRET || "ourSecretKey",
-      { expiresIn: "24h" }
+      { email: email, role: role, assignedQuizzes: assignedQuizzes },
+      String(process.env.JWT_SECRET),
+      { expiresIn: "24h" },
     );
 
     console.info("created JWT...");
@@ -43,7 +44,7 @@ export class tokenSender {
         email={email}
         role={role}
         position={position}
-      />
+      />,
     );
 
     const mailConfiguration = {
@@ -75,8 +76,8 @@ export class tokenSender {
       logger: true,
       debug: true,
       auth: {
-        user: process.env.SMTP_USER || "m.affanfahrozi@gmail.com",
-        pass: process.env.SMTP_PASS || "lquf hequ itai rniy",
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
       },
     });
 

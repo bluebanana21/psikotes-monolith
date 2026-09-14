@@ -7,6 +7,7 @@ import { resolve } from "path";
 import { broadcastUpdate } from "../server/index.ts";
 import { dbUserService } from "../services/database/db.user.service.ts";
 import { dbPositionsService } from "../services/database/db.positions.service.ts";
+import "dotenv/config";
 
 // email validation
 const validateEmail = (email: string) => {
@@ -26,13 +27,22 @@ var regExp = /[a-zA-Z]/g;
 export class authController {
   static async register(req: any, res: any) {
     try {
-      const { name, email, role, positionId, clientId } = req.body;
+      const { name, email, role, clientId, positionId, assignedQuizzes } =
+        req.body;
 
       // input validation
-      if (!name || !email || !role || !positionId || !clientId) {
+      if (
+        !name ||
+        !email ||
+        !role ||
+        !positionId ||
+        !clientId ||
+        !assignedQuizzes
+      ) {
         return res.status(400).json({
           success: false,
-          message: "Name, Email, Role, PositionId, clientId are required.",
+          message:
+            "Name, Email, Role, PositionId, clientId and assigned quizzes are required.",
         });
       }
 
@@ -59,7 +69,13 @@ export class authController {
 
       // send email
       try {
-        await tokenSender.sendEmail(name, trimmedEmail, role, positionName);
+        await tokenSender.sendEmail(
+          name,
+          trimmedEmail,
+          role,
+          positionName,
+          assignedQuizzes,
+        );
 
         const insertQuery = `insert into users (name, email, role, status, positionId, clientId, profileImage) values (?, ?, ?, ?, ?, ?, ?)`;
 
@@ -218,7 +234,7 @@ export class authController {
             modul1Auth: user.modul1Auth,
             modul2Auth: user.modul2Auth,
           },
-          process.env.JWT_SECRET || "ourSecretKey",
+          process.env.JWT_SECRET as string,
           {
             expiresIn: "24h",
           },
@@ -231,7 +247,7 @@ export class authController {
             email: user.email,
             role: user.role,
           },
-          process.env.JWT_SECRET || "ourSecretKey",
+          process.env.JWT_SECRET as string,
           {
             expiresIn: "24h",
           },

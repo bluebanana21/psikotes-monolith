@@ -1,4 +1,5 @@
 import jwt from "jsonwebtoken";
+import "dotenv/config";
 
 const authenticateToken = (req: any, res: any, next: any) => {
   const authHeader = req.headers["authorization"];
@@ -10,20 +11,16 @@ const authenticateToken = (req: any, res: any, next: any) => {
     });
   }
 
-  jwt.verify(
-    token,
-    process.env.JWT_SECRET! || "ourSecretKey",
-    (err: any, user: any) => {
-      if (err) {
-        return res.status(403).json({
-          message: "Invalid or expired token",
-        });
-      }
+  jwt.verify(token, process.env.JWT_SECRET as string, (err: any, user: any) => {
+    if (err) {
+      return res.status(403).json({
+        message: "Invalid or expired token",
+      });
+    }
 
-      req.user = user;
-      next();
-    },
-  );
+    req.user = user;
+    next();
+  });
 };
 
 export default authenticateToken;

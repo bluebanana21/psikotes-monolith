@@ -2,6 +2,7 @@ import type { QueryError, QueryResult, FieldPacket } from "mysql2";
 import { createConnection } from "mysql2";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
+import "dotenv/config";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);

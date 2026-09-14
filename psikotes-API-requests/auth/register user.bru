@@ -11,21 +11,15 @@ post {
 }
 
 auth:bearer {
-  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsIm5hbWUiOiJ0ZXN0IiwiZW1haWwiOiJ0ZXN0QGdtYWlsLmNvbSIsInJvbGUiOiJzdXBlcl9hZG1pbiIsImlhdCI6MTc4ODIyOTI1OSwiZXhwIjoxNzg4MzE1NjU5fQ.kbpyzy5RiNngwfXVYOKHRWlUWWecRq3NyETcBoiqo_Q
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsIm5hbWUiOiJ0ZXN0IiwiZW1haWwiOiJ0ZXN0QGdtYWlsLmNvbSIsInJvbGUiOiJzdXBlcl9hZG1pbiIsImlhdCI6MTc4OTM1NzY4OSwiZXhwIjoxNzg5NDQ0MDg5fQ.nqcUTEiDZRCtfYktuPeYToS4FL0YupoekvB8eRfIOO8
 }
 
 body:json {
-  {
-    "name": "affan",
-    "email": "m.affanfahrozi@gmail.com",
-    "role": "user",
-    "clientId": 1,
-    "positionId": "1"
-  }
+  {"name":"aaffa","email":"m.affanfahrozi@protonmail.com","role":"user","clientId":1,"positionId":"1","assignedQuizzes":[1,2]}
 }
 
 vars:pre-request {
-  local_url: https://raking-handmade-cleaver.ngrok-free.dev
+  local_url: localhost:3000
 }
 
 settings {

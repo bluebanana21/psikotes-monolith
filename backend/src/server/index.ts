@@ -14,9 +14,10 @@ import CIFTRouter from "../routes/CIFTRoutes.ts";
 import userRouter from "../routes/userRoutes.ts";
 import { authController } from "../controllers/auth.controllers.ts";
 import { fileURLToPath } from "url";
-import { loadEnvFile } from "node:process";
+// import { loadEnvFile } from "node:process";
+import "dotenv/config";
 
-loadEnvFile("./.env");
+// loadEnvFile("./.env");
 
 const app = express();
 const server = createServer(app);
@@ -57,7 +58,9 @@ app.get("/api/health", (req: Request, res: Response) => {
 
 app.get("/verify/:token/:email", (req, res) => {
   const token = req.params.token;
-  const decoded: any = jwt.decode(token);
+  const decoded: any = jwt.verify(token, process.env.JWT_SECRET as string);
+  console.log("decoded token: ", decoded);
+
   if (!decoded) {
     return res.status(400).json({
       success: false,

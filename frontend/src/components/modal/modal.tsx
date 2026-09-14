@@ -41,6 +41,7 @@ const Modal = () => {
   const [role, setRole] = useState(initialUser.role);
   const [userPosition, setUserPosition] = useState(initialUser.userPosition);
   const [userClient, setUserClient] = useState(initialUser.userClient);
+  const [userQuizzes, setUserQuizzes] = useState<[]>([]);
 
   // ------- Client Values ------
   const [clientName, setClientname] = useState(initialClient.name);
@@ -191,13 +192,13 @@ const Modal = () => {
         const userData = data[i];
 
         const userClient = client?.data.find(
-          ({ clientName }) =>
+          ({ clientName }: { clientName: any }) =>
             clientName.trim().toLowerCase() ===
             userData?.client.trim().toLowerCase(),
         );
 
         const userPosition = position?.data.find(
-          ({ positionName }) =>
+          ({ positionName }: { positionName: any }) =>
             positionName.trim().toLowerCase() ===
             userData?.position.trim().toLowerCase(),
         );
@@ -406,15 +407,16 @@ const Modal = () => {
     }
 
     await wrap(async () => {
-      console.log(
-        JSON.stringify({
-          name: name,
-          email: email,
-          role: role,
-          clientId: userClient,
-          positionId: userPosition,
-        }),
-      );
+      const data = JSON.stringify({
+        name: name,
+        email: email,
+        role: role,
+        clientId: userClient,
+        positionId: userPosition,
+        assignedQuizzes: userQuizzes,
+      });
+
+      console.log(data);
 
       const response = await fetch("/api/register", {
         method: "POST",
@@ -422,13 +424,7 @@ const Modal = () => {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          name: name,
-          email: email,
-          role: role,
-          clientId: userClient,
-          positionId: userPosition,
-        }),
+        body: data,
       });
 
       console.log(response.body);
@@ -448,6 +444,7 @@ const Modal = () => {
     setRole(initialUser.role);
     setUserPosition(initialUser.userPosition);
     setUserClient(initialUser.userClient);
+    setUserQuizzes([]);
   };
 
   const { data: position } = useWebSocketData<responseType>({
@@ -1055,6 +1052,14 @@ const Modal = () => {
                 options={mapped}
                 className="basic-multi-select"
                 classNamePrefix="select"
+                onChange={(e: any) => {
+                  console.log("meow", e);
+                  const newQuizzes = e.map(
+                    ({ value, label }: { value: any; label: any }) => value,
+                  );
+                  console.log("new quizzes: ", newQuizzes);
+                  setUserQuizzes(newQuizzes);
+                }}
               />
             </div>
 

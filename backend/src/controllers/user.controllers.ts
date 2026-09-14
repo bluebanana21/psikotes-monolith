@@ -3,6 +3,7 @@ import jwt from "jsonwebtoken";
 import { broadcastUpdate } from "../server/index";
 import { dbUserService } from "../services/database/db.user.service";
 import { dbMiscService } from "../services/database/db.misc.service";
+import "dotenv/config";
 
 const validatePassword = (password: string) => {
   return /^(.{0,7}|[^0-9]*|[^A-Z]*|[^a-z]*|[a-zA-Z0-9]*)$/.test(password);
@@ -213,7 +214,7 @@ export class userController {
           modul1Auth: 1,
           modul2Auth: 0,
         },
-        process.env.JWT_SECRET || "ourSecretKey",
+        process.env.JWT_SECRET as string,
         { expiresIn: "24h" },
       );
 
