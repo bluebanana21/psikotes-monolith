@@ -12,6 +12,8 @@ import formidable from "formidable";
 import { v4 as uuidv4 } from "uuid";
 import * as fs from "node:fs";
 import { dbUserService } from "../services/database/db.user.service.ts";
+import jwt from "jsonwebtoken";
+import "dotenv/config";
 
 // async function storeFile(file: any) {
 //   if (!file) return null;
@@ -361,6 +363,49 @@ export class surveyController {
       return res.status(500).json({
         success: false,
         message: `Internal server error: ${error}`,
+      });
+    }
+  }
+
+  static async altModuleInfo(req: any, res: any) {
+    const { moduleToken } = req.params;
+    console.log("token is", moduleToken);
+    console.log("secret is ", process.env.JWT_SECRET as string);
+
+    try {
+      const decoded: any = jwt.verify(moduleToken, "ourSecretKey");
+
+      const assignedModules = decoded.assignedModules;
+      const moduleArr: any = [];
+
+      for (const module of assignedModules) {
+        const resp = await fetch(
+          `http://localhost:3000/api/get-module/${module}`,
+        );
+
+        if (resp.ok) {
+          const data: any = await resp.json();
+          console.log("data", data.data);
+          await moduleArr.push(data.data);
+          console.log("hips dont lie ", moduleArr);
+        } else {
+          return res.status(500).json({
+            message: "different internal server error",
+          });
+        }
+      }
+
+      console.log("better meow ", moduleArr);
+
+      return res.status(200).json({
+        message: "successfully fetched data",
+        data: moduleArr,
+      });
+    } catch (error) {
+      console.log(error);
+      return res.status(500).json({
+        message: "internal server error",
+        error: error,
       });
     }
   }

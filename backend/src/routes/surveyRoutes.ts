@@ -29,6 +29,8 @@ surveyRouter.post("/get-user-ass/:userId", surveyController.getAss);
 
 surveyRouter.get("/get-module/:modulId?", surveyController.getModuleInfo);
 
+surveyRouter.get("/test-module/:moduleToken", surveyController.altModuleInfo);
+
 surveyRouter.post("/create-module", surveyController.createModulInfo);
 
 surveyRouter.patch(

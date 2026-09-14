@@ -27,7 +27,7 @@ var regExp = /[a-zA-Z]/g;
 export class authController {
   static async register(req: any, res: any) {
     try {
-      const { name, email, role, clientId, positionId, assignedQuizzes } =
+      const { name, email, role, clientId, positionId, assignedModules } =
         req.body;
 
       // input validation
@@ -37,7 +37,7 @@ export class authController {
         !role ||
         !positionId ||
         !clientId ||
-        !assignedQuizzes
+        !assignedModules
       ) {
         return res.status(400).json({
           success: false,
@@ -74,7 +74,7 @@ export class authController {
           trimmedEmail,
           role,
           positionName,
-          assignedQuizzes,
+          assignedModules,
         );
 
         const insertQuery = `insert into users (name, email, role, status, positionId, clientId, profileImage) values (?, ?, ?, ?, ?, ?, ?)`;

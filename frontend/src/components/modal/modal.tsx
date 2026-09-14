@@ -83,20 +83,20 @@ const Modal = () => {
 
   // quizData.data.map((q: any) => new Object({ value: q.id, label: q.title }));
 
-  const getQuizR = () => {
+  const getModuleR = () => {
     return useQuery({
-      queryKey: ["quiz"],
+      queryKey: ["module"],
       queryFn: async () => {
-        const res = await fetch("/api/quiz");
+        const res = await fetch("/api/get-module");
 
         return await res.json();
       },
     });
   };
 
-  const { data: quizData, isLoading: quizLoading } = getQuizR();
+  const { data: moduleData, isLoading: moduleLoading } = getModuleR();
 
-  console.log(quizData?.data[0]?.id);
+  console.log(moduleData?.data[0]?.id);
 
   const handleOnChange = (
     text: string,
@@ -413,7 +413,7 @@ const Modal = () => {
         role: role,
         clientId: userClient,
         positionId: userPosition,
-        assignedQuizzes: userQuizzes,
+        assignedModules: userQuizzes,
       });
 
       console.log(data);
@@ -461,11 +461,11 @@ const Modal = () => {
 
   if (!position) return <div>Position not found</div>;
   if (!client) return <div>Client not found</div>;
-  if (quizLoading) {
+  if (moduleLoading) {
     return <h1>loading...</h1>;
   }
 
-  const quizArr = quizData.data.slice();
+  const quizArr = moduleData.data.slice();
   const mapped = quizArr.map(
     (q: any) => new Object({ value: q.id, label: q.title }),
   );

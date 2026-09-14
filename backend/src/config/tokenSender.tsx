@@ -13,7 +13,7 @@ export class tokenSender {
     email: string,
     role: string,
     position: string,
-    assignedQuizzes: any,
+    assignedModules: any,
   ): Promise<void> {
     console.info("sending email to:", email);
 
@@ -31,7 +31,7 @@ export class tokenSender {
     });
 
     const token = jwt.sign(
-      { email: email, role: role, assignedQuizzes: assignedQuizzes },
+      { email: email, role: role, assignedModules: assignedModules },
       String(process.env.JWT_SECRET),
       { expiresIn: "24h" },
     );

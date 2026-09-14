@@ -6,7 +6,7 @@ export const initialUser = {
   role: "",
   userPosition: "",
   userClient: 0,
-  assignedQuizzes: []
+  assignedModules: []
 };
 
 export const excelSchema = {
