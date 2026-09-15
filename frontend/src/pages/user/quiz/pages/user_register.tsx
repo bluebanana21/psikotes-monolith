@@ -7,6 +7,20 @@ import StepsProgress from "../../../../components/stepproggress";
 import { motion } from "framer-motion";
 import Webcam from "react-webcam";
 import { useLoading } from "../../../../context/LoadingContext";
+import { useQuery } from "@tanstack/react-query";
+
+const getModule = (token: any) => {
+  return useQuery({
+    queryKey: ["modules"],
+    queryFn: async () => {
+      const res = await fetch(`/api/test-module/${token}`);
+      if (!res.ok) {
+        throw new Error("Failed to fetch module data");
+      }
+      return await res.json();
+    },
+  });
+};
 
 function UserRegister() {
   const [name, setUsername] = useState("");
@@ -23,6 +37,9 @@ function UserRegister() {
   const { showAlert } = useAlert();
   const navigate = useNavigate();
   const { wrap } = useLoading();
+  // const token = localStorage.getItem("token");
+
+  const { data: moduleResponse, isLoading: moduleLoading } = getModule(token);
 
   const openCameraModal = () => {
     openCameraRef.current?.showModal();
@@ -260,7 +277,10 @@ function UserRegister() {
       </div>
       {role == "user" ? (
         <div className="w-1/2">
-          <StepsProgress currentStep={currentStep} />
+          <StepsProgress
+            currentStep={currentStep}
+            // steps={moduleResponse?.data}
+          />
         </div>
       ) : null}
     </div>

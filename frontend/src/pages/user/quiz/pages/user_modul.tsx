@@ -9,6 +9,7 @@ import type {
 } from "../../../../interfaces/interfaces";
 import { useModal } from "../../../../components/modal/Modal_alert";
 import { useQuery } from "@tanstack/react-query";
+import { v4 as uuidv4 } from "uuid";
 
 // Example of token before user register after email
 // eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im0uYWZmYW5mYWhyb3ppQHByb3Rvbm1haWwuY29tIiwicm9sZSI6InVzZXIiLCJhc3NpZ25lZE1vZHVsZXMiOlsxLDJdLCJpYXQiOjE3ODkzNjg0MDgsImV4cCI6MTc4OTQ1NDgwOH0.xrFCDJP-tn5mj1bBJ-Qj1Uujsj28UtQ-G1r4x7xczjw
@@ -148,7 +149,7 @@ function UserModul() {
       <div className="flex flex-wrap w-full max-w-5xl justify-center items-stretch gap-10">
         {moduleResponse?.data.map((modul: modulType) => (
           <div
-            id={modul.id.toString()}
+            id={uuidv4()}
             className="card w-full sm:w-80 bg-base-100 rounded-xl shadow-sm"
           >
             <div className="card-body">
@@ -187,6 +188,7 @@ function UserModul() {
       <div className="w-full max-w-5xlh">
         <StepsProgress
           currentStep={progress.modul2Done ? 3 : progress.modul1Done ? 2 : 1}
+          steps={moduleResponse?.data}
         />
       </div>
     </div>
