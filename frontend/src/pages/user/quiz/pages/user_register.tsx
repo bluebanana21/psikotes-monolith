@@ -56,6 +56,20 @@ function UserRegister() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     await wrap(async () => {
+      console.log(
+        JSON.stringify({
+          name,
+          password,
+          gender,
+          DoB,
+          PoB,
+          pendidikan,
+          email,
+          role,
+          token: localStorage.getItem("token"),
+          // verificationImage: capturedImage,
+        }),
+      );
       const response = await fetch("/api/user-register", {
         method: "POST",
         headers: {
@@ -70,6 +84,7 @@ function UserRegister() {
           pendidikan,
           email,
           role,
+          token: localStorage.getItem("token"),
           // verificationImage: capturedImage,
         }),
       });

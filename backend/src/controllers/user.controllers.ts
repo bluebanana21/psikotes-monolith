@@ -158,6 +158,7 @@ export class userController {
         pendidikan,
         email,
         role,
+        token,
         // verificationImage,
       } = req.body;
 
@@ -169,7 +170,8 @@ export class userController {
         !PoB ||
         !pendidikan ||
         !email ||
-        !role
+        !role ||
+        !token
         // !verificationImage
       ) {
         return res.status(400).json({
@@ -191,7 +193,7 @@ export class userController {
 
       const userData: any = await dbUserService.getUserByEmail(email);
 
-      const saltRounds = 10;
+      const saltRounds = Number(process.env.SALT_ROUNDS);
       const hashedPassword = await bcrypt.hash(password, saltRounds);
 
       const response: any = await dbUserService.userRegister(
@@ -206,13 +208,42 @@ export class userController {
         // verificationImage,
       );
 
-      const token = jwt.sign(
+      const decoded: any = jwt.verify(token, process.env.JWT_SECRET as string);
+
+      // const auth = [{ modul1Auth: 1 }, { modul2Auth: 0 }];
+      const auth = [];
+
+      console.log("mamma mia", decoded.assignedModules);
+
+      for (let i = 0; i < decoded.assignedModules.length; i++) {
+        console.log("meow", decoded.assignedModules[i]);
+        const name = `module${decoded.assignedModules[i]}auth`;
+
+        if (i == 0) {
+          const newObjectThing = { [name]: 1 };
+          auth.push(newObjectThing);
+          // console.log("pitbull: ");
+        } else {
+          const newObjectThing = { [name]: 0 };
+          auth.push(newObjectThing);
+          // console.log("pitbull: ", auth);
+        }
+      }
+
+      console.log("auth thing: ", auth);
+
+      // for (const module of decoded.assignedModules) {
+      //   const name = `modul${module}auth`;
+      //   auth.push(Object.create({ [name]: 1 }));
+      // }
+
+      const newToken = jwt.sign(
         {
           userId: userData.id,
           email: email,
           role: userData.role,
-          modul1Auth: 1,
-          modul2Auth: 0,
+          assignedModules: decoded.assignedModules,
+          moduleAuth: auth,
         },
         process.env.JWT_SECRET as string,
         { expiresIn: "24h" },
@@ -228,7 +259,7 @@ export class userController {
       return res.status(200).json({
         success: true,
         message: `user successfully update`,
-        token: token,
+        token: newToken,
         userId: userData.id,
         data: response,
       });

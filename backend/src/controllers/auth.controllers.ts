@@ -42,7 +42,7 @@ export class authController {
         return res.status(400).json({
           success: false,
           message:
-            "Name, Email, Role, PositionId, clientId and assigned quizzes are required.",
+            "Name, Email, Role, PositionId, clientId and assigned modules are required.",
         });
       }
 

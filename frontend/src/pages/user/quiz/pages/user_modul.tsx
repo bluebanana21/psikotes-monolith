@@ -8,13 +8,32 @@ import type {
   responseType,
 } from "../../../../interfaces/interfaces";
 import { useModal } from "../../../../components/modal/Modal_alert";
+import { useQuery } from "@tanstack/react-query";
+
+// Example of token before user register after email
+// eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im0uYWZmYW5mYWhyb3ppQHByb3Rvbm1haWwuY29tIiwicm9sZSI6InVzZXIiLCJhc3NpZ25lZE1vZHVsZXMiOlsxLDJdLCJpYXQiOjE3ODkzNjg0MDgsImV4cCI6MTc4OTQ1NDgwOH0.xrFCDJP-tn5mj1bBJ-Qj1Uujsj28UtQ-G1r4x7xczjw
+const getModule = (token: any) => {
+  return useQuery({
+    queryKey: ["modules"],
+    queryFn: async () => {
+      const res = await fetch(`/api/test-module/${token}`);
+      if (!res.ok) {
+        throw new Error("Failed to fetch module data");
+      }
+      return await res.json();
+    },
+  });
+};
 
 function UserModul() {
   const [userResponse, setUserResponse] = useState<responseType>();
-  const [modulResponse, setModulResponse] = useState<responseType>();
+  // const [modulResponse, setModulResponse] = useState<responseType>();
   const { confirm } = useModal();
   const navigate = useNavigate();
   const userId = localStorage.getItem("userId");
+  const token = localStorage.getItem("token");
+
+  const { data: moduleResponse, isLoading: moduleLoading } = getModule(token);
 
   const [progress, setProgress] = useState({
     modul1Done: localStorage.getItem("modul1Done") === "true",
@@ -40,12 +59,12 @@ function UserModul() {
   // -----------------------
 
   useEffect(() => {
-    fetch("/api/get-module/")
-      .then((res) => res.json())
-      .then((data) => {
-        setModulResponse(data);
-      })
-      .catch((error) => console.error(`error fetching modules ${error}`));
+    // fetch("/api/get-module/")
+    //   .then((res) => res.json())
+    //   .then((data) => {
+    //     setModulResponse(data);
+    //   })
+    //   .catch((error) => console.error(`error fetching modules ${error}`));
 
     fetch(`/api/get-users/${userId}`)
       .then((res) => res.json())
@@ -53,7 +72,7 @@ function UserModul() {
         setUserResponse(data);
       })
       .catch((error) => console.error(`error fetching modules ${error}`));
-  });
+  }, []);
 
   useEffect(() => {
     const updateProgress = () => {
@@ -101,6 +120,10 @@ function UserModul() {
     }
   }, [progress.modul2Done]);
 
+  if (moduleLoading) {
+    return <h1>loading...</h1>;
+  }
+
   return (
     <div className="flex flex-col items-center px-6 md:px-20 py-10 space-y-10">
       {/* UPPER */}
@@ -123,7 +146,7 @@ function UserModul() {
 
       {/* MIDDLE */}
       <div className="flex flex-wrap w-full max-w-5xl justify-center items-stretch gap-10">
-        {modulResponse?.data.map((modul: modulType) => (
+        {moduleResponse?.data.map((modul: modulType) => (
           <div
             id={modul.id.toString()}
             className="card w-full sm:w-80 bg-base-100 rounded-xl shadow-sm"

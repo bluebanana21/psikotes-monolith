@@ -416,7 +416,7 @@ const Modal = () => {
         assignedModules: userQuizzes,
       });
 
-      console.log(data);
+      console.log("dolphin", data);
 
       const response = await fetch("/api/register", {
         method: "POST",
