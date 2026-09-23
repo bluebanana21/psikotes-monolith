@@ -1,8 +1,13 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAlert } from "../../components/alert";
-import StepsProgress from "../../components/stepproggress";
-import { LiaUser } from "react-icons/lia";
+import StepsProgress from "../test/stepProgress";
+import {
+  LiaClipboardCheckSolid,
+  LiaFlagCheckeredSolid,
+  LiaUser,
+  LiaUserPlusSolid,
+} from "react-icons/lia";
 import type { modulType, responseType } from "../../interfaces/interfaces";
 import { useModal } from "../../components/modal/Modal_alert";
 import { useQuery } from "@tanstack/react-query";
@@ -28,15 +33,14 @@ function TestUserModul() {
   // const [modulResponse, setModulResponse] = useState<responseType>();
   const { confirm } = useModal();
   const navigate = useNavigate();
-  const userId = 17;
+  const userId = localStorage.getItem("userId");
   const token = localStorage.getItem("token");
+
+  const moduleId = localStorage.getItem("moduleId");
 
   const { data: moduleResponse, isLoading: moduleLoading } = getModule(token);
 
-  const [progress, setProgress] = useState({
-    modul1Done: localStorage.getItem("modul1Done") === "true",
-    modul2Done: localStorage.getItem("modul2Done") === "true",
-  });
+  // GET MODULEID FROM THE TOKEN THEN STORE IT IN LOCALSTORAGE
 
   // ----- No back button -----
   useEffect(() => {
@@ -57,13 +61,6 @@ function TestUserModul() {
   // -----------------------
 
   useEffect(() => {
-    // fetch("/api/get-module/")
-    //   .then((res) => res.json())
-    //   .then((data) => {
-    //     setModulResponse(data);
-    //   })
-    //   .catch((error) => console.error(`error fetching modules ${error}`));
-
     fetch(`/api/get-users/${userId}`)
       .then((res) => res.json())
       .then((data) => {
@@ -72,55 +69,19 @@ function TestUserModul() {
       .catch((error) => console.error(`error fetching modules ${error}`));
   }, []);
 
-  useEffect(() => {
-    const updateProgress = () => {
-      setProgress({
-        modul1Done: localStorage.getItem("modul1Done") === "true",
-        modul2Done: localStorage.getItem("modul2Done") === "true",
-      });
-    };
+  if (moduleLoading) return <h1>loading...</h1>;
 
-    updateProgress();
+  const moduleArr = moduleResponse.data.slice();
+  const currentStep = moduleArr.findIndex((m: any) => m.id == moduleId);
 
-    const handleVisibilityChange = () => {
-      if (!document.hidden) {
-        updateProgress();
-      }
-    };
-
-    const handleFocus = () => {
-      updateProgress();
-    };
-
-    window.addEventListener("storage", updateProgress);
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    window.addEventListener("focus", handleFocus);
-
-    return () => {
-      window.removeEventListener("storage", updateProgress);
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-      window.removeEventListener("focus", handleFocus);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (progress.modul2Done) {
-      confirm({
-        intent: "finish",
-        title: "All moduls finished",
-        message: "Please click the button below.",
-        confirmText: "Ok",
-      }).then((result) => {
-        if (result) {
-          navigate("/");
-        }
-      });
-    }
-  }, [progress.modul2Done]);
-
-  if (moduleLoading) {
-    return <h1>loading...</h1>;
-  }
+  console.log("assignedModules: ", moduleArr);
+  console.log("current step:", currentStep);
+  const moduleFormatted = moduleArr.map((module: any) => ({
+    label: module.title,
+    icon: <LiaClipboardCheckSolid />,
+  }));
+  moduleFormatted.unshift({ label: "Register", icon: <LiaUserPlusSolid /> });
+  moduleFormatted.push({ label: "Finish", icon: <LiaFlagCheckeredSolid /> });
 
   return (
     <div className="flex flex-col items-center px-6 md:px-20 py-10 space-y-10">
@@ -160,21 +121,9 @@ function TestUserModul() {
                 <button
                   className="btn btn-outline btn-accent"
                   onClick={() => navigate(`/user/modul-deskripsi/${modul.id}`)}
-                  disabled={
-                    modul.id == 1
-                      ? progress.modul1Done
-                      : !progress.modul1Done || progress.modul2Done
-                  }
+                  disabled={modul.id.toString() == moduleId ? false : true}
                 >
-                  {modul.id == 1
-                    ? progress.modul1Done
-                      ? "selesai"
-                      : "Lihat Detail"
-                    : !progress.modul1Done
-                      ? "Locked"
-                      : progress.modul2Done
-                        ? "selesai"
-                        : "Lihat Detail"}
+                  {modul.id.toString() == moduleId ? "Continue" : "locked"}
                 </button>
               </div>
             </div>
@@ -185,10 +134,7 @@ function TestUserModul() {
       {/* MIDDLE */}
 
       <div className="w-full max-w-5xlh">
-        <StepsProgress
-          currentStep={progress.modul2Done ? 3 : progress.modul1Done ? 2 : 1}
-          // steps={moduleResponse?.data}
-        />
+        <StepsProgress currentStep={currentStep + 1} steps={moduleFormatted} />
       </div>
     </div>
   );

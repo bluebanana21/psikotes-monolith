@@ -41,6 +41,8 @@ function ModulDeskripsi() {
         cancelText: "Cancel",
       });
 
+      localStorage.setItem("moduleId", modulData.id.toString());
+
       if (!ok) {
         return;
       }
@@ -108,7 +110,6 @@ function ModulDeskripsi() {
             </h2>
 
             <div className="flex flex-col text-sm text-base-content p-1 space-y-2">
-              
               <span className="flex items-center gap-2">
                 <LiaChartBar size="24" /> jumlah soal: {modulData.jumlahSoal}
               </span>
@@ -118,7 +119,7 @@ function ModulDeskripsi() {
               className="btn btn-primary mt-4 w-full"
               onClick={handleMulai}
             >
-              mulai Mengerjakan
+              Mulai mengerjakan
             </button>
           </div>
         }

@@ -9,26 +9,27 @@ import "dotenv/config";
 
 export class answerController {
   static async testSendAnswers(req: any, res: any) {
+    let answerTest: results = req.body.answerData;
+    let time = req.body.time;
+    const token = req.body.token;
+    let moduleId = req.body.moduleId;
+
     try {
-      let answerTest: results;
-      let time;
       const userId = req.user.userId;
       const quizId = req.params.quizId;
       console.log(req.body);
-      try {
-        answerTest = req.body.answerData;
-        time = req.body.time;
-      } catch (error) {
-        return res.status(400).json({
-          success: false,
-          message: `invalid data format ${error}`,
-        });
-      }
-      console.info(`USER ID IS ${userId} !!!!!!`);
 
+      console.info(`USER ID IS ${userId} !!!!!!`);
       const userData = await dbUserService.getUserById(userId);
 
-      if (!quizId || !answerTest.answers || !time || !userId || isNaN(userId)) {
+      if (
+        !token ||
+        !quizId ||
+        !answerTest.answers ||
+        !time ||
+        !userId ||
+        isNaN(userId)
+      ) {
         return res.status(400).json({
           success: false,
           message: "Failed to send answers",
@@ -58,59 +59,67 @@ export class answerController {
 
         const reviewId = await evalService.evaluateAnswer(rawResults, userId);
 
-        let newToken;
+        const decoded: any = jwt.verify(
+          token,
+          process.env.JWT_SECRET as string,
+        );
 
-        if (quizId == 1) {
-          await dbResultsService.changeModul1Status(0, userId);
-          await dbResultsService.changeModul2Status(1, userId);
-          console.log("----- Submitting quiz 1 --------");
-          console.log(`===== Quiz ID : ${quizId} =====`);
-          newToken = jwt.sign(
-            {
-              userId: userId,
-              email: userData.email,
-              role: userData.role,
-              modul1Auth: 0, // Cant access modul 1 anymore
-              modul2Auth: 1, // Can only access modul 2 now
-            },
-            process.env.JWT_SECRET as string,
-            { expiresIn: "24h" },
-          );
+        console.log("moduleId from local storage", moduleId);
 
-          console.log("======== WE HAVE SUBMITTED THE FIRST QUIZ ========");
+        const assignedModules = decoded.assignedModules;
+        const currentModuleIndex = assignedModules.findIndex(
+          (am: any) => am == moduleId,
+        );
 
-          return res.status(201).json({
-            success: true,
-            messsage: "sorta works. ig (check if either kostick or CFIT)",
-            data: {
-              reviewId: reviewId,
-            },
-            token: newToken,
-          });
-        } else {
-          console.log("----- Submitting quiz 2 --------");
-          await dbResultsService.changeModul2Status(0, userId);
-          newToken = jwt.sign(
-            {
-              userId: userId,
-              email: userData.email,
-              role: userData.role,
-              modul1Auth: 0, // Cant access modul 1
-              modul2Auth: 0, // Cant access modul 2
-            },
-            process.env.JWT_SECRET as string,
-            { expiresIn: "24h" },
-          );
+        const nextModuleIdx = currentModuleIndex + 1;
+        console.log("current module idx: ", currentModuleIndex);
+        console.log("next module idx: ", nextModuleIdx);
 
-          return res.status(201).json({
-            success: true,
-            messsage: "sorta works. ig (check if either kostick or CFIT)",
-            data: {
-              reviewId: reviewId,
-            },
-            token: newToken,
-          });
+        // const auth = decoded.moduleAuth.map((ma: any, id: any) =>
+        //   Object.keys(ma)[0] == `module${moduleId}auth`
+        //     ? { [`module${moduleId}auth`]: 0 }
+        //     : id == nextModuleIdx
+        //       ? { [`module${id}auth`]: 1 }
+        //       : { ...ma },
+        // );
+
+        const auth = [];
+
+        for (let i = 0; i < decoded.assignedModules.length; i++) {
+          console.log("meow", decoded.assignedModules[i]);
+          const name = `module${decoded.assignedModules[i]}auth`;
+
+          if (i == nextModuleIdx) {
+            const newObjectThing = { [name]: 1 };
+            moduleId = decoded.assignedModules[i];
+            auth.push(newObjectThing);
+          } else {
+            const newObjectThing = { [name]: 0 };
+            auth.push(newObjectThing);
+          }
         }
+
+        const tokenObj = {
+          userId: userId,
+          email: userData.email,
+          role: userData.role,
+          assignedModules: assignedModules,
+          moduleAuth: auth,
+        };
+
+        const newToken = jwt.sign(tokenObj, process.env.JWT_SECRET as string, {
+          expiresIn: "24h",
+        });
+
+        return res.status(201).json({
+          success: true,
+          messsage: "sorta works. ig (check if either kostick or CFIT)",
+          data: {
+            reviewId: reviewId,
+          },
+          token: newToken,
+          moduleId: moduleId,
+        });
       } catch (error) {
         console.error(`Kostick eval failed ${error}`);
         console.log(req.body);

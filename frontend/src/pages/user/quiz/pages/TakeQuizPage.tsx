@@ -1,6 +1,9 @@
 import QuizInstructionCard from "../components/QuizCard/QuizInstructionMain";
 import QuizLayoutController from "../components/QuizCard/Layout/QuizLayoutController";
+
 import { useQuiz } from "../context/QuizProvider";
+// import { useQuiz } from "../context/quizProviderTest";
+
 import { useModal } from "../../../../components/modal/Modal_alert";
 import Pagination from "../components/Pagination";
 import { useEffect, useState } from "react";
@@ -146,6 +149,8 @@ export default function TakeQuizPage() {
       selectedCheckboxes={selectedCheckboxes}
       onRadioChange={handleChoiceChange}
       onCheckboxChange={handleCheckboxChange}
+      title={""}
+      progressValue={0}
     />
   );
 
@@ -259,22 +264,6 @@ export default function TakeQuizPage() {
                 Next
               </button>
             )}
-          {/* 
-          {currentView === "quiz" &&
-            isLastQuestion &&
-            !isCheckbox &&
-            !isLastSection &&
-            !isSectionComplete &&
-            quizId == 1 && (
-              <button
-                type="button"
-                className="btn btn-outline"
-                onClick={handleUnansweredQuestion}
-                // disabled={!isSectionComplete}
-              >
-                Next Section
-              </button>
-            )} */}
 
           {currentView === "quiz" &&
             isLastQuestion &&
@@ -291,11 +280,10 @@ export default function TakeQuizPage() {
               </button>
             )}
 
-          {currentView === "quiz" &&
+          {/* {currentView === "quiz" &&
             isLastQuestion &&
             !isCheckbox &&
-            isLastSection &&
-            quizId == 1 && (
+            isLastSection && (
               <button
                 type="button"
                 className="btn btn-outline"
@@ -304,7 +292,7 @@ export default function TakeQuizPage() {
               >
                 Submit
               </button>
-            )}
+            )} */}
 
           {/* Navigation Requirements for Second Quiz */}
 
@@ -354,8 +342,7 @@ export default function TakeQuizPage() {
           {currentView === "quiz" &&
             isLastQuestion &&
             !isCheckbox &&
-            isLastSection &&
-            quizId == 2 && (
+            isLastSection && (
               <button
                 type="button"
                 className="btn btn-outline"

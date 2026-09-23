@@ -400,6 +400,7 @@ export class surveyController {
       return res.status(200).json({
         message: "successfully fetched data",
         data: moduleArr,
+        
       });
     } catch (error) {
       console.log(error);

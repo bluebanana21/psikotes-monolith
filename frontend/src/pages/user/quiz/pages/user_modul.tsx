@@ -1,8 +1,13 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAlert } from "../../../../components/alert";
-import StepsProgress from "../../../../components/stepproggress";
-import { LiaUser } from "react-icons/lia";
+import StepsProgress from "../../../test/stepProgress";
+import {
+  LiaClipboardCheckSolid,
+  LiaFlagCheckeredSolid,
+  LiaUser,
+  LiaUserPlusSolid,
+} from "react-icons/lia";
 import type {
   modulType,
   responseType,
@@ -121,9 +126,15 @@ function UserModul() {
     }
   }, [progress.modul2Done]);
 
-  if (moduleLoading) {
-    return <h1>loading...</h1>;
-  }
+  if (moduleLoading) return <h1>loading...</h1>;
+
+  const moduleArr = moduleResponse.data.slice();
+  const moduleFormatted = moduleArr.map((module: any) => ({
+    label: module.title,
+    icon: <LiaClipboardCheckSolid />,
+  }));
+  moduleFormatted.unshift({ label: "Register", icon: <LiaUserPlusSolid /> });
+  moduleFormatted.push({ label: "Finish", icon: <LiaFlagCheckeredSolid /> });
 
   return (
     <div className="flex flex-col items-center px-6 md:px-20 py-10 space-y-10">
@@ -188,7 +199,7 @@ function UserModul() {
       <div className="w-full max-w-5xlh">
         <StepsProgress
           currentStep={progress.modul2Done ? 3 : progress.modul1Done ? 2 : 1}
-          steps={moduleResponse?.data}
+          steps={moduleFormatted}
         />
       </div>
     </div>

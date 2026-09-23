@@ -5,6 +5,6 @@ create table if not exists questionchoices(
     questionId UUID,
     status int, 
     imagePath LONGTEXT,
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (questionId) REFERENCES questions(id) ON DELETE CASCADE 
 );

@@ -210,7 +210,6 @@ export class userController {
 
       const decoded: any = jwt.verify(token, process.env.JWT_SECRET as string);
 
-      // const auth = [{ modul1Auth: 1 }, { modul2Auth: 0 }];
       const auth = [];
 
       console.log("mamma mia", decoded.assignedModules);
@@ -222,11 +221,9 @@ export class userController {
         if (i == 0) {
           const newObjectThing = { [name]: 1 };
           auth.push(newObjectThing);
-          // console.log("pitbull: ");
         } else {
           const newObjectThing = { [name]: 0 };
           auth.push(newObjectThing);
-          // console.log("pitbull: ", auth);
         }
       }
 
@@ -261,6 +258,7 @@ export class userController {
         message: `user successfully update`,
         token: newToken,
         userId: userData.id,
+        moduleId: Object.values(auth[0] as Object),
         data: response,
       });
     } catch (error) {

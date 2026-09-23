@@ -1,9 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAlert } from "../../../../components/alert";
-import { LiaGraduationCapSolid, LiaKeySolid, LiaUser } from "react-icons/lia";
+import {
+  LiaClipboardCheckSolid,
+  LiaFlagCheckeredSolid,
+  LiaGraduationCapSolid,
+  LiaKeySolid,
+  LiaUser,
+  LiaUserPlusSolid,
+} from "react-icons/lia";
 import { PiGenderIntersexLight } from "react-icons/pi";
-import StepsProgress from "../../../../components/stepproggress";
+import StepsProgress from "../../../test/stepProgress";
 import { motion } from "framer-motion";
 import Webcam from "react-webcam";
 import { useLoading } from "../../../../context/LoadingContext";
@@ -73,47 +80,37 @@ function UserRegister() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     await wrap(async () => {
-      console.log(
-        JSON.stringify({
-          name,
-          password,
-          gender,
-          DoB,
-          PoB,
-          pendidikan,
-          email,
-          role,
-          token: localStorage.getItem("token"),
-          // verificationImage: capturedImage,
-        }),
-      );
+      const data = JSON.stringify({
+        name,
+        password,
+        gender,
+        DoB,
+        PoB,
+        pendidikan,
+        email,
+        role,
+        token: localStorage.getItem("token"),
+        // verificationImage: capturedImage,
+      });
+      console.log(data);
       const response = await fetch("/api/user-register", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          name,
-          password,
-          gender,
-          DoB,
-          PoB,
-          pendidikan,
-          email,
-          role,
-          token: localStorage.getItem("token"),
-          // verificationImage: capturedImage,
-        }),
+        body: data,
       });
 
       if (response.ok) {
-        const data = await response.json();
+        const resp = await response.json();
         console.log("user registration finished");
+        console.log("register resp: ", resp);
 
         // The backend should return the JWT token
-        if (data.token) {
-          localStorage.setItem("token", data.token);
-          localStorage.setItem("userId", data.userId);
+        if (resp.token) {
+          localStorage.setItem("token", resp.token);
+          localStorage.setItem("userId", resp.userId);
+          localStorage.setItem("moduleId", resp.moduleId);
         }
 
         if (role == "user") {
@@ -130,6 +127,16 @@ function UserRegister() {
       console.log(response);
     });
   };
+
+  if (moduleLoading) return <h1>loading...</h1>;
+
+  const moduleArr = moduleResponse.data.slice();
+  const moduleFormatted = moduleArr.map((module: any) => ({
+    label: module.title,
+    icon: <LiaClipboardCheckSolid />,
+  }));
+  moduleFormatted.unshift({ label: "Register", icon: <LiaUserPlusSolid /> });
+  moduleFormatted.push({ label: "Finish", icon: <LiaFlagCheckeredSolid /> });
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen relative overflow-hidden bg-primary-slate">
@@ -277,10 +284,7 @@ function UserRegister() {
       </div>
       {role == "user" ? (
         <div className="w-1/2">
-          <StepsProgress
-            currentStep={currentStep}
-            // steps={moduleResponse?.data}
-          />
+          <StepsProgress currentStep={currentStep} steps={moduleFormatted} />
         </div>
       ) : null}
     </div>

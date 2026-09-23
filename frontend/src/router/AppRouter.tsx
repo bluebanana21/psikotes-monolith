@@ -20,7 +20,10 @@ import UserModul from "../pages/user/quiz/pages/user_modul";
 import UserLayout from "../layout/UserLayout";
 import ModulDeskripsi from "../pages/user/quiz/pages/modulDeskripsi";
 import TableExport from "../pages/test/tableForExport";
+
 import { QuizProvider } from "../pages/user/quiz/context/QuizProvider";
+// import { QuizProvider } from "../pages/user/quiz/context/quizProviderTest";
+
 import UploadExcelPage from "../pages/test/uploadExcelPage";
 import { ModalProvider } from "../components/modal/Modal_alert";
 import ForgotPassword from "../pages/auth/forgot-password";
@@ -33,7 +36,6 @@ import WebcamCapture from "../pages/test/WebcamCapture";
 import Board from "../pages/test/tictactoe";
 import AddQuiz from "../pages/test/addQuiz";
 import ViewAltQuiz from "../pages/test/altViewQuiz";
-import { AltQuizProvider } from "../pages/test/altQuizProvider";
 import TestTable from "../pages/test/testTable";
 import QuizList from "../pages/test/quizList";
 import TestUserModul from "../pages/test/testUserModul";
@@ -204,10 +206,13 @@ function AppRouter() {
                     <ProtectedRoute
                       allowedRoles={["user", "super_admin", "admin"]}
                     >
-                      <UserModul />
+                      {/* <UserModul /> */}
+                      <TestUserModul />
                     </ProtectedRoute>
                   }
                 />
+
+                {/* <Route path="/test-user-modul" element={<TestUserModul />} /> */}
 
                 <Route
                   path="/user/modul-deskripsi/:id"
@@ -220,7 +225,7 @@ function AppRouter() {
                   }
                 />
 
-                <Route
+                {/* <Route
                   path="/user/quiz"
                   element={
                     <ProtectedRoute
@@ -229,7 +234,7 @@ function AppRouter() {
                       <UserModul />
                     </ProtectedRoute>
                   }
-                />
+                /> */}
 
                 <Route
                   path="/user/quiz-deskripsi/:id"
@@ -256,15 +261,6 @@ function AppRouter() {
                 }
               />
 
-              <Route
-                path="alt-quiz/:quizId"
-                element={
-                  <AltQuizProvider>
-                    <TakeQuizPage />
-                  </AltQuizProvider>
-                }
-              />
-
               {/* Route buat testing */}
               <Route
                 path="/user/register/:token?/:email?/:role?"
@@ -286,8 +282,6 @@ function AppRouter() {
               />
 
               <Route path="/quiz-list" element={<QuizList />} />
-
-              <Route path="/test-user-modul" element={<TestUserModul />} />
 
               <Route path="/camera-verif" element={<WebcamCapture />} />
               <Route path="/tictactoe-test" element={<Board />} />

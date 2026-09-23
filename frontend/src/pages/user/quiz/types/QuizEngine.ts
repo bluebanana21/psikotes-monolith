@@ -5,14 +5,23 @@ export function useQuizEngine(quizId: string, quiz: any | null) {
   const baseKey = `timer_modul_${quizId}_section_`;
 
   const getSectionTime = (sectionIndex: number): number => {
+    console.log("PLEASEEEEE TRIGGER");
     if (!quiz) return 0;
-    return quiz.sections[sectionIndex]?.time ?? 0;
+
+    console.log("Get SectionTime func: ", quiz.sections[sectionIndex]?.time);
+
+    return quiz.sections[sectionIndex]?.time
+      ? quiz.sections[sectionIndex]?.time
+      : 0;
   };
 
   return {
     initState() {
       const initialSection = 0;
       const initialTime = getSectionTime(initialSection);
+
+      console.log("initial section: ", initialSection);
+      console.log("initial time: ", initialTime);
 
       return {
         selectedAnswers: {},
@@ -26,6 +35,8 @@ export function useQuizEngine(quizId: string, quiz: any | null) {
     loadTime(section: number): number {
       const key = baseKey + section;
       const saved = localStorage.getItem(key);
+      console.log("get section time", getSectionTime(section));
+      console.log("load time please", saved);
       return saved ? Number(saved) : getSectionTime(section);
     },
 
@@ -43,7 +54,7 @@ export function useQuizEngine(quizId: string, quiz: any | null) {
     handleChoice(
       prev: SingleAnswers,
       questionId: number,
-      choice: number
+      choice: number,
     ): SingleAnswers {
       return { ...prev, [questionId]: choice };
     },
@@ -52,7 +63,7 @@ export function useQuizEngine(quizId: string, quiz: any | null) {
       prev: MultiAnswers,
       questionId: number,
       questionChoiceId: number,
-      max: number = 2
+      max: number = 2,
     ): MultiAnswers {
       const current = prev[questionId] ?? [];
       const exists = current.includes(questionChoiceId);
@@ -86,6 +97,7 @@ export function useQuizEngine(quizId: string, quiz: any | null) {
     },
 
     jumpToSection(section: number): number {
+      console.log("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
       return Math.max(0, section - 1);
     },
 
@@ -97,6 +109,9 @@ export function useQuizEngine(quizId: string, quiz: any | null) {
       this.saveTime(prevState.currentSection, prevState.time);
 
       const Newtime = this.loadTime(nextSection);
+
+      console.log("previous state of thng: ", prevState);
+      console.log("newxt section: ", nextSection);
 
       return {
         ...prevState,
@@ -111,6 +126,9 @@ export function useQuizEngine(quizId: string, quiz: any | null) {
 
       const section = prevState.currentSection;
       const duration = getSectionTime(section);
+      console.log("section in timer compeonent ", section.currentSection);
+      console.log("duration: ", duration);
+      console.log("section data ig:", section);
 
       if (duration <= 0) {
         return prevState;
@@ -154,12 +172,12 @@ export function useQuizEngine(quizId: string, quiz: any | null) {
 
     formatAnswers(
       selectedAnswers: SingleAnswers,
-      selectedCheckboxes: MultiAnswers
+      selectedCheckboxes: MultiAnswers,
     ) {
       const formatted: Array<{ questionChoiceId: number }> = [];
 
       Object.values(selectedAnswers).forEach((choiceId) =>
-        formatted.push({ questionChoiceId: choiceId })
+        formatted.push({ questionChoiceId: choiceId }),
       );
 
       Object.entries(selectedCheckboxes).forEach((q, a) => {
