@@ -13,7 +13,6 @@ import {
 } from "../types/QuizEngine";
 import { useModal } from "../../../../components/modal/Modal_alert";
 import { useLoading } from "../../../../context/LoadingContext";
-import { useIdentityVerification } from "../../../../pages/test/identityVerification";
 import Webcam from "react-webcam";
 import type { responseType } from "../../../../interfaces/interfaces";
 import { useQuery } from "@tanstack/react-query";
@@ -46,9 +45,9 @@ type QuizContextType = {
   progressValue: any;
   progressLabel: string;
   currentView: QuizView;
-  isInstructionStep: boolean;
+  // isInstructionStep: boolean;
 
-  handleChoiceChange: (q: number, choice: number) => void;
+  handleChoiceChange: (q: number, choice: number, status: number) => void;
   handleCheckboxChange: (q: number, choice: number, checked: boolean) => void;
   handleNext: () => void;
   handlePrevious: () => void;
@@ -198,15 +197,24 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   const progressValue =
     totalSections > 0 ? (currentStep / totalSections) * 100 : 0;
 
-  // useEffect(() => {
-  //   if (currentView === "instruction") {
-  //     pauseTimer();
-  //   } else {
-  //     startTimer();
-  //   }
+  const currentSection = quiz?.sections[currentStep];
 
-  //   return pauseTimer;
-  // }, [currentStep, currentView]);
+  const questionsInSection = currentSection?.questions.length ?? 0;
+
+  const isInstructionStep = currentSection?.stage == "instruction";
+
+  const currentView: QuizView = isInstructionStep ? "instruction" : "quiz";
+
+  // PRETTY SURE THIS USEEFFECT IS WHY TIMER STILL RUNS AFTER SUBMITTING THE QUIZ
+  useEffect(() => {
+    if (currentView === "instruction") {
+      pauseTimer();
+    } else {
+      startTimer();
+    }
+
+    return pauseTimer;
+  }, [currentStep, currentView]);
 
   const handleTimeWarning = async () => {
     const ok = await confirm({
@@ -225,9 +233,9 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
   const timeWarning = (time: any) => {
     if (time === 100) {
-      console.log("--------------------------");
-      console.log("Time has reached 100 seconds");
-      console.log("--------------------------");
+      // console.log("--------------------------");
+      // console.log("Time has reached 100 seconds");
+      // console.log("--------------------------");
       pauseTimer();
       handleTimeWarning();
     }
@@ -249,9 +257,9 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
         );
       }
 
-      console.log("time to finish ", timeToFinish.current);
+      // console.log("time to finish ", timeToFinish.current);
       setTime((prev: any) => {
-        console.log("prev time thing: ", prev);
+        // console.log("prev time thing: ", prev);
         const newTime = prev - 1;
         engine.saveTime(currentStep, newTime);
 
@@ -285,8 +293,8 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const handleChoiceChange = (q: number, choice: number) => {
-    setSelectedAnswers((prev) => engine.handleChoice(prev, q, choice));
+  const handleChoiceChange = (q: number, choice: number, status: number) => {
+    setSelectedAnswers((prev) => engine.handleChoice(prev, q, choice, status));
   };
 
   const handleCheckboxChange = (
@@ -305,12 +313,12 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
       currentQuestionIndex === questionsInSection - 1;
 
     // ONLY for quizId === 1: Check for unanswered questions when trying to move to next section
-    if (quizId === "1" && isLastQuestionInSection) {
+    if (isLastQuestionInSection) {
       // Check if there are unanswered questions in current section
       if (hasUnansweredQuestionsInCurrentSection()) {
-        console.log(
-          "Found unanswered questions in section. Navigating to first unanswered...",
-        );
+        // console.log(
+        //   "Found unanswered questions in section. Navigating to first unanswered...",
+        // );
 
         // Navigate to first unanswered question instead of going to next section
         const navigated = navigateToFirstUnanswered();
@@ -351,7 +359,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
   const handleSectionChange = (section: number) => {
     setCurrentStep(engine.jumpToSection(section));
-    console.log("section timer mmmmm: ");
+    // console.log("section timer mmmmm: ");
     setCurrentQuestionIndex(0);
   };
 
@@ -395,9 +403,9 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   };
 
   const navigateToFirstUnanswered = () => {
-    console.log(
-      "Navigating to first unanswered question in current section...",
-    );
+    // console.log(
+    //   "Navigating to first unanswered question in current section...",
+    // );
     if (!quiz) return false;
 
     const section = quiz.sections[currentStep];
@@ -411,7 +419,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
       // Periksa kalo pilihan ganda biasa
       if (question.type === "single" || question.type === "choice") {
         if (!selectedAnswers[questionId]) {
-          console.log(`Found unanswered single-choice question at index ${i}`);
+          // console.log(`Found unanswered single-choice question at index ${i}`);
           setCurrentQuestionIndex(i);
           return true;
         }
@@ -423,14 +431,14 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
           !selectedCheckboxes[questionId] ||
           selectedCheckboxes[questionId].length === 0
         ) {
-          console.log(`Found unanswered multi-choice question at index ${i}`);
+          // console.log(`Found unanswered multi-choice question at index ${i}`);
           setCurrentQuestionIndex(i);
           return true;
         }
       }
     }
 
-    console.log("No unanswered questions found in current section");
+    // console.log("No unanswered questions found in current section");
     return false;
   };
 
@@ -449,18 +457,20 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
       localStorage.removeItem(getStorageKey(key));
     });
 
-    console.log(`Cleared saved progress for quiz ${quizId}`);
+    // console.log(`Cleared saved progress for quiz ${quizId}`);
   };
 
   const submitQuiz = async () => {
     pauseTimer();
-    console.log("BEAS - TIEE - BOYS");
+    // console.log("BEAS - TIEE - BOYS");
     const token = localStorage.getItem("token");
     const moduleId: any = localStorage.getItem("moduleId");
 
     await wrap(async () => {
       if (hasSubmitted.current) return;
       hasSubmitted.current = true;
+
+      console.log("selected answers thing omg: ", selectedAnswers);
 
       const radioAnswers = Object.entries(selectedAnswers).map(
         ([_, choiceId]) => ({
@@ -476,34 +486,46 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
       const combinedAnswers = [...radioAnswers, ...checkboxAnswers];
 
       try {
-        console.log("Submitting quiz data:", {
-          quizId,
+        // console.log("Submitting quiz data:", {
+        //   quizId,
+        //   time: timeToFinish.current,
+        //   answerData: { answers: combinedAnswers },
+        //   token: localStorage.getItem("token"),
+        // });
+
+        const data = JSON.stringify({
           time: timeToFinish.current,
-          answerData: { answers: combinedAnswers },
-          token: localStorage.getItem("token"),
+          token: token,
+          moduleId: moduleId,
+          answerData: {
+            answers: combinedAnswers,
+          },
         });
 
-        const response = await fetch(`/api/send-quiz/${quizId}`, {
+        let url: string;
+        if (quizId == "1" || quizId == "2") {
+          url = `/api/send-quiz/${quizId}`;
+        } else {
+          url = `/api/alt-send-quiz/${quizId}`;
+        }
+
+        const response = await fetch(url, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
-          body: JSON.stringify({
-            time: timeToFinish.current,
-            token: token,
-            moduleId: moduleId,
-            answerData: {
-              answers: combinedAnswers,
-            },
-          }),
+          body: data,
         });
+
+        console.log("responseeee thing: ", response);
+        console.log("pokémon: ", data);
 
         if (response.ok) {
           const data = await response.json();
 
           if (data.token) {
-            console.log("Setting new token");
+            // console.log("Setting new token");
             localStorage.setItem("token", data.token);
             localStorage.setItem("moduleId", data.moduleId);
           }
@@ -515,7 +537,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
           navigate("/user/modul");
         } else {
-          console.log("Failed to send survey");
+          // console.log("Failed to send survey");
 
           Object.keys(localStorage)
             .filter((x) => x.includes(`quiz_${quizId}`))
@@ -556,46 +578,32 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
   if (quizLoading) return <h1>Loading...</h1>;
 
-  console.log("quizId", quizId);
-  console.log("quizData: ", quiz);
+  // console.log("quizId", quizId);
+  // console.log("quizData: ", quiz);
 
-  const currentSection = quiz.sections[currentStep];
+  // const currentSection = quiz.sections[currentStep];
 
-  const questionsInSection = currentSection.questions.length;
+  // const questionsInSection = currentSection.questions.length;
 
-  console.log("current section data", currentSection);
+  // console.log("current section data", currentSection);
 
-  const instructionArr: any = [];
+  // const isInstructionStep = currentSection.stage == "instruction";
 
-  quiz.sections.forEach((section: any, idx: any) => {
-    console.log("section: ", section);
-    if (section.stage == "instruction") {
-      instructionArr.push(idx);
-    }
-  });
+  // const currentView: QuizView = isInstructionStep ? "instruction" : "quiz";
 
-  console.log("instruction sections", instructionArr);
+  // const pauseOnInstruction = (currentView: any) => {
+  //   if (currentView === "instruction") {
+  // console.log("timer is paused rigt now");
+  //     return pauseTimer();
+  //   } else {
+  // console.log("timer is runnig lol");
+  //     return startTimer();
+  //   }
+  // };
 
-  const isInstructionStep = instructionArr.includes(currentStep);
+  // pauseOnInstruction(currentView);
 
-  const currentView: QuizView =
-    isInstructionStep || currentStep == 0 ? "instruction" : "quiz";
-
-  const pauseOnInstruction = (currentView: any) => {
-    if (currentView === "instruction") {
-      console.log("timer is paused rigt now");
-      return pauseTimer();
-    } else {
-      console.log("timer is runnig lol");
-      return startTimer();
-    }
-    // console.log("AAAAAAAAAAAAAAAAAAAA");
-    // return pauseTimer;
-  };
-
-  pauseOnInstruction(currentView);
-
-  // pauseTimer();
+  pauseTimer();
 
   return (
     <>
@@ -624,7 +632,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
           progressValue: progressValue,
           progressLabel: `Section ${currentStep + 1} of ${totalSections}`,
           currentView,
-          isInstructionStep,
+          // isInstructionStep,
           handleChoiceChange,
           handleCheckboxChange,
           handleNext,

@@ -108,7 +108,7 @@ function TestUserModul() {
         {moduleResponse?.data.map((modul: modulType) =>
           modul.title == "Finish" || modul.title == "Register" ? null : (
             <div
-              id={uuidv4()}
+              key={uuidv4()}
               className="card w-full sm:w-80 bg-base-100 rounded-xl shadow-sm"
             >
               <div className="card-body">

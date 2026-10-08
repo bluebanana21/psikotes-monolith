@@ -13,8 +13,9 @@ export default function QuizLayoutController({
   navigation,
   instruction,
 }: QuizControllerProps & { instruction?: React.ReactNode }) {
-  console.log("quizcontroller")
+  console.log("quizcontroller");
   if (stage === "instruction") {
+    console.log("this is an instruction thing");
     return (
       <QuizInstructionLayout
         title={title}
@@ -25,16 +26,18 @@ export default function QuizLayoutController({
         navigation={navigation}
       />
     );
+  } else {
+    console.log("this is NOT an instruction thing");
+    return (
+      <QuizLayout
+        title={title}
+        description={description}
+        leftContent={leftContent}
+        //progress bar lol
+        progressValue={progressValue}
+        rightContent={rightContent}
+        navigation={navigation}
+      />
+    );
   }
-  return (
-    <QuizLayout
-      title={title}
-      description={description}
-      leftContent={leftContent}
-      //progress bar lol
-      progressValue={progressValue}
-      rightContent={rightContent}
-      navigation={navigation}
-    />
-  );
 }

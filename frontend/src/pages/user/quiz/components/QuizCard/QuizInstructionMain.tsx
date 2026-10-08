@@ -23,7 +23,7 @@ export default function QuizInstructionCard({
         {question.questionInstructions &&
         typeof question.questionInstructions === "string" ? (
           <div
-            className="prose border-1 border-red-700 bg-red-200/50 opacity-90 rounded-2xl max-w-none mt-5 p-2"
+            className="prose border border-red-700 bg-red-200/50 opacity-90 rounded-2xl max-w-none mt-5 p-2"
             dangerouslySetInnerHTML={{ __html: question.questionInstructions }}
           ></div>
         ) : (

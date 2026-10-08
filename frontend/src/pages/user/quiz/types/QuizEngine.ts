@@ -6,7 +6,11 @@ export function useQuizEngine(quizId: string, quiz: any | null) {
 
   const getSectionTime = (sectionIndex: number): number => {
     console.log("PLEASEEEEE TRIGGER");
-    if (!quiz) return 0;
+
+    if (!quiz) {
+      console.log("frew gooodend");
+      return 0;
+    }
 
     console.log("Get SectionTime func: ", quiz.sections[sectionIndex]?.time);
 
@@ -55,6 +59,7 @@ export function useQuizEngine(quizId: string, quiz: any | null) {
       prev: SingleAnswers,
       questionId: number,
       choice: number,
+      status: number
     ): SingleAnswers {
       return { ...prev, [questionId]: choice };
     },
@@ -97,7 +102,7 @@ export function useQuizEngine(quizId: string, quiz: any | null) {
     },
 
     jumpToSection(section: number): number {
-      console.log("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
+      // console.log("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
       return Math.max(0, section - 1);
     },
 
@@ -126,7 +131,7 @@ export function useQuizEngine(quizId: string, quiz: any | null) {
 
       const section = prevState.currentSection;
       const duration = getSectionTime(section);
-      console.log("section in timer compeonent ", section.currentSection);
+      console.log("section in timer compeonent: ", section.currentSection);
       console.log("duration: ", duration);
       console.log("section data ig:", section);
 
@@ -174,14 +179,16 @@ export function useQuizEngine(quizId: string, quiz: any | null) {
       selectedAnswers: SingleAnswers,
       selectedCheckboxes: MultiAnswers,
     ) {
-      const formatted: Array<{ questionChoiceId: number }> = [];
+      const formatted: Array<{ questionChoiceId: number, status:number }> = [];
 
       Object.values(selectedAnswers).forEach((choiceId) =>
-        formatted.push({ questionChoiceId: choiceId }),
+        // Change this thingamajig
+        formatted.push({ questionChoiceId: choiceId, status:1 }),
       );
 
       Object.entries(selectedCheckboxes).forEach((q, a) => {
-        formatted.push({ questionChoiceId: a });
+        // Change this thingamajig
+        formatted.push({ questionChoiceId: a, status:1 });
       });
 
       return formatted;

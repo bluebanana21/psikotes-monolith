@@ -142,7 +142,8 @@ export class answerController {
     // let time;
     let totalQuestions = 0;
     let correctAnswers = 0;
-    console.log("body: " + req.body);
+    console.log("sshhhhhhh, panjitong");
+    console.log("body: " + JSON.stringify(req.body));
     console.log("answers", req.body.answerData.answers);
 
     for (let answer in req.body.answerData.answers) {
