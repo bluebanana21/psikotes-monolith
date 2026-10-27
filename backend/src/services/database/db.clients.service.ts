@@ -1,4 +1,4 @@
-import { legacyQuery } from "../../config/database.conf";
+import { legacyQuery } from "../../config/database.conf.js";
 
 export class dbClientsService{
     

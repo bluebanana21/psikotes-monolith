@@ -1,4 +1,4 @@
-import type { KostickScores } from "../interfaces/answer.interface";
+import type { KostickScores } from "../interfaces/answer.interface.js";
 
 export function evaluateKostcikAnswers(
   noSoal: number,

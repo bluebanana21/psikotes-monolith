@@ -1,12 +1,12 @@
 import bcrypt from "bcrypt";
-import db, { legacyQuery, queryPromise } from "../config/database.conf.ts";
+import db, { legacyQuery, queryPromise } from "../config/database.conf.js";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import jwt from "jsonwebtoken";
-import tokenSender from "../config/tokenSender.tsx";
+import tokenSender from "../config/tokenSender.js";
 import { resolve } from "path";
-import { broadcastUpdate } from "../server/index.ts";
-import { dbUserService } from "../services/database/db.user.service.ts";
-import { dbPositionsService } from "../services/database/db.positions.service.ts";
+import { broadcastUpdate } from "../server/index.js";
+import { dbUserService } from "../services/database/db.user.service.js";
+import { dbPositionsService } from "../services/database/db.positions.service.js";
 import "dotenv/config";
 
 // email validation

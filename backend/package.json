@@ -8,7 +8,7 @@
     "drop": "node src/database/db.delete.ts",
     "dev": "npx tsx src/server/index.ts",
     "build": "tsc",
-    "start": "node dist/server.js",
+    "start": "node dist/src/server/index.js",
     "test": "jest",
     "test:watch": "jest --watch",
     "lint": "eslint src/**/*.ts",

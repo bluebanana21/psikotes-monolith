@@ -1,4 +1,4 @@
-import { legacyQuery, queryPromise } from "../../config/database.conf.ts";
+import { legacyQuery, queryPromise } from "../../config/database.conf.js";
 
 export class dbMiscService {
   // ###########

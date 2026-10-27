@@ -1,8 +1,8 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { broadcastUpdate } from "../server/index";
-import { dbUserService } from "../services/database/db.user.service";
-import { dbMiscService } from "../services/database/db.misc.service";
+import { broadcastUpdate } from "../server/index.js";
+import { dbUserService } from "../services/database/db.user.service.js";
+import { dbMiscService } from "../services/database/db.misc.service.js";
 import "dotenv/config";
 
 const validatePassword = (password: string) => {

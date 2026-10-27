@@ -1,4 +1,4 @@
-import { dbResultsService } from "../services/database/db.results.service";
+import { dbResultsService } from "../services/database/db.results.service.js";
 
 export class CIFTController {
   static async getCIFTResults(req: any, res: any) {

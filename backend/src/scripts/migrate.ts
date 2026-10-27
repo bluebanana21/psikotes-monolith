@@ -1,5 +1,5 @@
-import MigrationRunner from "../database/migrationRunner";
-import { connection } from "../config/database.conf";
+import MigrationRunner from "../database/migrationRunner.js";
+import { connection } from "../config/database.conf.js";
 import path from "path";
 import { fileURLToPath } from "url";
 import { dirname } from "path";

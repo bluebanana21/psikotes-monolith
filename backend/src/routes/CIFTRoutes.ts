@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { CIFTController } from "../controllers/CIFT.controllers.ts";
+import { CIFTController } from "../controllers/CIFT.controllers.js";
 
 const CIFTRouter = Router();
 

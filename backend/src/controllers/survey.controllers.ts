@@ -1,36 +1,18 @@
 import path from "node:path";
-import db, { legacyQuery } from "../config/database.conf.ts";
-import type { Survey } from "../interfaces/survey.interface.ts";
-import { broadcastUpdate } from "../server/index.ts";
-import { dbModulesService } from "../services/database/db.modules.service.ts";
-import { dbResultsService } from "../services/database/db.results.service.ts";
-import { dbSurveyService } from "../services/database/db.survey.service.ts";
-import { evalService } from "../services/eval.service.ts";
-import { surveyService } from "../services/survey.service.ts";
 import { mkdir, writeFile } from "node:fs/promises";
 import formidable from "formidable";
 import { v4 as uuidv4 } from "uuid";
 import * as fs from "node:fs";
-import { dbUserService } from "../services/database/db.user.service.ts";
 import jwt from "jsonwebtoken";
 import "dotenv/config";
-
-// async function storeFile(file: any) {
-//   if (!file) return null;
-
-//   const buffer = Buffer.from(await file.arrayBuffer());
-//   const uniqueName = uuidv4() + ".pdf";
-
-//   console.log("name is ", uniqueName);
-
-//   const uploadDir = path.join(process.cwd(), "uploads/assets/uploads");
-//   await mkdir(uploadDir, { recursive: true });
-
-//   const filePath = path.join(uploadDir, uniqueName);
-//   await writeFile(filePath, buffer);
-
-//   return uniqueName as string;
-// }
+import { legacyQuery } from "../config/database.conf.js";
+import type { Survey } from "../interfaces/survey.interface.js";
+import { broadcastUpdate } from "../server/index.js";
+import { dbModulesService } from "../services/database/db.modules.service.js";
+import { dbResultsService } from "../services/database/db.results.service.js";
+import { dbSurveyService } from "../services/database/db.survey.service.js";
+import { evalService } from "../services/eval.service.js";
+import { surveyService } from "../services/survey.service.js";
 
 export class surveyController {
   static async createSurvey(req: any, res: any) {
@@ -400,7 +382,6 @@ export class surveyController {
       return res.status(200).json({
         message: "successfully fetched data",
         data: moduleArr,
-        
       });
     } catch (error) {
       console.log(error);

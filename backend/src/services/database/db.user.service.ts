@@ -1,5 +1,5 @@
-import { legacyQuery, queryPromise } from "../../config/database.conf";
-import type { User } from "../../interfaces/user.interface";
+import { legacyQuery, queryPromise } from "../../config/database.conf.js";
+import type { User } from "../../interfaces/user.interface.js";
 
 export class dbUserService {
   //#####################

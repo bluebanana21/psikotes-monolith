@@ -1,5 +1,5 @@
-import { broadcastUpdate } from "../server";
-import { dbClientsService } from "../services/database/db.clients.service";
+import { broadcastUpdate } from "../server/index.js";
+import { dbClientsService } from "../services/database/db.clients.service.js";
 
 export class clientController {
   static async createClient(req: any, res: any) {
@@ -13,7 +13,7 @@ export class clientController {
       }
 
       const response = await dbClientsService.createClient(
-        clientData.clientName
+        clientData.clientName,
       );
 
       // Broadcast client creation
@@ -82,7 +82,7 @@ export class clientController {
 
       const response = await dbClientsService.updateClient(
         clientId,
-        clientData
+        clientData,
       );
 
       // Broadcast client update

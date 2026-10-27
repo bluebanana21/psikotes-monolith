@@ -1,8 +1,8 @@
-import type { resultsFromDb } from "../interfaces/answer.interface.ts";
-import { dbMiscService } from "./database/db.misc.service.ts";
-import { dbPositionsService } from "./database/db.positions.service.ts";
-import { dbResultsService } from "./database/db.results.service.ts";
-import { scoringService } from "./scoring.service.ts";
+import type { resultsFromDb } from "../interfaces/answer.interface.js";
+import { dbMiscService } from "./database/db.misc.service.js";
+import { dbPositionsService } from "./database/db.positions.service.js";
+import { dbResultsService } from "./database/db.results.service.js";
+import { scoringService } from "./scoring.service.js";
 
 export class evalService {
   static async evaluateAnswer(

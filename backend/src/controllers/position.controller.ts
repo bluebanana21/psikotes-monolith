@@ -1,5 +1,5 @@
-import { broadcastUpdate } from "../server";
-import { dbPositionsService } from "../services/database/db.positions.service";
+import { broadcastUpdate } from "../server/index.js";
+import { dbPositionsService } from "../services/database/db.positions.service.js";
 
 export class positionController {
   static async getPosition(req: any, res: any) {

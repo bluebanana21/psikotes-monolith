@@ -1,9 +1,9 @@
-import db from "../config/database.conf.ts";
-import type { results } from "../interfaces/answer.interface.ts";
-import { AnswerService } from "../services/answer.service.ts";
-import { dbResultsService } from "../services/database/db.results.service.ts";
-import { dbUserService } from "../services/database/db.user.service.ts";
-import { evalService } from "../services/eval.service.ts";
+import db from "../config/database.conf.js";
+import type { results } from "../interfaces/answer.interface.js";
+import { AnswerService } from "../services/answer.service.js";
+import { dbResultsService } from "../services/database/db.results.service.js";
+import { dbUserService } from "../services/database/db.user.service.js";
+import { evalService } from "../services/eval.service.js";
 import jwt from "jsonwebtoken";
 import "dotenv/config";
 

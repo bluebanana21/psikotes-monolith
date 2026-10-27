@@ -1,6 +1,6 @@
-import type { Answer, results } from "../interfaces/answer.interface.ts";
-import { dbResultsService } from "./database/db.results.service.ts";
-import { dbSurveyService } from "./database/db.survey.service.ts";
+import type { Answer, results } from "../interfaces/answer.interface.js";
+import { dbResultsService } from "./database/db.results.service.js";
+import { dbSurveyService } from "./database/db.survey.service.js";
 
 export class AnswerService {
   static async createCompleteResults(

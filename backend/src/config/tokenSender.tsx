@@ -2,8 +2,8 @@ import jwt from "jsonwebtoken";
 import nodemailer from "nodemailer";
 // import dotenv from "dotenv";
 import { Html, render } from "@react-email/components";
-import VerifyEmail from "./verifyEmail";
-import OtpMail from "./OTPMail";
+import VerifyEmail from "./verifyEmail.js";
+import OtpMail from "./OTPMail.js";
 import "dotenv/config";
 // dotenv.config();
 

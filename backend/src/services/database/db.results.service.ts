@@ -1,10 +1,10 @@
-import { legacyQuery, queryPromise } from "../../config/database.conf";
+import { legacyQuery, queryPromise } from "../../config/database.conf.js";
 import type {
   results,
   resultsFromDb,
   kostickResults,
   CIFTResults,
-} from "../../interfaces/answer.interface";
+} from "../../interfaces/answer.interface.js";
 
 export class dbResultsService {
   //########################

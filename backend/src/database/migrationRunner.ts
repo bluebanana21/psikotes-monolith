@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { queryPromise } from "../config/database.conf.ts";
+import { queryPromise } from "../config/database.conf.js";
 
 class MigrationRunner {
   private migrationPath: string;

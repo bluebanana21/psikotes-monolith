@@ -7,7 +7,7 @@ import "dotenv/config";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-process.loadEnvFile(join(__dirname, "../../.env"));
+process.loadEnvFile();
 
 const host = process.env.DATABASE_HOST;
 const db = process.env.DATABASE_NAME;

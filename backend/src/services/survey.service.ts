@@ -1,5 +1,5 @@
-import type { Survey } from "../interfaces/survey.interface.ts";
-import { dbSurveyService } from "./database/db.survey.service.ts";
+import type { Survey } from "../interfaces/survey.interface.js";
+import { dbSurveyService } from "./database/db.survey.service.js";
 import { v4 as uuidv4 } from "uuid";
 
 export class surveyService {

@@ -1,8 +1,7 @@
 import { Router } from "express";
-import { userController } from "../controllers/user.controllers";
-import { surveyController } from "../controllers/survey.controllers";
-import { clientController } from "../controllers/client.controller";
-import { positionController } from "../controllers/position.controller";
+import { userController } from "../controllers/user.controllers.js";
+import { clientController } from "../controllers/client.controller.js";
+import { positionController } from "../controllers/position.controller.js";
 
 const userRouter = Router();
 

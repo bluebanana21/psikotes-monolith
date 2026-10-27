@@ -1,10 +1,10 @@
-import { legacyQuery, queryPromise } from "../../config/database.conf";
-import type { Answer } from "../../interfaces/answer.interface";
+import { legacyQuery, queryPromise } from "../../config/database.conf.js";
+import type { Answer } from "../../interfaces/answer.interface.js";
 import type {
   Choice,
   Question,
   Survey,
-} from "../../interfaces/survey.interface";
+} from "../../interfaces/survey.interface.js";
 import { v4 as uuidv4 } from "uuid";
 
 export class dbSurveyService {

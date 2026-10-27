@@ -1,9 +1,6 @@
 import { Router } from "express";
-import { surveyController } from "../controllers/survey.controllers.ts";
-import authorizeQuiz, {
-  authorizeQuizDynamic,
-} from "../middleware/quiz.middleware.ts";
-import { altController } from "../controllers/alt.controller.ts";
+import { surveyController } from "../controllers/survey.controllers.js";
+import { altController } from "../controllers/alt.controller.js";
 
 const surveyRouter = Router();
 

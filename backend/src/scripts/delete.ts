@@ -1,6 +1,6 @@
 import path from "path";
-import OperationRunner from "../database/operationsRunner";
-import connection from "../config/database.conf";
+import OperationRunner from "../database/operationsRunner.js";
+import connection from "../config/database.conf.js";
 import { fileURLToPath } from "url";
 import { dirname } from "path";
 

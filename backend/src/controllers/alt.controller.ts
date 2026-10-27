@@ -1,7 +1,7 @@
 import formidable from "formidable";
-import { surveyService } from "../services/survey.service";
-import { dbSurveyService } from "../services/database/db.survey.service";
-import { legacyQuery } from "../config/database.conf";
+import { surveyService } from "../services/survey.service.js";
+import { dbSurveyService } from "../services/database/db.survey.service.js";
+import { legacyQuery } from "../config/database.conf.js";
 import path from "path";
 import * as fs from "node:fs";
 

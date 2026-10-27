@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { kostickController } from "../controllers/kostick.controller.ts";
+import { kostickController } from "../controllers/kostick.controller.js";
 
 const kostickRouter = Router();
 

@@ -1,17 +1,17 @@
-import db from "../config/database.conf.ts";
+import db from "../config/database.conf.js";
 import type {
   Answer,
   KostickScores,
   resultsFromDb,
-} from "../interfaces/answer.interface";
-import { evaluateKostcikAnswers } from "../scripts/createKostickResults.ts";
-import { broadcastUpdate } from "../server/index.ts";
-import { dbMiscService } from "./database/db.misc.service.ts";
-import { dbPositionsService } from "./database/db.positions.service.ts";
-import { dbResultsService } from "./database/db.results.service.ts";
-import { dbSurveyService } from "./database/db.survey.service.ts";
-import { dbUserService } from "./database/db.user.service.ts";
-import { evalService } from "./eval.service.ts";
+} from "../interfaces/answer.interface.js";
+import { evaluateKostcikAnswers } from "../scripts/createKostickResults.js";
+import { broadcastUpdate } from "../server/index.js";
+import { dbMiscService } from "./database/db.misc.service.js";
+import { dbPositionsService } from "./database/db.positions.service.js";
+import { dbResultsService } from "./database/db.results.service.js";
+import { dbSurveyService } from "./database/db.survey.service.js";
+import { dbUserService } from "./database/db.user.service.js";
+import { evalService } from "./eval.service.js";
 
 const sum = (obj: any) => {
   var sum = 0;
