@@ -97,22 +97,22 @@ export class evalService {
       }
 
       if (
-        new Function(positionWconditions.DS1)() ||
-        new Function(positionWconditions.DS2)()
+        JSON.parse(positionWconditions.DS1) ||
+        JSON.parse(positionWconditions.DS2)
       ) {
         assessment = "Disarankan";
         console.log(assessment);
       }
       if (
-        new Function(positionWconditions.DI1)() ||
-        new Function(positionWconditions.DI2)()
+        JSON.parse(positionWconditions.DI1) ||
+        JSON.parse(positionWconditions.DI2)
       ) {
         assessment = "Dipertimbangkan";
         console.log(assessment);
       }
       if (
-        new Function(positionWconditions.TD1)() ||
-        new Function(positionWconditions.TD2)()
+        JSON.parse(positionWconditions.TD1) ||
+        JSON.parse(positionWconditions.TD2)
       ) {
         assessment = "Tidak disarankan";
         console.log(assessment);
