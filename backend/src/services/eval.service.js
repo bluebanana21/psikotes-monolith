@@ -59,15 +59,15 @@ export class evalService {
             if (!userId || !time || !assessment) {
                 console.log("Invalid data");
             }
-            if (eval(positionWconditions.DS1) || eval(positionWconditions.DS2)) {
+            if (new Functon(positionWconditions.DS1)() || new Functon(positionWconditions.DS2)()) {
                 assessment = "Disarankan";
                 console.log(assessment);
             }
-            if (eval(positionWconditions.DI1) || eval(positionWconditions.DI2)) {
+            if (new Functon(positionWconditions.DI1)() || new Functon(positionWconditions.DI2)()) {
                 assessment = "Dipertimbangkan";
                 console.log(assessment);
             }
-            if (eval(positionWconditions.TD1) || eval(positionWconditions.TD2)) {
+            if (new Functon(positionWconditions.TD1)() || new Functon(positionWconditions.TD2)()) {
                 assessment = "Tidak disarankan";
                 console.log(assessment);
             }

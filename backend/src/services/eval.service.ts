@@ -96,15 +96,24 @@ export class evalService {
         console.log("Invalid data");
       }
 
-      if (eval(positionWconditions.DS1) || eval(positionWconditions.DS2)) {
+      if (
+        new Function(positionWconditions.DS1)() ||
+        new Function(positionWconditions.DS2)()
+      ) {
         assessment = "Disarankan";
         console.log(assessment);
       }
-      if (eval(positionWconditions.DI1) || eval(positionWconditions.DI2)) {
+      if (
+        new Function(positionWconditions.DI1)() ||
+        new Function(positionWconditions.DI2)()
+      ) {
         assessment = "Dipertimbangkan";
         console.log(assessment);
       }
-      if (eval(positionWconditions.TD1) || eval(positionWconditions.TD2)) {
+      if (
+        new Function(positionWconditions.TD1)() ||
+        new Function(positionWconditions.TD2)()
+      ) {
         assessment = "Tidak disarankan";
         console.log(assessment);
       }
