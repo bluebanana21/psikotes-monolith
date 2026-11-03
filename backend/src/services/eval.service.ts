@@ -3,6 +3,7 @@ import { dbMiscService } from "./database/db.misc.service.js";
 import { dbPositionsService } from "./database/db.positions.service.js";
 import { dbResultsService } from "./database/db.results.service.js";
 import { scoringService } from "./scoring.service.js";
+import { Parser } from "expr-eval";
 
 export class evalService {
   static async evaluateAnswer(
@@ -37,6 +38,7 @@ export class evalService {
   }
 
   static async getUserAssessment(userId: number) {
+    var parser = new Parser();
     let assessment: string = "";
     let unmetStandards = 0;
     try {
@@ -92,28 +94,26 @@ export class evalService {
         }
       }
 
+      const ds1 = parser.parse(positionWconditions.DS1);
+      const ds2 = parser.parse(positionWconditions.DS2);
+      const di1 = parser.parse(positionWconditions.DI1);
+      const di2 = parser.parse(positionWconditions.DI2);
+      const td1 = parser.parse(positionWconditions.TD1);
+      const td2 = parser.parse(positionWconditions.TD2);
+
       if (!userId || !time || !assessment) {
         console.log("Invalid data");
       }
 
-      if (
-        JSON.parse(positionWconditions.DS1) ||
-        JSON.parse(positionWconditions.DS2)
-      ) {
+      if (ds1.evaluate() || ds2.evaluate()) {
         assessment = "Disarankan";
         console.log(assessment);
       }
-      if (
-        JSON.parse(positionWconditions.DI1) ||
-        JSON.parse(positionWconditions.DI2)
-      ) {
+      if (di1.evaluate() || di2.evaluate()) {
         assessment = "Dipertimbangkan";
         console.log(assessment);
       }
-      if (
-        JSON.parse(positionWconditions.TD1) ||
-        JSON.parse(positionWconditions.TD2)
-      ) {
+      if (td1.evaluate() || td2.evaluate()) {
         assessment = "Tidak disarankan";
         console.log(assessment);
       }

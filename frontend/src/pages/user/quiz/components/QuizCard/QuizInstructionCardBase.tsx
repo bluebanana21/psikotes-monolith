@@ -6,9 +6,6 @@ import type { QuizIntructionBaseProps } from "./types";
 export default function QuizInstructionCardBase({
   title,
   description,
-  surveyInstructions,
-  rightContent,
-  leftContent,
   children,
   navigation,
 }: QuizIntructionBaseProps) {
