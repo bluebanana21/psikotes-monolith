@@ -16,6 +16,8 @@ export default {
       "raking-handmade-cleaver.ngrok-free.dev",
       "10.0.0.60",
       "localhost",
+      "onboard.persada.id",
+      "psikotes.persada.id",
     ],
 
     proxy: {
