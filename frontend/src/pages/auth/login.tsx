@@ -33,7 +33,7 @@ function Login() {
 
         if (data.user.role === "super_admin" || data.user.role == "admin") {
           showAlert("selamat datang super admin", "success");
-          setTimeout(() => navigate("/super-admin/super-dashboard"), 3000);
+          setTimeout(() => navigate("/super-admin/super-dashboard"));
         } else {
           showAlert("selamat datang user!", "success");
           // if (data.user.modul1Auth == 0 && data.user.modul2Auth == 0) {
@@ -47,7 +47,7 @@ function Login() {
           //   localStorage.setItem("modul2Done", "false");
           // }
 
-          setTimeout(() => navigate("/user/modul"), 3000);
+          setTimeout(() => navigate("/user/modul"));
         }
       } else {
         const message = await response.text();

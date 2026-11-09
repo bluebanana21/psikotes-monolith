@@ -61,7 +61,7 @@ function Profile() {
   const editData = () => {
     if (updateUserRef.current) {
       updateUserRef.current.close();
-      setTimeout(() => updateUserRef.current?.showModal(), 0);
+      setTimeout(() => updateUserRef.current?.showModal());
     }
   };
 
@@ -279,27 +279,7 @@ function Profile() {
               </div>
             </div>
 
-            {/* <div className="p-6 border-t border-base-300 grid grid-cols-2 gap-4">
-              <div>
-                <p className="text-xs uppercase tracking-wide opacity-60 mb-1">
-                  Password
-                </p>
-                <div className="rounded-2xl border border-base-200 px-4 py-2 bg-base-100">
-                  <p className="font-medium">************</p>
-                </div>
-              </div>
-              <div className="items-center justify-center">
-                <p className="text-xs uppercase tracking-wide opacity-0 mb-2 font-base-content">
-                  s
-                </p>
-                <button
-                  className="btn btn-custom rounded-lg btn-sm w-1/4"
-                  onClick={editData}
-                >
-                  Ubah Password
-                </button>
-              </div>
-            </div> */}
+          
           </div>
         </div>
       </div>

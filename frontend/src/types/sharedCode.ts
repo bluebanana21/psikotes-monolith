@@ -4,6 +4,7 @@ const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
 const host = window.location.host;
 
 export const wsURL = `${protocol}//${host}/ws`;
+
 function setUser(setUserResponse: any) {
   fetch(`/api/get-users/${localStorage.getItem("userId")}`)
     .then((res) => res.json())

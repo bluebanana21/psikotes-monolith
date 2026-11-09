@@ -59,7 +59,7 @@ export function useQuizEngine(quizId: string, quiz: any | null) {
       prev: SingleAnswers,
       questionId: number,
       choice: number,
-      status: number
+      status?: number,
     ): SingleAnswers {
       return { ...prev, [questionId]: choice };
     },
@@ -179,16 +179,16 @@ export function useQuizEngine(quizId: string, quiz: any | null) {
       selectedAnswers: SingleAnswers,
       selectedCheckboxes: MultiAnswers,
     ) {
-      const formatted: Array<{ questionChoiceId: number, status:number }> = [];
+      const formatted: Array<{ questionChoiceId: number; status: number }> = [];
 
       Object.values(selectedAnswers).forEach((choiceId) =>
         // Change this thingamajig
-        formatted.push({ questionChoiceId: choiceId, status:1 }),
+        formatted.push({ questionChoiceId: choiceId, status: 1 }),
       );
 
       Object.entries(selectedCheckboxes).forEach((q, a) => {
         // Change this thingamajig
-        formatted.push({ questionChoiceId: a, status:1 });
+        formatted.push({ questionChoiceId: a, status: 1 });
       });
 
       return formatted;

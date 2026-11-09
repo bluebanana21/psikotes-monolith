@@ -204,7 +204,7 @@ export default function ForgotPassword() {
       });
       if (response.ok) {
         showAlert("Password successfully changed", "success");
-        setTimeout(() => navigate("/"), 1000);
+        setTimeout(() => navigate("/"));
       } else {
         const txt = await response.text();
         showAlert(txt || "Error occurred, please try again", "error");
