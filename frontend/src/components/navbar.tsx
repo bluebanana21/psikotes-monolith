@@ -61,7 +61,7 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
         await response.json();
         localStorage.clear();
         showAlert("successfully logged out", "success");
-        setTimeout(() => navigate("/"), 2000);
+        setTimeout(() => navigate("/"));
       } else {
         showAlert(`unable to logout ${response}`, "error");
       }

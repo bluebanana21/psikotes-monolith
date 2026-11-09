@@ -61,7 +61,7 @@ function Profile() {
   const editData = () => {
     if (updateUserRef.current) {
       updateUserRef.current.close();
-      setTimeout(() => updateUserRef.current?.showModal(), 0);
+      setTimeout(() => updateUserRef.current?.showModal());
     }
   };
 
