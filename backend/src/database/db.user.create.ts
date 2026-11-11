@@ -20,7 +20,7 @@ export function insertUsers() {
   WHERE NOT EXISTS (SELECT 1 FROM users WHERE name = 'testadmin' OR email = 'admin@gmail.com');
 `;
 
-    db.query(insertUsers, function (err: any) {
+    return db.query(insertUsers, function (err: any) {
       if (err) throw err;
       console.log("successfully inserted users");
       console.log("Connection successfully established. Request away");

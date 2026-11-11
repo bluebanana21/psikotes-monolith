@@ -309,26 +309,26 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     if (!quiz) return;
 
     // Check if we're at the last question of the current section
-    const isLastQuestionInSection =
-      currentQuestionIndex === questionsInSection - 1;
+    // const isLastQuestionInSection =
+    //   currentQuestionIndex === questionsInSection - 1;
 
     // ONLY for quizId === 1: Check for unanswered questions when trying to move to next section
-    if (isLastQuestionInSection) {
-      // Check if there are unanswered questions in current section
-      if (hasUnansweredQuestionsInCurrentSection()) {
-        // console.log(
-        //   "Found unanswered questions in section. Navigating to first unanswered...",
-        // );
+    // if (isLastQuestionInSection) {
+    //   // Check if there are unanswered questions in current section
+    //   if (hasUnansweredQuestionsInCurrentSection()) {
+    //     // console.log(
+    //     //   "Found unanswered questions in section. Navigating to first unanswered...",
+    //     // );
 
-        // Navigate to first unanswered question instead of going to next section
-        const navigated = navigateToFirstUnanswered();
+    //     // Navigate to first unanswered question instead of going to next section
+    //     const navigated = navigateToFirstUnanswered();
 
-        if (navigated) {
-          // Successfully navigated to unanswered question
-          return;
-        }
-      }
-    }
+    //     if (navigated) {
+    //       // Successfully navigated to unanswered question
+    //       return;
+    //     }
+    //   }
+    // }
 
     if (currentQuestionIndex < questionsInSection - 1) {
       // Move to next question in current section
@@ -461,6 +461,8 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   };
 
   const submitQuiz = async () => {
+    console.log("SUBMITTING QUIZZZZZ");
+
     pauseTimer();
     // console.log("BEAS - TIEE - BOYS");
     const token = localStorage.getItem("token");
@@ -603,7 +605,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
   // pauseOnInstruction(currentView);
 
-  pauseTimer();
+  // pauseTimer();
 
   return (
     <>

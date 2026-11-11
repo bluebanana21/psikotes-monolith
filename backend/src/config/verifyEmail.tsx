@@ -10,8 +10,7 @@ interface VerifyEmailProps {
   position: string;
 }
 
-const PORT = process.env.PORT;
-const URL = process.env.URL;
+const URL = `${process.env.URL}:3000`;
 
 export function VerifyEmail({
   verifyUrl,

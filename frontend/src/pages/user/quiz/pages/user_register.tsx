@@ -111,6 +111,7 @@ function UserRegister() {
           localStorage.setItem("token", resp.token);
           localStorage.setItem("userId", resp.userId);
           localStorage.setItem("moduleId", resp.moduleId);
+          localStorage.setItem("role", resp.role);
         }
 
         if (role == "user") {

@@ -37,7 +37,7 @@ export default function QuizInstructionLayout({
             className="
               hidden lg:flex
               flex-col
-              w-[230px]
+              w-57.5
               shrink-0
               space-y-4
               ">

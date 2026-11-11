@@ -83,9 +83,28 @@ function TestUserModul() {
   moduleFormatted.unshift({ label: "Register", icon: <LiaUserPlusSolid /> });
   moduleFormatted.push({ label: "Finish", icon: <LiaFlagCheckeredSolid /> });
 
+  console.log("modulresponse is : ", moduleResponse);
+
+  console.warn("current step thing:", currentStep);
+
   return (
     <div className="flex flex-col items-center px-6 md:px-20 py-10 space-y-10">
+      {currentStep == -1 ? (
+        <>
+          <dialog id="my_modal" className="modal modal-open">
+            <div className="modal-box">
+              <h3 className="font-bold text-lg">Semua tes selesai</h3>
+              <p className="py-4">
+                Terimakasih sudah mengerjakan psikotes, tolong tutup halaman
+                ini.
+              </p>
+            </div>
+          </dialog>
+        </>
+      ) : null}
+
       {/* UPPER */}
+      {/* <h1>meow</h1> */}
       <div className="card flex items-start bg-card-gradient w-full max-w-4xl shadow-sm rounded-xl p-6 gap-4 ">
         <div className="flex gap-5">
           <div className="p-3 bg-primary/10 rounded-full">
@@ -102,7 +121,6 @@ function TestUserModul() {
           </div>
         </div>
       </div>
-
       {/* MIDDLE */}
       <div className="flex flex-wrap w-full max-w-5xl justify-center items-stretch gap-10">
         {moduleResponse?.data.map((modul: modulType) =>
@@ -130,9 +148,7 @@ function TestUserModul() {
           ),
         )}
       </div>
-
       {/* MIDDLE */}
-
       <div className="w-full max-w-5xlh">
         <StepsProgress currentStep={currentStep + 1} steps={moduleFormatted} />
       </div>

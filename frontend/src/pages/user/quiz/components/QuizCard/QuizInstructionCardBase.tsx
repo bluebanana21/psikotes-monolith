@@ -1,6 +1,3 @@
-import { div } from "framer-motion/client";
-import React from "react";
-import ProgressBar from "../progresbar";
 import type { QuizIntructionBaseProps } from "./types";
 
 export default function QuizInstructionCardBase({

@@ -1,6 +1,10 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 export default function QuizImage({ src }: { src: string }) {
+  useEffect(() => {
+    console.log("image src is", src);
+  }, []);
+
   return (
     <img
       src={src}

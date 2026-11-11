@@ -1,24 +1,12 @@
 import type { QueryError, QueryResult, FieldPacket } from "mysql2";
 import { createConnection } from "mysql2";
-import { fileURLToPath } from "url";
-import { dirname, join } from "path";
 import "dotenv/config";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-process.loadEnvFile();
-
-const host = process.env.DATABASE_HOST;
-const db = process.env.DATABASE_NAME;
-const db_user = process.env.DATABASE_USER;
-const db_pass = process.env.DATABASE_PASSWORD;
-
 export const connection = createConnection({
-  host: host,
-  database: db,
-  user: db_user,
-  password: db_pass,
+  host: process.env.DATABASE_HOST,
+  database: process.env.DATABASE_NAME,
+  user: process.env.DATABASE_USER,
+  password: process.env.DATABASE_PASSWORD,
   multipleStatements: true,
 });
 

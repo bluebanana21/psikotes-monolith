@@ -1,6 +1,6 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { broadcastUpdate } from "../server/index.js";
+import { broadcastUpdate, validatedJWT } from "../server/index.js";
 import { dbUserService } from "../services/database/db.user.service.js";
 import { dbMiscService } from "../services/database/db.misc.service.js";
 import "dotenv/config";
@@ -190,6 +190,7 @@ export class userController {
       }
 
       console.log("valid password");
+      console.log("User's role is: ", role);
 
       const userData: any = await dbUserService.getUserByEmail(email);
 
@@ -208,7 +209,7 @@ export class userController {
         // verificationImage,
       );
 
-      const decoded: any = jwt.verify(token, process.env.JWT_SECRET as string);
+      const decoded: any = jwt.verify(token, validatedJWT());
 
       const auth = [];
 
@@ -238,11 +239,11 @@ export class userController {
         {
           userId: userData.id,
           email: email,
-          role: userData.role,
+          role: role,
           assignedModules: decoded.assignedModules,
           moduleAuth: auth,
         },
-        process.env.JWT_SECRET as string,
+        validatedJWT(),
         { expiresIn: "24h" },
       );
 
@@ -260,6 +261,7 @@ export class userController {
         userId: userData.id,
         moduleId: Object.values(auth[0] as Object),
         data: response,
+        role: role,
       });
     } catch (error) {
       return res.status(500).json({

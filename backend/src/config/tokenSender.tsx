@@ -1,11 +1,10 @@
 import jwt from "jsonwebtoken";
 import nodemailer from "nodemailer";
-// import dotenv from "dotenv";
 import { Html, render } from "@react-email/components";
 import VerifyEmail from "./verifyEmail.js";
 import OtpMail from "./OTPMail.js";
 import "dotenv/config";
-// dotenv.config();
+import { validatedJWT } from "../server/index.js";
 
 export class tokenSender {
   static async sendEmail(
@@ -32,7 +31,7 @@ export class tokenSender {
 
     const token = jwt.sign(
       { email: email, role: role, assignedModules: assignedModules },
-      String(process.env.JWT_SECRET),
+      validatedJWT(),
       { expiresIn: "24h" },
     );
 

@@ -4,7 +4,7 @@ import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import jwt from "jsonwebtoken";
 import tokenSender from "../config/tokenSender.js";
 import { resolve } from "path";
-import { broadcastUpdate } from "../server/index.js";
+import { broadcastUpdate, validatedJWT } from "../server/index.js";
 import { dbUserService } from "../services/database/db.user.service.js";
 import { dbPositionsService } from "../services/database/db.positions.service.js";
 import "dotenv/config";
@@ -234,7 +234,7 @@ export class authController {
             modul1Auth: user.modul1Auth,
             modul2Auth: user.modul2Auth,
           },
-          process.env.JWT_SECRET as string,
+          validatedJWT(),
           {
             expiresIn: "24h",
           },
@@ -247,7 +247,7 @@ export class authController {
             email: user.email,
             role: user.role,
           },
-          process.env.JWT_SECRET as string,
+          validatedJWT(),
           {
             expiresIn: "24h",
           },

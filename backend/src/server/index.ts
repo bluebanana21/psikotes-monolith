@@ -48,6 +48,14 @@ app.use("/api", [
   userRouter,
 ]);
 
+export const validatedJWT = () => {
+  const JWT_SECRET = process.env.JWT_SECRET;
+  if (!JWT_SECRET) {
+    throw new Error("JWT_SECRET is not defined");
+  }
+  return JWT_SECRET;
+};
+
 // Check API status
 app.get("/api/health", (req: Request, res: Response) => {
   res.json({
@@ -58,7 +66,7 @@ app.get("/api/health", (req: Request, res: Response) => {
 
 app.get("/verify/:token/:email", (req, res) => {
   const token = req.params.token;
-  const decoded: any = jwt.verify(token, process.env.JWT_SECRET as string);
+  const decoded: any = jwt.verify(token, validatedJWT());
   console.log("decoded token: ", decoded);
 
   if (!decoded) {
@@ -69,7 +77,7 @@ app.get("/verify/:token/:email", (req, res) => {
   }
 
   const email = decoded["email"];
-  jwt.verify(token, "ourSecretKey", function (err, decoded) {
+  jwt.verify(token, validatedJWT(), function (err, decoded) {
     if (err) {
       console.log(err);
       res.send("email validation failed, link is possibly invalid or expired");
@@ -144,7 +152,7 @@ const PORT = process.env.PORT;
 async function startServer() {
   try {
     console.log("Initializing database...");
-    insertUsers;
+    insertUsers();
     console.log("Database initialized successfully");
 
     server.listen(Number(PORT), "0.0.0.0", () => {

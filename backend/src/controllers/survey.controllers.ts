@@ -7,7 +7,7 @@ import jwt from "jsonwebtoken";
 import "dotenv/config";
 import { legacyQuery } from "../config/database.conf.js";
 import type { Survey } from "../interfaces/survey.interface.js";
-import { broadcastUpdate } from "../server/index.js";
+import { broadcastUpdate, validatedJWT } from "../server/index.js";
 import { dbModulesService } from "../services/database/db.modules.service.js";
 import { dbResultsService } from "../services/database/db.results.service.js";
 import { dbSurveyService } from "../services/database/db.survey.service.js";
@@ -352,10 +352,11 @@ export class surveyController {
   static async altModuleInfo(req: any, res: any) {
     const { moduleToken } = req.params;
     console.log("token is", moduleToken);
-    console.log("secret is ", process.env.JWT_SECRET as string);
+    const JWT_SECRET = validatedJWT();
+    console.log("secret is ", validatedJWT());
 
     try {
-      const decoded: any = jwt.verify(moduleToken, "ourSecretKey");
+      const decoded: any = jwt.verify(moduleToken, JWT_SECRET);
 
       const assignedModules = decoded.assignedModules;
       const moduleArr: any = [];

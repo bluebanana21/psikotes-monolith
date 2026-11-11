@@ -6,6 +6,7 @@ import { dbUserService } from "../services/database/db.user.service.js";
 import { evalService } from "../services/eval.service.js";
 import jwt from "jsonwebtoken";
 import "dotenv/config";
+import { validatedJWT } from "../server/index.js";
 
 export class answerController {
   static async testSendAnswers(req: any, res: any) {
@@ -13,6 +14,7 @@ export class answerController {
     let time = req.body.time;
     const token = req.body.token;
     let moduleId = req.body.moduleId;
+    let msg: string = "";
 
     try {
       const userId = req.user.userId;
@@ -20,16 +22,13 @@ export class answerController {
       console.log(req.body);
 
       console.info(`USER ID IS ${userId} !!!!!!`);
+      console.info("token: ", token);
+      console.info("quiz id: ", quizId);
+      console.info("time: ", time);
+
       const userData = await dbUserService.getUserById(userId);
 
-      if (
-        !token ||
-        !quizId ||
-        !answerTest.answers ||
-        !time ||
-        !userId ||
-        isNaN(userId)
-      ) {
+      if (!token || !quizId || !answerTest.answers || !time || !userId) {
         return res.status(400).json({
           success: false,
           message: "Failed to send answers",
@@ -51,7 +50,7 @@ export class answerController {
         const rawResults = await dbResultsService.getResults(resultsId);
 
         if (!rawResults.results) {
-          return res.status(400).json({
+          return res.status(500).json({
             success: false,
             message: "Failed to send answers",
           });
@@ -59,10 +58,7 @@ export class answerController {
 
         const reviewId = await evalService.evaluateAnswer(rawResults, userId);
 
-        const decoded: any = jwt.verify(
-          token,
-          process.env.JWT_SECRET as string,
-        );
+        const decoded: any = jwt.verify(token, validatedJWT());
 
         console.log("moduleId from local storage", moduleId);
 
@@ -92,9 +88,12 @@ export class answerController {
           if (i == nextModuleIdx) {
             const newObjectThing = { [name]: 1 };
             moduleId = decoded.assignedModules[i];
+            msg = "mina";
             auth.push(newObjectThing);
           } else {
             const newObjectThing = { [name]: 0 };
+            moduleId = 0;
+            msg = "rawr";
             auth.push(newObjectThing);
           }
         }
@@ -107,7 +106,7 @@ export class answerController {
           moduleAuth: auth,
         };
 
-        const newToken = jwt.sign(tokenObj, process.env.JWT_SECRET as string, {
+        const newToken = jwt.sign(tokenObj, validatedJWT(), {
           expiresIn: "24h",
         });
 
@@ -119,6 +118,7 @@ export class answerController {
           },
           token: newToken,
           moduleId: moduleId,
+          msg: msg,
         });
       } catch (error) {
         console.error(`Kostick eval failed ${error}`);

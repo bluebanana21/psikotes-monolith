@@ -1,4 +1,6 @@
 import jwt from "jsonwebtoken";
+import "dotenv";
+import { validatedJWT } from "../server/index.js";
 
 // Dynamic auth based on quizId
 export const authorizeQuizDynamic = (req: any, res: any, next: any) => {
@@ -23,12 +25,12 @@ export const authorizeQuizDynamic = (req: any, res: any, next: any) => {
     });
   }
 
-  jwt.verify(token, "ourSecretKey", function (err: any, decoded: any) {
+  jwt.verify(token, validatedJWT, function (err: any, decoded: any) {
     if (err) {
       console.log(err);
       return res.status(401).json({
         success: false,
-        message: `Invalid or expired token: ${err.message}`,
+        message: `Invalid or expired token1: ${err.message}`,
       });
     }
 
