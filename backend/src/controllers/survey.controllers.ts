@@ -284,10 +284,13 @@ export class surveyController {
           });
         }
 
+        console.log("userId: ", userId);
         const response = await dbResultsService.getUserScores(userId);
+
+        console.log("score: ", response);
         return res.status(200).json({
           success: true,
-          message: `successfully fetched data`,
+          message: `successfully fetched data2`,
           data: response,
         });
       }

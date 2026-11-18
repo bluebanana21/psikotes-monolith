@@ -4,11 +4,14 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import * as XLSX from "xlsx";
 import type { responseType } from "../../interfaces/interfaces";
+import { useQuery } from "@tanstack/react-query";
+import { useWebSocketData } from "../../types/useWebsocketData";
+import { wsURL } from "../../types/sharedCode";
 
 const Report = () => {
-  const [scoresResponse, setScoresResponse] = useState<responseType>();
-  const [clientResponse, setClientResponse] = useState<responseType>();
-  const [positionResponse, setPositionResponse] = useState<responseType>();
+  // const [scoresResponse, setScoresResponse] = useState<responseType>();
+  // const [clientResponse, setClientResponse] = useState<responseType>();
+  // const [positionResponse, setPositionResponse] = useState<responseType>();
   const [searchQuery, setSearchQuery] = useState("");
 
   const navigate = useNavigate();
@@ -17,27 +20,45 @@ const Report = () => {
   useEffect(() => {
     setBreadcrumbs([{ label: "Report", path: "/super-admin/super-report" }]);
 
-    fetch(`/api/get-user-scores`)
-      .then((res) => res.json())
-      .then((data) => {
-        setScoresResponse(data);
-      })
-      .catch((error) => console.error(`error fetching clients ${error}`));
+    // fetch(`/api/get-user-scores`)
+    //   .then((res) => res.json())
+    //   .then((data) => {
+    //     setScoresResponse(data);
+    //   })
+    //   .catch((error) => console.error(`error fetching clients ${error}`));
 
-    fetch(`/api/get-clients`)
-      .then((res) => res.json())
-      .then((data) => {
-        setClientResponse(data);
-      })
-      .catch((error) => console.error(`error fetching clients ${error}`));
+    // fetch(`/api/get-clients`)
+    //   .then((res) => res.json())
+    //   .then((data) => {
+    //     setClientResponse(data);
+    //   })
+    //   .catch((error) => console.error(`error fetching clients ${error}`));
 
-    fetch(`/api/get-positions`)
-      .then((res) => res.json())
-      .then((data) => {
-        setPositionResponse(data);
-      })
-      .catch((error) => console.error(`error fetching clients ${error}`));
+    // fetch(`/api/get-positions`)
+    //   .then((res) => res.json())
+    //   .then((data) => {
+    //     setPositionResponse(data);
+    //   })
+    //   .catch((error) => console.error(`error fetching clients ${error}`));
   }, [setBreadcrumbs]);
+
+  const { data: client } = useWebSocketData<responseType>({
+    fetchUrl: "/api/get-clients",
+    wsUrl: wsURL,
+    messageTypes: ["CLIENTS_UPDATED", "INITIAL_DATA"],
+  });
+
+  const { data: position } = useWebSocketData<responseType>({
+    fetchUrl: "/api/get-positions",
+    wsUrl: wsURL,
+    messageTypes: ["POSITIONS_UPDATED", "INITIAL_DATA"],
+  });
+
+  const { data: scores } = useWebSocketData<responseType>({
+    fetchUrl: "/api/get-user-scores",
+    wsUrl: wsURL,
+    messageTypes: ["SCORE_UPDATED", "INITIAL_DATA"],
+  });
 
   const getClientName = (object: any, clientId: number) => {
     const selectedClient = object?.find((client: any) => client.id == clientId);
@@ -68,12 +89,12 @@ const Report = () => {
     //return `${h}:${m}:${s}`;
   };
 
-  const UserDataTest: any = scoresResponse?.data?.map((scores: any) => ({
+  const UserDataTest: any = scores?.data?.map((scores: any) => ({
     id: scores.id,
     userId: scores.userId,
     name: scores.name,
-    position: getPositionName(positionResponse?.data, scores.positionId),
-    client: getClientName(clientResponse?.data, scores.clientId),
+    position: getPositionName(position?.data, scores.positionId),
+    client: getClientName(client?.data, scores.clientId),
     tgl_psikotes: new Date(scores.testDate).toLocaleDateString("en-GB", {
       day: "numeric",
       month: "numeric",
@@ -111,7 +132,7 @@ const Report = () => {
     XLSX.writeFile(wb, "user-export.xlsx");
   };
 
-  if (!scoresResponse) {
+  if (!scores) {
     return <div>No test scores submitted yet</div>;
   }
 
@@ -122,7 +143,7 @@ const Report = () => {
         searchable
         onSearch={(query) => setSearchQuery(query)}
         onExport={handleExport}
-        onImport={''}
+        onImport={""}
         data={filteredUserData}
         columns={[
           { header: "Id", accessor: "id" },
@@ -160,7 +181,7 @@ const Report = () => {
           },
           {
             header: "Aksi",
-            render: (row:any) => (
+            render: (row: any) => (
               <button
                 className="btn btn-sm btn-outline btn-info"
                 onClick={() => navigate(`/TableForExp/${row.userId}`)}

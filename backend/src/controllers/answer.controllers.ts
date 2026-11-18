@@ -8,6 +8,8 @@ import jwt from "jsonwebtoken";
 import "dotenv/config";
 import { validatedJWT } from "../server/index.js";
 
+const URL = `${process.env.URL}:3000`;
+
 export class answerController {
   static async testSendAnswers(req: any, res: any) {
     let answerTest: results = req.body.answerData;
@@ -20,6 +22,9 @@ export class answerController {
       const userId = req.user.userId;
       const quizId = req.params.quizId;
       console.log(req.body);
+
+      console.log("DELETING PREVIOUS RESULTS");
+      await dbResultsService.deletePreviousResults(userId, quizId);
 
       console.info(`USER ID IS ${userId} !!!!!!`);
       console.info("token: ", token);
@@ -109,6 +114,15 @@ export class answerController {
         const newToken = jwt.sign(tokenObj, validatedJWT(), {
           expiresIn: "24h",
         });
+
+        if (quizId == 2) {
+          fetch(`${URL}/api/get-user-ass/${userId}`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+          });
+        }
 
         return res.status(201).json({
           success: true,

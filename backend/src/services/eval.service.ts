@@ -3,7 +3,21 @@ import { dbMiscService } from "./database/db.misc.service.js";
 import { dbPositionsService } from "./database/db.positions.service.js";
 import { dbResultsService } from "./database/db.results.service.js";
 import { scoringService } from "./scoring.service.js";
-import { Parser } from "expr-eval";
+import { Parser } from "expr-eval-fork";
+
+const parser = new Parser();
+
+function evalCondition(
+  expression: string | null,
+  ctx: Record<string, number>,
+): boolean {
+  if (!expression) return false;
+  try {
+    return Boolean(parser.evaluate(expression, ctx));
+  } catch (err) {
+    throw new Error(`Invalid condition "${expression}": ${err}`);
+  }
+}
 
 export class evalService {
   static async evaluateAnswer(
@@ -38,7 +52,6 @@ export class evalService {
   }
 
   static async getUserAssessment(userId: number) {
-    var parser = new Parser();
     let assessment: string = "";
     let unmetStandards = 0;
     try {
@@ -78,6 +91,7 @@ export class evalService {
       } = position;
 
       const positionWconditions = { ...position, ...condition };
+      console.log("pWc: ", positionWconditions);
 
       for (const [key, value] of Object.entries(rest)) {
         console.log(`${key} = ${value}`);
@@ -94,29 +108,38 @@ export class evalService {
         }
       }
 
-      const ds1 = parser.parse(positionWconditions.DS1);
-      const ds2 = parser.parse(positionWconditions.DS2);
-      const di1 = parser.parse(positionWconditions.DI1);
-      const di2 = parser.parse(positionWconditions.DI2);
-      const td1 = parser.parse(positionWconditions.TD1);
-      const td2 = parser.parse(positionWconditions.TD2);
+      const ctx: Record<string, number> = {
+        kecerdasanUmum: Number(userScores.kecerdasanUmum),
+        dayaTangkap: Number(userScores.dayaTangkap),
+        KUStandard: Number(KUStandard),
+        DTStandard: Number(DTStandard),
+        unmetStandards,
+      };
 
-      if (!userId || !time || !assessment) {
-        console.log("Invalid data");
+      const rules = [
+        {
+          label: "Tidak disarankan",
+          exprs: [positionWconditions.TD1, positionWconditions.TD2],
+        },
+        {
+          label: "Dipertimbangkan",
+          exprs: [positionWconditions.DI1, positionWconditions.DI2],
+        },
+        {
+          label: "Disarankan",
+          exprs: [positionWconditions.DS1, positionWconditions.DS2],
+        },
+      ];
+
+      const match = rules.find((rule) =>
+        rule.exprs.some((expr) => evalCondition(expr, ctx)),
+      );
+
+      if (!match) {
+        throw new Error(`No assessment condition matched for user ${userId}`);
       }
 
-      if (ds1.evaluate() || ds2.evaluate()) {
-        assessment = "Disarankan";
-        console.log(assessment);
-      }
-      if (di1.evaluate() || di2.evaluate()) {
-        assessment = "Dipertimbangkan";
-        console.log(assessment);
-      }
-      if (td1.evaluate() || td2.evaluate()) {
-        assessment = "Tidak disarankan";
-        console.log(assessment);
-      }
+      assessment = match.label;
 
       const finalAssessment = await dbResultsService.submitUserAssessment(
         userId,

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-type ConditionType = 'Disarankan' | 'Dipertimbangkan' | 'Tidak disarankan';
+type ConditionType = "Disarankan" | "Dipertimbangkan" | "Tidak disarankan";
 
 interface ConditionInputProps {
   title: string;
@@ -8,40 +8,61 @@ interface ConditionInputProps {
   handleOnChange: (value: any, numCond: string, param: any) => void;
 }
 
-export default function ConditionInput({ title, condition, numCond, handleOnChange }: ConditionInputProps) {
-
+export default function ConditionInput({
+  title,
+  condition,
+  numCond,
+  handleOnChange,
+}: ConditionInputProps) {
   const conditionStyles: Record<ConditionType, string> = {
-    Disarankan: 'card-ds',
-    Dipertimbangkan: 'card-di',
-    "Tidak disarankan": 'card-td'
+    Disarankan: "card-ds",
+    Dipertimbangkan: "card-di",
+    "Tidak disarankan": "card-td",
   };
 
-  const [mediaValue, setMediaValue] = useState("")
+  const [mediaValue, setMediaValue] = useState("");
 
   return (
-    <div className={`${conditionStyles[condition]} p-4 border border-green-200 rounded-xl space-y-2`}>
-      <h3>{title} ({condition})</h3>
+    <div
+      className={`${conditionStyles[condition]} p-4 border border-green-200 rounded-xl space-y-2`}
+    >
+      <h3>
+        {title} ({condition})
+      </h3>
       <div className="flex item-center gap-2">
         <select
           defaultValue={""}
           className="select appearance-none"
           onChange={(event) =>
-            handleOnChange(
-              event.target.value,
-              numCond,
-              "aspekValues"
-            )
+            handleOnChange(event.target.value, numCond, "aspekValues")
           }
         >
           <option hidden={true}>Pilih aspek</option>
-          <option value={"userScores.kecerdasanUmum"}>
-            Kecerdasan Umum
-          </option>
-          <option value={"userScores.dayaTangkap"}>
-            Daya Tangkap
-          </option>
-          {['G', 'L', 'I', 'T', 'V', 'S', 'R', 'D', 'C', 'E', 'N', 'A', 'P', 'X', 'B', 'O', 'Z', 'K', 'F', 'W'].map(aspect => (
-            <option value={"userScores." + aspect}> Aspek {aspect}</option>
+          <option value={"kecerdasanUmum"}>Kecerdasan Umum</option>
+          <option value={"dayaTangkap"}>Daya Tangkap</option>
+          {[
+            "G",
+            "L",
+            "I",
+            "T",
+            "V",
+            "S",
+            "R",
+            "D",
+            "C",
+            "E",
+            "N",
+            "A",
+            "P",
+            "X",
+            "B",
+            "O",
+            "Z",
+            "K",
+            "F",
+            "W",
+          ].map((aspect) => (
+            <option value={aspect}> Aspek {aspect}</option>
           ))}
         </select>
 
@@ -49,11 +70,7 @@ export default function ConditionInput({ title, condition, numCond, handleOnChan
           defaultValue={"test1"}
           className="select appearance-none"
           onChange={(event) =>
-            handleOnChange(
-              event.target.value,
-              numCond,
-              "operator"
-            )
+            handleOnChange(event.target.value, numCond, "operator")
           }
         >
           <option hidden={true}>Pilih operator</option>
@@ -72,7 +89,7 @@ export default function ConditionInput({ title, condition, numCond, handleOnChan
           }
         >
           <option hidden={true}>Pilih nilai</option>
-          {[1, 2, 3, 4, 5, 6, 7, 8, 9].map(score => (
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((score) => (
             <option value={`${score}`}>{score}</option>
           ))}
           <option value={"KU"}>angka standar kecerdasan umum</option>
@@ -83,26 +100,14 @@ export default function ConditionInput({ title, condition, numCond, handleOnChan
         defaultValue={""}
         className="select appearance-none"
         onChange={(event) => {
-          setMediaValue(event.target.value)
-          handleOnChange(
-            event.target.value,
-            numCond,
-            "media"
-          )
-
+          setMediaValue(event.target.value);
+          handleOnChange(event.target.value, numCond, "media");
         }}
       >
         <option hidden={true}>Pilih Thingy</option>
-        <option value={" && "}>
-          dan
-        </option>
-        <option value={" || "}>
-          atau
-        </option>
-        <option value={""}>
-          kosong
-        </option>
-
+        <option value={" and "}>dan</option>
+        <option value={" or "}>atau</option>
+        <option value={""}>kosong</option>
       </select>
 
       {mediaValue !== "" ? (
@@ -111,33 +116,42 @@ export default function ConditionInput({ title, condition, numCond, handleOnChan
             defaultValue={""}
             className="select appearance-none"
             onChange={(event) =>
-              handleOnChange(
-                event.target.value,
-                numCond,
-                "aspekValues2"
-              )
+              handleOnChange(event.target.value, numCond, "aspekValues2")
             }
           >
             <option hidden={true}>Pilih aspek</option>
-            <option value={"userScores.kecerdasanUmum"}>
-              Kecerdasan Umum
-            </option>
-            <option value={"userScores.dayaTangkap"}>
-              Daya Tangkap
-            </option>
-            {['G', 'L', 'I', 'T', 'V', 'S', 'R', 'D', 'C', 'E', 'N', 'A', 'P', 'X', 'B', 'O', 'Z', 'K', 'F', 'W'].map(aspect => (
-              <option value={"userScores." + aspect}> Aspek {aspect}</option>
+            <option value={"kecerdasanUmum"}>Kecerdasan Umum</option>
+            <option value={"dayaTangkap"}>Daya Tangkap</option>
+            {[
+              "G",
+              "L",
+              "I",
+              "T",
+              "V",
+              "S",
+              "R",
+              "D",
+              "C",
+              "E",
+              "N",
+              "A",
+              "P",
+              "X",
+              "B",
+              "O",
+              "Z",
+              "K",
+              "F",
+              "W",
+            ].map((aspect) => (
+              <option value={aspect}> Aspek {aspect}</option>
             ))}
           </select>
           <select
             defaultValue={"test1"}
             className="select appearance-none"
             onChange={(event) =>
-              handleOnChange(
-                event.target.value,
-                numCond,
-                "operator2"
-              )
+              handleOnChange(event.target.value, numCond, "operator2")
             }
           >
             <option hidden={true}>Pilih operator</option>
@@ -155,20 +169,13 @@ export default function ConditionInput({ title, condition, numCond, handleOnChan
             }
           >
             <option hidden={true}>Pilih nilai</option>
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map(score => (
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((score) => (
               <option value={`${score}`}>{score}</option>
             ))}
-            <option value={"DTStandard"}>
-              angka standar daya tangkap
-            </option>
+            <option value={"DTStandard"}>angka standar daya tangkap</option>
           </select>
         </div>
-
-      ) : (
-        null
-      )}
-
+      ) : null}
     </div>
-
-  )
+  );
 }

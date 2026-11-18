@@ -168,7 +168,9 @@ export class dbResultsService {
 SELECT 
   u.*,
   kr.*,
-  r.*
+  r.*,
+  r.scale as kecerdasanUmum,
+  r.scale as dayaTangkap
 FROM users u
 
 LEFT JOIN kostickresults kr
@@ -212,6 +214,7 @@ LIMIT 1;
     assessment: string,
   ) {
     return new Promise((resolve, reject) => {
+      console.log("meowww");
       const query = `UPDATE reviews JOIN results ON reviews.resultId = results.id SET reviews.keterangan = ?, reviews.timeToFinish = ? WHERE results.takerId = ?`;
       legacyQuery(
         query,
@@ -250,6 +253,18 @@ LIMIT 1;
 
     if (!results || results.affectedRows == 0) {
       throw new Error("User not found");
+    }
+
+    return results;
+  }
+
+  static async deletePreviousResults(userId: number, quizId: number) {
+    const query = `delete from results where takerId = ? AND surveyId = ?;`;
+
+    const results = await queryPromise(query, [userId, quizId]);
+
+    if (!results) {
+      throw new Error("Something went wrong");
     }
 
     return results;

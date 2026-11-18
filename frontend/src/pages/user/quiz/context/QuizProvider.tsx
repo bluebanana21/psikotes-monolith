@@ -308,28 +308,6 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   const handleNext = () => {
     if (!quiz) return;
 
-    // Check if we're at the last question of the current section
-    // const isLastQuestionInSection =
-    //   currentQuestionIndex === questionsInSection - 1;
-
-    // ONLY for quizId === 1: Check for unanswered questions when trying to move to next section
-    // if (isLastQuestionInSection) {
-    //   // Check if there are unanswered questions in current section
-    //   if (hasUnansweredQuestionsInCurrentSection()) {
-    //     // console.log(
-    //     //   "Found unanswered questions in section. Navigating to first unanswered...",
-    //     // );
-
-    //     // Navigate to first unanswered question instead of going to next section
-    //     const navigated = navigateToFirstUnanswered();
-
-    //     if (navigated) {
-    //       // Successfully navigated to unanswered question
-    //       return;
-    //     }
-    //   }
-    // }
-
     if (currentQuestionIndex < questionsInSection - 1) {
       // Move to next question in current section
       setCurrentQuestionIndex((prev) => prev + 1);
@@ -488,12 +466,6 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
       const combinedAnswers = [...radioAnswers, ...checkboxAnswers];
 
       try {
-        // console.log("Submitting quiz data:", {
-        //   quizId,
-        //   time: timeToFinish.current,
-        //   answerData: { answers: combinedAnswers },
-        //   token: localStorage.getItem("token"),
-        // });
 
         const data = JSON.stringify({
           time: timeToFinish.current,

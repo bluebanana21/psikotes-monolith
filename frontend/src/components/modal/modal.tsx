@@ -41,7 +41,7 @@ const Modal = () => {
   const [role, setRole] = useState(initialUser.role);
   const [userPosition, setUserPosition] = useState(initialUser.userPosition);
   const [userClient, setUserClient] = useState(initialUser.userClient);
-  const [userQuizzes, setUserQuizzes] = useState<[]>([]);
+  const [userQuizzes, setUserQuizzes] = useState<any[]>();
 
   // ------- Client Values ------
   const [clientName, setClientname] = useState(initialClient.name);
@@ -93,7 +93,6 @@ const Modal = () => {
       },
     });
   };
-
   const { data: moduleData, isLoading: moduleLoading } = getModuleR();
 
   console.log(moduleData?.data[0]?.id);
@@ -444,7 +443,7 @@ const Modal = () => {
     setRole(initialUser.role);
     setUserPosition(initialUser.userPosition);
     setUserClient(initialUser.userClient);
-    setUserQuizzes([]);
+    setUserQuizzes([null]);
   };
 
   const { data: position } = useWebSocketData<responseType>({
@@ -970,6 +969,7 @@ const Modal = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="input input-bordered w-full"
+                required
               />
               <input
                 type="text"
@@ -977,6 +977,7 @@ const Modal = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="input input-bordered border-dashed w-full"
+                required
               />
             </div>
 
@@ -990,6 +991,7 @@ const Modal = () => {
                 className="select select-bordered w-full appearance-none"
                 onChange={(e) => changeRole(e.target.value)}
                 value={role}
+                required
               >
                 <option hidden={true}>Select Role</option>
                 <option value="user">User</option>
@@ -1001,6 +1003,7 @@ const Modal = () => {
               <select
                 onChange={(e) => setUserClient(Number(e.target.value))}
                 value={userClient}
+                required
                 className="select select-bordered w-full appearance-none"
               >
                 <option hidden={true}>select client</option>
@@ -1015,6 +1018,7 @@ const Modal = () => {
                 className="select select-bordered w-full appearance-none"
                 onChange={(e) => setUserPosition(e.target.value)}
                 value={userPosition}
+                required
               >
                 <option hidden={true}>Select Position</option>
                 {position.data?.map((position: positionType) => (
@@ -1025,7 +1029,7 @@ const Modal = () => {
               </select>
 
               <Select
-                // defaultValue={}
+                required
                 isMulti
                 styles={{
                   control: (baseStyle: any, state: any) => ({
@@ -1039,19 +1043,15 @@ const Modal = () => {
                     borderColor: "#880808",
                     marginBottom: 100,
                   }),
-                  // menuList: (baseStyle) => ({
-                  //   ...baseStyle,
-                  //   marginBottom: 100,
-                  // }),
-                  // option: (baseStyle, state) => ({
-                  //   ...baseStyle,
-                  //   backgroundColor: "#880808",
-                  // }),
                 }}
-                name="colors"
                 options={mapped}
                 className="basic-multi-select"
                 classNamePrefix="select"
+                value={
+                  mapped.filter((opt: any) =>
+                    userQuizzes?.includes(opt.value),
+                  ) ?? []
+                }
                 onChange={(e: any) => {
                   console.log("meow", e);
                   const newQuizzes = e.map(

@@ -39,11 +39,11 @@ body:json {
     "FS": 3,
     "WS": 3,
     
-    "DS1":"userScores.kecerdasanUmum >= KUStandard && userScores.dayaTangkap >= DTStandard ",
+    "DS1":"kecerdasanUmum >= KUStandard and dayaTangkap >= DTStandard ",
     "DS2":"unmetStandards <= 2 ",
-    "DI1":"userScores.kecerdasanUmum < (KUStandard - 2) || userScores.dayaTangkap < (DTStandard - 2)",
-    "DI2":"unmetStandards >= 3 && unmetStandards <= 5 ",
-    "TD1":"userScores.kecerdasanUmum == 1 || userScores.dayaTangkap == 1",
+    "DI1":"kecerdasanUmum < (KUStandard - 2) or dayaTangkap < (DTStandard - 2)",
+    "DI2":"unmetStandards >= 3 and unmetStandards <= 5 ",
+    "TD1":"kecerdasanUmum == 1 or dayaTangkap == 1",
     "TD2":"unmetStandards > 5"
   }
 }

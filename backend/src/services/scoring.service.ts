@@ -81,6 +81,7 @@ export class scoringService {
         return;
       }
 
+      const delQuery = "delete from kostickresults where userId = ?;";
       const query = `insert into kostickresults(userId, G, L, I, T, V, S, R, D, C, E, N, A, P, X, B, O, Z, K, F, W) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`;
       const staffQuery = `insert into kostickresults(userId, G, T, V, S, R, D, C, E, N, A, X, B, O, Z, K, F, W) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`;
 
@@ -111,6 +112,15 @@ export class scoringService {
         }),
       )
         .then(() => {
+          console.log("DELETING PREVIOUS KOSTICK RESULTS FOR USERID: ", userId);
+          db.query(delQuery, [userId], (err: any, results: any) => {
+            if (err) {
+              reject(err);
+            } else {
+              resolve(results);
+            }
+          });
+
           console.log(`---------- Sum of scores ${sum(scores)}------------`);
 
           if (sum(scores) < 64) {
@@ -118,74 +128,39 @@ export class scoringService {
             reject(new Error("Answer all questions first"));
           }
 
-          if (positionRole == "Staff") {
-            console.log("evaluating for Staff role");
-            db.query(
-              staffQuery,
-              [
-                userId,
-                scores.G,
-                scores.T,
-                scores.V,
-                scores.S,
-                scores.R,
-                scores.D,
-                scores.C,
-                scores.E,
-                scores.N,
-                scores.A,
-                scores.X,
-                scores.B,
-                scores.O,
-                scores.Z,
-                scores.K,
-                scores.F,
-                scores.W,
-              ],
-              (err: any, results: any) => {
-                if (err) {
-                  reject(err);
-                } else {
-                  resolve(results);
-                }
-              },
-            );
-          } else {
-            console.log("evaluating for Leadership role");
-            db.query(
-              query,
-              [
-                userId,
-                scores.G,
-                scores.L,
-                scores.I,
-                scores.T,
-                scores.V,
-                scores.S,
-                scores.R,
-                scores.D,
-                scores.C,
-                scores.E,
-                scores.N,
-                scores.A,
-                scores.P,
-                scores.X,
-                scores.B,
-                scores.O,
-                scores.Z,
-                scores.K,
-                scores.F,
-                scores.W,
-              ],
-              (err: any, results: any) => {
-                if (err) {
-                  reject(err);
-                } else {
-                  resolve(results);
-                }
-              },
-            );
-          }
+          db.query(
+            query,
+            [
+              userId,
+              scores.G,
+              scores.L,
+              scores.I,
+              scores.T,
+              scores.V,
+              scores.S,
+              scores.R,
+              scores.D,
+              scores.C,
+              scores.E,
+              scores.N,
+              scores.A,
+              scores.P,
+              scores.X,
+              scores.B,
+              scores.O,
+              scores.Z,
+              scores.K,
+              scores.F,
+              scores.W,
+            ],
+            (err: any, results: any) => {
+              if (err) {
+                reject(err);
+              } else {
+                resolve(results);
+              }
+            },
+          );
         })
         .then(async () => {
           await evalService.getUserAssessment(userId);
