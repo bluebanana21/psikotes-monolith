@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { Html } from "@react-email/components";
+import { Html } from "react-email";
 import React from "react";
 
 interface VerifyEmailProps {

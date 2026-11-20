@@ -8,7 +8,7 @@ import type { responseType, userType } from "@/interfaces/interfaces";
 import { MdDelete } from "react-icons/md";
 import { wsURL } from "../../types/sharedCode";
 import UploadExcelModal from "../../components/excel_upload";
-import readXlsxFile from "read-excel-file";
+import { readSheet } from "read-excel-file/browser";
 import { excelSchema } from "../../interfaces/inistialState";
 import { useWebSocketData } from "../../types/useWebsocketData";
 
@@ -108,21 +108,33 @@ const Superuser = () => {
     // setUploadProgress(0);
 
     try {
-      const rows = await readXlsxFile(file, { schema: excelSchema });
-      const data = rows.rows;
+      const { objects, errors } = await readSheet(file, {
+        schema: excelSchema,
+      });
+
+      if (errors) {
+        const first = errors[0];
+        showAlert(
+          `Invalid data in row ${first?.row}, column "${first?.column}": ${first?.error}`,
+          "error",
+        );
+        return;
+      }
+
+      const data = objects;
       const total = data.length;
 
       for (let i = 0; i < total; i++) {
         const userData = data[i];
 
         const userClient = client?.data.find(
-          ({ clientName }) =>
+          (clientName: any) =>
             clientName.trim().toLowerCase() ===
             userData?.client.trim().toLowerCase(),
         );
 
         const userPosition = position?.data.find(
-          ({ positionName }) =>
+          (positionName: any) =>
             positionName.trim().toLowerCase() ===
             userData?.position.trim().toLowerCase(),
         );

@@ -13,7 +13,6 @@ import {
 } from "../types/QuizEngine";
 import { useModal } from "../../../../components/modal/Modal_alert";
 import { useLoading } from "../../../../context/LoadingContext";
-import Webcam from "react-webcam";
 import type { responseType } from "../../../../interfaces/interfaces";
 import { useQuery } from "@tanstack/react-query";
 
@@ -69,7 +68,6 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   const { wrap } = useLoading();
   const { confirm } = useModal();
 
-  const webcamRef = useRef<Webcam>(null);
   const hasSubmitted = useRef(false);
   const timerRef = useRef<number | null>(null);
 
@@ -466,7 +464,6 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
       const combinedAnswers = [...radioAnswers, ...checkboxAnswers];
 
       try {
-
         const data = JSON.stringify({
           time: timeToFinish.current,
           token: token,
@@ -581,19 +578,6 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <div className="hidden">
-        <Webcam
-          ref={webcamRef}
-          audio={false}
-          screenshotFormat="image/jpeg"
-          videoConstraints={{
-            width: 1280,
-            height: 720,
-            facingMode: "user",
-          }}
-        />
-      </div>
-
       <QuizContext.Provider
         value={{
           quiz,

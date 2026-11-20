@@ -1,34 +1,23 @@
-# ──────────────────────────────────────────────
-# Stage 1 – dependencies
-# ──────────────────────────────────────────────
-FROM node:20-alpine AS deps
+FROM node:26.13.1-slim
 
-WORKDIR /app
+WORKDIR /build
 
-COPY package*.json ./
-RUN npm install --omit=dev
+COPY package.json .
+RUN npm i
+RUN npm i react
+RUN npm i nodemailer
+RUN npm i react-email
+RUN npm i ws
+RUN npm i uuid
+RUN npm i formidable
+RUN npm i expr-eval-fork
 
-# ──────────────────────────────────────────────
-# Stage 2 – production image
-# ──────────────────────────────────────────────
-FROM node:20-alpine AS runner
+ENV DATABASE_HOST=value
 
-WORKDIR /app
+RUN npm ci && npm cache clean --force
 
-# Install tsx globally so we can run TypeScript directly
-RUN npm install -g tsx
-
-# Copy production node_modules from deps stage
-COPY --from=deps /app/node_modules ./node_modules
-
-# Copy source code
 COPY . .
-
-# Create uploads directory (used by multer / file uploads)
-RUN mkdir -p src/uploads
 
 EXPOSE 3005
 
-ENV NODE_ENV=production
-
-CMD ["tsx", "src/server/index.ts"]
+CMD [ "npm", "run", "dev" ]

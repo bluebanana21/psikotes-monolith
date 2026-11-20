@@ -24,7 +24,6 @@ import TableExport from "../pages/test/tableForExport";
 import { QuizProvider } from "../pages/user/quiz/context/QuizProvider";
 // import { QuizProvider } from "../pages/user/quiz/context/quizProviderTest";
 
-import UploadExcelPage from "../pages/test/uploadExcelPage";
 import { ModalProvider } from "../components/modal/Modal_alert";
 import ForgotPassword from "../pages/auth/forgot-password";
 import Profile from "../components/ProfileView";
@@ -32,7 +31,6 @@ import ProfileEdit from "../components/ProfileEdit";
 import SuperQuiz from "../pages/super-admin/super-quiz";
 import ModulDetail from "../pages/super-admin/quiz-detail";
 import Page404 from "../pages/404/Page404";
-import WebcamCapture from "../pages/test/WebcamCapture";
 import Board from "../pages/test/tictactoe";
 import AddQuiz from "../pages/test/addQuiz";
 import ViewAltQuiz from "../pages/test/altViewQuiz";
@@ -272,9 +270,9 @@ function AppRouter() {
               {/* <Route path="/modul2" element={<Modul2 />} /> */}
 
               <Route path="/TableForExp/:userId" element={<TableExport />} />
-              <Route path="/TestTable/" element={<TestTable />} />
+              <Route path="/TestTable/:userId" element={<TestTable />} />
 
-              <Route path="/uploadExcel" element={<UploadExcelPage />} />
+              {/* <Route path="/uploadExcel" element={<UploadExcelPage />} /> */}
               {/* <Route path="/super-admin/profile/:userId" element={<Profile />} /> */}
               <Route
                 path="/super-admin/profile/:userId"
@@ -283,7 +281,7 @@ function AppRouter() {
 
               <Route path="/quiz-list" element={<QuizList />} />
 
-              <Route path="/camera-verif" element={<WebcamCapture />} />
+              {/* <Route path="/camera-verif" element={<WebcamCapture />} /> */}
               <Route path="/tictactoe-test" element={<Board />} />
               <Route path="/add-quiz" element={<AddQuiz />} />
             </Routes>

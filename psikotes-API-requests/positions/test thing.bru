@@ -1,0 +1,59 @@
+meta {
+  name: test thing
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{local_url}}/api/create-P-C
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "position": "JIMMY",
+    "role": "Leader",
+    "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+     
+    "KU": 3,
+    "DT": 1,
+    "GS": 1,
+    "LS": 3,
+    "IS": 4,
+    "TS": 2,
+    "VS": 4,
+    "SS": 1,
+    "RS": 2,
+    "DS": 4,
+    "CS": 2,
+    "ES": 3,
+    "NS": 4,
+    "AS": 3,
+    "PS": 3,
+    "XS": 4,
+    "BS": 6,
+    "OS": 3,
+    "ZS": 2,
+    "KS": 4,
+    "FS": 4,
+    "WS": 5,
+    
+    "DS1":"kecerdasanUmum == 2",
+    "DS2":"kecerdasanUmum == 2",
+    "DI1":"kecerdasanUmum > 10",
+    "DI2":"kecerdasanUmum > 10",
+    "TD1":"kecerdasanUmum > 10",
+    "TD2":"kecerdasanUmum > 10"
+    
+  }
+}
+
+vars:pre-request {
+  local_url: http://localhost:3000
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

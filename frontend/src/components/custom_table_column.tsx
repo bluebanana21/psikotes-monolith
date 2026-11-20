@@ -19,6 +19,12 @@ export default function CustomTableColumn({
     userScore = 1;
   }
 
+  if (minScore > 7) {
+    minScore = 7;
+  } else if (minScore < 1) {
+    minScore = 1;
+  }
+
   return (
     <tr className="hover:bg-gray-50 border-black" key={uuidv4()}>
       <td

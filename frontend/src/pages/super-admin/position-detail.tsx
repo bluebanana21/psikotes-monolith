@@ -198,7 +198,7 @@ const positionDetail = () => {
                     {item.type}
                   </span>
                 </div>
-                <p className="text-base-content break-words">
+                <p className="text-base-content wrap-break-word">
                   {convertReadable(item.value)}
                 </p>
               </div>

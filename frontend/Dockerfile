@@ -1,33 +1,26 @@
-# ──────────────────────────────────────────────
-# Stage 1 – build the Vite/React app
-# ──────────────────────────────────────────────
-FROM node:20-alpine AS builder
+FROM node:26.13.1-slim
 
-WORKDIR /app
+WORKDIR /build
 
-COPY package*.json ./
-RUN npm install
+COPY package.json .
+RUN npm i
+RUN npm install tailwindcss@latest @tailwindcss/vite@latest daisyui@latest
+RUN npm i @tanstack/react-query
+RUN npm i read-excel-file
+RUN npm i jwt-decode
+RUN npm i uuid
+RUN npm i xlsx
+RUN npm i html2canvas-pro
+RUN npm i react-select
+RUN npm i react-simple-wysiwyg
+RUN npm i expr-eval-fork
+RUN npm i recharts
 
+RUN npm ci && npm cache clean --force
+
+# Copy source code into container
 COPY . .
-
-RUN npm run build
-
-# ──────────────────────────────────────────────
-# Stage 2 – serve the built app with Express
-# ──────────────────────────────────────────────
-FROM node:20-alpine AS runner
-
-WORKDIR /app
-
-# Only install express for the static file server
-RUN npm install express
-
-# Copy the built assets and the tiny static server
-COPY --from=builder /app/dist ./dist
-COPY frontend-server.js ./
 
 EXPOSE 3000
 
-ENV NODE_ENV=production
-
-CMD ["node", "frontend-server.js"]
+CMD [ "npm", "run", "dev" ]

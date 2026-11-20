@@ -1,0 +1,59 @@
+meta {
+  name: Create position with condtions copy
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{local_url}}/api/create-P-C
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "position": "Leader",
+    "role": "Leader",
+    "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+     
+    "KU": 2,
+    "DT": 3,
+    "GS": 3,
+    "LS": 4,
+    "IS": 1,
+    "TS": 6,
+    "VS": 2,
+    "SS": 4,
+    "RS": 3,
+    "DS": 8,
+    "CS": 8,
+    "ES": 4,
+    "NS": 2,
+    "AS": 3,
+    "PS": 5,
+    "XS": 3,
+    "BS": 1,
+    "OS": 1,
+    "ZS": 2,
+    "KS": 3,
+    "FS": 4,
+    "WS": 5,
+    
+    "DS1":"G > 2",
+    "DS2":"L <= 2 ",
+    "DI1":"I > 1 and T > 1",
+    "DI2":"V <= 5 ",
+    "TD1":"K < 3 or dayaTangkap < 3",
+    "TD2":"unmetStandards > 5"
+    
+  }
+}
+
+vars:pre-request {
+  local_url: http://localhost:3000
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

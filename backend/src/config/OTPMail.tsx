@@ -1,4 +1,4 @@
-import { Html } from "@react-email/components";
+import { Html } from "react-email";
 
 interface OTPMailProps {
   otp?: number;

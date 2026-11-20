@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
 import KemampuanNSikap from "../../components/KU_SK_table";
 import ManajerialNPribadian from "../../components/AS_K_table";
-import type { kostickType, responseType } from "../../interfaces/interfaces";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas-pro";
 import "./TableExport.css"; // Import the CSS file
-import { h1 } from "framer-motion/client";
 import { useQuery } from "@tanstack/react-query";
 import Select from "react-select";
-import { Value } from "sass";
+import { Parser } from "expr-eval-fork";
+import { evaluate } from "../../types/evaluation";
+import { useParams } from "react-router-dom";
 
 const getUserR = (userId: string) => {
   return useQuery({
@@ -67,7 +66,7 @@ const getPositions = () => {
   return useQuery({
     queryKey: ["positions"],
     queryFn: async () => {
-      const res = await fetch("api/get-positions");
+      const res = await fetch("/api/get-positions");
       return await res.json();
     },
   });
@@ -82,19 +81,25 @@ function getSafe(fn: any, defaultVal: any) {
 }
 
 function TestTable() {
-  const userId = 3;
   const [infoSection, setInfoSection] = useState(false);
   const [buttonIsVisible, setButtonIsVisible] = useState(true);
   const [positionIdState, setPositionId] = useState<string>();
   const infoSectionRef = useRef(null);
+  const { userId } = useParams();
+
+  if (!userId) {
+    return <div>User ID not found</div>; // Or <Navigate to="/404" />
+  }
+
+  // const userId = 5;
 
   // const { userId } = useParams<{ userId: string }>();
 
   const { data: userR, isLoading: userLoading } = getUserR(userId.toString());
+  console.log("user: ", userR);
   const { data: scoresR, isLoading: scoresLoading } = getUserScore(
     userId.toString(),
   );
-  const { data: positionR, isLoading: positionLoading } = getPositions();
 
   // set
   const positionId = userR?.data?.positionId;
@@ -110,21 +115,26 @@ function TestTable() {
     positionIdState,
     // positionId,
   );
+  const { data: positions, isLoading: positionsLoading } = getPositions();
 
   const { data: clientR, isLoading: clientLoading } = getClients(clientId);
 
-  console.log(positionCondR?.data);
-  console.log(clientR?.data);
-
+  console.log("SO NUMB: ", positionCondR?.data);
+  var userScores: any = scoresR?.data;
   if (
     userLoading ||
     scoresLoading ||
     condLoading ||
     clientLoading ||
-    positionLoading
+    condLoading ||
+    positionsLoading
   ) {
     return <h1>Loading...</h1>;
   }
+
+  const assessment = evaluate(userId, positionCondR?.data, userScores);
+
+  console.log("Assessment thing: ", assessment);
 
   const handleOnExport = async () => {
     setButtonIsVisible(false);
@@ -183,7 +193,7 @@ function TestTable() {
     }
   };
 
-  var userScores: any = scoresR?.data;
+  console.log("userscores: ", userScores);
   var scoreStandards: any = positionCondR?.data;
   const positionName = scoreStandards?.positionName;
   // const scale = scoresR?.data?.scale;
@@ -204,15 +214,9 @@ function TestTable() {
     year: "numeric",
   });
 
-  // if (!userR && !clientR && !positionCondR && !scoresR) {
-  //   return <> No Data Found</>;
-  // }
+  console.log("positioons", positions.data);
 
-  // return <h1>hello</h1>;
-
-  console.log("positioons", positionR?.data);
-
-  const newPObj = positionR.data.slice();
+  const newPObj = positions.data;
 
   console.log("new p object", newPObj);
   const mapped = newPObj.map(
@@ -241,14 +245,6 @@ function TestTable() {
             </div>
           )}
 
-          <button
-            type="button"
-            onClick={() => {
-              console.log("change job");
-            }}
-          >
-            Change Job
-          </button>
           <Select
             isSearchable={true}
             options={mapped}
@@ -265,7 +261,6 @@ function TestTable() {
           <div className="text-center">
             <h1 className="title">PSIKOGRAM</h1>
           </div>
-          <h1>{positionIdState}</h1>
           <div className="info-section flex justify-between">
             <table className="info-table">
               <tbody>
@@ -423,18 +418,18 @@ function TestTable() {
 
         <div className="result-section">
           <div
-            className={`result-badge result-${userScores.keterangan.toLowerCase().replace(/\s+/g, "-")}`}
+            className={`result-badge result-${assessment.toLowerCase().replace(/\s+/g, "-")}`}
           >
-            {userScores.keterangan}
+            {assessment}
           </div>
           <div className="spacer"></div>
           <div
-            className={`result-explanation explanation-${userScores.keterangan.toLowerCase().replace(/\s+/g, "-")}`}
+            className={`result-explanation explanation-${assessment.toLowerCase().replace(/\s+/g, "-")}`}
           >
             <p>
               Berdasarkan hasil tes yang dilakukan, {userR?.data.name}{" "}
-              <strong>{userScores.keterangan}</strong> untuk menempati posisi
-              sebagai {getSafe(() => positionName, "-")} di{" "}
+              <strong>{assessment}</strong> untuk menempati posisi sebagai{" "}
+              {getSafe(() => positionName, "-")} di{" "}
               {getSafe(() => clientR?.data.clientName, "-")}.
             </p>
           </div>

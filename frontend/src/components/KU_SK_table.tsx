@@ -1,4 +1,5 @@
 import CustomTableColumn from "./custom_table_column";
+import { v4 as uuidv4 } from "uuid";
 
 interface tableComponents {
   scoreStandards: any;
@@ -12,14 +13,23 @@ export default function KemampuanNSikap({
   return (
     <>
       <tr className="hover:bg-gray-50 bg-gray-50/40">
-        <td className="border border-black bg-gray-200 font-bold px-2 py-2">
+        <td
+          className="border border-black bg-gray-200 font-bold px-2 py-2"
+          key={uuidv4()}
+        >
           KECERDASAN
         </td>
-        <td className="border border-black bg-gray-200 font-bold px-2 py-2">
+        <td
+          className="border border-black bg-gray-200 font-bold px-2 py-2"
+          key={uuidv4()}
+        >
           Deskripsi
         </td>
         {[1, 2, 3, 4, 5, 6, 7].map((scale) => (
-          <td className="px-2 py-2 text-center border border-black font-medium">
+          <td
+            className="px-2 py-2 text-center border border-black font-medium"
+            key={uuidv4()}
+          >
             {scale}
           </td>
         ))}
@@ -37,19 +47,28 @@ export default function KemampuanNSikap({
         desc={
           "Kemampuan menangkap informasi yang diperlukan  yang disampaikan oleh orang lain serta mengolah informasi verbal"
         }
-        minScore={scoreStandards.KUStandard}
+        minScore={scoreStandards.DTStandard}
         userScore={userScores.scale}
       />
 
       <tr className="hover:bg-gray-50 bg-gray-50/40">
-        <td className="border border-black bg-gray-200 font-bold px-2 py-2">
+        <td
+          className="border border-black bg-gray-200 font-bold px-2 py-2"
+          key={uuidv4()}
+        >
           SIKAP KERJA
         </td>
-        <td className="border border-black bg-gray-200 font-bold px-2 py-2">
+        <td
+          className="border border-black bg-gray-200 font-bold px-2 py-2"
+          key={uuidv4()}
+        >
           Deskripsi
         </td>
         {[1, 2, 3, 4, 5, 6, 7].map((scale) => (
-          <td className="px-2 py-2 text-center border border-black font-medium">
+          <td
+            className="px-2 py-2 text-center border border-black font-medium"
+            key={uuidv4()}
+          >
             {scale}
           </td>
         ))}
@@ -75,15 +94,15 @@ export default function KemampuanNSikap({
         desc={
           "Kemampuan untuk menghayati perasaan, kebutuhan dan keadaan orang lain"
         }
-        minScore={scoreStandards.ZStandard}
-        userScore={userScores.Z}
+        minScore={scoreStandards.OStandard}
+        userScore={userScores.O}
       />
 
       <CustomTableColumn
         title="Mobilitas"
         desc={"Kesanggupan untuk bekerja secara mobile, outdoors, moving area"}
-        minScore={scoreStandards.XStandard}
-        userScore={userScores.X}
+        minScore={scoreStandards.ZStandard}
+        userScore={userScores.Z}
       />
 
       <CustomTableColumn
@@ -91,8 +110,8 @@ export default function KemampuanNSikap({
         desc={
           "Kesanggupan untuk tampil di muka umum dengan percaya diri, bersikap terbuka dan representatif"
         }
-        minScore={scoreStandards.DStandard}
-        userScore={userScores.D}
+        minScore={scoreStandards.XStandard}
+        userScore={userScores.X}
       />
 
       <CustomTableColumn

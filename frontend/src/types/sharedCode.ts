@@ -13,3 +13,4 @@ function setUser(setUserResponse: any) {
     })
   .catch((error) => console.error(`error fetching data: `, error));
 }
+

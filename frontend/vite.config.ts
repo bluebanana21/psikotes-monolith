@@ -1,6 +1,9 @@
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
+const backend = process.env.BACKEND_URL ?? "http://127.0.0.1:3005";
+const backendWs = backend.replace(/^http/, "ws");
+
 export default {
   plugins: [react(), tailwindcss()],
 
@@ -22,17 +25,17 @@ export default {
 
     proxy: {
       "/api": {
-        target: "http://localhost:3005",
+        target: backend,
         changeOrigin: true,
       },
 
       "/uploads": {
-        target: "http://localhost:3005",
+        target: backend,
         changeOrigin: true,
       },
 
       "/ws": {
-        target: "ws://localhost:3005",
+        target: backendWs,
         ws: true,
         changeOrigin: true,
         rewriteWsOrigin: true,

@@ -12,7 +12,6 @@ import {
 import { PiGenderIntersexLight } from "react-icons/pi";
 import StepsProgress from "../../../test/stepProgress";
 import { motion } from "framer-motion";
-import Webcam from "react-webcam";
 import { useLoading } from "../../../../context/LoadingContext";
 import { useQuery } from "@tanstack/react-query";
 
@@ -38,7 +37,6 @@ function UserRegister() {
   const [pendidikan, setPendidikan] = useState("");
   const [currentStep, setCurrentStep] = useState(1);
   const { token, email, role } = useParams();
-  const webcamRef = useRef<Webcam>(null);
   const openCameraRef = useRef<any>(null);
   const [capturedImage, setCapturedImage] = useState<string | null>(null);
   const { showAlert } = useAlert();
@@ -60,18 +58,18 @@ function UserRegister() {
   }, [token, email]);
 
   // Capture photo from webcam
-  const capturePhoto = useCallback(() => {
-    if (!webcamRef.current) {
-      console.error("Webcam not available");
-      return;
-    }
+  // const capturePhoto = useCallback(() => {
+  //   if (!webcamRef.current) {
+  //     console.error("Webcam not available");
+  //     return;
+  //   }
 
-    const imageSrc = webcamRef.current.getScreenshot();
-    if (imageSrc) {
-      setCapturedImage(imageSrc);
-      console.log("Photo captured successfully");
-    }
-  }, []);
+  //   const imageSrc = webcamRef.current.getScreenshot();
+  //   if (imageSrc) {
+  //     setCapturedImage(imageSrc);
+  //     console.log("Photo captured successfully");
+  //   }
+  // }, []);
 
   const resetCapture = () => {
     setCapturedImage(null);

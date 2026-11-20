@@ -13,8 +13,6 @@ import {
 } from "../types/QuizEngine";
 import { useModal } from "../../../../components/modal/Modal_alert";
 import { useLoading } from "../../../../context/LoadingContext";
-import { useIdentityVerification } from "../../../../pages/test/identityVerification";
-import Webcam from "react-webcam";
 import type { responseType } from "../../../../interfaces/interfaces";
 
 type QuizView = "instruction" | "quiz";
@@ -52,7 +50,6 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
   const { wrap } = useLoading();
   const { confirm } = useModal();
 
-  const webcamRef = useRef<Webcam>(null);
   const hasSubmitted = useRef(false);
   const timerRef = useRef<number | null>(null);
 
@@ -538,15 +535,6 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
-  const referenceImage = userResponse?.data?.verificationImage;
-
-  useIdentityVerification(
-    webcamRef,
-    referenceImage,
-    currentView == "quiz",
-    // userId,
-  );
-
   if (!userResponse) {
     return (
       <div className="flex justify-center items-center min-h-screen">
@@ -563,19 +551,6 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <div className="hidden">
-        <Webcam
-          ref={webcamRef}
-          audio={false}
-          screenshotFormat="image/jpeg"
-          videoConstraints={{
-            width: 1280,
-            height: 720,
-            facingMode: "user",
-          }}
-        />
-      </div>
-
       <QuizContext.Provider
         value={{
           quiz,

@@ -1,4 +1,5 @@
 import CustomTableColumn from "./custom_table_column";
+import { v4 as uuidv4 } from "uuid";
 
 interface tableComponents {
   scoreStandards: any;
@@ -16,14 +17,23 @@ export default function ManajerialNPribadian({
       {isLeader ? (
         <>
           <tr>
-            <td className="border border-black bg-gray-200 font-bold px-2 py-2">
+            <td
+              className="border border-black bg-gray-200 font-bold px-2 py-2"
+              key={uuidv4()}
+            >
               LEADERSHIP
             </td>
-            <td className="border border-black bg-gray-200 font-bold px-2 py-2">
+            <td
+              className="border border-black bg-gray-200 font-bold px-2 py-2"
+              key={uuidv4()}
+            >
               Deskripsi
             </td>
             {[1, 2, 3, 4, 5, 6, 7].map((scale) => (
-              <td className="px-2 py-2 text-center border border-black font-medium">
+              <td
+                className="px-2 py-2 text-center border border-black font-medium"
+                key={uuidv4()}
+              >
                 {scale}
               </td>
             ))}
@@ -59,14 +69,23 @@ export default function ManajerialNPribadian({
       )}
 
       <tr>
-        <td className="border border-black bg-gray-200 font-bold px-2 py-2">
+        <td
+          className="border border-black bg-gray-200 font-bold px-2 py-2"
+          key={uuidv4()}
+        >
           KEPRIBADIAN
         </td>
-        <td className="border border-black bg-gray-200 font-bold px-2 py-2">
+        <td
+          className="border border-black bg-gray-200 font-bold px-2 py-2"
+          key={uuidv4()}
+        >
           Deskripsi
         </td>
         {[1, 2, 3, 4, 5, 6, 7].map((scale) => (
-          <td className="px-2 py-2 text-center border border-black font-medium">
+          <td
+            className="px-2 py-2 text-center border border-black font-medium"
+            key={uuidv4()}
+          >
             {scale}
           </td>
         ))}

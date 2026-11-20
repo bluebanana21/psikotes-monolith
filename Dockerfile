@@ -1,17 +1,11 @@
-FROM node:25
+FROM node:26.13.1-slim
 
-WORKDIR /app
+WORKDIR /
 
 COPY package*.json ./
-
-RUN npm run install:all
-
-RUN npm run migrate
+RUN npm ci --only=production
 
 COPY . .
 
 EXPOSE 3000
 
-EXPOSE 3005
-
-CMD ["node", "npm run dev"]

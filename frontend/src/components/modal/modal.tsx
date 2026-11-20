@@ -3,7 +3,7 @@ import { useAlert } from "../alert";
 import { IoAdd, IoMailOpenOutline } from "react-icons/io5";
 import KostickStandardInput from "../Kostick-standard-input";
 import ConditionInput from "../conditionInput";
-import readXlsxFile from "read-excel-file";
+import { readSheet } from "read-excel-file/browser";
 import { HiOutlineUserPlus } from "react-icons/hi2";
 import { PiUploadDuotone, PiUserPlusDuotone } from "react-icons/pi";
 import type {
@@ -172,8 +172,7 @@ const Modal = () => {
     setRole(newRole);
   };
 
-  // logika exelllll
-
+  // logika excelllll
   const readExcel = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -183,37 +182,45 @@ const Modal = () => {
     }
 
     try {
-      const rows = await readXlsxFile(file, { schema: excelSchema });
-      const data = rows.rows;
+      // v9: returns { objects, errors }. `errors` is undefined when there are none.
+      const { objects, errors } = await readSheet(file, {
+        schema: excelSchema,
+      });
+
+      if (errors) {
+        const first = errors[0];
+        showAlert(
+          `Invalid data in row ${first?.row}, column "${first?.column}": ${first?.error}`,
+          "error",
+        );
+        return;
+      }
+
+      const data = objects;
       const total = data.length;
 
       for (let i = 0; i < total; i++) {
         const userData = data[i];
 
+        if (!userData) {
+          throw new Error("Undefined user data");
+        }
+
         const userClient = client?.data.find(
-          ({ clientName }: { clientName: any }) =>
+          (clientName: any) =>
             clientName.trim().toLowerCase() ===
-            userData?.client.trim().toLowerCase(),
+            userData.client?.trim().toLowerCase(),
         );
 
         const userPosition = position?.data.find(
-          ({ positionName }: { positionName: any }) =>
+          (positionName: any) =>
             positionName.trim().toLowerCase() ===
-            userData?.position.trim().toLowerCase(),
+            userData.position?.trim().toLowerCase(),
         );
-
-        console.log("client is ", userClient);
-        console.log("position is ", userPosition);
 
         if (!userClient || !userPosition) {
           throw new Error("Undefined position or client");
         }
-
-        console.log("name is ", userData?.name);
-        console.log("EMAIL is ", userData?.email);
-        console.log("client is ", userClient.id);
-        console.log("position is ", userPosition.id);
-        console.log("role is ", userData?.role);
 
         const response = await fetch("/api/register", {
           method: "POST",
@@ -222,9 +229,9 @@ const Modal = () => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            name: userData?.name,
-            email: userData?.email,
-            role: userData?.role,
+            name: userData.name,
+            email: userData.email,
+            role: userData.role,
             clientId: userClient.id,
             positionId: userPosition.id,
           }),
