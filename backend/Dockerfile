@@ -11,9 +11,6 @@ RUN npm i ws
 RUN npm i uuid
 RUN npm i formidable
 RUN npm i expr-eval-fork
-
-ENV DATABASE_HOST=value
-
 RUN npm ci && npm cache clean --force
 
 COPY . .

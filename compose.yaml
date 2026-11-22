@@ -1,9 +1,9 @@
 services:
   db: 
-    image: my-seeded-db:latest
+    image: persada-psikotes-db:latest
     environment:
-      MYSQL_ROOT_PASSWORD: my-secret-db
-      MYSQL_DATABASE: mydb
+      MYSQL_ROOT_PASSWORD: Pada@26!!
+      MYSQL_DATABASE: persada_psikotes
     ports: 
       - 3307:3306
     healthcheck:
@@ -13,12 +13,17 @@ services:
       retries: 20
   
   backend:
-    image: backend-build:v1.1
+    image: persada-psikotes-backend:0.1.0
     environment:
       DATABASE_HOST: db
-      DATABASE_NAME: mydb
-      DATABASE_USER: root
+      DATABASE_NAME: persada_psikotes
+      DATABASE_USER: persada
       DATABASE_PASSWORD: my-secret-db
+      URL: http://localhost
+      PORT: 3005
+      SMTP_USER: m.affanfahrozi@gmail.com
+      SMTP_PASS: sous gkrq wsxo hjor
+      JWT_SECRET: d/D4TZ2FP7WAy04O+oEtUI2B4rddT2T3bgQNAQ8gcWM=
     ports: 
       - 3005:3005
       # - "[::1]:3005:3005"
@@ -27,7 +32,7 @@ services:
         condition: service_healthy
 
   frontend:
-    image: frontend-psiko:v1.0
+    image: persada-psikotes-frontend:0.1.0
     environment:
       BACKEND_URL: http://backend:3005
     ports:

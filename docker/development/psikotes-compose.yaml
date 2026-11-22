@@ -1,0 +1,23 @@
+services:
+  backend:
+    image: backend-build:v1.1
+    environment:
+      DATABASE_HOST: db
+      DATABASE_NAME: mydb
+      DATABASE_USER: root
+      DATABASE_PASSWORD: my-secret-db
+    ports: 
+      - 3005:3005
+      # - "[::1]:3005:3005"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    image: frontend-psiko:v1.0
+    environment:
+      BACKEND_URL: http://backend:3005
+    ports:
+      - 3000:3000
+    depends_on:
+      - backend
