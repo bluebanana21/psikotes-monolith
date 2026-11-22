@@ -1,23 +1,34 @@
 services:
   backend:
-    image: backend-build:v1.1
+    image: persada-psikotes-backend:0.1.0
     environment:
       DATABASE_HOST: db
-      DATABASE_NAME: mydb
-      DATABASE_USER: root
-      DATABASE_PASSWORD: my-secret-db
-    ports: 
+      DATABASE_NAME: ${MARIADB_DATABASE}
+      DATABASE_USER: ${MARIADB_USER}
+      DATABASE_PASSWORD: ${MARIADB_PASSWORD}
+      URL: http://localhost
+      PORT: 3005
+      SMTP_USER: m.affanfahrozi@gmail.com
+      SMTP_PASS: ${SMTP_PASS}
+      JWT_SECRET: ${JWT_SECRET}
+    ports:
       - 3005:3005
       # - "[::1]:3005:3005"
-    depends_on:
-      db:
-        condition: service_healthy
+    networks:
+      - persada
 
   frontend:
-    image: frontend-psiko:v1.0
+    image: persada-psikotes-frontend:0.1.0
     environment:
       BACKEND_URL: http://backend:3005
     ports:
       - 3000:3000
+    networks:
+      - persada
     depends_on:
       - backend
+
+networks:
+  persada:
+    name: persada-net
+    external: true
