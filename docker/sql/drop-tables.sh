@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-CONTAINER="development-db-1"
+CONTAINER="psikotes-persada-container-db-1"
 DATABASE="persada_psikotes"
 DATABASE_PASSWORD="Pada@26!!"
 USER_NAME="persada"
@@ -10,6 +10,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 MIGRATION_FOLDERS=(
     "migrations:01_tables.sql"
+    "migrations.seeding:01_seed.sql"
 )
 
 
@@ -20,22 +21,24 @@ docker exec -i "$CONTAINER" mariadb \
     --database "$DATABASE" <<'SQL'
     
 BEGIN;
-DROP TABLE IF EXISTS users CASCADE;
-DROP TABLE IF EXISTS surveys CASCADE;
-DROP TABLE IF EXISTS sections CASCADE;
-DROP TABLE IF EXISTS questions CASCADE;
-DROP TABLE IF EXISTS questionchoices CASCADE;
-DROP TABLE IF EXISTS answers CASCADE;
-DROP TABLE IF EXISTS answerchoices CASCADE;
-DROP TABLE IF EXISTS results CASCADE;
-DROP TABLE IF EXISTS reviews CASCADE;
-DROP TABLE IF EXISTS kostickresults CASCADE;
-DROP TABLE IF EXISTS positionconditions CASCADE;
-DROP TABLE IF EXISTS positionrules CASCADE;
-DROP TABLE IF EXISTS clientpersada CASCADE;
-DROP TABLE IF EXISTS migrations CASCADE;
-DROP TABLE IF EXISTS otpCodes CASCADE;
-DROP TABLE IF EXISTS modulInfo CASCADE;
+SET foreign_key_checks=0;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS surveys;
+DROP TABLE IF EXISTS sections;
+DROP TABLE IF EXISTS questions;
+DROP TABLE IF EXISTS questionchoices;
+DROP TABLE IF EXISTS answers;
+DROP TABLE IF EXISTS answerchoices;
+DROP TABLE IF EXISTS results;
+DROP TABLE IF EXISTS reviews;
+DROP TABLE IF EXISTS kostickresults;
+DROP TABLE IF EXISTS positionconditions;
+DROP TABLE IF EXISTS positionrules;
+DROP TABLE IF EXISTS clientpersada;
+DROP TABLE IF EXISTS migrations;
+DROP TABLE IF EXISTS otpCodes;
+DROP TABLE IF EXISTS modulInfo;
+SET foreign_key_checks=1;
 COMMIT;
 SQL
 

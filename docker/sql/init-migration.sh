@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-CONTAINER="development-db-1"
+CONTAINER="psikotes-persada-container-db-1"
 DATABASE="persada_psikotes"
 DATABASE_PASSWORD="Pada@26!!"
 USER_NAME="persada"

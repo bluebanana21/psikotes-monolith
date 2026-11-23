@@ -2,9 +2,10 @@ services:
   db: 
     image: persada-psikotes-db:latest
     environment:
-      
-      MYSQL_ROOT_PASSWORD: Pada@26!!
-      MYSQL_DATABASE: persada_psikotes
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${MARIADB_DATABASE}
+      MARIADB_USER: ${MARIADB_USER}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
     ports: 
       - 3307:3306
     healthcheck:
@@ -17,14 +18,16 @@ services:
     image: persada-psikotes-backend:0.1.0
     environment:
       DATABASE_HOST: db
-      DATABASE_NAME: persada_psikotes
-      DATABASE_USER: persada
-      DATABASE_PASSWORD: Pada@26!!
+      DATABASE_NAME: ${MARIADB_DATABASE}
+      DATABASE_USER: ${MARIADB_USER}
+      DATABASE_PASSWORD: ${MARIADB_PASSWORD}
       URL: http://localhost
       PORT: 3005
-      SMTP_USER: m.affanfahrozi@gmail.com
-      SMTP_PASS: sous gkrq wsxo hjor
-      JWT_SECRET: d/D4TZ2FP7WAy04O+oEtUI2B4rddT2T3bgQNAQ8gcWM=
+      MAIL_HOST: ${MAIL_HOST}
+      MAIL_PORT: ${MAIL_PORT}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASS: ${SMTP_PASS}
+      JWT_SECRET: ${JWT_SECRET}
     ports: 
       - 3005:3005
       # - "[::1]:3005:3005"

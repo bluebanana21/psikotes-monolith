@@ -3,7 +3,7 @@ import nodemailer from "nodemailer";
 import { Html, render } from "react-email";
 import VerifyEmail from "./verifyEmail.js";
 import OtpMail from "./OTPMail.js";
-import "dotenv/config";
+import "dotenv";
 import { validatedJWT } from "../server/index.js";
 
 export class tokenSender {
@@ -16,9 +16,14 @@ export class tokenSender {
   ): Promise<void> {
     console.info("sending email to:", email);
 
+    console.info("host: ", process.env.MAIL_HOST);
+    console.info("port: ", process.env.MAIL_PORT);
+    console.info("user: ", process.env.SMTP_USER);
+    console.info("pass: ", process.env.SMTP_PASS);
+
     const transporter = nodemailer.createTransport({
-      host: "smtp.gmail.com",
-      port: 587,
+      host: process.env.MAIL_HOST,
+      port: Number(process.env.MAIL_PORT),
       secure: false,
       requireTLS: true,
       logger: true,
@@ -68,8 +73,8 @@ export class tokenSender {
     console.info("sending OTP to", email);
 
     const transporter = nodemailer.createTransport({
-      host: "smtp.gmail.com",
-      port: 587,
+      host: process.env.MAIL_HOST,
+      port: Number(process.env.MAIL_PORT),
       secure: false,
       requireTLS: true,
       logger: true,
