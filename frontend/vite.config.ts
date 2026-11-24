@@ -21,6 +21,7 @@ export default {
       "localhost",
       "onboard.persada.id",
       "psikotes.persada.id",
+      "psikotes.persada-staging.my.id",
     ],
 
     proxy: {
