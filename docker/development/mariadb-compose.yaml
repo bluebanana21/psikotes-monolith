@@ -1,6 +1,10 @@
+name: psikotes-database
 services:
   db:
-    image: psikotes-persada-database:latest
+    build:
+      context: ./mariadb
+      dockerfile: Dockerfile
+    image: psikotes-persada-database:latest # tag given to the built image
     environment:
       MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
       MARIADB_DATABASE: ${MARIADB_DATABASE}
@@ -16,6 +20,20 @@ services:
     networks:
       - persada
 
+  phpmyadmin:
+    image: phpmyadmin:latest
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    ports:
+      - 8080:80
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - persada
+
 networks:
   persada:
     name: persada-net
+    external: true

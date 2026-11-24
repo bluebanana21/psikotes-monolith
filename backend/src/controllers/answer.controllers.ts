@@ -7,8 +7,7 @@ import { evalService } from "../services/eval.service.js";
 import jwt from "jsonwebtoken";
 import "dotenv/config";
 import { validatedJWT } from "../server/index.js";
-
-const URL = `${process.env.URL}:3000`;
+import { surveyController } from "./survey.controllers.js";
 
 export class answerController {
   static async testSendAnswers(req: any, res: any) {
@@ -116,12 +115,7 @@ export class answerController {
         });
 
         if (quizId == 2) {
-          fetch(`${URL}/api/get-user-ass/${userId}`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-          });
+          evalService.getUserAssessment(userId);
         }
 
         return res.status(201).json({

@@ -24,12 +24,18 @@
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
+    "expr-eval-fork": "^3.0.3",
     "express": "^4.18.2",
     "express-rate-limit": "^6.10.0",
+    "formidable": "^3.5.4",
     "helmet": "^7.0.0",
     "jsonwebtoken": "^9.0.2",
     "mysql2": "^3.6.0",
-    "react-email": "^6.11.16"
+    "nodemailer": "^7.0.13",
+    "react-email": "^6.11.16",
+    "react-mail": "^0.0.1",
+    "uuid": "^14.0.3",
+    "ws": "^8.21.1"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.2",
@@ -38,6 +44,7 @@
     "@types/formidable": "^3.5.1",
     "@types/jsonwebtoken": "^9.0.2",
     "@types/node": "^20.5.0",
+    "@types/nodemailer": "^7.0.11",
     "@typescript-eslint/eslint-plugin": "^6.4.0",
     "@typescript-eslint/parser": "^6.4.0",
     "eslint": "^8.47.0",
@@ -46,6 +53,7 @@
     "rimraf": "^5.0.1",
     "ts-jest": "^29.1.1",
     "ts-node": "^10.9.1",
+    "tsx": "^4.23.15",
     "typescript": "^5.1.6"
   },
   "engines": {

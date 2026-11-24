@@ -1,41 +1,36 @@
 services:
-  db: 
-    image: persada-psikotes-db:latest
+  db:
+    image: mariadb:11
     environment:
-      MYSQL_ROOT_PASSWORD: Pada@26!!
-      MYSQL_DATABASE: persada_psikotes
-    ports: 
-      - 3307:3306
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${MARIADB_DATABASE}
+      MARIADB_USER: ${MARIADB_USER}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/sql/psikotes-backup.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p$$MYSQL_ROOT_PASSWORD"]
-      interval: 5s
-      timeout: 5s
-      retries: 20
-  
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      retries: 5
+
   backend:
-    image: persada-psikotes-backend:0.1.0
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports: ["3005:3005"]
     environment:
-      DATABASE_HOST: db
-      DATABASE_NAME: persada_psikotes
-      DATABASE_USER: persada
-      DATABASE_PASSWORD: my-secret-db
-      URL: http://localhost
-      PORT: 3005
-      SMTP_USER: m.affanfahrozi@gmail.com
-      SMTP_PASS: sous gkrq wsxo hjor
-      JWT_SECRET: d/D4TZ2FP7WAy04O+oEtUI2B4rddT2T3bgQNAQ8gcWM=
-    ports: 
-      - 3005:3005
-      # - "[::1]:3005:3005"
+      DB_HOST: db     
     depends_on:
       db:
         condition: service_healthy
 
   frontend:
-    image: persada-psikotes-frontend:0.1.0
-    environment:
-      BACKEND_URL: http://backend:3005
-    ports:
-      - 3000:3000
-    depends_on:
-      - backend
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports: ["3000:3000"]
+    depends_on: [backend]
+
+volumes:
+  db_data:

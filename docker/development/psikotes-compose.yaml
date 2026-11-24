@@ -1,5 +1,10 @@
+name: psikotes-web
+
 services:
   backend:
+    build:
+      context: ../.. # Context is root so compose file can properly get all dependency
+      dockerfile: backend/Dockerfile
     image: persada-psikotes-backend:0.1.0
     environment:
       DATABASE_HOST: db
@@ -15,14 +20,13 @@ services:
       JWT_SECRET: ${JWT_SECRET}
     ports:
       - 3005:3005
-      # - "[::1]:3005:3005"
     networks:
       - persada
-    depends_on:
-      db:
-        condition: service_healthy
 
   frontend:
+    build:
+      context: ../.. # Context is root so compose file can properly get all dependency
+      dockerfile: frontend/Dockerfile
     image: persada-psikotes-frontend:0.1.0
     environment:
       BACKEND_URL: http://backend:3005
@@ -36,4 +40,4 @@ services:
 networks:
   persada:
     name: persada-net
-    # external: true
+    external: true

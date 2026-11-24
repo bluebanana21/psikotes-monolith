@@ -365,20 +365,11 @@ export class surveyController {
       const moduleArr: any = [];
 
       for (const module of assignedModules) {
-        const resp = await fetch(
-          `http://localhost:3000/api/get-module/${module}`,
-        );
+        const res = await dbModulesService.getModulInfoById(module);
 
-        if (resp.ok) {
-          const data: any = await resp.json();
-          console.log("data", data.data);
-          await moduleArr.push(data.data);
-          console.log("hips dont lie ", moduleArr);
-        } else {
-          return res.status(500).json({
-            message: "different internal server error",
-          });
-        }
+        console.log("data", res);
+        await moduleArr.push(res);
+        console.log("hips dont lie ", moduleArr);
       }
 
       console.log("better meow ", moduleArr);

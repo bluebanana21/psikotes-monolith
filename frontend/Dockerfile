@@ -1,26 +1,16 @@
 FROM node:26.13.1-slim
+WORKDIR /app
 
-WORKDIR /build
+# Manifests only, so the install layer is cached until dependencies change
+COPY package.json package-lock.json ./
+COPY backend/package.json backend/
+COPY frontend/package.json frontend/
 
-COPY package.json .
-RUN npm i
-RUN npm install tailwindcss@latest @tailwindcss/vite@latest daisyui@latest
-RUN npm i @tanstack/react-query
-RUN npm i read-excel-file
-RUN npm i jwt-decode
-RUN npm i uuid
-RUN npm i xlsx
-RUN npm i html2canvas-pro
-RUN npm i react-select
-RUN npm i react-simple-wysiwyg
-RUN npm i expr-eval-fork
-RUN npm i recharts
+# Install only what the frontend workspace needs
+RUN npm ci -w frontend && npm cache clean --force
 
-RUN npm ci && npm cache clean --force
+COPY frontend frontend
 
-# Copy source code into container
-COPY . .
-
+WORKDIR /app/frontend
 EXPOSE 3000
-
-CMD [ "npm", "run", "dev" ]
+CMD ["npm", "run", "dev"]
