@@ -263,7 +263,7 @@ const Modal = () => {
     if (!droppedFile) return;
 
     if (!droppedFile.name.match(/\.(xlsx|xls)$/)) {
-      setExelError("File must be an Exel (.xlsx / .xls)");
+      setExelError("File must be an Excel (.xlsx / .xls)");
       return;
     }
 
@@ -835,7 +835,7 @@ const Modal = () => {
 
         <div className="modal-box max-w-xl relative">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold">Upload Exel</h3>
+            <h3 className="text-lg font-semibold">Upload Excel</h3>
             <button
               type="button"
               className="btn btn-sm btn-circle btn-ghost"
@@ -863,7 +863,7 @@ const Modal = () => {
                 />
               </div>
               <p className="font-medium">
-                {file ? file.name : "Select an Exel file to upload"}
+                {file ? file.name : "Select an Ecxel file to upload"}
               </p>
 
               <p className="text-sm opacity-60">
