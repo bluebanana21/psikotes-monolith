@@ -36,12 +36,64 @@ foreach ($line in Get-Content $EnvFile) {
     }
 }
 
-# Shared network used by both compose projects (declared external: true in both files)
-$prev = $ErrorActionPreference
-$ErrorActionPreference = "Continue"
-docker network inspect $NetworkName *> $null
-$networkExists = ($LASTEXITCODE -eq 0)
-$ErrorActionPreference = $prev
+function ReInstall-Database{
+    Write-Host
+# Stop and delete containers and imaes\
+Write-Host "[1/2] Deleting images for Mariadb & phpMyAdmin..."
+docker rm -f psikotes-database-phpmyadmin-1 && docker rmi phpmyadmin:latest
+docker rm -f psikotes-database-db-1 && docker rmi psikotes-persada-database:latest
+
+Write-Host "[2/2] Reinstalling & starting Mariadb + phpMyAdmin (waiting until healthy)..."
+docker compose `
+        -f (Join-Path $ScriptDir "mariadb-compose.yaml") `
+        --env-file $EnvFile `
+    up -d --build --wait --wait-timeout 300    
+    Assert-LastExit "MariaDB compose"
+
+
+Write-Host ""
+Write-Host "============================================================"
+Write-Host " Psikotes Database is UP!"
+Write-Host " - phpMyAdmin  : http://localhost:${PHPMYADMIN_PORT}"
+Write-Host " - MariaDB     : localhost:${MARIADB_PORT} (db: ${MARIADB_DATABASE})"
+Write-Host "============================================================"
+Write-Host " The SQL backup is imported automatically on the first start."
+Write-Host " To reset the tables later, run:"
+Write-Host "   $SCRIPT_DIR/sql/drop-tables.sh"
+}
+
+function Reinstall-App{
+Write-Host "[1/2] Deleting Psikotes images (Node + Express)..."
+docker rm -f psikotes-web-frontend-1 && docker rmi persada-psikotes-frontend:0.1.0
+docker rm -f psikotes-web-backend-1 && docker rmi persada-psikotes-backend:0.1.0
+
+Write-Host "[2/2] Building & starting Psikotes (Node + Express)..."
+docker compose `
+    -f (Join-Path $ScriptDir "psikotes-compose.yaml") `
+    --env-file $EnvFile `
+    up -d --build
+Assert-LastExit "Psikotes compose"
+}
+
+function Delete-Everything{
+Write-Host
+Write-Host "[1/2] Deleting images for Mariadb & phpMyAdmin..."
+docker rm -f psikotes-database-phpmyadmin-1 && docker rmi phpmyadmin:latest
+docker rm -f psikotes-database-db-1 && docker rmi psikotes-persada-database:latest
+
+Write-Host "[2/2] Deleting Psikotes images (Node + Express)..."
+docker rm -f psikotes-web-frontend-1 && docker rmi persada-psikotes-frontend:0.1.0
+docker rm -f psikotes-web-backend-1 && docker rmi persada-psikotes-backend:0.1.0
+
+Write-Host ""
+Write-Host "============================================================"
+Write-Host "! ALL PSIKOTES CONTAINERS AND IMAGES DELETED !"
+Write-Host "============================================================"
+Write-Host ""
+}
+
+function Install-Everything{
+Write-Host "Install everything"
 
 if (-not $networkExists) {
     docker network create $NetworkName | Out-Null
@@ -74,3 +126,69 @@ Write-Host "============================================================"
 Write-Host " The SQL backup is imported automatically on the first start."
 Write-Host " To reset the tables later, run:"
 Write-Host "   $ScriptDir\sql\drop-tables.sh"
+
+}
+
+function Stop-Containers{
+Write-Host
+Write-Host "[1/2] Stopping Mariadb & phpMyAdminContainers..."
+docker stop psikotes-database-phpmyadmin-1 psikotes-database-db-1
+
+Write-Host "[2/2] Stopping Psikotes containers..."
+docker stop psikotes-web-frontend-1 psikotes-web-backend-1
+
+Write-Host ""
+Write-Host "============================================================"
+Write-Host "STOPPED ALL PSIKOTES CONTAINERS"
+Write-Host "============================================================"
+Write-Host ""
+}
+
+function Start-Containers{
+Write-Host
+Write-Host "[1/2] Starting Mariadb & phpMyAdminContainers..."
+docker start psikotes-database-phpmyadmin-1 psikotes-database-db-1
+
+Write-Host "[2/2] Starting Psikotes containers..."
+docker start psikotes-web-frontend-1 psikotes-web-backend-1
+
+Write-Host ""
+Write-Host "============================================================"
+Write-Host "STARTED ALL PSIKOTES CONTAINERS"
+Write-Host "============================================================"
+Write-Host 
+}
+
+
+# Shared network used by both compose projects (declared external: true in both files)
+$prev = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
+docker network inspect $NetworkName *> $null
+$networkExists = ($LASTEXITCODE -eq 0)
+$ErrorActionPreference = $prev
+
+while ($true) {
+Write-Host "============================================================"
+Write-Host "Menu"
+Write-Host "------------------------------------------------------------"
+Write-Host "Enter your choice:"
+Write-Host "1) Install everything"
+Write-Host "2) Delete Everything"
+Write-Host "3) Start Containers"
+Write-Host "4) Stop Containers"
+Write-Host "5) Reinstall Psikotes Database"
+Write-Host "6) Reinstall Psikotes Web"
+Write-Host "7) Quit"
+Write-Host "============================================================"
+    $input = Read-Host "Enter your choice: "
+    switch ($input){
+        "1"{Install-Everything ; break}
+        "2"{Delete-Everything ; break}
+        "3"{Start-Containers ; break}
+        "4"{Stop-Containers ; break}
+        "5"{ReInstall-Database ; break}
+        "6"{Reinstall-App ; break}
+        "7"{exit;}
+        default {"unknown status"}
+    }
+}
