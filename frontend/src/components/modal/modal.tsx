@@ -191,6 +191,9 @@ const Modal = () => {
       const workSheet: any = workbook.Sheets[sheetName];
       const rows: any = XLSX.utils.sheet_to_json(workSheet);
 
+      let successCount = 0;
+      let failed: string[] = [];
+
       for (const row of rows) {
         const positionData = position?.data.find(
           (position: any) =>
@@ -210,7 +213,7 @@ const Modal = () => {
 
         const payload = {
           clientId: clientId,
-          positionId: clientId,
+          positionId: positionId,
           name: row["Nama"],
           email: row["Alamat Email"],
           role: row["Role"],
@@ -219,7 +222,7 @@ const Modal = () => {
 
         console.log("payload: ", payload);
 
-        await fetch("/api/register", {
+        const resp = await fetch("/api/register", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -227,6 +230,20 @@ const Modal = () => {
           },
           body: JSON.stringify(payload),
         });
+
+        if (resp.ok) {
+          successCount++;
+        } else {
+          failed.push(row["Alamat Email"]);
+        }
+      }
+
+      if (failed.length === 0) {
+        showAlert("Semua email berhasil terkirim", "success");
+      } else if (successCount === 0) {
+        showAlert("Tidak ada email yang terkirim", "error");
+      } else {
+        showAlert("beberapa email gagal terkirim", "warning");
       }
     };
     reader.readAsArrayBuffer(file);
