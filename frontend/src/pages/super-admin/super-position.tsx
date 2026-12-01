@@ -270,7 +270,7 @@ const superPosition = () => {
           position: row["positionName"],
           role: row["role"],
           desc: row["desc"] ?? "",
-          KU: row["norma_Kecerdasan_Umum"],
+          KU: row["norma_kecerdasan_umum"],
           DT: row["norma_daya_tangkap"],
           GS: row["norma_G"],
           LS: row["norma_L"],
@@ -299,6 +299,8 @@ const superPosition = () => {
           TD1: row["TD1"],
           TD2: row["TD2"],
         };
+
+        console.log("payload: ", payload);
 
         await fetch("/api/create-P-C", {
           method: "POST",

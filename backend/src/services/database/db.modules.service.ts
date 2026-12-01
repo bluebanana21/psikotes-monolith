@@ -90,6 +90,7 @@ export class dbModulesService {
     tujuanAssessment: string,
     elemOfMeasurement: string,
     waktuPengerjaan: number,
+    measuredCapabilities: string,
     jumlahSoal: number,
     id: number,
   ) {
@@ -100,6 +101,7 @@ export class dbModulesService {
           tujuanAssessment = ? , 
           elemOfMeasurement = ? , 
           waktuPengerjaan = ? , 
+          measuredCapabilities = ?,
           jumlahSoal = ?
           where id = ?
           `;
@@ -112,6 +114,7 @@ export class dbModulesService {
           tujuanAssessment,
           elemOfMeasurement,
           waktuPengerjaan,
+          measuredCapabilities,
           jumlahSoal,
 
           id,

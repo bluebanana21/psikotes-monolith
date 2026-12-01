@@ -453,28 +453,13 @@ export class surveyController {
 
       const { modulId } = req.params;
 
-      if (
-        !title ||
-        !desc ||
-        !tujuanAssessment ||
-        !elemOfMeasurement ||
-        !measuredCapabilities ||
-        !waktuPengerjaan ||
-        !jumlahSoal ||
-        !modulId
-      ) {
-        return res.status(400).json({
-          success: false,
-          message: `All fields are required`,
-        });
-      }
-
       const moduleInfo = await dbModulesService.updateModuleInfo(
         title,
         desc,
         tujuanAssessment,
         elemOfMeasurement,
         waktuPengerjaan,
+        measuredCapabilities,
         jumlahSoal,
         Number(modulId),
       );
