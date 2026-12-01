@@ -105,81 +105,75 @@ const Superuser = () => {
       return;
     }
 
-    // setUploadProgress(0);
+    const reader = new FileReader();
+    reader.onload = async (event) => {
+      const data = new Uint8Array(event.target?.result as ArrayBuffer);
+      const workbook = XLSX.read(data, { type: "array" });
 
-    try {
-      const { objects, errors } = await readSheet(file, {
-        schema: excelSchema,
-      });
+      const sheetName: any = workbook.SheetNames[0];
+      const workSheet: any = workbook.Sheets[sheetName];
+      const rows: any = XLSX.utils.sheet_to_json(workSheet);
 
-      if (errors) {
-        const first = errors[0];
-        showAlert(
-          `Invalid data in row ${first?.row}, column "${first?.column}": ${first?.error}`,
-          "error",
+      let successCount = 0;
+      let failed: string[] = [];
+
+      for (const row of rows) {
+        const positionData = position?.data.find(
+          (position: any) =>
+            position?.positionName?.trim().toLowerCase() ===
+            row["Jabatan"].trim().toLowerCase(),
         );
-        return;
-      }
+        const positionId = positionData.id;
 
-      const data = objects;
-      const total = data.length;
-
-      for (let i = 0; i < total; i++) {
-        const userData = data[i];
-
-        const userClient = client?.data.find(
-          (clientName: any) =>
-            clientName.trim().toLowerCase() ===
-            userData?.client.trim().toLowerCase(),
+        const clientData = client?.data.find(
+          (client: any) =>
+            client.clientName.trim().toLowerCase() ===
+            row["Klien"].trim().toLowerCase(),
         );
+        const clientId = clientData.id;
 
-        const userPosition = position?.data.find(
-          (positionName: any) =>
-            positionName.trim().toLowerCase() ===
-            userData?.position.trim().toLowerCase(),
-        );
+        console.log("positionThings", positionId);
 
-        if (!userClient || !userPosition) {
-          throw new Error("Undefined position or client");
-        }
+        const payload = {
+          clientId: clientId,
+          positionId: positionId,
+          name: row["Nama"],
+          email: row["Alamat Email"],
+          role: row["Role"],
+          assignedModules: row["Quiz"].split(","),
+        };
 
-        console.log("name is ", userData?.name);
-        console.log("EMAIL is ", userData?.email);
-        console.log("client is ", userClient.id);
-        console.log("position is ", userPosition.id);
-        console.log("role is ", userData?.role);
+        console.log("payload: ", payload);
 
-        const response = await fetch("/api/register", {
+        const resp = await fetch("/api/register", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({
-            name: userData?.name,
-            email: userData?.email,
-            role: userData?.role,
-            clientId: userClient.id,
-            positionId: userPosition.id,
-          }),
+          body: JSON.stringify(payload),
         });
 
-        if (!response.ok) {
-          showAlert(
-            `Error occured ${response.status} ${response.statusText}`,
-            "error",
-            InviteRef.current!,
-          );
-          return;
+        if (resp.ok) {
+          successCount++;
+        } else {
+          failed.push(row["Alamat Email"]);
         }
       }
 
-      showAlert("Successfully sent emails to users", "success");
-      UploadExcelRef.current?.close();
-    } catch (error) {
-      console.error(`User registration error: ${error}`);
-      showAlert("Something went wrong please try again", "error");
-    }
+      if (failed.length === 0) {
+        showAlert("Semua email berhasil terkirim", "success");
+      } else if (successCount === 0) {
+        showAlert("Tidak ada email yang terkirim", "error");
+      } else {
+        showAlert("beberapa email gagal terkirim", "warning");
+      }
+    };
+    reader.readAsArrayBuffer(file);
+
+    UploadExcelRef.current.close();
+    setFile(null);
+    showAlert("success", "success");
   };
 
   var userArray: any = userResponse?.data?.map((user: userType) => ({
