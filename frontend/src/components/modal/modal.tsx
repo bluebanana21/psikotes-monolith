@@ -23,6 +23,7 @@ import { wsURL } from "../../types/sharedCode";
 import { useWebSocketData } from "../../types/useWebsocketData";
 import Select from "react-select";
 import { useQuery } from "@tanstack/react-query";
+import * as XLSX from "xlsx";
 
 const Modal = () => {
   const InviteRef = useRef<any>(null);
@@ -181,78 +182,58 @@ const Modal = () => {
       return;
     }
 
-    try {
-      // v9: returns { objects, errors }. `errors` is undefined when there are none.
-      const { objects, errors } = await readSheet(file, {
-        schema: excelSchema,
-      });
+    const reader = new FileReader();
+    reader.onload = async (event) => {
+      const data = new Uint8Array(event.target?.result as ArrayBuffer);
+      const workbook = XLSX.read(data, { type: "array" });
 
-      if (errors) {
-        const first = errors[0];
-        showAlert(
-          `Invalid data in row ${first?.row}, column "${first?.column}": ${first?.error}`,
-          "error",
+      const sheetName: any = workbook.SheetNames[0];
+      const workSheet: any = workbook.Sheets[sheetName];
+      const rows: any = XLSX.utils.sheet_to_json(workSheet);
+
+      for (const row of rows) {
+        const positionData = position?.data.find(
+          (position: any) =>
+            position?.positionName?.trim().toLowerCase() ===
+            row["Jabatan"].trim().toLowerCase(),
         );
-        return;
-      }
+        const positionId = positionData.id;
 
-      const data = objects;
-      const total = data.length;
-
-      for (let i = 0; i < total; i++) {
-        const userData = data[i];
-
-        if (!userData) {
-          throw new Error("Undefined user data");
-        }
-
-        const userClient = client?.data.find(
-          (clientName: any) =>
-            clientName.trim().toLowerCase() ===
-            userData.client?.trim().toLowerCase(),
+        const clientData = client?.data.find(
+          (client: any) =>
+            client.clientName.trim().toLowerCase() ===
+            row["Klien"].trim().toLowerCase(),
         );
+        const clientId = clientData.id;
 
-        const userPosition = position?.data.find(
-          (positionName: any) =>
-            positionName.trim().toLowerCase() ===
-            userData.position?.trim().toLowerCase(),
-        );
+        console.log("positionThings", positionId);
 
-        if (!userClient || !userPosition) {
-          throw new Error("Undefined position or client");
-        }
+        const payload = {
+          clientId: clientId,
+          positionId: clientId,
+          name: row["Nama"],
+          email: row["Alamat Email"],
+          role: row["Role"],
+          assignedModules: row["Quiz"].split(","),
+        };
 
-        const response = await fetch("/api/register", {
+        console.log("payload: ", payload);
+
+        await fetch("/api/register", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({
-            name: userData.name,
-            email: userData.email,
-            role: userData.role,
-            clientId: userClient.id,
-            positionId: userPosition.id,
-          }),
+          body: JSON.stringify(payload),
         });
-
-        if (!response.ok) {
-          showAlert(
-            `Error occured ${response.status} ${response.statusText}`,
-            "error",
-            InviteRef.current!,
-          );
-          return;
-        }
       }
+    };
+    reader.readAsArrayBuffer(file);
 
-      showAlert("Successfully sent emails to users", "success");
-      UploadExcelRef.current?.close();
-    } catch (error) {
-      console.error(`User registration error: ${error}`);
-      showAlert("Something went wrong please try again", "error");
-    }
+    UploadExcelRef.current.close();
+    setFile(null);
+    showAlert("success", "success");
   };
 
   const handleDrop = (e: React.DragEvent<HTMLLabelElement>) => {
@@ -529,7 +510,7 @@ const Modal = () => {
         </div>
         <div>
           <div className="bg-liquidglass px-3 py-1 rounded-lg">
-            Upload exel file{" "}
+            Upload excel file{" "}
           </div>
           <button
             className="btn btn-lg btn-circle bg-green-300/50"
