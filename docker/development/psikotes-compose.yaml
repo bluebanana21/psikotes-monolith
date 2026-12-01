@@ -11,7 +11,7 @@ services:
       DATABASE_NAME: ${MARIADB_DATABASE}
       DATABASE_USER: ${MARIADB_USER}
       DATABASE_PASSWORD: ${MARIADB_PASSWORD}
-      URL: http://localhost
+      URL: ${URL} # Change this port
       PORT: 3005
       MAIL_HOST: ${MAIL_HOST}
       MAIL_PORT: ${MAIL_PORT}
@@ -29,7 +29,7 @@ services:
       dockerfile: frontend/Dockerfile
     image: persada-psikotes-frontend:0.1.0
     environment:
-      BACKEND_URL: http://backend:3005
+      BACKEND_URL: http://backend:3005 # might need to change this one too
     ports:
       - 3000:3000
     networks:
