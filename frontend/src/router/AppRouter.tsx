@@ -204,7 +204,6 @@ function AppRouter() {
                     <ProtectedRoute
                       allowedRoles={["user", "super_admin", "admin"]}
                     >
-                      {/* <UserModul /> */}
                       <TestUserModul />
                     </ProtectedRoute>
                   }

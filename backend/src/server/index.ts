@@ -16,6 +16,8 @@ import CIFTRouter from "../routes/CIFTRoutes.js";
 import kostickRouter from "../routes/kostickRoutes.js";
 import userRouter from "../routes/userRoutes.js";
 import { legacyQuery } from "../config/database.conf.js";
+import { userController } from "../controllers/user.controllers.js";
+import { dbUserService } from "../services/database/db.user.service.js";
 
 // loadEnvFile("./.env");
 
@@ -64,9 +66,16 @@ app.get("/api/health", (req: Request, res: Response) => {
   });
 });
 
-app.get("/verify/:token/:email", (req, res) => {
+app.get("/verify/:token/:email", async (req, res) => {
   const token = req.params.token;
-  const decoded: any = jwt.verify(token, validatedJWT());
+  const email = req.params.email;
+  // Change verified JWT to stored password in database
+  // Get password using email
+
+  const user: any = await dbUserService.getUserByEmail(email);
+  const password = user.password;
+
+  const decoded: any = jwt.verify(token, password);
   console.log("decoded token: ", decoded);
 
   if (!decoded) {
@@ -76,8 +85,7 @@ app.get("/verify/:token/:email", (req, res) => {
     });
   }
 
-  const email = decoded["email"];
-  jwt.verify(token, validatedJWT(), function (err, decoded) {
+  jwt.verify(token, password, function (err: any, decoded: any) {
     if (err) {
       console.log(err);
       res.send("email validation failed, link is possibly invalid or expired");

@@ -260,4 +260,17 @@ export class dbPositionsService {
       });
     });
   }
+
+  static async getPositionWithConditions() {
+    return new Promise((resolve, reject) => {
+      const query =
+        "select pr.*, pc.DS1, pc.DS2, pc.DI1, pc.DI2, pc.TD1, pc.TD2 from positionrules pr inner join positionconditions pc on pr.id=pc.positionId";
+
+      legacyQuery(query, "", (err: any, results: any) => {
+        if (err) {
+        } else {
+        }
+      });
+    });
+  }
 }

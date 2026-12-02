@@ -13,6 +13,7 @@ import { dbResultsService } from "../services/database/db.results.service.js";
 import { dbSurveyService } from "../services/database/db.survey.service.js";
 import { evalService } from "../services/eval.service.js";
 import { surveyService } from "../services/survey.service.js";
+import { dbUserService } from "../services/database/db.user.service.js";
 
 export class surveyController {
   static async createSurvey(req: any, res: any) {
@@ -386,7 +387,6 @@ export class surveyController {
       });
     }
   }
-
   static async createModulInfo(req: any, res: any) {
     try {
       const {

@@ -359,7 +359,7 @@ const Modal = () => {
           );
         } else {
           showAlert(
-            `Fail bro ${response.status} ${response.statusText}`,
+            `Jabatan gagal di simpan ${response.statusText}`,
             "error",
           );
         }

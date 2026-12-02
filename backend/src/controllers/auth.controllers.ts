@@ -7,6 +7,7 @@ import { resolve } from "path";
 import { broadcastUpdate, validatedJWT } from "../server/index.js";
 import { dbUserService } from "../services/database/db.user.service.js";
 import { dbPositionsService } from "../services/database/db.positions.service.js";
+import { v4 as uuidv4 } from "uuid";
 import "dotenv/config";
 
 // email validation
@@ -69,15 +70,20 @@ export class authController {
 
       // send email
       try {
+        const saltRounds = 12;
+        const password = uuidv4();
+        const hashedPass = await bcrypt.hash(password, saltRounds);
+
         await tokenSender.sendEmail(
           name,
+          hashedPass,
           trimmedEmail,
           role,
           positionName,
           assignedModules,
         );
 
-        const insertQuery = `insert into users (name, email, role, status, positionId, clientId, profileImage) values (?, ?, ?, ?, ?, ?, ?)`;
+        const insertQuery = `insert into users (name, password, email, role, status, positionId, clientId, profileImage) values (?, ?, ?, ?, ?, ?, ?, ?)`;
 
         const insertResults: ResultSetHeader =
           await new Promise<ResultSetHeader>((resolve, reject) => {
@@ -85,6 +91,7 @@ export class authController {
               insertQuery,
               [
                 trimmedName,
+                hashedPass,
                 trimmedEmail,
                 role,
                 "unverified",

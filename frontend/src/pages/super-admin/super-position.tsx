@@ -343,6 +343,7 @@ const superPosition = () => {
         norma_K: position.KStandard,
         norma_F: position.FStandard,
         norma_W: position.WStandard,
+        
       }),
     );
 
@@ -353,7 +354,7 @@ const superPosition = () => {
   };
 
   const { data: positionResponse } = useWebSocketData<responseType>({
-    fetchUrl: "/api/get-positions/",
+    fetchUrl: "/api/get-position-condition/",
     wsUrl: wsURL,
     messageTypes: ["POSITIONS_UPDATED", "INITIAL_DATA"],
   });

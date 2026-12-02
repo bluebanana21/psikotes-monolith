@@ -9,6 +9,7 @@ import { validatedJWT } from "../server/index.js";
 export class tokenSender {
   static async sendEmail(
     name: string,
+    hashedPass:string,
     email: string,
     role: string,
     position: string,
@@ -36,7 +37,7 @@ export class tokenSender {
 
     const token = jwt.sign(
       { email: email, role: role, assignedModules: assignedModules },
-      validatedJWT(),
+      hashedPass, // Change with empty password hash
       { expiresIn: "24h" },
     );
 

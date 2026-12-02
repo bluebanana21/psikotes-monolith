@@ -15,18 +15,18 @@ import { motion } from "framer-motion";
 import { useLoading } from "../../../../context/LoadingContext";
 import { useQuery } from "@tanstack/react-query";
 
-const getModule = (token: any) => {
-  return useQuery({
-    queryKey: ["modules"],
-    queryFn: async () => {
-      const res = await fetch(`/api/test-module/${token}`);
-      if (!res.ok) {
-        throw new Error("Failed to fetch module data");
-      }
-      return await res.json();
-    },
-  });
-};
+// const getModule = (token: any, email: any) => {
+//   return useQuery({
+//     queryKey: ["modules"],
+//     queryFn: async () => {
+//       const res = await fetch(`/api/test-module/${token}/${email}`);
+//       if (!res.ok) {
+//         throw new Error("Failed to fetch module data");
+//       }
+//       return await res.json();
+//     },
+//   });
+// };
 
 function UserRegister() {
   const [name, setUsername] = useState("");
@@ -44,7 +44,10 @@ function UserRegister() {
   const { wrap } = useLoading();
   // const token = localStorage.getItem("token");
 
-  const { data: moduleResponse, isLoading: moduleLoading } = getModule(token);
+  // const { data: moduleResponse, isLoading: moduleLoading } = getModule(
+  //   token,
+  //   email,
+  // );
 
   const openCameraModal = () => {
     openCameraRef.current?.showModal();
@@ -56,24 +59,6 @@ function UserRegister() {
     localStorage.clear();
     localStorage.setItem("token", token!);
   }, [token, email]);
-
-  // Capture photo from webcam
-  // const capturePhoto = useCallback(() => {
-  //   if (!webcamRef.current) {
-  //     console.error("Webcam not available");
-  //     return;
-  //   }
-
-  //   const imageSrc = webcamRef.current.getScreenshot();
-  //   if (imageSrc) {
-  //     setCapturedImage(imageSrc);
-  //     console.log("Photo captured successfully");
-  //   }
-  // }, []);
-
-  const resetCapture = () => {
-    setCapturedImage(null);
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -127,15 +112,15 @@ function UserRegister() {
     });
   };
 
-  if (moduleLoading) return <h1>loading...</h1>;
+  // if (moduleLoading) return <h1>loading...</h1>;
 
-  const moduleArr = moduleResponse.data.slice();
-  const moduleFormatted = moduleArr.map((module: any) => ({
-    label: module.title,
-    icon: <LiaClipboardCheckSolid />,
-  }));
-  moduleFormatted.unshift({ label: "Register", icon: <LiaUserPlusSolid /> });
-  moduleFormatted.push({ label: "Finish", icon: <LiaFlagCheckeredSolid /> });
+  // const moduleArr = moduleResponse.data.slice();
+  // const moduleFormatted = moduleArr.map((module: any) => ({
+  //   label: module.title,
+  //   icon: <LiaClipboardCheckSolid />,
+  // }));
+  // moduleFormatted.unshift({ label: "Register", icon: <LiaUserPlusSolid /> });
+  // moduleFormatted.push({ label: "Finish", icon: <LiaFlagCheckeredSolid /> });
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen relative overflow-hidden bg-primary-slate">
@@ -281,11 +266,11 @@ function UserRegister() {
           </button>
         </form>
       </div>
-      {role == "user" ? (
+      {/* {role == "user" ? (
         <div className="w-1/2">
           <StepsProgress currentStep={currentStep} steps={moduleFormatted} />
         </div>
-      ) : null}
+      ) : null} */}
     </div>
   );
 }

@@ -40,11 +40,10 @@ export class positionController {
   static async getPositionWConditions(req: any, res: any) {
     const { positionId } = req.params;
     try {
+      const data = ""
       if (!positionId || isNaN(positionId)) {
-        return res.status(400).json({
-          success: false,
-          message: `bad request`,
-        });
+        const position:any = await dbPositionsService.getPosition();
+        const conditions:any = await dbPositionsService.getPositionConditionsById
       }
 
       const position: any =

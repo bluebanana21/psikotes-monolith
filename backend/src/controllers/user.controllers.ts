@@ -193,6 +193,7 @@ export class userController {
       console.log("User's role is: ", role);
 
       const userData: any = await dbUserService.getUserByEmail(email);
+      const oldPassword = userData.password;
 
       const saltRounds = Number(process.env.SALT_ROUNDS);
       const hashedPassword = await bcrypt.hash(password, saltRounds);
@@ -209,7 +210,7 @@ export class userController {
         // verificationImage,
       );
 
-      const decoded: any = jwt.verify(token, validatedJWT());
+      const decoded: any = jwt.verify(token, oldPassword);
 
       const auth = [];
 
