@@ -268,7 +268,26 @@ export class dbPositionsService {
 
       legacyQuery(query, "", (err: any, results: any) => {
         if (err) {
+          reject(err);
         } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async getPositionWithConditionsById(id: any) {
+    return new Promise((resolve, reject) => {
+      const query =
+        "select pr.*, pc.DS1, pc.DS2, pc.DI1, pc.DI2, pc.TD1, pc.TD2 from positionrules pr inner join positionconditions pc on pr.id=pc.positionId where pr.id = ?";
+
+      legacyQuery(query, id, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else if (!results || results.length === 0) {
+          reject(new Error(`position conditions not found`));
+        } else {
+          resolve(results[0]);
         }
       });
     });

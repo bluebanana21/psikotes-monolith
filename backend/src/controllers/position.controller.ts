@@ -40,24 +40,30 @@ export class positionController {
   static async getPositionWConditions(req: any, res: any) {
     const { positionId } = req.params;
     try {
-      const data = ""
-      if (!positionId || isNaN(positionId)) {
-        const position:any = await dbPositionsService.getPosition();
-        const conditions:any = await dbPositionsService.getPositionConditionsById
+      if (positionId) {
+        if (isNaN(positionId)) {
+          return res.status(400).json({
+            success: false,
+            message: "Bad request",
+          });
+        }
+        const position =
+          await dbPositionsService.getPositionWithConditionsById(positionId);
+
+        return res.status(200).json({
+          success: true,
+          message: `successfully fetched data`,
+          data: position,
+        });
+      } else {
+        const positions = await dbPositionsService.getPositionWithConditions();
+
+        return res.status(200).json({
+          success: true,
+          message: `successfully fetched data`,
+          data: positions,
+        });
       }
-
-      const position: any =
-        await dbPositionsService.getPositionById(positionId);
-      const conditions: any =
-        await dbPositionsService.getPositionConditionsById(positionId);
-
-      const fullData = { ...position, ...conditions };
-
-      return res.status(200).json({
-        success: true,
-        message: `successfully fetched data`,
-        data: fullData,
-      });
     } catch (error) {
       return res.status(500).json({
         success: false,

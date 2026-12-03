@@ -19,7 +19,7 @@ const positionDetail = () => {
   }, [setBreadcrumbs]);
 
   useEffect(() => {
-    fetch(`/api/get-position-detail/${positionId}`)
+    fetch(`/api/get-positions/${positionId}`)
       .then((res) => res.json())
       .then((data) => {
         setPositionResponse(data);

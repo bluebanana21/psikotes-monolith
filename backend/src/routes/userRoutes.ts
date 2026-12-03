@@ -15,12 +15,15 @@ userRouter.patch("/update-client/:clientId", clientController.updateClient);
 
 userRouter.post("/create-P-C", positionController.createPositionWConditions);
 
-userRouter.get("/get-positions/:pId?", positionController.getPosition);
-
 userRouter.get(
-  "/get-position-detail/:positionId",
+  "/get-positions/:positionId?",
   positionController.getPositionWConditions,
 );
+
+// userRouter.get(
+//   "/get-position-detail/:positionId?",
+//   positionController.getPositionWConditions,
+// );
 
 userRouter.delete(
   "/delete-position/:positionId",

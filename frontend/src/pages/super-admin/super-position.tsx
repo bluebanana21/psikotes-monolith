@@ -317,35 +317,38 @@ const superPosition = () => {
   };
 
   const handleExport = () => {
-    const exportData = positionResponse?.data?.map(
-      (position: positionType) => ({
-        id: position.id,
-        positionName: position.positionName,
-        norma_Kecerdasan_Umum: position.KUStandard,
-        norma_daya_tangkap: position.DTStandard,
-        norma_G: position.GStandard,
-        norma_L: position.LStandard,
-        norma_I: position.IStandard,
-        norma_T: position.TStandard,
-        norma_V: position.VStandard,
-        norma_S: position.SStandard,
-        norma_R: position.RStandard,
-        norma_D: position.DStandard,
-        norma_C: position.CStandard,
-        norma_E: position.EStandard,
-        norma_N: position.NStandard,
-        norma_A: position.AStandard,
-        norma_P: position.PStandard,
-        norma_X: position.XStandard,
-        norma_B: position.BStandard,
-        norma_O: position.OStandard,
-        norma_Z: position.ZStandard,
-        norma_K: position.KStandard,
-        norma_F: position.FStandard,
-        norma_W: position.WStandard,
-        
-      }),
-    );
+    const exportData = positionResponse?.data?.map((position: any) => ({
+      id: position.id,
+      positionName: position.positionName,
+      norma_Kecerdasan_Umum: position.KUStandard,
+      norma_daya_tangkap: position.DTStandard,
+      norma_G: position.GStandard,
+      norma_L: position.LStandard,
+      norma_I: position.IStandard,
+      norma_T: position.TStandard,
+      norma_V: position.VStandard,
+      norma_S: position.SStandard,
+      norma_R: position.RStandard,
+      norma_D: position.DStandard,
+      norma_C: position.CStandard,
+      norma_E: position.EStandard,
+      norma_N: position.NStandard,
+      norma_A: position.AStandard,
+      norma_P: position.PStandard,
+      norma_X: position.XStandard,
+      norma_B: position.BStandard,
+      norma_O: position.OStandard,
+      norma_Z: position.ZStandard,
+      norma_K: position.KStandard,
+      norma_F: position.FStandard,
+      norma_W: position.WStandard,
+      "aturan disarankan 1": position.DS1,
+      "aturan disarankan 2": position.DS2,
+      "aturan dipertimbangkan 1": position.DI1,
+      "aturan dipertimbangkan 2": position.DI2,
+      "aturan tidak disarankan 1": position.TD1,
+      "aturan tidak disarankan 2": position.TD2,
+    }));
 
     const wb = XLSX.utils.book_new();
     const ws = XLSX.utils.json_to_sheet(exportData || []);
@@ -354,7 +357,7 @@ const superPosition = () => {
   };
 
   const { data: positionResponse } = useWebSocketData<responseType>({
-    fetchUrl: "/api/get-position-condition/",
+    fetchUrl: "/api/get-positions/",
     wsUrl: wsURL,
     messageTypes: ["POSITIONS_UPDATED", "INITIAL_DATA"],
   });
@@ -381,7 +384,7 @@ const superPosition = () => {
   );
 
   if (!positionResponse) {
-    return <div>Loading positions...</div>;
+    return <div>Positions not found.</div>;
   }
 
   return (
