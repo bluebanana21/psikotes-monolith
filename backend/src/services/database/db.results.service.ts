@@ -150,7 +150,7 @@ export class dbResultsService {
 
   static async getAllUserScores() {
     return new Promise((resolve, reject) => {
-      const query = `select users.*, kostickresults.*, reviews.* from users join kostickresults on users.id = kostickresults.userId join results on results.takerId = users.id join reviews on reviews.resultId = results.id `;
+      const query = `select users.*, kostickresults.*, reviews.* from users join kostickresults on users.id = kostickresults.userId join results on results.takerId = users.id join reviews on reviews.resultId = results.id order by results.id desc`;
 
       legacyQuery(query, "", (err: any, results: any) => {
         if (err) {

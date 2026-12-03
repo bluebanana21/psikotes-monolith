@@ -8,7 +8,7 @@ export class dbUserService {
 
   static async getAllUsers(): Promise<User> {
     return new Promise((resolve, reject) => {
-      const query = `select id, name, email, jenisKelamin, education, clientId, positionId, DoB, PoB, role, status from users`;
+      const query = `select id, name, email, jenisKelamin, education, clientId, positionId, DoB, PoB, role, status from users order by id desc`;
 
       legacyQuery(query, "", (err: any, results: any) => {
         if (err) {

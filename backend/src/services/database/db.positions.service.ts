@@ -81,7 +81,7 @@ export class dbPositionsService {
 
   static async getPosition() {
     return new Promise((resolve, reject) => {
-      const query = `select * from positionrules`;
+      const query = `select * from positionrules order by id desc`;
 
       legacyQuery(query, "", (err: any, results: any) => {
         if (err) {
@@ -264,7 +264,7 @@ export class dbPositionsService {
   static async getPositionWithConditions() {
     return new Promise((resolve, reject) => {
       const query =
-        "select pr.*, pc.DS1, pc.DS2, pc.DI1, pc.DI2, pc.TD1, pc.TD2 from positionrules pr inner join positionconditions pc on pr.id=pc.positionId";
+        "select pr.*, pc.DS1, pc.DS2, pc.DI1, pc.DI2, pc.TD1, pc.TD2 from positionrules pr inner join positionconditions pc on pr.id=pc.positionId order by pr.id desc";
 
       legacyQuery(query, "", (err: any, results: any) => {
         if (err) {

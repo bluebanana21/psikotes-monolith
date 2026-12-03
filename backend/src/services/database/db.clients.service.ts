@@ -42,7 +42,7 @@ export class dbClientsService{
     
       static async getAllClients() {
         return new Promise((resolve, reject) => {
-          const query = `select * from clientpersada`;
+          const query = `select * from clientpersada order by id desc`;
     
           legacyQuery(query, "", (err: any, results: any) => {
             if (err) {
