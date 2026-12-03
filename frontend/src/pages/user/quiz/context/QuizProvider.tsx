@@ -274,7 +274,20 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
 
             void submitQuiz();
           } else {
-            setCurrentStep((prev) => prev + 1);
+            if (Number(quizId) == 2) {
+              console.warn("DELETING LOCAL STORAGE KEYS");
+              const quizPrefix = "quiz_2_";
+              const timerPrefix = "timer_modul_2";
+
+              Object.keys(localStorage).forEach((key) => {
+                if (key.includes(quizPrefix) || key.startsWith(timerPrefix)) {
+                  localStorage.removeItem(key);
+                }
+              });
+
+              navigate("/user/modul");
+            }
+            setCurrentStep((prev) => prev + 1); // Move to next section
             setCurrentQuestionIndex(0);
           }
           return 0;

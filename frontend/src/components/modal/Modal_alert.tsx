@@ -264,13 +264,13 @@ export const ModalProvider: React.FC<{ children: ReactNode }> = ({
                 </div>
               </motion.div>
 
-              <form
+              {/* <form
                 method="dialog"
                 className="modal-backdrop"
                 onClick={handleCancel}
               >
                 <button />
-              </form>
+              </form> */}
             </motion.dialog>
           )}
         </AnimatePresence>,

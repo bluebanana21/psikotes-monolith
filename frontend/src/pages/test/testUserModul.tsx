@@ -61,6 +61,8 @@ function TestUserModul() {
   // -----------------------
 
   useEffect(() => {
+    localStorage.removeItem("quiz_2_currentStep");
+    localStorage.removeItem("quiz_2_timeToFinish");
     fetch(`/api/get-users/${userId}`)
       .then((res) => res.json())
       .then((data) => {
