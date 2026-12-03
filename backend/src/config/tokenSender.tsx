@@ -5,11 +5,12 @@ import VerifyEmail from "./verifyEmail.js";
 import OtpMail from "./OTPMail.js";
 import "dotenv";
 import { validatedJWT } from "../server/index.js";
+import AdminInvite from "./adminInvite.js";
 
 export class tokenSender {
   static async sendEmail(
     name: string,
-    hashedPass:string,
+    hashedPass: string,
     email: string,
     role: string,
     position: string,
@@ -42,15 +43,24 @@ export class tokenSender {
     );
 
     console.info("created JWT...");
-    const emailHtml = await render(
-      <VerifyEmail
-        verifyUrl={token}
-        name={name}
-        email={email}
-        role={role}
-        position={position}
-      />,
-    );
+    let emailHtml;
+
+    console.log(`------- ${role} -------`);
+    if (role == "super_admin") {
+      emailHtml = await render(
+        <AdminInvite verifyUrl={token} name={name} email={email} role={role} />,
+      );
+    } else {
+      emailHtml = await render(
+        <VerifyEmail
+          verifyUrl={token}
+          name={name}
+          email={email}
+          role={role}
+          position={position}
+        />,
+      );
+    }
 
     const mailConfiguration = {
       from: process.env.SMTP_USER || '"Persada" <no-reply@persada.com>',
