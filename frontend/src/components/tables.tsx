@@ -15,8 +15,8 @@ type TableProps<T> = {
   columns: Column<T>[];
   searchable?: boolean;
   onSearch: (value: string) => void;
-  onExport: any;
-  onImport: any;
+  onExport?: any;
+  onImport?: any;
   actions?: React.ReactNode;
   rowActions?: (row: T, index: number) => React.ReactNode;
 };
@@ -55,31 +55,36 @@ const TableData = <T extends Object>({
           </>
         )}
 
-        <button
-          className="btn btn-outline rounded-full btn-sm btn-info ml-auto"
-          onClick={onImport}
-        >
-          Import excel{" "}
-          <img
-            width="20"
-            height="20"
-            src="https://img.icons8.com/ultraviolet/40/ms-excel.png"
-            alt="ms-excel"
-          />
-        </button>
+        {onImport ? (
+          <button
+            className="btn btn-outline rounded-full btn-sm btn-info ml-auto"
+            onClick={onImport}
+          >
+            Import excel{" "}
+            <img
+              width="20"
+              height="20"
+              src="https://img.icons8.com/ultraviolet/40/ms-excel.png"
+              alt="ms-excel"
+            />
+          </button>
+        ) : null}
 
-        <button
-          className="btn btn-outline rounded-full btn-sm btn-info ml-auto"
-          onClick={onExport}
-        >
-          Export to Excel{" "}
-          <img
-            width="20"
-            height="20"
-            src="https://img.icons8.com/ultraviolet/40/ms-excel.png"
-            alt="ms-excel"
-          />
-        </button>
+        {onExport ? (
+          <button
+            className="btn btn-outline rounded-full btn-sm btn-info ml-auto"
+            onClick={onExport}
+          >
+            Export to Excel{" "}
+            <img
+              width="20"
+              height="20"
+              src="https://img.icons8.com/ultraviolet/40/ms-excel.png"
+              alt="ms-excel"
+            />
+          </button>
+        ) : null}
+
         {actions}
       </div>
 

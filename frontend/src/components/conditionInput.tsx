@@ -37,9 +37,15 @@ export default function ConditionInput({
             handleOnChange(event.target.value, numCond, "aspekValues")
           }
         >
-          <option hidden={true}>Pilih aspek</option>
-          <option value={"kecerdasanUmum"}>Kecerdasan Umum</option>
-          <option value={"dayaTangkap"}>Daya Tangkap</option>
+          <option hidden={true} key={"pilih"}>
+            Pilih aspek
+          </option>
+          <option value={"kecerdasanUmum"} key={"kecerdasanUmum"}>
+            Kecerdasan Umum
+          </option>
+          <option value={"dayaTangkap"} key={"dayaTangkap"}>
+            Daya Tangkap
+          </option>
           {[
             "G",
             "L",
@@ -62,7 +68,10 @@ export default function ConditionInput({
             "F",
             "W",
           ].map((aspect) => (
-            <option value={aspect}> Aspek {aspect}</option>
+            <option value={aspect} key={aspect}>
+              {" "}
+              Aspek {aspect}
+            </option>
           ))}
         </select>
 
@@ -73,12 +82,24 @@ export default function ConditionInput({
             handleOnChange(event.target.value, numCond, "operator")
           }
         >
-          <option hidden={true}>Pilih operator</option>
-          <option value={">"}>lebih dari</option>
-          <option value={">="}>lebih dari atau sama dengan</option>
-          <option value={"<"}>kurang dari</option>
-          <option value={"<="}>kurang dari atau sama dengan</option>
-          <option value={"=="}>sama dengan</option>
+          <option hidden={true} key={"asdadsa"}>
+            Pilih operator
+          </option>
+          <option value={">"} key={">"}>
+            lebih dari
+          </option>
+          <option value={">="} key={">="}>
+            lebih dari atau sama dengan
+          </option>
+          <option value={"<"} key={"<"}>
+            kurang dari
+          </option>
+          <option value={"<="} key={"<="}>
+            kurang dari atau sama dengan
+          </option>
+          <option value={"=="} key={"=="}>
+            sama dengan
+          </option>
         </select>
 
         <select
@@ -90,7 +111,9 @@ export default function ConditionInput({
         >
           <option hidden={true}>Pilih nilai</option>
           {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((score) => (
-            <option value={`${score}`}>{score}</option>
+            <option value={`${score}`} key={score}>
+              {score}
+            </option>
           ))}
           <option value={"KU"}>angka standar kecerdasan umum</option>
         </select>
@@ -104,10 +127,18 @@ export default function ConditionInput({
           handleOnChange(event.target.value, numCond, "media");
         }}
       >
-        <option hidden={true}>Pilih Thingy</option>
-        <option value={" and "}>dan</option>
-        <option value={" or "}>atau</option>
-        <option value={""}>kosong</option>
+        <option hidden={true} key={"thing"}>
+          Pilih Thingy
+        </option>
+        <option value={" and "} key={"an"}>
+          dan
+        </option>
+        <option value={" or "} key={"or"}>
+          atau
+        </option>
+        <option value={""} key={"kosong"}>
+          kosong
+        </option>
       </select>
 
       {mediaValue !== "" ? (
@@ -144,7 +175,10 @@ export default function ConditionInput({
               "F",
               "W",
             ].map((aspect) => (
-              <option value={aspect}> Aspek {aspect}</option>
+              <option value={aspect} key={aspect}>
+                {" "}
+                Aspek {aspect}
+              </option>
             ))}
           </select>
           <select
@@ -154,12 +188,24 @@ export default function ConditionInput({
               handleOnChange(event.target.value, numCond, "operator2")
             }
           >
-            <option hidden={true}>Pilih operator</option>
-            <option value={">"}>lebih dari</option>
-            <option value={">="}>lebih dari atau sama dengan</option>
-            <option value={"<"}>kurang dari</option>
-            <option value={"<="}>kurang dari atau sama dengan</option>
-            <option value={"=="}>sama dengan</option>
+            <option hidden={true} key={"op"}>
+              Pilih operator
+            </option>
+            <option value={">"} key={">"}>
+              lebih dari
+            </option>
+            <option value={">="} key={">="}>
+              lebih dari atau sama dengan
+            </option>
+            <option value={"<"} key={"<"}>
+              kurang dari
+            </option>
+            <option value={"<="} key={"<="}>
+              kurang dari atau sama dengan
+            </option>
+            <option value={"=="} key={"=="}>
+              sama dengan
+            </option>
           </select>
           <select
             defaultValue={""}
@@ -170,7 +216,9 @@ export default function ConditionInput({
           >
             <option hidden={true}>Pilih nilai</option>
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((score) => (
-              <option value={`${score}`}>{score}</option>
+              <option value={`${score}`} key={score}>
+                {score}
+              </option>
             ))}
             <option value={"DTStandard"}>angka standar daya tangkap</option>
           </select>

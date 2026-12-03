@@ -184,7 +184,7 @@ const Report = () => {
             render: (row: any) => (
               <button
                 className="btn btn-sm btn-outline btn-info"
-                onClick={() => navigate(`/TableForExp/${row.userId}`)}
+                onClick={() => navigate(`/psikogram/${row.userId}`)}
               >
                 Lihat Hasil
               </button>

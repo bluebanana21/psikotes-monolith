@@ -163,7 +163,7 @@ function Profile() {
               </div>
 
               <button
-                className="btn bg-blue-300/60 text-base-100 btn-sm"
+                className="btn bg-blue-500 text-base-100 btn-sm"
                 onClick={() => navigate(`/super-admin/profileEdit/${userId}`)}
               >
                 Edit Profile
@@ -278,8 +278,6 @@ function Profile() {
                 </span>
               </div>
             </div>
-
-          
           </div>
         </div>
       </div>

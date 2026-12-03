@@ -37,23 +37,23 @@ const getUserScore = (userId: string) => {
   });
 };
 
-const getPositionDetail = (id: any) => {
-  return useQuery({
-    queryKey: ["positionDetail", id],
-    queryFn: async () => {
-      // setFn(id);
-      // const res = await fetch(`/api/get-position-detail/${secId ? secId : id}`);
-      const res = await fetch(`/api/get-position-detail/${id}`);
+// const getPositionDetail = (id: any) => {
+//   return useQuery({
+//     queryKey: ["positionDetail", id],
+//     queryFn: async () => {
+//       // setFn(id);
+//       // const res = await fetch(`/api/get-position-detail/${secId ? secId : id}`);
+//       const res = await fetch(`/api/get-position-detail/${id}`);
 
-      return await res.json();
-    },
-    enabled: !!id,
-  });
-};
+//       return await res.json();
+//     },
+//     enabled: !!id,
+//   });
+// };
 
 const getClients = (id: any) => {
   return useQuery({
-    queryKey: ["positionDetail"],
+    queryKey: ["clients"],
     queryFn: async () => {
       const res = await fetch(`/api/get-clients/${id}`);
       return await res.json();
@@ -111,28 +111,20 @@ function TestTable() {
   console.log("positionId: ", positionId);
   const clientId = userR?.data?.clientId;
 
-  const { data: positionCondR, isLoading: condLoading } = getPositionDetail(
-    positionIdState,
-    // positionId,
-  );
+  // const { data: positionCondR, isLoading: condLoading } = getPositionDetail(
+  //   positionIdState,
+  //   // positionId,
+  // );
   const { data: positions, isLoading: positionsLoading } = getPositions();
 
   const { data: clientR, isLoading: clientLoading } = getClients(clientId);
 
-  console.log("SO NUMB: ", positionCondR?.data);
   var userScores: any = scoresR?.data;
-  if (
-    userLoading ||
-    scoresLoading ||
-    condLoading ||
-    clientLoading ||
-    condLoading ||
-    positionsLoading
-  ) {
+  if (userLoading || scoresLoading || clientLoading || positionsLoading) {
     return <h1>Loading...</h1>;
   }
 
-  const assessment = evaluate(userId, positionCondR?.data, userScores);
+  const assessment = evaluate(userId, positions?.data, userScores);
 
   console.log("Assessment thing: ", assessment);
 
@@ -194,7 +186,7 @@ function TestTable() {
   };
 
   console.log("userscores: ", userScores);
-  var scoreStandards: any = positionCondR?.data;
+  var scoreStandards: any = positions?.data;
   const positionName = scoreStandards?.positionName;
   // const scale = scoresR?.data?.scale;
 
@@ -372,7 +364,7 @@ function TestTable() {
         <div className="tables-section">
           <div>
             <h2 className="section-title">
-              {positionCondR.data.positionRole == "Staff"
+              {positions.data.positionRole == "Staff"
                 ? "B. KEPRIBADIAN"
                 : "B. ASPEK MANAJERIAL & KEPRIBADIAN"}
             </h2>
@@ -388,7 +380,7 @@ function TestTable() {
                 </tr>
               </thead>
               <tbody>
-                {positionCondR.data.positionRole === "Staff" ? (
+                {positions.data.positionRole === "Staff" ? (
                   <ManajerialNPribadian
                     userScores={userScores}
                     scoreStandards={scoreStandards}

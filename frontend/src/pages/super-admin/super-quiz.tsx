@@ -53,7 +53,6 @@ const superQuiz = () => {
       <TableData
         title="Quiz"
         data={quizData}
-        onExport={() => { } }
         columns={[
           { header: "id", accessor: "id" },
           { header: "title", accessor: "title" },
@@ -64,7 +63,7 @@ const superQuiz = () => {
         ]}
         onSearch={function (value: string): void {
           throw new Error("Function not implemented.");
-        } }
+        }}
         rowActions={(row) => (
           <>
             <button
@@ -78,7 +77,9 @@ const superQuiz = () => {
               <BiSolidEditAlt className="arr-1" />
             </button>
           </>
-        )} onImport={undefined}      />
+        )}
+        onImport={undefined}
+      />
     </div>
   );
 };

@@ -50,13 +50,17 @@ const questionDetail = () => {
 
   const question = questionResponse?.data;
 
-  const openUpdateInstructionModal = () => {
+  const openUpdateInstructionModal = async () => {
     setInstruction(question.questionInstructions);
     updateInstructionRef.current?.showModal();
   };
 
   const handleUpdate = async () => {
-    updateInstructionRef.current?.close();
+    const dialog = updateInstructionRef.current;
+    dialog.close();
+
+    await new Promise((r) => requestAnimationFrame(() => r(null)));
+
     console.log("Updating instructions...");
     const ok = await confirm({
       intent: "info",
@@ -214,7 +218,7 @@ const questionDetail = () => {
 
                 {question.questionType == "choice" ? (
                   <div className="grid auto-cols-fr grid-flow-col w-full gap-3 p-10">
-                    {question.choices.map((choice: any) => (
+                    {question.choices?.map((choice: any) => (
                       <label
                         key={choice.id}
                         className={`quiz-option flex flex-col items-center justify-center text-center transition cursor-pointer rounded-md p-2 w-full`}

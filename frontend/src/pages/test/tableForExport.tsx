@@ -55,7 +55,7 @@ function TableExport() {
     console.log("user data:", userData);
     const positionId: any = userData.positionId;
 
-    fetch(`/api/get-position-detail/${positionId}`)
+    fetch(`/api/get-positions/${positionId}`)
       .then((res) => res.json())
       .then((data) => {
         setConditionsR(data);
