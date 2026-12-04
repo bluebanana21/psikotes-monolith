@@ -527,7 +527,7 @@ const Modal = () => {
         </div>
         <div>
           <div className="bg-liquidglass px-3 py-1 rounded-lg">
-            Upload excel file{" "}
+            Upload users via excel file{" "}
           </div>
           <button
             className="btn btn-lg btn-circle bg-green-300/50"

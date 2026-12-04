@@ -21,6 +21,10 @@ export function evaluate(userId: any, positionData: any, userScores: any) {
     throw new Error(`failed to get userId`);
   }
 
+  console.log(
+    `userId: ${userId}\npositionData thing: ${JSON.stringify(positionData.data)}\nscores: ${userScores}`,
+  );
+
   console.log(`--------- Current Assessment : ${assessment} ---------`);
 
   const { scale, ...rest } = userScores;
@@ -31,9 +35,9 @@ export function evaluate(userId: any, positionData: any, userScores: any) {
     KUStandard,
     DTStandard,
     ...restOfStandards
-  } = positionData;
+  } = positionData.data;
 
-  const positionWconditions = { ...positionData };
+  const positionWconditions = { ...positionData.data };
   console.log("pWc: ", positionWconditions);
 
   for (const [key, value] of Object.entries(rest)) {
@@ -78,6 +82,13 @@ export function evaluate(userId: any, positionData: any, userScores: any) {
     DTStandard: Number(DTStandard),
     unmetStandards,
   };
+
+  console.log("TD1: ", positionWconditions.TD1);
+  console.log("TD2: ", positionWconditions.TD2);
+  console.log("DI1: ", positionWconditions.DI1);
+  console.log("DI2: ", positionWconditions.DI2);
+  console.log("DS1: ", positionWconditions.DS1);
+  console.log("DS2: ", positionWconditions.DS2);
 
   const rules = [
     {

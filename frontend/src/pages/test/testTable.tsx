@@ -6,9 +6,9 @@ import html2canvas from "html2canvas-pro";
 import "./TableExport.css"; // Import the CSS file
 import { useQuery } from "@tanstack/react-query";
 import Select from "react-select";
-import { Parser } from "expr-eval-fork";
 import { evaluate } from "../../types/evaluation";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import { FaArrowLeft } from "react-icons/fa6";
 
 const getUserR = (userId: string) => {
   return useQuery({
@@ -37,19 +37,18 @@ const getUserScore = (userId: string) => {
   });
 };
 
-// const getPositionDetail = (id: any) => {
-//   return useQuery({
-//     queryKey: ["positionDetail", id],
-//     queryFn: async () => {
-//       // setFn(id);
-//       // const res = await fetch(`/api/get-position-detail/${secId ? secId : id}`);
-//       const res = await fetch(`/api/get-position-detail/${id}`);
-
-//       return await res.json();
-//     },
-//     enabled: !!id,
-//   });
-// };
+const getPositionDetail = (id: any) => {
+  return useQuery({
+    queryKey: ["positionDetail", id],
+    queryFn: async () => {
+      // setFn(id);
+      // const res = await fetch(`/api/get-position-detail/${secId ? secId : id}`);
+      const res = await fetch(`/api/get-positions/${id}`);
+      return await res.json();
+    },
+    enabled: !!id,
+  });
+};
 
 const getClients = (id: any) => {
   return useQuery({
@@ -86,14 +85,11 @@ function TestTable() {
   const [positionIdState, setPositionId] = useState<string>();
   const infoSectionRef = useRef(null);
   const { userId } = useParams();
+  const navigate = useNavigate();
 
   if (!userId) {
     return <div>User ID not found</div>; // Or <Navigate to="/404" />
   }
-
-  // const userId = 5;
-
-  // const { userId } = useParams<{ userId: string }>();
 
   const { data: userR, isLoading: userLoading } = getUserR(userId.toString());
   console.log("user: ", userR);
@@ -101,30 +97,44 @@ function TestTable() {
     userId.toString(),
   );
 
-  // set
   const positionId = userR?.data?.positionId;
 
   useEffect(() => {
+    if (!positionId) return;
+    console.log("PositionId: ", positionId);
     setPositionId(positionId);
   }, [positionId]);
 
-  console.log("positionId: ", positionId);
+  console.log("positionId state: ", positionIdState);
   const clientId = userR?.data?.clientId;
 
-  // const { data: positionCondR, isLoading: condLoading } = getPositionDetail(
-  //   positionIdState,
-  //   // positionId,
-  // );
+  const { data: positionCondR, isLoading: condLoading } = getPositionDetail(
+    positionIdState,
+    // positionId,
+  );
+
   const { data: positions, isLoading: positionsLoading } = getPositions();
 
   const { data: clientR, isLoading: clientLoading } = getClients(clientId);
 
   var userScores: any = scoresR?.data;
-  if (userLoading || scoresLoading || clientLoading || positionsLoading) {
+  if (
+    userLoading ||
+    scoresLoading ||
+    clientLoading ||
+    positionsLoading ||
+    condLoading
+  ) {
     return <h1>Loading...</h1>;
   }
 
-  const assessment = evaluate(userId, positions?.data, userScores);
+  console.log(
+    `userId: ${userId}\npositionData: ${JSON.stringify(positionCondR)}\nscores: ${JSON.stringify(userScores)}`,
+  );
+
+  if (!positionCondR) return;
+
+  const assessment = evaluate(userId, positionCondR, userScores);
 
   console.log("Assessment thing: ", assessment);
 
@@ -186,7 +196,8 @@ function TestTable() {
   };
 
   console.log("userscores: ", userScores);
-  var scoreStandards: any = positions?.data;
+  var scoreStandards: any = positionCondR?.data;
+  console.log("scoreStandards: ", scoreStandards);
   const positionName = scoreStandards?.positionName;
   // const scale = scoresR?.data?.scale;
 
@@ -227,15 +238,24 @@ function TestTable() {
           className="p-6 button-container flex justify-between"
           style={{ marginBottom: "20px" }}
         >
-          {buttonIsVisible ? (
-            <button onClick={handleOnExport} className="export-button">
-              Export to PDF
+          <div className="flex flex-row gap-4">
+            <button
+              type="button"
+              className="btn btn-default"
+              onClick={() => navigate("/super-admin/report")}
+            >
+              <FaArrowLeft />
             </button>
-          ) : (
-            <div className="text-center">
-              <p>Generating PDF...</p>
-            </div>
-          )}
+            {buttonIsVisible ? (
+              <button onClick={handleOnExport} className="export-button">
+                Export to PDF
+              </button>
+            ) : (
+              <div className="text-center">
+                <p>Generating PDF...</p>
+              </div>
+            )}
+          </div>
 
           <Select
             isSearchable={true}
@@ -364,7 +384,7 @@ function TestTable() {
         <div className="tables-section">
           <div>
             <h2 className="section-title">
-              {positions.data.positionRole == "Staff"
+              {positionCondR.data.positionRole == "Staff"
                 ? "B. KEPRIBADIAN"
                 : "B. ASPEK MANAJERIAL & KEPRIBADIAN"}
             </h2>
@@ -380,7 +400,7 @@ function TestTable() {
                 </tr>
               </thead>
               <tbody>
-                {positions.data.positionRole === "Staff" ? (
+                {positionCondR.data.positionRole === "Staff" ? (
                   <ManajerialNPribadian
                     userScores={userScores}
                     scoreStandards={scoreStandards}

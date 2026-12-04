@@ -64,9 +64,7 @@ export default function ManajerialNPribadian({
             userScore={userScores.P}
           />
         </>
-      ) : (
-        <></>
-      )}
+      ) : null}
 
       <tr>
         <td

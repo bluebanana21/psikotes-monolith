@@ -268,8 +268,8 @@ function AppRouter() {
 
               {/* <Route path="/modul2" element={<Modul2 />} /> */}
 
-              <Route path="/psikogram/:userId" element={<TableExport />} />
-              <Route path="/TestTable/:userId" element={<TestTable />} />
+              <Route path="/psikogram/:userId" element={<TestTable />} />
+              {/* <Route path="/TestTable/:userId" element={<TestTable />} /> */}
 
               {/* <Route path="/uploadExcel" element={<UploadExcelPage />} /> */}
               {/* <Route path="/super-admin/profile/:userId" element={<Profile />} /> */}
