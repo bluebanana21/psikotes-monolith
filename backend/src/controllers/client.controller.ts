@@ -5,7 +5,7 @@ export class clientController {
   static async createClient(req: any, res: any) {
     try {
       const clientData = req.body;
-      if (!clientData) {
+      if (!clientData || !clientData.clientName) {
         return res.status(400).json({
           success: false,
           message: `bad request`,

@@ -8,8 +8,6 @@ import type { responseType, userType } from "@/interfaces/interfaces";
 import { MdDelete } from "react-icons/md";
 import { wsURL } from "../../types/sharedCode";
 import UploadExcelModal from "../../components/excel_upload";
-import { readSheet } from "read-excel-file/browser";
-import { excelSchema } from "../../interfaces/inistialState";
 import { useWebSocketData } from "../../types/useWebsocketData";
 
 const Superuser = () => {
@@ -173,7 +171,6 @@ const Superuser = () => {
 
     UploadExcelRef.current.close();
     setFile(null);
-    showAlert("success", "success");
   };
 
   var userArray: any = userResponse?.data?.map((user: userType) => ({
@@ -207,6 +204,7 @@ const Superuser = () => {
         fileState={file}
         setFileState={setFile}
         handleImport={handleImport}
+        templateFile="../../../docs/import-user.xlsx"
       />
 
       <TableData

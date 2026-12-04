@@ -264,6 +264,9 @@ const superPosition = () => {
 
       console.log("rows is ", rows);
 
+      let successCount = 0;
+      let failed: string[] = [];
+
       for (const row of rows) {
         console.log("HIVE MIND");
         const payload = {
@@ -302,7 +305,7 @@ const superPosition = () => {
 
         console.log("payload: ", payload);
 
-        await fetch("/api/create-P-C", {
+        const resp = await fetch("/api/create-P-C", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -310,10 +313,26 @@ const superPosition = () => {
           },
           body: JSON.stringify(payload),
         });
+
+        if (resp.ok) {
+          successCount++;
+        } else {
+          failed.push(row["positionName"]);
+        }
+      }
+
+      if (failed.length === 0) {
+        showAlert("Semua jabatan berhasil disimpan", "success");
+      } else if (successCount === 0) {
+        showAlert("Tidak ada jabatan yang tersimpan", "error");
+      } else {
+        showAlert("beberapa jabatan gagal tersimpan", "warning");
       }
     };
-
     reader.readAsArrayBuffer(file);
+
+    UploadExcelRef.current.close();
+    setFile(null);
   };
 
   const handleExport = () => {

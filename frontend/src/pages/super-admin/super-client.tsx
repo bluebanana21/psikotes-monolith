@@ -150,12 +150,15 @@ const superClient = () => {
       const workSheet: any = workbook.Sheets[sheetName];
       const rows: any = XLSX.utils.sheet_to_json(workSheet);
 
+      let successCount = 0;
+      let failed: string[] = [];
+
       for (const row of rows) {
         const payload = {
           clientName: row["nama client"],
         };
 
-        await fetch("/api/create-client", {
+        const resp = await fetch("/api/create-client", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -163,10 +166,25 @@ const superClient = () => {
           },
           body: JSON.stringify(payload),
         });
+
+        if (resp.ok) {
+          successCount++;
+        } else {
+          failed.push(row["nama client"]);
+        }
+      }
+
+      if (failed.length === 0) {
+        showAlert("Semua klien tersimpan", "success");
+      } else if (successCount === 0) {
+        showAlert("Tidak ada klien yang tersimpan", "error");
+      } else {
+        showAlert("beberapa klien gagal tersimpan", "warning");
       }
     };
-
     reader.readAsArrayBuffer(file);
+    UploadExcelRef.current.close();
+    setFile(null);
   };
 
   const filteredClientsData = clientsData?.filter((client: clientType) => {

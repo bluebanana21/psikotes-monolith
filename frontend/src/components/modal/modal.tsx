@@ -250,7 +250,6 @@ const Modal = () => {
 
     UploadExcelRef.current.close();
     setFile(null);
-    showAlert("success", "success");
   };
 
   const handleDrop = (e: React.DragEvent<HTMLLabelElement>) => {
