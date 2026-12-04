@@ -98,10 +98,11 @@ export default function ForgotPassword() {
     e?.preventDefault();
     setLoading(true);
     try {
+      console.log("send mail to email: ", email);
       const response = await fetch("/api/send-OTP", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email: email }),
       });
       if (response.ok) {
         const data = await response.json();
@@ -325,7 +326,7 @@ export default function ForgotPassword() {
                           </g>
                         </svg>
                         <input
-                          type="text"
+                          type="email"
                           placeholder="Email"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
@@ -333,7 +334,6 @@ export default function ForgotPassword() {
                           required
                           minLength={3}
                           maxLength={30}
-                          pattern="[A-Za-z0-9-]+"
                         />
                       </div>
                     </fieldset>

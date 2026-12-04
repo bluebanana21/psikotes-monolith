@@ -18,9 +18,8 @@ const validateEmail = (email: string) => {
 };
 
 // password requirements
-const validatePassword = (password: string) => {
-  return /^(.{0,7}|[^0-9]*|[^A-Z]*|[^a-z]*|[a-zA-Z0-9]*)$/.test(password);
-};
+const validatePassword = (password: string) =>
+  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9]).{8,}$/.test(password);
 // Password must contain a minimum eight characters, at least one uppercase and lowercase letter and, one number and one special character
 
 var regExp = /[a-zA-Z]/g;
@@ -328,10 +327,12 @@ export class authController {
         });
       }
 
-      if (user.status != "verified") {
+      if (user[0].status != "verified") {
+        console.log("asdasds: ", user[0].status);
         return res.status(400).json({
           success: false,
-          message: "email unverified",
+          status: user.status,
+          message: "email unverified!!!",
         });
       }
 
@@ -342,7 +343,7 @@ export class authController {
 
       await queryPromise(`delete from otpCodes where email=?`, [trimmedMail]);
 
-      const expiresAt = new Date(Date.now() + 60000);
+      const expiresAt = new Date(Date.now() + 1800000);
 
       await queryPromise(
         "insert into otpCodes (email, otpCode, expires_at) values (?, ?, ?)",

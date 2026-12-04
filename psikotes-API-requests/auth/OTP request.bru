@@ -5,11 +5,18 @@ meta {
 }
 
 post {
-  url: 
-  body: none
+  url: http://localhost:3000/api/send-OTP
+  body: json
   auth: inherit
+}
+
+body:json {
+  {
+    "email":"m.affanfahrozi@protonmail.com" 
+  }
 }
 
 settings {
   encodeUrl: true
+  timeout: 0
 }
