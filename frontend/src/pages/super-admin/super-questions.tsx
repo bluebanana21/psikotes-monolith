@@ -92,8 +92,6 @@ const superQuestions = () => {
         searchable
         onSearch={(query) => setSearchQuery(query)}
         data={filteredQuestionData}
-        onExport={handleExport}
-        onImport={""}
         columns={[
           { header: "Id", accessor: "id" },
           { header: "Question text", accessor: "text" },

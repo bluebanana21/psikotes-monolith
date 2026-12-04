@@ -394,6 +394,7 @@ const superPosition = () => {
         handleImport={handleImport}
         fileState={file}
         setFileState={setFile}
+        templateFile="../../../docs/import-jabatan.xlsx"
       />
 
       <dialog

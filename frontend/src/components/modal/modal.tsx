@@ -358,10 +358,7 @@ const Modal = () => {
             "success",
           );
         } else {
-          showAlert(
-            `Jabatan gagal di simpan ${response.statusText}`,
-            "error",
-          );
+          showAlert(`Jabatan gagal di simpan ${response.statusText}`, "error");
         }
       });
 
@@ -937,6 +934,11 @@ const Modal = () => {
               {/* {isLoading ? "Uploading..." : "Upload exel file"} */}
               upload excel file
             </button>
+            <a href="../../../docs/import-user.xlsx" download>
+              <button className="btn" type="button">
+                Download template
+              </button>
+            </a>
           </form>
         </div>
       </dialog>
@@ -1001,7 +1003,6 @@ const Modal = () => {
                 <option hidden={true}>Select Role</option>
                 <option value="user">User</option>
 
-                <option value="admin">Admin</option>
                 <option value="super_admin">Super Admin</option>
               </select>
 

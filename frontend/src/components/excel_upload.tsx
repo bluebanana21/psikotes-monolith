@@ -5,6 +5,7 @@ interface excelComponents {
   fileState: any;
   setFileState: any;
   handleImport: any;
+  templateFile: string;
 }
 
 export default function UploadExcelModal({
@@ -12,6 +13,7 @@ export default function UploadExcelModal({
   fileState,
   setFileState,
   handleImport,
+  templateFile,
 }: excelComponents) {
   const [dragActive, setDragActive] = useState(false);
   const [excelError, setExcelError] = useState<string | null>(null);
@@ -163,6 +165,11 @@ export default function UploadExcelModal({
           <button className="btn btn-custom" type="submit">
             upload excel file
           </button>
+          <a href={templateFile} download>
+            <button className="btn" type="button">
+              Download template
+            </button>
+          </a>
         </form>
       </div>
     </dialog>

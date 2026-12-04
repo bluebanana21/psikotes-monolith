@@ -15,7 +15,7 @@ export function insertUsers() {
   WHERE NOT EXISTS (SELECT 1 FROM users WHERE name = 'test' OR email = 'test@gmail.com');
 
   INSERT INTO users (name, email, password, jenisKelamin, education, DoB, PoB, status, role, profileImage)
-  SELECT 'testadmin', 'admin@gmail.com', '${hashedPassword}', "Perempuan", "S2", DATE('2013-02-12'), 'Jakarta', 'verified', 'admin', ''
+  SELECT 'testadmin', 'admin@gmail.com', '${hashedPassword}', "Perempuan", "S2", DATE('2013-02-12'), 'Jakarta', 'verified', 'super_admin', ''
   FROM dual
   WHERE NOT EXISTS (SELECT 1 FROM users WHERE name = 'testadmin' OR email = 'admin@gmail.com');
 `;

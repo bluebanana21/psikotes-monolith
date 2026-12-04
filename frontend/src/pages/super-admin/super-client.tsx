@@ -192,6 +192,7 @@ const superClient = () => {
         handleImport={handleImport}
         fileState={file}
         setFileState={setFile}
+        templateFile="../../../docs/import-client.xlsx"
       />
 
       <dialog
