@@ -400,6 +400,8 @@ const Modal = () => {
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
+    console.log("PositionId: ", userPosition);
+
     e.preventDefault();
 
     if (AddUserRef.current) {
@@ -1019,53 +1021,57 @@ const Modal = () => {
                 ))}
               </select>
 
-              <select
-                className="select select-bordered w-full appearance-none"
-                onChange={(e) => setUserPosition(e.target.value)}
-                value={userPosition}
-                required
-              >
-                <option hidden={true}>Select Position</option>
-                {position.data?.map((position: positionType) => (
-                  <option key={position.id} value={position.id}>
-                    {position.positionName}
-                  </option>
-                ))}
-              </select>
+              {role == "user" ? (
+                <>
+                  <select
+                    className="select select-bordered w-full appearance-none"
+                    onChange={(e) => setUserPosition(Number(e.target.value))}
+                    value={userPosition}
+                    required
+                  >
+                    <option hidden={true}>Select Position</option>
+                    {position.data.map((position: positionType) => (
+                      <option key={position.id} value={position.id}>
+                        {position.positionName}
+                      </option>
+                    ))}
+                  </select>
 
-              <Select
-                required
-                isMulti
-                styles={{
-                  control: (baseStyle: any, state: any) => ({
-                    ...baseStyle,
-                    marginBottom: 100,
-                  }),
-                  menu: (baseStyles, state) => ({
-                    ...baseStyles,
-                    zIndex: 10,
-                    border: 1,
-                    borderColor: "#880808",
-                    marginBottom: 100,
-                  }),
-                }}
-                options={mapped}
-                className="basic-multi-select"
-                classNamePrefix="select"
-                value={
-                  mapped.filter((opt: any) =>
-                    userQuizzes?.includes(opt.value),
-                  ) ?? []
-                }
-                onChange={(e: any) => {
-                  console.log("meow", e);
-                  const newQuizzes = e.map(
-                    ({ value, label }: { value: any; label: any }) => value,
-                  );
-                  console.log("new quizzes: ", newQuizzes);
-                  setUserQuizzes(newQuizzes);
-                }}
-              />
+                  <Select
+                    required
+                    isMulti
+                    styles={{
+                      control: (baseStyle: any, state: any) => ({
+                        ...baseStyle,
+                        marginBottom: 100,
+                      }),
+                      menu: (baseStyles, state) => ({
+                        ...baseStyles,
+                        zIndex: 10,
+                        border: 1,
+                        borderColor: "#880808",
+                        marginBottom: 100,
+                      }),
+                    }}
+                    options={mapped}
+                    className="basic-multi-select"
+                    classNamePrefix="select"
+                    value={
+                      mapped.filter((opt: any) =>
+                        userQuizzes?.includes(opt.value),
+                      ) ?? []
+                    }
+                    onChange={(e: any) => {
+                      console.log("meow", e);
+                      const newQuizzes = e.map(
+                        ({ value, label }: { value: any; label: any }) => value,
+                      );
+                      console.log("new quizzes: ", newQuizzes);
+                      setUserQuizzes(newQuizzes);
+                    }}
+                  />
+                </>
+              ) : null}
             </div>
 
             <button className="btn btn-custom w-full" type="submit">

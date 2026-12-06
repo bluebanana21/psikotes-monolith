@@ -5,8 +5,8 @@ import { dbUserService } from "../services/database/db.user.service.js";
 import { dbMiscService } from "../services/database/db.misc.service.js";
 import "dotenv/config";
 
-const validatePassword = (password: string) => {
-  return /^(.{0,7}|[^0-9]*|[^A-Z]*|[^a-z]*|[a-zA-Z0-9]*)$/.test(password);
+const isWeakPassword = (password: string) => {
+  return !/(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}/.test(password);
 };
 
 export class userController {
@@ -180,7 +180,7 @@ export class userController {
         });
       }
 
-      if (!validatePassword(password)) {
+      if (isWeakPassword(password)) {
         console.log("invalid password");
 
         return res.status(400).json({
@@ -210,22 +210,28 @@ export class userController {
         // verificationImage,
       );
 
+      console.log(`token: ${token}\nold password: ${oldPassword}`);
       const decoded: any = jwt.verify(token, oldPassword);
+      if (decoded) {
+        console.log("BROKEN HEREEEEEE");
+      }
 
       const auth = [];
 
-      console.log("mamma mia", decoded.assignedModules);
+      if (decoded.assignedModules) {
+        console.log("mamma mia", decoded.assignedModules);
 
-      for (let i = 0; i < decoded.assignedModules.length; i++) {
-        console.log("meow", decoded.assignedModules[i]);
-        const name = `module${decoded.assignedModules[i]}auth`;
+        for (let i = 0; i < decoded.assignedModules.length; i++) {
+          console.log("meow", decoded.assignedModules[i]);
+          const name = `module${decoded.assignedModules[i]}auth`;
 
-        if (i == 0) {
-          const newObjectThing = { [name]: 1 };
-          auth.push(newObjectThing);
-        } else {
-          const newObjectThing = { [name]: 0 };
-          auth.push(newObjectThing);
+          if (i == 0) {
+            const newObjectThing = { [name]: 1 };
+            auth.push(newObjectThing);
+          } else {
+            const newObjectThing = { [name]: 0 };
+            auth.push(newObjectThing);
+          }
         }
       }
 
@@ -236,17 +242,31 @@ export class userController {
       //   auth.push(Object.create({ [name]: 1 }));
       // }
 
-      const newToken = jwt.sign(
-        {
-          userId: userData.id,
-          email: email,
-          role: role,
-          assignedModules: decoded.assignedModules,
-          moduleAuth: auth,
-        },
-        validatedJWT(),
-        { expiresIn: "24h" },
-      );
+      let newToken;
+
+      if (decoded.assignedModules) {
+        newToken = jwt.sign(
+          {
+            userId: userData.id,
+            email: email,
+            role: role,
+            assignedModules: decoded.assignedModules,
+            moduleAuth: auth,
+          },
+          validatedJWT(),
+          { expiresIn: "24h" },
+        );
+      } else {
+        newToken = jwt.sign(
+          {
+            userId: userData.id,
+            email: email,
+            role: role,
+          },
+          validatedJWT(),
+          { expiresIn: "24h" },
+        );
+      }
 
       const allUsers = await dbUserService.getAllUsers();
       broadcastUpdate("USERS_UPDATED", {
@@ -267,7 +287,7 @@ export class userController {
     } catch (error) {
       return res.status(500).json({
         success: false,
-        message: `error: ${error}`,
+        message: `error meow: ${error}`,
       });
     }
   }

@@ -97,12 +97,8 @@ function UserRegister() {
           localStorage.setItem("role", resp.role);
         }
 
-        if (role == "user") {
-          navigate("/user/modul");
-          setCurrentStep(currentStep + 1);
-        } else {
-          navigate("/");
-        }
+        navigate("/user/modul");
+        setCurrentStep(currentStep + 1);
       } else {
         console.log("user failed to register");
         showAlert("Failed to finish registration", "error");
@@ -187,8 +183,8 @@ function UserRegister() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 minLength={8}
-                pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
-                title="Must be at least 8 characters, including number, lowercase letter, uppercase letter"
+                pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}"
+                title="Must be at least 8 characters, including an uppercase letter, a lowercase letter, and a number."
               />
             </label>
           </fieldset>

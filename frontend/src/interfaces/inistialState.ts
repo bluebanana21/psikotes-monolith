@@ -4,7 +4,7 @@ export const initialUser = {
   name: "",
   Email: "",
   role: "",
-  userPosition: "",
+  userPosition: 0,
   userClient: 0,
   assignedModules: []
 };

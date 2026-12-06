@@ -37,6 +37,7 @@ import ViewAltQuiz from "../pages/test/altViewQuiz";
 import TestTable from "../pages/test/testTable";
 import QuizList from "../pages/test/quizList";
 import TestUserModul from "../pages/test/testUserModul";
+import AdminVerif from "../pages/test/AdminVerif";
 
 function AppRouter() {
   return (
@@ -277,6 +278,8 @@ function AppRouter() {
                 path="/super-admin/profile/:userId"
                 element={<Profile />}
               />
+
+              <Route path="/admin/register/:token" element={<AdminVerif />} />
 
               <Route path="/quiz-list" element={<QuizList />} />
 

@@ -102,7 +102,7 @@ export class dbUserService {
         if (err) {
           reject(err);
         } else if (!results || results.length === 0) {
-          reject(new Error(`user not found`));
+          reject(new Error(`user not found3`));
         } else {
           resolve(results[0]);
         }
@@ -129,7 +129,7 @@ export class dbUserService {
           if (err) {
             reject(err);
           } else if (!results || results.affectedRows === 0) {
-            reject(new Error("user not found"));
+            reject(new Error("user not found2"));
           } else {
             resolve(results);
           }
@@ -176,10 +176,11 @@ export class dbUserService {
           role,
         ],
         (err: any, results: any) => {
+          console.log(`email: ${email}\nrole: ${role}`);
           if (err) {
             reject(err);
           } else if (!results || results.affectedRows === 0) {
-            reject(new Error(`user not found`));
+            reject(new Error(`user not found1`));
           } else {
             resolve(results);
           }
@@ -198,6 +199,90 @@ export class dbUserService {
     }
 
     return results;
+  }
+
+  static async saveTokenHash(userId: any, tokenHash: any) {
+    return new Promise((resolve, reject) => {
+      const query = `INSERT into accountInvitations(userId, tokenHash, expiresAt, usedAt, createdAt) 
+    VALUES (
+    ?, 
+    ?,
+    DATE_ADD(NOW(), INTERVAL 24 HOUR),
+    NULL,
+    NOW()
+    )`;
+
+      legacyQuery(query, [userId, tokenHash], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async checkValidationCode(tokenHash: string) {
+    return new Promise((resolve, reject) => {
+      const query = `
+      SELECT 
+        ai.id AS invitationId,
+        ai.userId,
+        u.email
+      FROM accountInvitations ai
+      JOIN users u ON u.id = ai.userId
+      WHERE ai.tokenHash = ?
+        AND ai.expiresAt > NOW()
+        AND ai.usedAt IS NULL
+      LIMIT 1
+    `;
+
+      legacyQuery(query, [tokenHash], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async changeTokenStatus(tokenHash: string) {
+    return new Promise((resolve, reject) => {
+      const query = `UPDATE accountInvitations set usedAt = NOW() WHERE tokenHash = ?`;
+
+      legacyQuery(query, tokenHash, (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(results);
+        }
+      });
+    });
+  }
+
+  static async updateAdminPass(password: string, tokenHash: string) {
+    return new Promise((resolve, reject) => {
+      const query = `
+      UPDATE users u
+      JOIN accountInvitations ai ON ai.userId = u.id
+      SET
+        u.status = 'verified',
+        u.password = ?,
+        ai.usedAt = NOW()
+      WHERE ai.tokenHash = ?
+        AND ai.expiresAt > NOW()
+        AND ai.usedAt IS NULL
+    `;
+
+      legacyQuery(query, [password, tokenHash], (err: any, results: any) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(results);
+        }
+      });
+    });
   }
 
   // static async updateProfileImage(userId: number, profileImage: string) {

@@ -8,6 +8,7 @@ import { broadcastUpdate, validatedJWT } from "../server/index.js";
 import { dbUserService } from "../services/database/db.user.service.js";
 import { dbPositionsService } from "../services/database/db.positions.service.js";
 import { v4 as uuidv4 } from "uuid";
+import crypto from "node:crypto";
 import "dotenv/config";
 
 // email validation
@@ -31,19 +32,20 @@ export class authController {
         req.body;
 
       // input validation
-      if (
-        !name ||
-        !email ||
-        !role ||
-        !positionId ||
-        !clientId ||
-        !assignedModules
-      ) {
+      if (!role || !name || !email || !clientId) {
         return res.status(400).json({
           success: false,
-          message:
-            "Name, Email, Role, PositionId, clientId and assigned modules are required.",
+          message: "Name, Email, Role and clientId are required.",
         });
+      }
+
+      if (role === "user") {
+        if (!positionId || !assignedModules?.length) {
+          return res.status(400).json({
+            success: false,
+            message: "PositionId and assigned modules are required.",
+          });
+        }
       }
 
       const trimmedName = name.trim();
@@ -63,9 +65,14 @@ export class authController {
         });
       }
 
-      const position: any =
-        await dbPositionsService.getPositionById(positionId);
-      const positionName = position.positionName;
+      let position: any;
+      let positionName: string | undefined;
+
+      if (role === "user") {
+        const position: any =
+          await dbPositionsService.getPositionById(positionId);
+        positionName = position.positionName;
+      }
 
       // send email
       try {
@@ -73,19 +80,17 @@ export class authController {
         const password = uuidv4();
         const hashedPass = await bcrypt.hash(password, saltRounds);
 
-        await tokenSender.sendEmail(
-          name,
-          hashedPass,
-          trimmedEmail,
-          role,
-          positionName,
-          assignedModules,
-        );
-
-        const insertQuery = `insert into users (name, password, email, role, status, positionId, clientId, profileImage) values (?, ?, ?, ?, ?, ?, ?, ?)`;
+        console.log("positionId: ", positionId);
+        console.log("clientId: ", clientId);
 
         const insertResults: ResultSetHeader =
           await new Promise<ResultSetHeader>((resolve, reject) => {
+            const insertQuery = `INSERT INTO users
+(name, password, email, role, status, positionId, clientId, profileImage)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?)`;
+
+            const normalizedPositionId = role === "user" ? positionId : null;
+
             legacyQuery(
               insertQuery,
               [
@@ -94,7 +99,7 @@ export class authController {
                 trimmedEmail,
                 role,
                 "unverified",
-                positionId,
+                normalizedPositionId,
                 clientId,
                 "https://placehold.co/100x100",
               ],
@@ -111,6 +116,15 @@ export class authController {
             message: "Failed to register user",
           });
         }
+
+        await tokenSender.sendEmail(
+          name,
+          hashedPass,
+          trimmedEmail,
+          role,
+          positionName,
+          assignedModules,
+        );
 
         const allUsers = await dbUserService.getAllUsers();
         broadcastUpdate("USERS_UPDATED", {
@@ -484,13 +498,6 @@ export class authController {
       ]);
 
       if (changePassword.affectedRows === 0) {
-        return res.status(400).json({
-          success: false,
-          message: "Failed to change password",
-        });
-      }
-
-      if (changePassword.affectedRows === 0) {
         return res.status(500).json({
           success: false,
           message: "failed to change password",
@@ -510,6 +517,83 @@ export class authController {
           message: "Database error occured",
         });
       }
+
+      return res.status(500).json({
+        success: false,
+        message: "Internal server error",
+      });
+    }
+  }
+
+  static async validate(req: any, res: any) {
+    try {
+      const { token } = req.body;
+
+      if (!token) {
+        return res.status(400).json({
+          success: false,
+          message: "Token is required",
+        });
+      }
+
+      const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
+
+      const result: any = await dbUserService.checkValidationCode(tokenHash);
+
+      if (!result || result.length === 0) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid or expired invitation",
+        });
+      }
+
+      return res.status(200).json({
+        success: true,
+        message: "Valid invitation",
+      });
+    } catch (error) {
+      console.error(error);
+
+      return res.status(500).json({
+        success: false,
+        message: "Internal server error",
+      });
+    }
+  }
+
+  static async adminPassword(req: any, res: any) {
+    try {
+      const { password, token } = req.body;
+
+      if (!password || !token) {
+        return res.status(400).json({
+          success: false,
+          message: "Password and token are required",
+        });
+      }
+
+      const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
+
+      const hashedPass = await bcrypt.hash(password, 12);
+
+      const result: any = await dbUserService.updateAdminPass(
+        hashedPass,
+        tokenHash,
+      );
+
+      if (result.affectedRows === 0) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid, expired, or already used invitation",
+        });
+      }
+
+      return res.status(200).json({
+        success: true,
+        message: "Password successfully changed",
+      });
+    } catch (error) {
+      console.error(error);
 
       return res.status(500).json({
         success: false,

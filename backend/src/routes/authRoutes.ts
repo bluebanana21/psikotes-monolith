@@ -26,4 +26,7 @@ authRouter.post("/verify-OTP", authController.verifyOTP);
 
 authRouter.patch("/change-password", authController.changePassword);
 
+authRouter.post("/invitations/validate", authController.validate);
+authRouter.post("/admin-password", authController.adminPassword)
+
 export default authRouter;

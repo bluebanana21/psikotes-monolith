@@ -6,6 +6,8 @@ import OtpMail from "./OTPMail.js";
 import "dotenv";
 import { validatedJWT } from "../server/index.js";
 import AdminInvite from "./adminInvite.js";
+import crypto from "node:crypto";
+import { dbUserService } from "../services/database/db.user.service.js";
 
 export class tokenSender {
   static async sendEmail(
@@ -13,8 +15,8 @@ export class tokenSender {
     hashedPass: string,
     email: string,
     role: string,
-    position: string,
-    assignedModules: any,
+    position?: string,
+    assignedModules?: any,
   ): Promise<void> {
     console.info("sending email to:", email);
 
@@ -36,11 +38,22 @@ export class tokenSender {
       },
     });
 
-    const token = jwt.sign(
-      { email: email, role: role, assignedModules: assignedModules },
-      hashedPass, // Change with empty password hash
-      { expiresIn: "24h" },
-    );
+    let token: any;
+
+    const user: any = await dbUserService.getUserByEmail(email);
+
+    if (role == "super_admin") {
+      token = crypto.randomBytes(32).toString("hex");
+
+      const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
+      await dbUserService.saveTokenHash(user.id, tokenHash);
+    } else {
+      token = jwt.sign(
+        { email: email, role: role, assignedModules: assignedModules },
+        hashedPass,
+        { expiresIn: "24h" },
+      );
+    }
 
     console.info("created JWT...");
     let emailHtml;
@@ -51,6 +64,9 @@ export class tokenSender {
         <AdminInvite verifyUrl={token} name={name} email={email} role={role} />,
       );
     } else {
+      if (!position) {
+        throw new Error("Position not found");
+      }
       emailHtml = await render(
         <VerifyEmail
           verifyUrl={token}

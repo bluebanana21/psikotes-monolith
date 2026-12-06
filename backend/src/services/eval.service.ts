@@ -70,12 +70,12 @@ export class evalService {
       console.log("----------------- user scores -------------------");
       console.log(userScores);
 
-      const position: any = await dbPositionsService.getPositionById(
-        userScores.positionId,
-      );
-      const condition: any = await dbPositionsService.getPositionConditionsById(
-        userScores.positionId,
-      );
+      console.log("asjnasnhdasnjdanhj: ", userScores.positionId);
+
+      const position: any =
+        await dbPositionsService.getPositionWithConditionsById(
+          userScores.positionId,
+        );
 
       console.log(`--------- Total Time : ${time} ---------`);
       console.log(`--------- Current Assessment : ${assessment} ---------`);
@@ -90,7 +90,7 @@ export class evalService {
         ...restOfStandards
       } = position;
 
-      const positionWconditions = { ...position, ...condition };
+      const positionWconditions = { ...position };
       console.log("pWc: ", positionWconditions);
 
       for (const [key, value] of Object.entries(rest)) {

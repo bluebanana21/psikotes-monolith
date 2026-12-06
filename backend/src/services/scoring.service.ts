@@ -29,9 +29,11 @@ export class scoringService {
     userId: number,
   ): Promise<number> {
     const userData: any = await dbUserService.getUserById(userId);
-    const positionData: any = await dbPositionsService.getPositionById(
-      userData.positionId,
-    );
+    console.log("userData.positionId: ", userData);
+    const positionData: any =
+      await dbPositionsService.getPositionWithConditionsById(
+        userData.positionId,
+      );
 
     const positionRole = positionData.positionRole;
 
@@ -83,7 +85,6 @@ export class scoringService {
 
       const delQuery = "delete from kostickresults where userId = ?;";
       const query = `insert into kostickresults(userId, G, L, I, T, V, S, R, D, C, E, N, A, P, X, B, O, Z, K, F, W) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`;
-      const staffQuery = `insert into kostickresults(userId, G, T, V, S, R, D, C, E, N, A, X, B, O, Z, K, F, W) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`;
 
       Promise.all(
         answerData.map(async (answer: Answer) => {

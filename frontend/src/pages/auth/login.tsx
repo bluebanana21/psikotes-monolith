@@ -179,8 +179,8 @@ function Login() {
                 onChange={(e) => setPassword(e.target.value)}
                 className="grow"
                 minLength={8}
-                pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
-                title="Must be at least 8 characters, including number, lowercase letter, uppercase letter"
+                pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}"
+                title="Must be at least 8 characters, including an uppercase letter, a lowercase letter, and a number."
               />
             </div>
 

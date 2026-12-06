@@ -6841,6 +6841,48 @@ CREATE TABLE `users` (
 ;
 
 --
+-- Table structure for table `accountInvitations`
+--
+
+DROP TABLE IF EXISTS `accountInvitations`;
+
+SET @saved_cs_client = @@character_set_client;
+
+SET character_set_client = utf8mb4;
+
+CREATE TABLE `accountInvitations` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `userId` int(11) DEFAULT NULL,
+    `tokenHash` varchar(255) DEFAULT NULL,
+    `expiresAt` datetime DEFAULT NULL,
+    `usedAt` datetime DEFAULT NULL,
+    `createdAt` datetime DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    KEY `FK_invitationUser` (`userId`),
+    CONSTRAINT `FK_invitationUser` FOREIGN KEY (`userId`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE = InnoDB AUTO_INCREMENT = 5 DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+
+SET character_set_client = @saved_cs_client;
+
+--
+-- Dumping data for table `accountInvitations`
+--
+
+SET @OLD_AUTOCOMMIT = @@AUTOCOMMIT, @@AUTOCOMMIT = 0;
+
+LOCK TABLES `accountInvitations` WRITE;
+
+ALTER TABLE `accountInvitations` DISABLE KEYS;
+
+ALTER TABLE `accountInvitations` ENABLE KEYS;
+
+UNLOCK TABLES;
+
+COMMIT;
+
+SET AUTOCOMMIT = @OLD_AUTOCOMMIT;
+
+--
 -- Dumping data for table `users`
 --
 

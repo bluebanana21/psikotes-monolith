@@ -8,7 +8,7 @@ interface AdminInviteProps {
   role: any;
 }
 
-const URL = `${process.env.URL}:3000`;
+const URL = `${process.env.URL}`;
 
 export function AdminInvite({
   verifyUrl,
@@ -16,7 +16,7 @@ export function AdminInvite({
   email,
   role,
 }: AdminInviteProps) {
-  const verifyLink = `${URL}/user/register/${verifyUrl}/${email}/${role}`;
+  const verifyLink = `${URL}/admin/register/${verifyUrl}`;
 
   const spacer = (h: number) => (
     <tr>
