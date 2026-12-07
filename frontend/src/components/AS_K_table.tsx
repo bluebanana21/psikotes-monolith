@@ -48,6 +48,14 @@ export default function ManajerialNPribadian({
             userScore={userScores.L}
           />
           <CustomTableColumn
+            title="Perencanaan"
+            desc={
+              "Menunjukkan kemampuan untuk dapat mengindentifikasi permasalahan dan mengelola sumber daya  dalam mencapai  target secara efektif dan efisien"
+            }
+            minScore={scoreStandards.RStandard}
+            userScore={(userScores.R + userScores.C) / 2}
+          />
+          <CustomTableColumn
             title="Pengambilan keputusan"
             desc={
               "Menunjukkan kemampuan mengambil keputusan yang tepat dalam waktu singkat"

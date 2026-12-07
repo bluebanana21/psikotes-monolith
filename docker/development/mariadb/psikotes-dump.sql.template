@@ -641,7 +641,7 @@ VALUES (
         '',
         '3e94bdb9-0c2e-4434-ba2f-8d8d0dca0683',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/1-page/o1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/o1.png',
         '2026-11-24 02:56:07.787038'
     ),
     (
@@ -649,7 +649,7 @@ VALUES (
         '',
         '3e94bdb9-0c2e-4434-ba2f-8d8d0dca0683',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/1-page/o2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/o2.png',
         '2026-11-24 02:56:07.788791'
     ),
     (
@@ -657,7 +657,7 @@ VALUES (
         '',
         '3e94bdb9-0c2e-4434-ba2f-8d8d0dca0683',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/1-page/o3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/o3.png',
         '2026-11-24 02:56:07.790468'
     ),
     (
@@ -665,7 +665,7 @@ VALUES (
         '',
         '3e94bdb9-0c2e-4434-ba2f-8d8d0dca0683',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/1-page/o4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/o4.png',
         '2026-11-24 02:56:07.793061'
     ),
     (
@@ -673,7 +673,7 @@ VALUES (
         '',
         '3e94bdb9-0c2e-4434-ba2f-8d8d0dca0683',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/1-page/o5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/o5.png',
         '2026-11-24 02:56:07.796172'
     ),
     (
@@ -681,7 +681,7 @@ VALUES (
         '',
         '2c05f884-566b-4d86-b7e4-92f85c48fc43',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/1-page/a1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/a1.png',
         '2026-11-24 02:56:07.799758'
     ),
     (
@@ -689,7 +689,7 @@ VALUES (
         '',
         '2c05f884-566b-4d86-b7e4-92f85c48fc43',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/1-page/b1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/b1.png',
         '2026-11-24 02:56:07.801457'
     ),
     (
@@ -697,7 +697,7 @@ VALUES (
         '',
         '2c05f884-566b-4d86-b7e4-92f85c48fc43',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/1-page/c1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/c1.png',
         '2026-11-24 02:56:07.802986'
     ),
     (
@@ -705,7 +705,7 @@ VALUES (
         '',
         '2c05f884-566b-4d86-b7e4-92f85c48fc43',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/1-page/d1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/d1.png',
         '2026-11-24 02:56:07.804412'
     ),
     (
@@ -713,7 +713,7 @@ VALUES (
         '',
         '2c05f884-566b-4d86-b7e4-92f85c48fc43',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/1-page/e1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/e1.png',
         '2026-11-24 02:56:07.805778'
     ),
     (
@@ -721,7 +721,7 @@ VALUES (
         '',
         'f4451d25-5014-4ebf-8879-5394a2140c45',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/1-page/a2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/a2.png',
         '2026-11-24 02:56:07.808504'
     ),
     (
@@ -729,7 +729,7 @@ VALUES (
         '',
         'f4451d25-5014-4ebf-8879-5394a2140c45',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/1-page/b2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/b2.png',
         '2026-11-24 02:56:07.809797'
     ),
     (
@@ -737,7 +737,7 @@ VALUES (
         '',
         'f4451d25-5014-4ebf-8879-5394a2140c45',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/1-page/c2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/c2.png',
         '2026-11-24 02:56:07.811164'
     ),
     (
@@ -745,7 +745,7 @@ VALUES (
         '',
         'f4451d25-5014-4ebf-8879-5394a2140c45',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/1-page/d2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/d2.png',
         '2026-11-24 02:56:07.812606'
     ),
     (
@@ -753,7 +753,7 @@ VALUES (
         '',
         'f4451d25-5014-4ebf-8879-5394a2140c45',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/1-page/e2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/e2.png',
         '2026-11-24 02:56:07.813940'
     ),
     (
@@ -761,7 +761,7 @@ VALUES (
         '',
         '0b01e497-6692-4d4e-a86f-374715a4c975',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/2/a1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/a1.png',
         '2026-11-24 02:56:07.818823'
     ),
     (
@@ -769,7 +769,7 @@ VALUES (
         '',
         '0b01e497-6692-4d4e-a86f-374715a4c975',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/2/b1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/b1.png',
         '2026-11-24 02:56:07.820050'
     ),
     (
@@ -777,7 +777,7 @@ VALUES (
         '',
         '0b01e497-6692-4d4e-a86f-374715a4c975',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/2/c1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/c1.png',
         '2026-11-24 02:56:07.821328'
     ),
     (
@@ -785,7 +785,7 @@ VALUES (
         '',
         '0b01e497-6692-4d4e-a86f-374715a4c975',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/2/d1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/d1.png',
         '2026-11-24 02:56:07.822672'
     ),
     (
@@ -793,7 +793,7 @@ VALUES (
         '',
         '0b01e497-6692-4d4e-a86f-374715a4c975',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/2/e1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/e1.png',
         '2026-11-24 02:56:07.824016'
     ),
     (
@@ -801,7 +801,7 @@ VALUES (
         '',
         '0b01e497-6692-4d4e-a86f-374715a4c975',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/2/a1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/a1.png',
         '2026-11-24 02:56:07.825304'
     ),
     (
@@ -809,7 +809,7 @@ VALUES (
         '',
         '543f788f-7c7a-4a13-8ebf-d358d9316fef',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/2/a2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/a2.png',
         '2026-11-24 02:56:07.828033'
     ),
     (
@@ -817,7 +817,7 @@ VALUES (
         '',
         '543f788f-7c7a-4a13-8ebf-d358d9316fef',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/2/b2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/b2.png',
         '2026-11-24 02:56:07.830303'
     ),
     (
@@ -825,7 +825,7 @@ VALUES (
         '',
         '543f788f-7c7a-4a13-8ebf-d358d9316fef',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/2/c2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/c2.png',
         '2026-11-24 02:56:07.831722'
     ),
     (
@@ -833,7 +833,7 @@ VALUES (
         '',
         '543f788f-7c7a-4a13-8ebf-d358d9316fef',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/2/d2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/d2.png',
         '2026-11-24 02:56:07.832994'
     ),
     (
@@ -841,7 +841,7 @@ VALUES (
         '',
         '543f788f-7c7a-4a13-8ebf-d358d9316fef',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/2/e2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/e2.png',
         '2026-11-24 02:56:07.834283'
     ),
     (
@@ -849,7 +849,7 @@ VALUES (
         '',
         '543f788f-7c7a-4a13-8ebf-d358d9316fef',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/2/f2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/f2.png',
         '2026-11-24 02:56:07.835582'
     ),
     (
@@ -857,7 +857,7 @@ VALUES (
         '',
         'b7361cfc-ff36-4c17-ab90-6fcb30b1cafa',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/2/a3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/a3.png',
         '2026-11-24 02:56:07.838192'
     ),
     (
@@ -865,7 +865,7 @@ VALUES (
         '',
         'b7361cfc-ff36-4c17-ab90-6fcb30b1cafa',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/2/b3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/b3.png',
         '2026-11-24 02:56:07.839400'
     ),
     (
@@ -873,7 +873,7 @@ VALUES (
         '',
         'b7361cfc-ff36-4c17-ab90-6fcb30b1cafa',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/2/c3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/c3.png',
         '2026-11-24 02:56:07.840776'
     ),
     (
@@ -881,7 +881,7 @@ VALUES (
         '',
         'b7361cfc-ff36-4c17-ab90-6fcb30b1cafa',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/2/d3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/d3.png',
         '2026-11-24 02:56:07.842090'
     ),
     (
@@ -889,7 +889,7 @@ VALUES (
         '',
         'b7361cfc-ff36-4c17-ab90-6fcb30b1cafa',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/2/e3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/e3.png',
         '2026-11-24 02:56:07.843600'
     ),
     (
@@ -897,7 +897,7 @@ VALUES (
         '',
         'b7361cfc-ff36-4c17-ab90-6fcb30b1cafa',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/2/f3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/f3.png',
         '2026-11-24 02:56:07.844966'
     ),
     (
@@ -905,7 +905,7 @@ VALUES (
         '',
         '0bc191b8-d1d7-4816-a354-d478be7cf1f2',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/a1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/a1.png',
         '2026-11-24 02:56:07.847541'
     ),
     (
@@ -913,7 +913,7 @@ VALUES (
         '',
         '0bc191b8-d1d7-4816-a354-d478be7cf1f2',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/b1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/b1.png',
         '2026-11-24 02:56:07.848942'
     ),
     (
@@ -921,7 +921,7 @@ VALUES (
         '',
         '0bc191b8-d1d7-4816-a354-d478be7cf1f2',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/c1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/c1.png',
         '2026-11-24 02:56:07.850219'
     ),
     (
@@ -929,7 +929,7 @@ VALUES (
         '',
         '0bc191b8-d1d7-4816-a354-d478be7cf1f2',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/d1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/d1.png',
         '2026-11-24 02:56:07.851535'
     ),
     (
@@ -937,7 +937,7 @@ VALUES (
         '',
         '0bc191b8-d1d7-4816-a354-d478be7cf1f2',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/e1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/e1.png',
         '2026-11-24 02:56:07.852874'
     ),
     (
@@ -945,7 +945,7 @@ VALUES (
         '',
         '0bc191b8-d1d7-4816-a354-d478be7cf1f2',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/f1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/f1.png',
         '2026-11-24 02:56:07.854265'
     ),
     (
@@ -953,7 +953,7 @@ VALUES (
         '',
         '5df5c846-9bfc-49a6-82a2-6a8456208be8',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/a2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/a2.png',
         '2026-11-24 02:56:07.857064'
     ),
     (
@@ -961,7 +961,7 @@ VALUES (
         '',
         '5df5c846-9bfc-49a6-82a2-6a8456208be8',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/b2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/b2.png',
         '2026-11-24 02:56:07.858305'
     ),
     (
@@ -969,7 +969,7 @@ VALUES (
         '',
         '5df5c846-9bfc-49a6-82a2-6a8456208be8',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/c2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/c2.png',
         '2026-11-24 02:56:07.859547'
     ),
     (
@@ -977,7 +977,7 @@ VALUES (
         '',
         '5df5c846-9bfc-49a6-82a2-6a8456208be8',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/d2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/d2.png',
         '2026-11-24 02:56:07.861543'
     ),
     (
@@ -985,7 +985,7 @@ VALUES (
         '',
         '5df5c846-9bfc-49a6-82a2-6a8456208be8',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/e2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/e2.png',
         '2026-11-24 02:56:07.863084'
     ),
     (
@@ -993,7 +993,7 @@ VALUES (
         '',
         '5df5c846-9bfc-49a6-82a2-6a8456208be8',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/f2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/f2.png',
         '2026-11-24 02:56:07.864421'
     ),
     (
@@ -1001,7 +1001,7 @@ VALUES (
         '',
         '22a72e08-8f5f-4d12-b327-deeb9296a99c',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/a3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/a3.png',
         '2026-11-24 02:56:07.867270'
     ),
     (
@@ -1009,7 +1009,7 @@ VALUES (
         '',
         '22a72e08-8f5f-4d12-b327-deeb9296a99c',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/b3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/b3.png',
         '2026-11-24 02:56:07.868669'
     ),
     (
@@ -1017,7 +1017,7 @@ VALUES (
         '',
         '22a72e08-8f5f-4d12-b327-deeb9296a99c',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/c3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/c3.png',
         '2026-11-24 02:56:07.870046'
     ),
     (
@@ -1025,7 +1025,7 @@ VALUES (
         '',
         '22a72e08-8f5f-4d12-b327-deeb9296a99c',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/d3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/d3.png',
         '2026-11-24 02:56:07.871400'
     ),
     (
@@ -1033,7 +1033,7 @@ VALUES (
         '',
         '22a72e08-8f5f-4d12-b327-deeb9296a99c',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/e3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/e3.png',
         '2026-11-24 02:56:07.872672'
     ),
     (
@@ -1041,7 +1041,7 @@ VALUES (
         '',
         '22a72e08-8f5f-4d12-b327-deeb9296a99c',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/f3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/f3.png',
         '2026-11-24 02:56:07.874040'
     ),
     (
@@ -1049,7 +1049,7 @@ VALUES (
         '',
         '3b36793a-0569-4ea4-af28-9eac08adcdf1',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/a4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/a4.png',
         '2026-11-24 02:56:07.877835'
     ),
     (
@@ -1057,7 +1057,7 @@ VALUES (
         '',
         '3b36793a-0569-4ea4-af28-9eac08adcdf1',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/b4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/b4.png',
         '2026-11-24 02:56:07.879117'
     ),
     (
@@ -1065,7 +1065,7 @@ VALUES (
         '',
         '3b36793a-0569-4ea4-af28-9eac08adcdf1',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/c4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/c4.png',
         '2026-11-24 02:56:07.880395'
     ),
     (
@@ -1073,7 +1073,7 @@ VALUES (
         '',
         '3b36793a-0569-4ea4-af28-9eac08adcdf1',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/d4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/d4.png',
         '2026-11-24 02:56:07.881790'
     ),
     (
@@ -1081,7 +1081,7 @@ VALUES (
         '',
         '3b36793a-0569-4ea4-af28-9eac08adcdf1',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/e4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/e4.png',
         '2026-11-24 02:56:07.883112'
     ),
     (
@@ -1089,7 +1089,7 @@ VALUES (
         '',
         '3b36793a-0569-4ea4-af28-9eac08adcdf1',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/f4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/f4.png',
         '2026-11-24 02:56:07.884436'
     ),
     (
@@ -1097,7 +1097,7 @@ VALUES (
         '',
         '42717d08-e6fd-42de-9a75-c4ca34c103e4',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/a5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/a5.png',
         '2026-11-24 02:56:07.887352'
     ),
     (
@@ -1105,7 +1105,7 @@ VALUES (
         '',
         '42717d08-e6fd-42de-9a75-c4ca34c103e4',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/b5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/b5.png',
         '2026-11-24 02:56:07.888721'
     ),
     (
@@ -1113,7 +1113,7 @@ VALUES (
         '',
         '42717d08-e6fd-42de-9a75-c4ca34c103e4',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/c5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/c5.png',
         '2026-11-24 02:56:07.889981'
     ),
     (
@@ -1121,7 +1121,7 @@ VALUES (
         '',
         '42717d08-e6fd-42de-9a75-c4ca34c103e4',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/d5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/d5.png',
         '2026-11-24 02:56:07.891357'
     ),
     (
@@ -1129,7 +1129,7 @@ VALUES (
         '',
         '42717d08-e6fd-42de-9a75-c4ca34c103e4',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/e5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/e5.png',
         '2026-11-24 02:56:07.892744'
     ),
     (
@@ -1137,7 +1137,7 @@ VALUES (
         '',
         '42717d08-e6fd-42de-9a75-c4ca34c103e4',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/f5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/f5.png',
         '2026-11-24 02:56:07.894079'
     ),
     (
@@ -1145,7 +1145,7 @@ VALUES (
         '',
         'b6a705fb-fb14-465f-9711-c804d7bf274d',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/a6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/a6.png',
         '2026-11-24 02:56:07.896854'
     ),
     (
@@ -1153,7 +1153,7 @@ VALUES (
         '',
         'b6a705fb-fb14-465f-9711-c804d7bf274d',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/b6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/b6.png',
         '2026-11-24 02:56:07.898185'
     ),
     (
@@ -1161,7 +1161,7 @@ VALUES (
         '',
         'b6a705fb-fb14-465f-9711-c804d7bf274d',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/c6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/c6.png',
         '2026-11-24 02:56:07.899488'
     ),
     (
@@ -1169,7 +1169,7 @@ VALUES (
         '',
         'b6a705fb-fb14-465f-9711-c804d7bf274d',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/d6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/d6.png',
         '2026-11-24 02:56:07.900773'
     ),
     (
@@ -1177,7 +1177,7 @@ VALUES (
         '',
         'b6a705fb-fb14-465f-9711-c804d7bf274d',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/e6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/e6.png',
         '2026-11-24 02:56:07.902097'
     ),
     (
@@ -1185,7 +1185,7 @@ VALUES (
         '',
         'b6a705fb-fb14-465f-9711-c804d7bf274d',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/3-page/f6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/f6.png',
         '2026-11-24 02:56:07.903417'
     ),
     (
@@ -1193,7 +1193,7 @@ VALUES (
         '',
         '5d5c3dbe-5e62-4e43-bccd-7ed48a1ee705',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/a1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/a1.png',
         '2026-11-24 02:56:07.905987'
     ),
     (
@@ -1201,7 +1201,7 @@ VALUES (
         '',
         '5d5c3dbe-5e62-4e43-bccd-7ed48a1ee705',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/b1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/b1.png',
         '2026-11-24 02:56:07.907180'
     ),
     (
@@ -1209,7 +1209,7 @@ VALUES (
         '',
         '5d5c3dbe-5e62-4e43-bccd-7ed48a1ee705',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/c1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/c1.png',
         '2026-11-24 02:56:07.908478'
     ),
     (
@@ -1217,7 +1217,7 @@ VALUES (
         '',
         '5d5c3dbe-5e62-4e43-bccd-7ed48a1ee705',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/d1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/d1.png',
         '2026-11-24 02:56:07.909748'
     ),
     (
@@ -1225,7 +1225,7 @@ VALUES (
         '',
         '5d5c3dbe-5e62-4e43-bccd-7ed48a1ee705',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/e1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/e1.png',
         '2026-11-24 02:56:07.910979'
     ),
     (
@@ -1233,7 +1233,7 @@ VALUES (
         '',
         '5d5c3dbe-5e62-4e43-bccd-7ed48a1ee705',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/f1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/f1.png',
         '2026-11-24 02:56:07.912298'
     ),
     (
@@ -1241,7 +1241,7 @@ VALUES (
         '',
         '861eb2d4-0a97-414e-bfe8-7832ada378f3',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/a2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/a2.png',
         '2026-11-24 02:56:07.915052'
     ),
     (
@@ -1249,7 +1249,7 @@ VALUES (
         '',
         '861eb2d4-0a97-414e-bfe8-7832ada378f3',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/b2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/b2.png',
         '2026-11-24 02:56:07.916297'
     ),
     (
@@ -1257,7 +1257,7 @@ VALUES (
         '',
         '861eb2d4-0a97-414e-bfe8-7832ada378f3',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/c2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/c2.png',
         '2026-11-24 02:56:07.917739'
     ),
     (
@@ -1265,7 +1265,7 @@ VALUES (
         '',
         '861eb2d4-0a97-414e-bfe8-7832ada378f3',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/d2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/d2.png',
         '2026-11-24 02:56:07.919122'
     ),
     (
@@ -1273,7 +1273,7 @@ VALUES (
         '',
         '861eb2d4-0a97-414e-bfe8-7832ada378f3',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/e2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/e2.png',
         '2026-11-24 02:56:07.920480'
     ),
     (
@@ -1281,7 +1281,7 @@ VALUES (
         '',
         '861eb2d4-0a97-414e-bfe8-7832ada378f3',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/f2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/f2.png',
         '2026-11-24 02:56:07.921855'
     ),
     (
@@ -1289,7 +1289,7 @@ VALUES (
         '',
         '8eadb9f3-7a73-46c8-b59f-e0b3e7a79d95',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/a3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/a3.png',
         '2026-11-24 02:56:07.924581'
     ),
     (
@@ -1297,7 +1297,7 @@ VALUES (
         '',
         '8eadb9f3-7a73-46c8-b59f-e0b3e7a79d95',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/b3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/b3.png',
         '2026-11-24 02:56:07.925933'
     ),
     (
@@ -1305,7 +1305,7 @@ VALUES (
         '',
         '8eadb9f3-7a73-46c8-b59f-e0b3e7a79d95',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/c3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/c3.png',
         '2026-11-24 02:56:07.927185'
     ),
     (
@@ -1313,7 +1313,7 @@ VALUES (
         '',
         '8eadb9f3-7a73-46c8-b59f-e0b3e7a79d95',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/d3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/d3.png',
         '2026-11-24 02:56:07.928503'
     ),
     (
@@ -1321,7 +1321,7 @@ VALUES (
         '',
         '8eadb9f3-7a73-46c8-b59f-e0b3e7a79d95',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/e3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/e3.png',
         '2026-11-24 02:56:07.929810'
     ),
     (
@@ -1329,7 +1329,7 @@ VALUES (
         '',
         '8eadb9f3-7a73-46c8-b59f-e0b3e7a79d95',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/f3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/f3.png',
         '2026-11-24 02:56:07.931097'
     ),
     (
@@ -1337,7 +1337,7 @@ VALUES (
         '',
         'c6e40d65-818b-4baf-bb93-5affabb5309b',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/a4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/a4.png',
         '2026-11-24 02:56:07.933702'
     ),
     (
@@ -1345,7 +1345,7 @@ VALUES (
         '',
         'c6e40d65-818b-4baf-bb93-5affabb5309b',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/b4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/b4.png',
         '2026-11-24 02:56:07.935012'
     ),
     (
@@ -1353,7 +1353,7 @@ VALUES (
         '',
         'c6e40d65-818b-4baf-bb93-5affabb5309b',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/c4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/c4.png',
         '2026-11-24 02:56:07.936269'
     ),
     (
@@ -1361,7 +1361,7 @@ VALUES (
         '',
         'c6e40d65-818b-4baf-bb93-5affabb5309b',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/d4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/d4.png',
         '2026-11-24 02:56:07.937632'
     ),
     (
@@ -1369,7 +1369,7 @@ VALUES (
         '',
         'c6e40d65-818b-4baf-bb93-5affabb5309b',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/e4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/e4.png',
         '2026-11-24 02:56:07.938861'
     ),
     (
@@ -1377,7 +1377,7 @@ VALUES (
         '',
         'c6e40d65-818b-4baf-bb93-5affabb5309b',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/4-page/f4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/f4.png',
         '2026-11-24 02:56:07.940070'
     ),
     (
@@ -1385,7 +1385,7 @@ VALUES (
         '',
         'bc8558bd-f71b-4c37-ad2c-d5a3b47a17fa',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/5-page/a1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/5-page/a1.png',
         '2026-11-24 02:56:07.944074'
     ),
     (
@@ -1393,7 +1393,7 @@ VALUES (
         '',
         'bc8558bd-f71b-4c37-ad2c-d5a3b47a17fa',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/5-page/b1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/5-page/b1.png',
         '2026-11-24 02:56:07.945360'
     ),
     (
@@ -1401,7 +1401,7 @@ VALUES (
         '',
         'bc8558bd-f71b-4c37-ad2c-d5a3b47a17fa',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/5-page/c1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/5-page/c1.png',
         '2026-11-24 02:56:07.946631'
     ),
     (
@@ -1409,7 +1409,7 @@ VALUES (
         '',
         'bc8558bd-f71b-4c37-ad2c-d5a3b47a17fa',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/5-page/d1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/5-page/d1.png',
         '2026-11-24 02:56:07.947943'
     ),
     (
@@ -1417,7 +1417,7 @@ VALUES (
         '',
         'bc8558bd-f71b-4c37-ad2c-d5a3b47a17fa',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/5-page/e1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/5-page/e1.png',
         '2026-11-24 02:56:07.949233'
     ),
     (
@@ -1425,7 +1425,7 @@ VALUES (
         '',
         'eac8c2d4-6eb4-4329-b5ef-fce55abc3dad',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/5-page/a2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/5-page/a2.png',
         '2026-11-24 02:56:07.951888'
     ),
     (
@@ -1433,7 +1433,7 @@ VALUES (
         '',
         'eac8c2d4-6eb4-4329-b5ef-fce55abc3dad',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/5-page/b2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/5-page/b2.png',
         '2026-11-24 02:56:07.953189'
     ),
     (
@@ -1441,7 +1441,7 @@ VALUES (
         '',
         'eac8c2d4-6eb4-4329-b5ef-fce55abc3dad',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/5-page/c2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/5-page/c2.png',
         '2026-11-24 02:56:07.954483'
     ),
     (
@@ -1449,7 +1449,7 @@ VALUES (
         '',
         'eac8c2d4-6eb4-4329-b5ef-fce55abc3dad',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/5-page/d2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/5-page/d2.png',
         '2026-11-24 02:56:07.955869'
     ),
     (
@@ -1457,7 +1457,7 @@ VALUES (
         '',
         'eac8c2d4-6eb4-4329-b5ef-fce55abc3dad',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/5-page/e2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/5-page/e2.png',
         '2026-11-24 02:56:07.957159'
     ),
     (
@@ -1465,7 +1465,7 @@ VALUES (
         '',
         '3d2bc9b9-4470-4df6-bf0f-edda89827926',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/a1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/a1.png',
         '2026-11-24 02:56:07.961128'
     ),
     (
@@ -1473,7 +1473,7 @@ VALUES (
         '',
         '3d2bc9b9-4470-4df6-bf0f-edda89827926',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/b1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/b1.png',
         '2026-11-24 02:56:07.962454'
     ),
     (
@@ -1481,7 +1481,7 @@ VALUES (
         '',
         '3d2bc9b9-4470-4df6-bf0f-edda89827926',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/c1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/c1.png',
         '2026-11-24 02:56:07.963754'
     ),
     (
@@ -1489,7 +1489,7 @@ VALUES (
         '',
         '3d2bc9b9-4470-4df6-bf0f-edda89827926',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/d1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/d1.png',
         '2026-11-24 02:56:07.965082'
     ),
     (
@@ -1497,7 +1497,7 @@ VALUES (
         '',
         '3d2bc9b9-4470-4df6-bf0f-edda89827926',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/e1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/e1.png',
         '2026-11-24 02:56:07.966485'
     ),
     (
@@ -1505,7 +1505,7 @@ VALUES (
         '',
         '8dc9bfa6-6176-4e90-8f58-1382bf017a19',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/a2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/a2.png',
         '2026-11-24 02:56:07.968991'
     ),
     (
@@ -1513,7 +1513,7 @@ VALUES (
         '',
         '8dc9bfa6-6176-4e90-8f58-1382bf017a19',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/b2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/b2.png',
         '2026-11-24 02:56:07.970243'
     ),
     (
@@ -1521,7 +1521,7 @@ VALUES (
         '',
         '8dc9bfa6-6176-4e90-8f58-1382bf017a19',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/c2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/c2.png',
         '2026-11-24 02:56:07.971606'
     ),
     (
@@ -1529,7 +1529,7 @@ VALUES (
         '',
         '8dc9bfa6-6176-4e90-8f58-1382bf017a19',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/d2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/d2.png',
         '2026-11-24 02:56:07.972954'
     ),
     (
@@ -1537,7 +1537,7 @@ VALUES (
         '',
         '8dc9bfa6-6176-4e90-8f58-1382bf017a19',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/e2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/e2.png',
         '2026-11-24 02:56:07.974268'
     ),
     (
@@ -1545,7 +1545,7 @@ VALUES (
         '',
         '83b8bbe0-ec10-4493-9dd3-fdf8651df2bd',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/a3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/a3.png',
         '2026-11-24 02:56:07.979060'
     ),
     (
@@ -1553,7 +1553,7 @@ VALUES (
         '',
         '83b8bbe0-ec10-4493-9dd3-fdf8651df2bd',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/b3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/b3.png',
         '2026-11-24 02:56:07.980451'
     ),
     (
@@ -1561,7 +1561,7 @@ VALUES (
         '',
         '83b8bbe0-ec10-4493-9dd3-fdf8651df2bd',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/c3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/c3.png',
         '2026-11-24 02:56:07.981694'
     ),
     (
@@ -1569,7 +1569,7 @@ VALUES (
         '',
         '83b8bbe0-ec10-4493-9dd3-fdf8651df2bd',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/d3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/d3.png',
         '2026-11-24 02:56:07.983045'
     ),
     (
@@ -1577,7 +1577,7 @@ VALUES (
         '',
         '83b8bbe0-ec10-4493-9dd3-fdf8651df2bd',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/e3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/e3.png',
         '2026-11-24 02:56:07.984423'
     ),
     (
@@ -1585,7 +1585,7 @@ VALUES (
         '',
         '09a63ead-2025-499e-8ba6-62bbf989dd38',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/a4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/a4.png',
         '2026-11-24 02:56:07.986984'
     ),
     (
@@ -1593,7 +1593,7 @@ VALUES (
         '',
         '09a63ead-2025-499e-8ba6-62bbf989dd38',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/b4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/b4.png',
         '2026-11-24 02:56:07.988152'
     ),
     (
@@ -1601,7 +1601,7 @@ VALUES (
         '',
         '09a63ead-2025-499e-8ba6-62bbf989dd38',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/c4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/c4.png',
         '2026-11-24 02:56:07.989457'
     ),
     (
@@ -1609,7 +1609,7 @@ VALUES (
         '',
         '09a63ead-2025-499e-8ba6-62bbf989dd38',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/d4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/d4.png',
         '2026-11-24 02:56:07.990690'
     ),
     (
@@ -1617,7 +1617,7 @@ VALUES (
         '',
         '09a63ead-2025-499e-8ba6-62bbf989dd38',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/e4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/e4.png',
         '2026-11-24 02:56:07.991889'
     ),
     (
@@ -1625,7 +1625,7 @@ VALUES (
         '',
         'fa71f813-afce-4114-bc58-9e20cd350196',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/a5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/a5.png',
         '2026-11-24 02:56:07.994322'
     ),
     (
@@ -1633,7 +1633,7 @@ VALUES (
         '',
         'fa71f813-afce-4114-bc58-9e20cd350196',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/b5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/b5.png',
         '2026-11-24 02:56:07.995609'
     ),
     (
@@ -1641,7 +1641,7 @@ VALUES (
         '',
         'fa71f813-afce-4114-bc58-9e20cd350196',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/c5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/c5.png',
         '2026-11-24 02:56:07.996906'
     ),
     (
@@ -1649,7 +1649,7 @@ VALUES (
         '',
         'fa71f813-afce-4114-bc58-9e20cd350196',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/d5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/d5.png',
         '2026-11-24 02:56:07.998105'
     ),
     (
@@ -1657,7 +1657,7 @@ VALUES (
         '',
         'fa71f813-afce-4114-bc58-9e20cd350196',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/e5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/e5.png',
         '2026-11-24 02:56:07.999427'
     ),
     (
@@ -1665,7 +1665,7 @@ VALUES (
         '',
         'dd5e121e-c281-4484-bacd-4fecd112cf47',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/a6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/a6.png',
         '2026-11-24 02:56:08.002046'
     ),
     (
@@ -1673,7 +1673,7 @@ VALUES (
         '',
         'dd5e121e-c281-4484-bacd-4fecd112cf47',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/b6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/b6.png',
         '2026-11-24 02:56:08.003373'
     ),
     (
@@ -1681,7 +1681,7 @@ VALUES (
         '',
         'dd5e121e-c281-4484-bacd-4fecd112cf47',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/c6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/c6.png',
         '2026-11-24 02:56:08.004627'
     ),
     (
@@ -1689,7 +1689,7 @@ VALUES (
         '',
         'dd5e121e-c281-4484-bacd-4fecd112cf47',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/d6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/d6.png',
         '2026-11-24 02:56:08.005829'
     ),
     (
@@ -1697,7 +1697,7 @@ VALUES (
         '',
         'dd5e121e-c281-4484-bacd-4fecd112cf47',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/6-page/e6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/e6.png',
         '2026-11-24 02:56:08.006989'
     ),
     (
@@ -1705,7 +1705,7 @@ VALUES (
         '',
         'eeaf9733-7b1b-4bff-b782-abf7058f74b9',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/a1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/a1.png',
         '2026-11-24 02:56:08.010430'
     ),
     (
@@ -1713,7 +1713,7 @@ VALUES (
         '',
         'eeaf9733-7b1b-4bff-b782-abf7058f74b9',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/b1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/b1.png',
         '2026-11-24 02:56:08.011798'
     ),
     (
@@ -1721,7 +1721,7 @@ VALUES (
         '',
         'eeaf9733-7b1b-4bff-b782-abf7058f74b9',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/c1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/c1.png',
         '2026-11-24 02:56:08.013146'
     ),
     (
@@ -1729,7 +1729,7 @@ VALUES (
         '',
         'eeaf9733-7b1b-4bff-b782-abf7058f74b9',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/d1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/d1.png',
         '2026-11-24 02:56:08.014540'
     ),
     (
@@ -1737,7 +1737,7 @@ VALUES (
         '',
         'eeaf9733-7b1b-4bff-b782-abf7058f74b9',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/e1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/e1.png',
         '2026-11-24 02:56:08.016601'
     ),
     (
@@ -1745,7 +1745,7 @@ VALUES (
         '',
         '52f5cf3a-59fb-4a03-81b0-6ba4d58799ad',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/a2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/a2.png',
         '2026-11-24 02:56:08.019466'
     ),
     (
@@ -1753,7 +1753,7 @@ VALUES (
         '',
         '52f5cf3a-59fb-4a03-81b0-6ba4d58799ad',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/b2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/b2.png',
         '2026-11-24 02:56:08.020822'
     ),
     (
@@ -1761,7 +1761,7 @@ VALUES (
         '',
         '52f5cf3a-59fb-4a03-81b0-6ba4d58799ad',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/c2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/c2.png',
         '2026-11-24 02:56:08.022149'
     ),
     (
@@ -1769,7 +1769,7 @@ VALUES (
         '',
         '52f5cf3a-59fb-4a03-81b0-6ba4d58799ad',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/d2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/d2.png',
         '2026-11-24 02:56:08.023526'
     ),
     (
@@ -1777,7 +1777,7 @@ VALUES (
         '',
         '52f5cf3a-59fb-4a03-81b0-6ba4d58799ad',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/e2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/e2.png',
         '2026-11-24 02:56:08.024846'
     ),
     (
@@ -1785,7 +1785,7 @@ VALUES (
         '',
         '23a41366-c6b3-4549-b05e-18cabeb6e187',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/a3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/a3.png',
         '2026-11-24 02:56:08.027457'
     ),
     (
@@ -1793,7 +1793,7 @@ VALUES (
         '',
         '23a41366-c6b3-4549-b05e-18cabeb6e187',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/b3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/b3.png',
         '2026-11-24 02:56:08.028699'
     ),
     (
@@ -1801,7 +1801,7 @@ VALUES (
         '',
         '23a41366-c6b3-4549-b05e-18cabeb6e187',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/c3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/c3.png',
         '2026-11-24 02:56:08.029973'
     ),
     (
@@ -1809,7 +1809,7 @@ VALUES (
         '',
         '23a41366-c6b3-4549-b05e-18cabeb6e187',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/d3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/d3.png',
         '2026-11-24 02:56:08.032482'
     ),
     (
@@ -1817,7 +1817,7 @@ VALUES (
         '',
         '23a41366-c6b3-4549-b05e-18cabeb6e187',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/e3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/e3.png',
         '2026-11-24 02:56:08.040023'
     ),
     (
@@ -1825,7 +1825,7 @@ VALUES (
         '',
         '1dee3aee-ade4-4d01-89d5-0d5b6aea4c09',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/a4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/a4.png',
         '2026-11-24 02:56:08.043494'
     ),
     (
@@ -1833,7 +1833,7 @@ VALUES (
         '',
         '1dee3aee-ade4-4d01-89d5-0d5b6aea4c09',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/b4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/b4.png',
         '2026-11-24 02:56:08.044953'
     ),
     (
@@ -1841,7 +1841,7 @@ VALUES (
         '',
         '1dee3aee-ade4-4d01-89d5-0d5b6aea4c09',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/c4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/c4.png',
         '2026-11-24 02:56:08.046327'
     ),
     (
@@ -1849,7 +1849,7 @@ VALUES (
         '',
         '1dee3aee-ade4-4d01-89d5-0d5b6aea4c09',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/d4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/d4.png',
         '2026-11-24 02:56:08.047771'
     ),
     (
@@ -1857,7 +1857,7 @@ VALUES (
         '',
         '1dee3aee-ade4-4d01-89d5-0d5b6aea4c09',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/e4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/e4.png',
         '2026-11-24 02:56:08.049155'
     ),
     (
@@ -1865,7 +1865,7 @@ VALUES (
         '',
         'a7272bd6-c9d4-4c1b-825d-f5c94e859692',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/a5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/a5.png',
         '2026-11-24 02:56:08.051700'
     ),
     (
@@ -1873,7 +1873,7 @@ VALUES (
         '',
         'a7272bd6-c9d4-4c1b-825d-f5c94e859692',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/b5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/b5.png',
         '2026-11-24 02:56:08.052988'
     ),
     (
@@ -1881,7 +1881,7 @@ VALUES (
         '',
         'a7272bd6-c9d4-4c1b-825d-f5c94e859692',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/c5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/c5.png',
         '2026-11-24 02:56:08.054285'
     ),
     (
@@ -1889,7 +1889,7 @@ VALUES (
         '',
         'a7272bd6-c9d4-4c1b-825d-f5c94e859692',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/d5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/d5.png',
         '2026-11-24 02:56:08.055694'
     ),
     (
@@ -1897,7 +1897,7 @@ VALUES (
         '',
         'a7272bd6-c9d4-4c1b-825d-f5c94e859692',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/e5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/e5.png',
         '2026-11-24 02:56:08.056979'
     ),
     (
@@ -1905,7 +1905,7 @@ VALUES (
         '',
         '8793184d-d53e-429f-93a4-04ff268ede44',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/a6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/a6.png',
         '2026-11-24 02:56:08.059467'
     ),
     (
@@ -1913,7 +1913,7 @@ VALUES (
         '',
         '8793184d-d53e-429f-93a4-04ff268ede44',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/b6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/b6.png',
         '2026-11-24 02:56:08.060719'
     ),
     (
@@ -1921,7 +1921,7 @@ VALUES (
         '',
         '8793184d-d53e-429f-93a4-04ff268ede44',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/c6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/c6.png',
         '2026-11-24 02:56:08.062045'
     ),
     (
@@ -1929,7 +1929,7 @@ VALUES (
         '',
         '8793184d-d53e-429f-93a4-04ff268ede44',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/d6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/d6.png',
         '2026-11-24 02:56:08.063360'
     ),
     (
@@ -1937,7 +1937,7 @@ VALUES (
         '',
         '8793184d-d53e-429f-93a4-04ff268ede44',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/e6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/e6.png',
         '2026-11-24 02:56:08.064707'
     ),
     (
@@ -1945,7 +1945,7 @@ VALUES (
         '',
         '72dfeea6-1514-4388-9f43-09a08283eeb0',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/a7.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/a7.png',
         '2026-11-24 02:56:08.067511'
     ),
     (
@@ -1953,7 +1953,7 @@ VALUES (
         '',
         '72dfeea6-1514-4388-9f43-09a08283eeb0',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/b7.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/b7.png',
         '2026-11-24 02:56:08.068939'
     ),
     (
@@ -1961,7 +1961,7 @@ VALUES (
         '',
         '72dfeea6-1514-4388-9f43-09a08283eeb0',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/c7.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/c7.png',
         '2026-11-24 02:56:08.070309'
     ),
     (
@@ -1969,7 +1969,7 @@ VALUES (
         '',
         '72dfeea6-1514-4388-9f43-09a08283eeb0',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/d7.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/d7.png',
         '2026-11-24 02:56:08.071637'
     ),
     (
@@ -1977,7 +1977,7 @@ VALUES (
         '',
         '72dfeea6-1514-4388-9f43-09a08283eeb0',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/e7.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/e7.png',
         '2026-11-24 02:56:08.072993'
     ),
     (
@@ -1985,7 +1985,7 @@ VALUES (
         '',
         '2a9683d4-b5f2-4500-bab7-919d127e29e5',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/a8.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/a8.png',
         '2026-11-24 02:56:08.075712'
     ),
     (
@@ -1993,7 +1993,7 @@ VALUES (
         '',
         '2a9683d4-b5f2-4500-bab7-919d127e29e5',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/b8.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/b8.png',
         '2026-11-24 02:56:08.076974'
     ),
     (
@@ -2001,7 +2001,7 @@ VALUES (
         '',
         '2a9683d4-b5f2-4500-bab7-919d127e29e5',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/c8.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/c8.png',
         '2026-11-24 02:56:08.078180'
     ),
     (
@@ -2009,7 +2009,7 @@ VALUES (
         '',
         '2a9683d4-b5f2-4500-bab7-919d127e29e5',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/d8.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/d8.png',
         '2026-11-24 02:56:08.079443'
     ),
     (
@@ -2017,7 +2017,7 @@ VALUES (
         '',
         '2a9683d4-b5f2-4500-bab7-919d127e29e5',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/7-page/e8.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/e8.png',
         '2026-11-24 02:56:08.080761'
     ),
     (
@@ -2025,7 +2025,7 @@ VALUES (
         '',
         'a5401d3a-10c1-4bb3-82cc-1c79d14a7d07',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/8-page/a1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/a1.png',
         '2026-11-24 02:56:08.084601'
     ),
     (
@@ -2033,7 +2033,7 @@ VALUES (
         '',
         'a5401d3a-10c1-4bb3-82cc-1c79d14a7d07',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/8-page/b1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/b1.png',
         '2026-11-24 02:56:08.085988'
     ),
     (
@@ -2041,7 +2041,7 @@ VALUES (
         '',
         'a5401d3a-10c1-4bb3-82cc-1c79d14a7d07',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/8-page/c1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/c1.png',
         '2026-11-24 02:56:08.087285'
     ),
     (
@@ -2049,7 +2049,7 @@ VALUES (
         '',
         'a5401d3a-10c1-4bb3-82cc-1c79d14a7d07',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/8-page/d1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/d1.png',
         '2026-11-24 02:56:08.088635'
     ),
     (
@@ -2057,7 +2057,7 @@ VALUES (
         '',
         'a5401d3a-10c1-4bb3-82cc-1c79d14a7d07',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/8-page/e1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/e1.png',
         '2026-11-24 02:56:08.089891'
     ),
     (
@@ -2065,7 +2065,7 @@ VALUES (
         '',
         'a5401d3a-10c1-4bb3-82cc-1c79d14a7d07',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/8-page/f1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/f1.png',
         '2026-11-24 02:56:08.091184'
     ),
     (
@@ -2073,7 +2073,7 @@ VALUES (
         '',
         '1aff3ad3-c255-4046-a01f-2c602018c924',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/8-page/a2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/a2.png',
         '2026-11-24 02:56:08.093787'
     ),
     (
@@ -2081,7 +2081,7 @@ VALUES (
         '',
         '1aff3ad3-c255-4046-a01f-2c602018c924',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/8-page/b2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/b2.png',
         '2026-11-24 02:56:08.095054'
     ),
     (
@@ -2089,7 +2089,7 @@ VALUES (
         '',
         '1aff3ad3-c255-4046-a01f-2c602018c924',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/8-page/c2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/c2.png',
         '2026-11-24 02:56:08.096301'
     ),
     (
@@ -2097,7 +2097,7 @@ VALUES (
         '',
         '1aff3ad3-c255-4046-a01f-2c602018c924',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/8-page/d2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/d2.png',
         '2026-11-24 02:56:08.098533'
     ),
     (
@@ -2105,7 +2105,7 @@ VALUES (
         '',
         '1aff3ad3-c255-4046-a01f-2c602018c924',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/8-page/e2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/e2.png',
         '2026-11-24 02:56:08.099902'
     ),
     (
@@ -2113,7 +2113,7 @@ VALUES (
         '',
         '1aff3ad3-c255-4046-a01f-2c602018c924',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/8-page/f2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/f2.png',
         '2026-11-24 02:56:08.101178'
     ),
     (
@@ -2121,7 +2121,7 @@ VALUES (
         '',
         'c59fefb8-f478-4c03-b134-390eb01d5206',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/8-page/a3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/a3.png',
         '2026-11-24 02:56:08.103954'
     ),
     (
@@ -2129,7 +2129,7 @@ VALUES (
         '',
         'c59fefb8-f478-4c03-b134-390eb01d5206',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/8-page/b3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/b3.png',
         '2026-11-24 02:56:08.105318'
     ),
     (
@@ -2137,7 +2137,7 @@ VALUES (
         '',
         'c59fefb8-f478-4c03-b134-390eb01d5206',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/8-page/c3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/c3.png',
         '2026-11-24 02:56:08.106621'
     ),
     (
@@ -2145,7 +2145,7 @@ VALUES (
         '',
         'c59fefb8-f478-4c03-b134-390eb01d5206',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/8-page/d3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/d3.png',
         '2026-11-24 02:56:08.107911'
     ),
     (
@@ -2153,7 +2153,7 @@ VALUES (
         '',
         'c59fefb8-f478-4c03-b134-390eb01d5206',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/8-page/e3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/e3.png',
         '2026-11-24 02:56:08.109143'
     ),
     (
@@ -2161,7 +2161,7 @@ VALUES (
         '',
         'c59fefb8-f478-4c03-b134-390eb01d5206',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/8-page/f3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/f3.png',
         '2026-11-24 02:56:08.110497'
     ),
     (
@@ -2169,7 +2169,7 @@ VALUES (
         '',
         'e70bbb85-04a8-4153-b030-85bad279b90c',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/a1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/a1.png',
         '2026-11-24 02:56:08.114401'
     ),
     (
@@ -2177,7 +2177,7 @@ VALUES (
         '',
         'e70bbb85-04a8-4153-b030-85bad279b90c',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/b1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/b1.png',
         '2026-11-24 02:56:08.115676'
     ),
     (
@@ -2185,7 +2185,7 @@ VALUES (
         '',
         'e70bbb85-04a8-4153-b030-85bad279b90c',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/c1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/c1.png',
         '2026-11-24 02:56:08.116957'
     ),
     (
@@ -2193,7 +2193,7 @@ VALUES (
         '',
         'e70bbb85-04a8-4153-b030-85bad279b90c',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/d1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/d1.png',
         '2026-11-24 02:56:08.118211'
     ),
     (
@@ -2201,7 +2201,7 @@ VALUES (
         '',
         'e70bbb85-04a8-4153-b030-85bad279b90c',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/e1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/e1.png',
         '2026-11-24 02:56:08.119599'
     ),
     (
@@ -2209,7 +2209,7 @@ VALUES (
         '',
         'e70bbb85-04a8-4153-b030-85bad279b90c',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/f1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/f1.png',
         '2026-11-24 02:56:08.120986'
     ),
     (
@@ -2217,7 +2217,7 @@ VALUES (
         '',
         'bea76c3b-b89e-40cd-a5b2-d1a1a3eb20f3',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/a2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/a2.png',
         '2026-11-24 02:56:08.123583'
     ),
     (
@@ -2225,7 +2225,7 @@ VALUES (
         '',
         'bea76c3b-b89e-40cd-a5b2-d1a1a3eb20f3',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/b2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/b2.png',
         '2026-11-24 02:56:08.124778'
     ),
     (
@@ -2233,7 +2233,7 @@ VALUES (
         '',
         'bea76c3b-b89e-40cd-a5b2-d1a1a3eb20f3',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/c2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/c2.png',
         '2026-11-24 02:56:08.126041'
     ),
     (
@@ -2241,7 +2241,7 @@ VALUES (
         '',
         'bea76c3b-b89e-40cd-a5b2-d1a1a3eb20f3',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/d2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/d2.png',
         '2026-11-24 02:56:08.127410'
     ),
     (
@@ -2249,7 +2249,7 @@ VALUES (
         '',
         'bea76c3b-b89e-40cd-a5b2-d1a1a3eb20f3',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/e2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/e2.png',
         '2026-11-24 02:56:08.128722'
     ),
     (
@@ -2257,7 +2257,7 @@ VALUES (
         '',
         'bea76c3b-b89e-40cd-a5b2-d1a1a3eb20f3',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/f2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/f2.png',
         '2026-11-24 02:56:08.129955'
     ),
     (
@@ -2265,7 +2265,7 @@ VALUES (
         '',
         'a3fc5098-5dfd-4ab3-9d3b-bb282a914e45',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/a3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/a3.png',
         '2026-11-24 02:56:08.132531'
     ),
     (
@@ -2273,7 +2273,7 @@ VALUES (
         '',
         'a3fc5098-5dfd-4ab3-9d3b-bb282a914e45',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/b3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/b3.png',
         '2026-11-24 02:56:08.133833'
     ),
     (
@@ -2281,7 +2281,7 @@ VALUES (
         '',
         'a3fc5098-5dfd-4ab3-9d3b-bb282a914e45',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/c3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/c3.png',
         '2026-11-24 02:56:08.135057'
     ),
     (
@@ -2289,7 +2289,7 @@ VALUES (
         '',
         'a3fc5098-5dfd-4ab3-9d3b-bb282a914e45',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/d3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/d3.png',
         '2026-11-24 02:56:08.136376'
     ),
     (
@@ -2297,7 +2297,7 @@ VALUES (
         '',
         'a3fc5098-5dfd-4ab3-9d3b-bb282a914e45',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/e3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/e3.png',
         '2026-11-24 02:56:08.137723'
     ),
     (
@@ -2305,7 +2305,7 @@ VALUES (
         '',
         'a3fc5098-5dfd-4ab3-9d3b-bb282a914e45',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/f3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/f3.png',
         '2026-11-24 02:56:08.139022'
     ),
     (
@@ -2313,7 +2313,7 @@ VALUES (
         '',
         'c263a49d-cd2e-4ebd-a903-5fcec4f2633b',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/a4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/a4.png',
         '2026-11-24 02:56:08.141855'
     ),
     (
@@ -2321,7 +2321,7 @@ VALUES (
         '',
         'c263a49d-cd2e-4ebd-a903-5fcec4f2633b',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/b4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/b4.png',
         '2026-11-24 02:56:08.143073'
     ),
     (
@@ -2329,7 +2329,7 @@ VALUES (
         '',
         'c263a49d-cd2e-4ebd-a903-5fcec4f2633b',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/c4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/c4.png',
         '2026-11-24 02:56:08.144300'
     ),
     (
@@ -2337,7 +2337,7 @@ VALUES (
         '',
         'c263a49d-cd2e-4ebd-a903-5fcec4f2633b',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/d4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/d4.png',
         '2026-11-24 02:56:08.145654'
     ),
     (
@@ -2345,7 +2345,7 @@ VALUES (
         '',
         'c263a49d-cd2e-4ebd-a903-5fcec4f2633b',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/e4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/e4.png',
         '2026-11-24 02:56:08.146995'
     ),
     (
@@ -2353,7 +2353,7 @@ VALUES (
         '',
         'c263a49d-cd2e-4ebd-a903-5fcec4f2633b',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/f4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/f4.png',
         '2026-11-24 02:56:08.148340'
     ),
     (
@@ -2361,7 +2361,7 @@ VALUES (
         '',
         'b6446358-a61f-4c7c-8bee-a4a9051fe500',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/a5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/a5.png',
         '2026-11-24 02:56:08.151054'
     ),
     (
@@ -2369,7 +2369,7 @@ VALUES (
         '',
         'b6446358-a61f-4c7c-8bee-a4a9051fe500',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/b5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/b5.png',
         '2026-11-24 02:56:08.152395'
     ),
     (
@@ -2377,7 +2377,7 @@ VALUES (
         '',
         'b6446358-a61f-4c7c-8bee-a4a9051fe500',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/c5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/c5.png',
         '2026-11-24 02:56:08.156904'
     ),
     (
@@ -2385,7 +2385,7 @@ VALUES (
         '',
         'b6446358-a61f-4c7c-8bee-a4a9051fe500',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/d5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/d5.png',
         '2026-11-24 02:56:08.158636'
     ),
     (
@@ -2393,7 +2393,7 @@ VALUES (
         '',
         'b6446358-a61f-4c7c-8bee-a4a9051fe500',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/e5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/e5.png',
         '2026-11-24 02:56:08.160108'
     ),
     (
@@ -2401,7 +2401,7 @@ VALUES (
         '',
         'b6446358-a61f-4c7c-8bee-a4a9051fe500',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/9-page/f5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/f5.png',
         '2026-11-24 02:56:08.161525'
     ),
     (
@@ -2409,7 +2409,7 @@ VALUES (
         '',
         '3397f9f8-3f8d-4f06-b67f-a557c85d07f4',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/a1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/a1.png',
         '2026-11-24 02:56:08.164346'
     ),
     (
@@ -2417,7 +2417,7 @@ VALUES (
         '',
         '3397f9f8-3f8d-4f06-b67f-a557c85d07f4',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/b1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/b1.png',
         '2026-11-24 02:56:08.165918'
     ),
     (
@@ -2425,7 +2425,7 @@ VALUES (
         '',
         '3397f9f8-3f8d-4f06-b67f-a557c85d07f4',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/c1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/c1.png',
         '2026-11-24 02:56:08.167258'
     ),
     (
@@ -2433,7 +2433,7 @@ VALUES (
         '',
         '3397f9f8-3f8d-4f06-b67f-a557c85d07f4',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/d1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/d1.png',
         '2026-11-24 02:56:08.168501'
     ),
     (
@@ -2441,7 +2441,7 @@ VALUES (
         '',
         '3397f9f8-3f8d-4f06-b67f-a557c85d07f4',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/e1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/e1.png',
         '2026-11-24 02:56:08.169719'
     ),
     (
@@ -2449,7 +2449,7 @@ VALUES (
         '',
         '3397f9f8-3f8d-4f06-b67f-a557c85d07f4',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/f1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/f1.png',
         '2026-11-24 02:56:08.171094'
     ),
     (
@@ -2457,7 +2457,7 @@ VALUES (
         '',
         'cd1ead89-4232-4161-aaa7-a21cc0674483',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/a2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/a2.png',
         '2026-11-24 02:56:08.174016'
     ),
     (
@@ -2465,7 +2465,7 @@ VALUES (
         '',
         'cd1ead89-4232-4161-aaa7-a21cc0674483',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/b2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/b2.png',
         '2026-11-24 02:56:08.175264'
     ),
     (
@@ -2473,7 +2473,7 @@ VALUES (
         '',
         'cd1ead89-4232-4161-aaa7-a21cc0674483',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/c2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/c2.png',
         '2026-11-24 02:56:08.176534'
     ),
     (
@@ -2481,7 +2481,7 @@ VALUES (
         '',
         'cd1ead89-4232-4161-aaa7-a21cc0674483',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/d2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/d2.png',
         '2026-11-24 02:56:08.177811'
     ),
     (
@@ -2489,7 +2489,7 @@ VALUES (
         '',
         'cd1ead89-4232-4161-aaa7-a21cc0674483',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/e2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/e2.png',
         '2026-11-24 02:56:08.179018'
     ),
     (
@@ -2497,7 +2497,7 @@ VALUES (
         '',
         'cd1ead89-4232-4161-aaa7-a21cc0674483',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/f2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/f2.png',
         '2026-11-24 02:56:08.180317'
     ),
     (
@@ -2505,7 +2505,7 @@ VALUES (
         '',
         '8eb83ae1-68ab-4aef-87b2-e0395ae90c81',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/a3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/a3.png',
         '2026-11-24 02:56:08.183004'
     ),
     (
@@ -2513,7 +2513,7 @@ VALUES (
         '',
         '8eb83ae1-68ab-4aef-87b2-e0395ae90c81',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/b3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/b3.png',
         '2026-11-24 02:56:08.184280'
     ),
     (
@@ -2521,7 +2521,7 @@ VALUES (
         '',
         '8eb83ae1-68ab-4aef-87b2-e0395ae90c81',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/c3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/c3.png',
         '2026-11-24 02:56:08.185603'
     ),
     (
@@ -2529,7 +2529,7 @@ VALUES (
         '',
         '8eb83ae1-68ab-4aef-87b2-e0395ae90c81',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/d3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/d3.png',
         '2026-11-24 02:56:08.186950'
     ),
     (
@@ -2537,7 +2537,7 @@ VALUES (
         '',
         '8eb83ae1-68ab-4aef-87b2-e0395ae90c81',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/e3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/e3.png',
         '2026-11-24 02:56:08.188276'
     ),
     (
@@ -2545,7 +2545,7 @@ VALUES (
         '',
         '8eb83ae1-68ab-4aef-87b2-e0395ae90c81',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/f3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/f3.png',
         '2026-11-24 02:56:08.189631'
     ),
     (
@@ -2553,7 +2553,7 @@ VALUES (
         '',
         '0e0daea5-8241-4433-b0d3-5e639ab2439d',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/a4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/a4.png',
         '2026-11-24 02:56:08.192253'
     ),
     (
@@ -2561,7 +2561,7 @@ VALUES (
         '',
         '0e0daea5-8241-4433-b0d3-5e639ab2439d',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/b4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/b4.png',
         '2026-11-24 02:56:08.193563'
     ),
     (
@@ -2569,7 +2569,7 @@ VALUES (
         '',
         '0e0daea5-8241-4433-b0d3-5e639ab2439d',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/c4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/c4.png',
         '2026-11-24 02:56:08.194865'
     ),
     (
@@ -2577,7 +2577,7 @@ VALUES (
         '',
         '0e0daea5-8241-4433-b0d3-5e639ab2439d',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/d4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/d4.png',
         '2026-11-24 02:56:08.196126'
     ),
     (
@@ -2585,7 +2585,7 @@ VALUES (
         '',
         '0e0daea5-8241-4433-b0d3-5e639ab2439d',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/e4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/e4.png',
         '2026-11-24 02:56:08.197480'
     ),
     (
@@ -2593,7 +2593,7 @@ VALUES (
         '',
         '0e0daea5-8241-4433-b0d3-5e639ab2439d',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/f4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/f4.png',
         '2026-11-24 02:56:08.198745'
     ),
     (
@@ -2601,7 +2601,7 @@ VALUES (
         '',
         'ecd01e62-7921-4fad-a185-867aa85dcd59',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/a5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/a5.png',
         '2026-11-24 02:56:08.201332'
     ),
     (
@@ -2609,7 +2609,7 @@ VALUES (
         '',
         'ecd01e62-7921-4fad-a185-867aa85dcd59',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/b5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/b5.png',
         '2026-11-24 02:56:08.202594'
     ),
     (
@@ -2617,7 +2617,7 @@ VALUES (
         '',
         'ecd01e62-7921-4fad-a185-867aa85dcd59',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/c5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/c5.png',
         '2026-11-24 02:56:08.203872'
     ),
     (
@@ -2625,7 +2625,7 @@ VALUES (
         '',
         'ecd01e62-7921-4fad-a185-867aa85dcd59',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/d5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/d5.png',
         '2026-11-24 02:56:08.205091'
     ),
     (
@@ -2633,7 +2633,7 @@ VALUES (
         '',
         'ecd01e62-7921-4fad-a185-867aa85dcd59',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/e5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/e5.png',
         '2026-11-24 02:56:08.206378'
     ),
     (
@@ -2641,7 +2641,7 @@ VALUES (
         '',
         'ecd01e62-7921-4fad-a185-867aa85dcd59',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/f5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/f5.png',
         '2026-11-24 02:56:08.207741'
     ),
     (
@@ -2649,7 +2649,7 @@ VALUES (
         '',
         '574d0b24-fe37-4dd7-88a7-250957e57e65',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/a6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/a6.png',
         '2026-11-24 02:56:08.210457'
     ),
     (
@@ -2657,7 +2657,7 @@ VALUES (
         '',
         '574d0b24-fe37-4dd7-88a7-250957e57e65',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/b6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/b6.png',
         '2026-11-24 02:56:08.211716'
     ),
     (
@@ -2665,7 +2665,7 @@ VALUES (
         '',
         '574d0b24-fe37-4dd7-88a7-250957e57e65',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/c6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/c6.png',
         '2026-11-24 02:56:08.214174'
     ),
     (
@@ -2673,7 +2673,7 @@ VALUES (
         '',
         '574d0b24-fe37-4dd7-88a7-250957e57e65',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/d6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/d6.png',
         '2026-11-24 02:56:08.216081'
     ),
     (
@@ -2681,7 +2681,7 @@ VALUES (
         '',
         '574d0b24-fe37-4dd7-88a7-250957e57e65',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/e6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/e6.png',
         '2026-11-24 02:56:08.217665'
     ),
     (
@@ -2689,7 +2689,7 @@ VALUES (
         '',
         '574d0b24-fe37-4dd7-88a7-250957e57e65',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/f6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/f6.png',
         '2026-11-24 02:56:08.219018'
     ),
     (
@@ -2697,7 +2697,7 @@ VALUES (
         '',
         'a6340214-bba1-450e-bb10-0d6a839aaad3',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/a7.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/a7.png',
         '2026-11-24 02:56:08.221974'
     ),
     (
@@ -2705,7 +2705,7 @@ VALUES (
         '',
         'a6340214-bba1-450e-bb10-0d6a839aaad3',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/b7.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/b7.png',
         '2026-11-24 02:56:08.223373'
     ),
     (
@@ -2713,7 +2713,7 @@ VALUES (
         '',
         'a6340214-bba1-450e-bb10-0d6a839aaad3',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/c7.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/c7.png',
         '2026-11-24 02:56:08.224692'
     ),
     (
@@ -2721,7 +2721,7 @@ VALUES (
         '',
         'a6340214-bba1-450e-bb10-0d6a839aaad3',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/d7.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/d7.png',
         '2026-11-24 02:56:08.225970'
     ),
     (
@@ -2729,7 +2729,7 @@ VALUES (
         '',
         'a6340214-bba1-450e-bb10-0d6a839aaad3',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/e7.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/e7.png',
         '2026-11-24 02:56:08.227304'
     ),
     (
@@ -2737,7 +2737,7 @@ VALUES (
         '',
         'a6340214-bba1-450e-bb10-0d6a839aaad3',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/f7.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/f7.png',
         '2026-11-24 02:56:08.228553'
     ),
     (
@@ -2745,7 +2745,7 @@ VALUES (
         '',
         'bd1be57a-0446-4f89-9c44-024f61035986',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/a8.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/a8.png',
         '2026-11-24 02:56:08.231233'
     ),
     (
@@ -2753,7 +2753,7 @@ VALUES (
         '',
         'bd1be57a-0446-4f89-9c44-024f61035986',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/b8.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/b8.png',
         '2026-11-24 02:56:08.232502'
     ),
     (
@@ -2761,7 +2761,7 @@ VALUES (
         '',
         'bd1be57a-0446-4f89-9c44-024f61035986',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/c8.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/c8.png',
         '2026-11-24 02:56:08.233749'
     ),
     (
@@ -2769,7 +2769,7 @@ VALUES (
         '',
         'bd1be57a-0446-4f89-9c44-024f61035986',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/d8.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/d8.png',
         '2026-11-24 02:56:08.235021'
     ),
     (
@@ -2777,7 +2777,7 @@ VALUES (
         '',
         'bd1be57a-0446-4f89-9c44-024f61035986',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/e8.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/e8.png',
         '2026-11-24 02:56:08.236243'
     ),
     (
@@ -2785,7 +2785,7 @@ VALUES (
         '',
         'bd1be57a-0446-4f89-9c44-024f61035986',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/10-page/f8.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/f8.png',
         '2026-11-24 02:56:08.237512'
     ),
     (
@@ -2793,7 +2793,7 @@ VALUES (
         '',
         '7acfa658-2781-4f5c-871a-7676111905db',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/11-page/a1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/11-page/a1.png',
         '2026-11-24 02:56:08.241318'
     ),
     (
@@ -2801,7 +2801,7 @@ VALUES (
         '',
         '7acfa658-2781-4f5c-871a-7676111905db',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/11-page/b1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/11-page/b1.png',
         '2026-11-24 02:56:08.242559'
     ),
     (
@@ -2809,7 +2809,7 @@ VALUES (
         '',
         '7acfa658-2781-4f5c-871a-7676111905db',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/11-page/c1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/11-page/c1.png',
         '2026-11-24 02:56:08.243810'
     ),
     (
@@ -2817,7 +2817,7 @@ VALUES (
         '',
         '7acfa658-2781-4f5c-871a-7676111905db',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/11-page/d1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/11-page/d1.png',
         '2026-11-24 02:56:08.245056'
     ),
     (
@@ -2825,7 +2825,7 @@ VALUES (
         '',
         '7acfa658-2781-4f5c-871a-7676111905db',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/11-page/e1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/11-page/e1.png',
         '2026-11-24 02:56:08.246256'
     ),
     (
@@ -2833,7 +2833,7 @@ VALUES (
         '',
         '88813284-ea34-47c6-a51b-68dc43615636',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/11-page/a2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/11-page/a2.png',
         '2026-11-24 02:56:08.249029'
     ),
     (
@@ -2841,7 +2841,7 @@ VALUES (
         '',
         '88813284-ea34-47c6-a51b-68dc43615636',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/11-page/b2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/11-page/b2.png',
         '2026-11-24 02:56:08.250445'
     ),
     (
@@ -2849,7 +2849,7 @@ VALUES (
         '',
         '88813284-ea34-47c6-a51b-68dc43615636',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/11-page/c2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/11-page/c2.png',
         '2026-11-24 02:56:08.251757'
     ),
     (
@@ -2857,7 +2857,7 @@ VALUES (
         '',
         '88813284-ea34-47c6-a51b-68dc43615636',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/11-page/d2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/11-page/d2.png',
         '2026-11-24 02:56:08.252945'
     ),
     (
@@ -2865,7 +2865,7 @@ VALUES (
         '',
         '88813284-ea34-47c6-a51b-68dc43615636',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/11-page/e2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/11-page/e2.png',
         '2026-11-24 02:56:08.254167'
     ),
     (
@@ -2873,7 +2873,7 @@ VALUES (
         '',
         '82c70efd-a667-4ce3-9fab-97fd86b295c4',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/11-page/a3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/11-page/a3.png',
         '2026-11-24 02:56:08.256734'
     ),
     (
@@ -2881,7 +2881,7 @@ VALUES (
         '',
         '82c70efd-a667-4ce3-9fab-97fd86b295c4',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/11-page/b3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/11-page/b3.png',
         '2026-11-24 02:56:08.258030'
     ),
     (
@@ -2889,7 +2889,7 @@ VALUES (
         '',
         '82c70efd-a667-4ce3-9fab-97fd86b295c4',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/11-page/c3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/11-page/c3.png',
         '2026-11-24 02:56:08.259279'
     ),
     (
@@ -2897,7 +2897,7 @@ VALUES (
         '',
         '82c70efd-a667-4ce3-9fab-97fd86b295c4',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/11-page/d3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/11-page/d3.png',
         '2026-11-24 02:56:08.260477'
     ),
     (
@@ -2905,7 +2905,7 @@ VALUES (
         '',
         '82c70efd-a667-4ce3-9fab-97fd86b295c4',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/11-page/e3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/11-page/e3.png',
         '2026-11-24 02:56:08.261717'
     ),
     (
@@ -2913,7 +2913,7 @@ VALUES (
         '',
         'e25e9adb-7da1-414e-9806-43632eac08ad',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/a1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/a1.png',
         '2026-11-24 02:56:08.265460'
     ),
     (
@@ -2921,7 +2921,7 @@ VALUES (
         '',
         'e25e9adb-7da1-414e-9806-43632eac08ad',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/b1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/b1.png',
         '2026-11-24 02:56:08.266688'
     ),
     (
@@ -2929,7 +2929,7 @@ VALUES (
         '',
         'e25e9adb-7da1-414e-9806-43632eac08ad',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/c1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/c1.png',
         '2026-11-24 02:56:08.268018'
     ),
     (
@@ -2937,7 +2937,7 @@ VALUES (
         '',
         'e25e9adb-7da1-414e-9806-43632eac08ad',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/d1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/d1.png',
         '2026-11-24 02:56:08.269175'
     ),
     (
@@ -2945,7 +2945,7 @@ VALUES (
         '',
         'e25e9adb-7da1-414e-9806-43632eac08ad',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/e1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/e1.png',
         '2026-11-24 02:56:08.271200'
     ),
     (
@@ -2953,7 +2953,7 @@ VALUES (
         '',
         'a569be2a-25c4-497f-9c87-ab284c527b30',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/a2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/a2.png',
         '2026-11-24 02:56:08.274108'
     ),
     (
@@ -2961,7 +2961,7 @@ VALUES (
         '',
         'a569be2a-25c4-497f-9c87-ab284c527b30',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/b2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/b2.png',
         '2026-11-24 02:56:08.275407'
     ),
     (
@@ -2969,7 +2969,7 @@ VALUES (
         '',
         'a569be2a-25c4-497f-9c87-ab284c527b30',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/c2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/c2.png',
         '2026-11-24 02:56:08.276610'
     ),
     (
@@ -2977,7 +2977,7 @@ VALUES (
         '',
         'a569be2a-25c4-497f-9c87-ab284c527b30',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/d2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/d2.png',
         '2026-11-24 02:56:08.277931'
     ),
     (
@@ -2985,7 +2985,7 @@ VALUES (
         '',
         'a569be2a-25c4-497f-9c87-ab284c527b30',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/e2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/e2.png',
         '2026-11-24 02:56:08.279290'
     ),
     (
@@ -2993,7 +2993,7 @@ VALUES (
         '',
         '39966a2b-1c36-474c-b328-d71f8275eff7',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/a3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/a3.png',
         '2026-11-24 02:56:08.281754'
     ),
     (
@@ -3001,7 +3001,7 @@ VALUES (
         '',
         '39966a2b-1c36-474c-b328-d71f8275eff7',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/b3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/b3.png',
         '2026-11-24 02:56:08.283024'
     ),
     (
@@ -3009,7 +3009,7 @@ VALUES (
         '',
         '39966a2b-1c36-474c-b328-d71f8275eff7',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/c3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/c3.png',
         '2026-11-24 02:56:08.284284'
     ),
     (
@@ -3017,7 +3017,7 @@ VALUES (
         '',
         '39966a2b-1c36-474c-b328-d71f8275eff7',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/d3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/d3.png',
         '2026-11-24 02:56:08.285550'
     ),
     (
@@ -3025,7 +3025,7 @@ VALUES (
         '',
         '39966a2b-1c36-474c-b328-d71f8275eff7',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/e3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/e3.png',
         '2026-11-24 02:56:08.286777'
     ),
     (
@@ -3033,7 +3033,7 @@ VALUES (
         '',
         '9768ccab-c374-483e-87ed-1830a5d06e94',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/a4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/a4.png',
         '2026-11-24 02:56:08.289154'
     ),
     (
@@ -3041,7 +3041,7 @@ VALUES (
         '',
         '9768ccab-c374-483e-87ed-1830a5d06e94',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/b4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/b4.png',
         '2026-11-24 02:56:08.290359'
     ),
     (
@@ -3049,7 +3049,7 @@ VALUES (
         '',
         '9768ccab-c374-483e-87ed-1830a5d06e94',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/c4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/c4.png',
         '2026-11-24 02:56:08.291610'
     ),
     (
@@ -3057,7 +3057,7 @@ VALUES (
         '',
         '9768ccab-c374-483e-87ed-1830a5d06e94',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/d4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/d4.png',
         '2026-11-24 02:56:08.292855'
     ),
     (
@@ -3065,7 +3065,7 @@ VALUES (
         '',
         '9768ccab-c374-483e-87ed-1830a5d06e94',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/e4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/e4.png',
         '2026-11-24 02:56:08.294068'
     ),
     (
@@ -3073,7 +3073,7 @@ VALUES (
         '',
         'cb1144be-aa05-4ba1-9f62-3e67766c15a7',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/a5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/a5.png',
         '2026-11-24 02:56:08.296577'
     ),
     (
@@ -3081,7 +3081,7 @@ VALUES (
         '',
         'cb1144be-aa05-4ba1-9f62-3e67766c15a7',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/b5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/b5.png',
         '2026-11-24 02:56:08.297813'
     ),
     (
@@ -3089,7 +3089,7 @@ VALUES (
         '',
         'cb1144be-aa05-4ba1-9f62-3e67766c15a7',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/c5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/c5.png',
         '2026-11-24 02:56:08.299132'
     ),
     (
@@ -3097,7 +3097,7 @@ VALUES (
         '',
         'cb1144be-aa05-4ba1-9f62-3e67766c15a7',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/d5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/d5.png',
         '2026-11-24 02:56:08.300412'
     ),
     (
@@ -3105,7 +3105,7 @@ VALUES (
         '',
         'cb1144be-aa05-4ba1-9f62-3e67766c15a7',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/12-page/e5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/e5.png',
         '2026-11-24 02:56:08.301705'
     ),
     (
@@ -3113,7 +3113,7 @@ VALUES (
         '',
         '1d0071d8-a359-432c-8ffa-50e7abcba97f',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/a1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/a1.png',
         '2026-11-24 02:56:08.304293'
     ),
     (
@@ -3121,7 +3121,7 @@ VALUES (
         '',
         '1d0071d8-a359-432c-8ffa-50e7abcba97f',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/b1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/b1.png',
         '2026-11-24 02:56:08.305576'
     ),
     (
@@ -3129,7 +3129,7 @@ VALUES (
         '',
         '1d0071d8-a359-432c-8ffa-50e7abcba97f',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/c1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/c1.png',
         '2026-11-24 02:56:08.306845'
     ),
     (
@@ -3137,7 +3137,7 @@ VALUES (
         '',
         '1d0071d8-a359-432c-8ffa-50e7abcba97f',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/d1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/d1.png',
         '2026-11-24 02:56:08.308117'
     ),
     (
@@ -3145,7 +3145,7 @@ VALUES (
         '',
         '1d0071d8-a359-432c-8ffa-50e7abcba97f',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/e1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/e1.png',
         '2026-11-24 02:56:08.309323'
     ),
     (
@@ -3153,7 +3153,7 @@ VALUES (
         '',
         '1ef32220-91a4-405c-bef8-4d58925c2442',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/a2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/a2.png',
         '2026-11-24 02:56:08.312006'
     ),
     (
@@ -3161,7 +3161,7 @@ VALUES (
         '',
         '1ef32220-91a4-405c-bef8-4d58925c2442',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/b2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/b2.png',
         '2026-11-24 02:56:08.313245'
     ),
     (
@@ -3169,7 +3169,7 @@ VALUES (
         '',
         '1ef32220-91a4-405c-bef8-4d58925c2442',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/c2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/c2.png',
         '2026-11-24 02:56:08.314413'
     ),
     (
@@ -3177,7 +3177,7 @@ VALUES (
         '',
         '1ef32220-91a4-405c-bef8-4d58925c2442',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/d2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/d2.png',
         '2026-11-24 02:56:08.315591'
     ),
     (
@@ -3185,7 +3185,7 @@ VALUES (
         '',
         '1ef32220-91a4-405c-bef8-4d58925c2442',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/e2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/e2.png',
         '2026-11-24 02:56:08.316895'
     ),
     (
@@ -3193,7 +3193,7 @@ VALUES (
         '',
         '9780842d-89e4-4e50-8c09-0ef148d89ae8',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/a3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/a3.png',
         '2026-11-24 02:56:08.319414'
     ),
     (
@@ -3201,7 +3201,7 @@ VALUES (
         '',
         '9780842d-89e4-4e50-8c09-0ef148d89ae8',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/b3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/b3.png',
         '2026-11-24 02:56:08.320715'
     ),
     (
@@ -3209,7 +3209,7 @@ VALUES (
         '',
         '9780842d-89e4-4e50-8c09-0ef148d89ae8',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/c3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/c3.png',
         '2026-11-24 02:56:08.321899'
     ),
     (
@@ -3217,7 +3217,7 @@ VALUES (
         '',
         '9780842d-89e4-4e50-8c09-0ef148d89ae8',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/d3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/d3.png',
         '2026-11-24 02:56:08.323179'
     ),
     (
@@ -3225,7 +3225,7 @@ VALUES (
         '',
         '9780842d-89e4-4e50-8c09-0ef148d89ae8',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/e3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/e3.png',
         '2026-11-24 02:56:08.324440'
     ),
     (
@@ -3233,7 +3233,7 @@ VALUES (
         '',
         'd14d962e-2ca0-4e96-8a4e-b5635aabf8d1',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/a4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/a4.png',
         '2026-11-24 02:56:08.328973'
     ),
     (
@@ -3241,7 +3241,7 @@ VALUES (
         '',
         'd14d962e-2ca0-4e96-8a4e-b5635aabf8d1',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/b4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/b4.png',
         '2026-11-24 02:56:08.330367'
     ),
     (
@@ -3249,7 +3249,7 @@ VALUES (
         '',
         'd14d962e-2ca0-4e96-8a4e-b5635aabf8d1',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/c4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/c4.png',
         '2026-11-24 02:56:08.331754'
     ),
     (
@@ -3257,7 +3257,7 @@ VALUES (
         '',
         'd14d962e-2ca0-4e96-8a4e-b5635aabf8d1',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/d4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/d4.png',
         '2026-11-24 02:56:08.333121'
     ),
     (
@@ -3265,7 +3265,7 @@ VALUES (
         '',
         'd14d962e-2ca0-4e96-8a4e-b5635aabf8d1',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/e4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/e4.png',
         '2026-11-24 02:56:08.334484'
     ),
     (
@@ -3273,7 +3273,7 @@ VALUES (
         '',
         '475116ba-3509-4132-a483-6d57e6cce112',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/a5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/a5.png',
         '2026-11-24 02:56:08.337295'
     ),
     (
@@ -3281,7 +3281,7 @@ VALUES (
         '',
         '475116ba-3509-4132-a483-6d57e6cce112',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/b5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/b5.png',
         '2026-11-24 02:56:08.338490'
     ),
     (
@@ -3289,7 +3289,7 @@ VALUES (
         '',
         '475116ba-3509-4132-a483-6d57e6cce112',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/c5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/c5.png',
         '2026-11-24 02:56:08.339747'
     ),
     (
@@ -3297,7 +3297,7 @@ VALUES (
         '',
         '475116ba-3509-4132-a483-6d57e6cce112',
         1,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/d5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/d5.png',
         '2026-11-24 02:56:08.340994'
     ),
     (
@@ -3305,7 +3305,7 @@ VALUES (
         '',
         '475116ba-3509-4132-a483-6d57e6cce112',
         0,
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/e5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/e5.png',
         '2026-11-24 02:56:08.342547'
     ),
     (
@@ -3470,7 +3470,7 @@ VALUES (
     ),
     (
         355,
-        'Saya ska mengikuti petunjuk-petunjuk yang diberikan pada saya',
+        'Saya suka mengikuti petunjuk-petunjuk yang diberikan pada saya',
         '175497b4-524e-4641-b7b5-2d194ada8837',
         1,
         NULL,
@@ -4030,7 +4030,7 @@ VALUES (
     ),
     (
         425,
-        'Saya meenyukai permainan dan olah raga',
+        'Saya menyukai permainan dan olah raga',
         'ddef0352-f8e4-4db5-b566-c396cdacedc1',
         1,
         NULL,
@@ -4820,7 +4820,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.248261'
     ),
@@ -4831,7 +4831,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '00993fe0-bd49-4acf-9315-43a373d27984',
-        'http://localhost:3005/uploads/soal-CIFT/10-page/soal-8.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/soal-8.png',
         NULL,
         '2026-11-24 02:56:08.229829'
     ),
@@ -4842,7 +4842,7 @@ VALUES (
         'Pilih 2 opsi',
         'multi-choice',
         'ab837903-9c78-4319-b2cb-02309140abf8',
-        'http://localhost:3005/uploads/soal-CIFT/7-page/soal-6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/soal-6.png',
         NULL,
         '2026-11-24 02:56:08.058202'
     ),
@@ -4853,7 +4853,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '00009180-f0fe-497e-ba84-d71aa30fc55d',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.330082'
     ),
@@ -4864,7 +4864,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.165491'
     ),
@@ -4875,7 +4875,7 @@ VALUES (
         'Pilih 2 opsi',
         'multi-choice',
         'ab837903-9c78-4319-b2cb-02309140abf8',
-        'http://localhost:3005/uploads/soal-CIFT/7-page/soal-7.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/soal-7.png',
         NULL,
         '2026-11-24 02:56:08.066122'
     ),
@@ -4886,7 +4886,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         'a6f7398d-9979-468c-a16a-df276532e84c',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.375134'
     ),
@@ -4897,7 +4897,7 @@ VALUES (
         'Pilih 2 opsi',
         'multi-choice',
         'ab837903-9c78-4319-b2cb-02309140abf8',
-        'http://localhost:3005/uploads/soal-CIFT/7-page/soal-4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/soal-4.png',
         NULL,
         '2026-11-24 02:56:08.042032'
     ),
@@ -4908,7 +4908,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '00993fe0-bd49-4acf-9315-43a373d27984',
-        'http://localhost:3005/uploads/soal-CIFT/10-page/soal-7.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/soal-7.png',
         NULL,
         '2026-11-24 02:56:08.220494'
     ),
@@ -4919,7 +4919,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '2011cc64-72a7-48d5-bf09-9809437428ec',
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/soal-3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/soal-3.png',
         NULL,
         '2026-11-24 02:56:08.318145'
     ),
@@ -4930,7 +4930,7 @@ VALUES (
         'Pilih 2 opsi',
         'multi-choice',
         'ab837903-9c78-4319-b2cb-02309140abf8',
-        'http://localhost:3005/uploads/soal-CIFT/6-page/soal-2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/soal-2.png',
         NULL,
         '2026-11-24 02:56:07.967799'
     ),
@@ -4941,7 +4941,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '2011cc64-72a7-48d5-bf09-9809437428ec',
-        'http://localhost:3005/uploads/soal-CIFT/12-page/soal-4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/soal-4.png',
         NULL,
         '2026-11-24 02:56:08.287986'
     ),
@@ -4952,7 +4952,7 @@ VALUES (
         'Pilih 2 opsi',
         'multi-choice',
         'ab837903-9c78-4319-b2cb-02309140abf8',
-        'http://localhost:3005/uploads/soal-CIFT/7-page/soal-3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/soal-3.png',
         NULL,
         '2026-11-24 02:56:08.026145'
     ),
@@ -4963,7 +4963,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '9322c094-569c-46b0-9026-fb10049cd6ac',
-        'http://localhost:3005/uploads/soal-CIFT/8-page/soal-1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/soal-1.png',
         'Pada bagian ini, Anda akan melihat satu kotak besar dengan kotak-kotak lebih kecil didalamnya. Anggap kotak besar tersebut sebagai kain yang berpola atau bermotif. Tugas Anda untuk memilih satu kotak dari keenam kotak disebelah kanan yang memiliki pola yang sama dengan kotak besar. Untuk soal ini jawaban yang benar adalah pilihan B.',
         '2026-11-24 02:56:08.083332'
     ),
@@ -4974,7 +4974,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '00993fe0-bd49-4acf-9315-43a373d27984',
-        'http://localhost:3005/uploads/soal-CIFT/10-page/soal-6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/soal-6.png',
         NULL,
         '2026-11-24 02:56:08.209163'
     ),
@@ -4985,7 +4985,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '5e0545db-1335-4c38-8dea-cf948122eb7f',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.427730'
     ),
@@ -4996,7 +4996,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.244481'
     ),
@@ -5007,7 +5007,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '2825c69f-db50-4940-8da9-6326806ed53d',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.487977'
     ),
@@ -5018,7 +5018,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.392018'
     ),
@@ -5029,7 +5029,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '9322c094-569c-46b0-9026-fb10049cd6ac',
-        'http://localhost:3005/uploads/soal-CIFT/8-page/soal-2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/soal-2.png',
         'Pada bagian ini, Anda akan melihat satu kotak besar dengan kotak-kotak lebih kecil didalamnya. Anggap kotak besar tersebut sebagai kain yang berpola atau bermotif. Tugas Anda untuk memilih satu kotak dari keenam kotak disebelah kanan yang memiliki pola yang sama dengan kotak besar. Untuk soal ini jawaban yang benar adalah pilihan C.',
         '2026-11-24 02:56:08.092446'
     ),
@@ -5040,7 +5040,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.174611'
     ),
@@ -5051,7 +5051,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         'a6f7398d-9979-468c-a16a-df276532e84c',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.367270'
     ),
@@ -5062,7 +5062,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '00009180-f0fe-497e-ba84-d71aa30fc55d',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.306745'
     ),
@@ -5073,7 +5073,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '00009180-f0fe-497e-ba84-d71aa30fc55d',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.342705'
     ),
@@ -5084,7 +5084,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.278352'
     ),
@@ -5095,7 +5095,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
-        'http://localhost:3005/uploads/soal-CIFT/2/soal-1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/soal-1.png',
         NULL,
         '2026-11-24 02:56:07.816496'
     ),
@@ -5106,7 +5106,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '9322c094-569c-46b0-9026-fb10049cd6ac',
-        'http://localhost:3005/uploads/soal-CIFT/8-page/soal-3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/8-page/soal-3.png',
         'Pada bagian ini, Anda akan melihat satu kotak besar dengan kotak-kotak lebih kecil didalamnya. Anggap kotak besar tersebut sebagai kain yang berpola atau bermotif. Tugas Anda untuk memilih satu kotak dari keenam kotak disebelah kanan yang memiliki pola yang sama dengan kotak besar. Untuk soal ini jawaban yang benar adalah pilihan F.',
         '2026-11-24 02:56:08.102552'
     ),
@@ -5117,7 +5117,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '2825c69f-db50-4940-8da9-6326806ed53d',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.483485'
     ),
@@ -5128,7 +5128,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         'a6f7398d-9979-468c-a16a-df276532e84c',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.363455'
     ),
@@ -5139,7 +5139,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.188224'
     ),
@@ -5150,7 +5150,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '2011cc64-72a7-48d5-bf09-9809437428ec',
-        'http://localhost:3005/uploads/soal-CIFT/12-page/soal-5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/soal-5.png',
         NULL,
         '2026-11-24 02:56:08.295282'
     ),
@@ -5161,7 +5161,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.406980'
     ),
@@ -5172,7 +5172,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.265408'
     ),
@@ -5183,7 +5183,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '2011cc64-72a7-48d5-bf09-9809437428ec',
-        'http://localhost:3005/uploads/soal-CIFT/12-page/soal-1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/soal-1.png',
         NULL,
         '2026-11-24 02:56:08.264171'
     ),
@@ -5194,7 +5194,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         'a6f7398d-9979-468c-a16a-df276532e84c',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.382663'
     ),
@@ -5205,7 +5205,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.151346'
     ),
@@ -5216,7 +5216,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '5e0545db-1335-4c38-8dea-cf948122eb7f',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.460570'
     ),
@@ -5227,7 +5227,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.422654'
     ),
@@ -5238,7 +5238,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '2011cc64-72a7-48d5-bf09-9809437428ec',
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/soal-2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/soal-2.png',
         NULL,
         '2026-11-24 02:56:08.310623'
     ),
@@ -5249,7 +5249,7 @@ VALUES (
         'Pilih 2 opsi',
         'multi-choice',
         'ab837903-9c78-4319-b2cb-02309140abf8',
-        'http://localhost:3005/uploads/soal-CIFT/6-page/soal-6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/soal-6.png',
         NULL,
         '2026-11-24 02:56:08.000784'
     ),
@@ -5260,7 +5260,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '2011cc64-72a7-48d5-bf09-9809437428ec',
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/soal-1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/soal-1.png',
         NULL,
         '2026-11-24 02:56:08.303022'
     ),
@@ -5271,7 +5271,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         'e0ed7155-15e9-4745-a72b-049f776cbc00',
-        'http://localhost:3005/uploads/soal-CIFT/1-page/2-soal.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/2-soal.png',
         'Perhatikan kotak 1, 2, dan 3. Setiap kotak menunjukkan perubahan pola gambar. Kotak ke-4 masih kosong. Tugas Anda adalah menentukan gambar yang tepat untuk kotak ke-4 berdasarkan pola perubahan tersebut. Untuk soal nomor ini, gambar yang benar adalah pilihan E. Silhakn Anda klik pada huruf E.',
         '2026-11-24 02:56:07.807121'
     ),
@@ -5282,7 +5282,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '5e0545db-1335-4c38-8dea-cf948122eb7f',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.431723'
     ),
@@ -5293,7 +5293,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '00009180-f0fe-497e-ba84-d71aa30fc55d',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.334883'
     ),
@@ -5304,7 +5304,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '00009180-f0fe-497e-ba84-d71aa30fc55d',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.338792'
     ),
@@ -5315,7 +5315,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '2825c69f-db50-4940-8da9-6326806ed53d',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.479017'
     ),
@@ -5326,7 +5326,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.418541'
     ),
@@ -5337,7 +5337,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
-        'http://localhost:3005/uploads/soal-CIFT/4-page/soal4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/soal4.png',
         NULL,
         '2026-11-24 02:56:07.932430'
     ),
@@ -5348,7 +5348,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.395840'
     ),
@@ -5359,7 +5359,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '00993fe0-bd49-4acf-9315-43a373d27984',
-        'http://localhost:3005/uploads/soal-CIFT/10-page/soal-4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/soal-4.png',
         NULL,
         '2026-11-24 02:56:08.190977'
     ),
@@ -5370,7 +5370,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '00993fe0-bd49-4acf-9315-43a373d27984',
-        'http://localhost:3005/uploads/soal-CIFT/9-page/soal-4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/soal-4.png',
         NULL,
         '2026-11-24 02:56:08.140477'
     ),
@@ -5381,7 +5381,7 @@ VALUES (
         'Pilih 2 opsi',
         'multi-choice',
         'ab837903-9c78-4319-b2cb-02309140abf8',
-        'http://localhost:3005/uploads/soal-CIFT/6-page/soal-4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/soal-4.png',
         NULL,
         '2026-11-24 02:56:07.985774'
     ),
@@ -5392,7 +5392,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '9aab4905-f0db-4cbf-995b-cd105e0cb37d',
-        'http://localhost:3005/uploads/soal-CIFT/11-page/soal-2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/11-page/soal-2.png',
         'Pada soal kedua, posisi titik berada dalam area dua buah segitiga yang berpotongan. Maka jawaban yang benar adalah D, karena posisi titik masih bisa ditempatkan dalam 2 buah segitiga.',
         '2026-11-24 02:56:08.247562'
     ),
@@ -5403,7 +5403,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.142113'
     ),
@@ -5414,7 +5414,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
-        'http://localhost:3005/uploads/soal-CIFT/3-page/soal-2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/soal-2.png',
         NULL,
         '2026-11-24 02:56:07.855714'
     ),
@@ -5425,7 +5425,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '2825c69f-db50-4940-8da9-6326806ed53d',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.492234'
     ),
@@ -5436,7 +5436,7 @@ VALUES (
         'Pilih 2 opsi',
         'multi-choice',
         'ab837903-9c78-4319-b2cb-02309140abf8',
-        'http://localhost:3005/uploads/soal-CIFT/7-page/soal-2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/soal-2.png',
         NULL,
         '2026-11-24 02:56:08.018028'
     ),
@@ -5447,7 +5447,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '2011cc64-72a7-48d5-bf09-9809437428ec',
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/soal-5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/soal-5.png',
         NULL,
         '2026-11-24 02:56:08.336035'
     ),
@@ -5458,7 +5458,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
-        'http://localhost:3005/uploads/soal-CIFT/2/soal-3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/soal-3.png',
         NULL,
         '2026-11-24 02:56:07.836899'
     ),
@@ -5469,7 +5469,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.403309'
     ),
@@ -5480,7 +5480,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.129557'
     ),
@@ -5491,7 +5491,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.201276'
     ),
@@ -5502,7 +5502,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '9aab4905-f0db-4cbf-995b-cd105e0cb37d',
-        'http://localhost:3005/uploads/soal-CIFT/11-page/soal-1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/11-page/soal-1.png',
         'Pada soal pertama, posisi titik berada dalam perpotongan bentuk persegi dan lingkaran. Maka jawaban yang benar adalah C karena posisi titik masih berada dalam perpotongan persegi dan lingkaran.',
         '2026-11-24 02:56:08.240076'
     ),
@@ -5513,7 +5513,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
-        'http://localhost:3005/uploads/soal-CIFT/4-page/soal2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/soal2.png',
         NULL,
         '2026-11-24 02:56:07.913651'
     ),
@@ -5524,7 +5524,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         'a6f7398d-9979-468c-a16a-df276532e84c',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.347750'
     ),
@@ -5535,7 +5535,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         'a6f7398d-9979-468c-a16a-df276532e84c',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.355160'
     ),
@@ -5546,7 +5546,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
-        'http://localhost:3005/uploads/soal-CIFT/4-page/soal1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/soal1.png',
         NULL,
         '2026-11-24 02:56:07.904679'
     ),
@@ -5557,7 +5557,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.269404'
     ),
@@ -5568,7 +5568,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.169945'
     ),
@@ -5579,7 +5579,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '00009180-f0fe-497e-ba84-d71aa30fc55d',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.310563'
     ),
@@ -5590,7 +5590,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.145976'
     ),
@@ -5601,7 +5601,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '00993fe0-bd49-4acf-9315-43a373d27984',
-        'http://localhost:3005/uploads/soal-CIFT/9-page/soal-1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/soal-1.png',
         NULL,
         '2026-11-24 02:56:08.113081'
     ),
@@ -5612,7 +5612,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '5e0545db-1335-4c38-8dea-cf948122eb7f',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.456633'
     ),
@@ -5623,7 +5623,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.160368'
     ),
@@ -5634,7 +5634,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '00993fe0-bd49-4acf-9315-43a373d27984',
-        'http://localhost:3005/uploads/soal-CIFT/10-page/soal-5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/soal-5.png',
         NULL,
         '2026-11-24 02:56:08.199997'
     ),
@@ -5645,7 +5645,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.290413'
     ),
@@ -5656,7 +5656,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.273399'
     ),
@@ -5667,7 +5667,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         'e0ed7155-15e9-4745-a72b-049f776cbc00',
-        'http://localhost:3005/uploads/soal-CIFT/1-page/o-soal.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/o-soal.png',
         'Perhatikan kotak 1, 2, dan 3. Setiap kotak menunjukkan perubahan pola gambar. Kotak ke-4 masih kosong. Tugas Anda adalah menentukan gambar yang tepat untuk kotak ke-4 berdasarkan pola perubahan tersebut. Untuk soal nomor 1, gambar yang benar adalah pilihan C. Silhakn Anda klik pada huruf C',
         '2026-11-24 02:56:07.785063'
     ),
@@ -5678,7 +5678,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.133745'
     ),
@@ -5689,7 +5689,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.213388'
     ),
@@ -5700,7 +5700,7 @@ VALUES (
         'Pilih 2 opsi',
         'multi-choice',
         'ab837903-9c78-4319-b2cb-02309140abf8',
-        'http://localhost:3005/uploads/soal-CIFT/7-page/soal-8.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/soal-8.png',
         NULL,
         '2026-11-24 02:56:08.074368'
     ),
@@ -5711,7 +5711,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         'e0ed7155-15e9-4745-a72b-049f776cbc00',
-        'http://localhost:3005/uploads/soal-CIFT/1-page/1-soal.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/1-soal.png',
         'Perhatikan kotak 1, 2, dan 3. Setiap kotak menunjukkan perubahan pola gambar. Kotak ke-4 masih kosong. Tugas Anda adalah menentukan gambar yang tepat untuk kotak ke-4 berdasarkan pola perubahan tersebut. Untuk soal nomor ini, gambar yang benar adalah pilihan E. Silhakn Anda klik pada huruf E.',
         '2026-11-24 02:56:07.797829'
     ),
@@ -5722,7 +5722,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.388083'
     ),
@@ -5733,7 +5733,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         'a6f7398d-9979-468c-a16a-df276532e84c',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.378979'
     ),
@@ -5744,7 +5744,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.252166'
     ),
@@ -5755,7 +5755,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '2825c69f-db50-4940-8da9-6326806ed53d',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.501769'
     ),
@@ -5766,7 +5766,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '9aab4905-f0db-4cbf-995b-cd105e0cb37d',
-        'http://localhost:3005/uploads/soal-CIFT/11-page/soal-3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/11-page/soal-3.png',
         'Pada soal ketiga, posisi titik berada di atas garis lengkung dan berada dalam persegi panjang. Maka jawaban yang benar adalah B, karena titik masih dapat ditempatkan diatas garis lengkung dan didalam segiempat.',
         '2026-11-24 02:56:08.255447'
     ),
@@ -5777,7 +5777,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '00009180-f0fe-497e-ba84-d71aa30fc55d',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.318589'
     ),
@@ -5788,7 +5788,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '2825c69f-db50-4940-8da9-6326806ed53d',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.513081'
     ),
@@ -5799,7 +5799,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.301576'
     ),
@@ -5810,7 +5810,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.260185'
     ),
@@ -5821,7 +5821,7 @@ VALUES (
         'Pilih 2 opsi',
         'multi-choice',
         'ab837903-9c78-4319-b2cb-02309140abf8',
-        'http://localhost:3005/uploads/soal-CIFT/6-page/soal-5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/soal-5.png',
         NULL,
         '2026-11-24 02:56:07.993070'
     ),
@@ -5832,7 +5832,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
-        'http://localhost:3005/uploads/soal-CIFT/3-page/soal-4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/soal-4.png',
         NULL,
         '2026-11-24 02:56:07.876272'
     ),
@@ -5843,7 +5843,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '00993fe0-bd49-4acf-9315-43a373d27984',
-        'http://localhost:3005/uploads/soal-CIFT/10-page/soal-2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/soal-2.png',
         NULL,
         '2026-11-24 02:56:08.172663'
     ),
@@ -5854,7 +5854,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda. Ini hanya contoh soal dan tidak berpengaruh pada penilaian akhir',
         'choice',
         '97bdd24a-b99b-43cc-8076-f1e99f6e8095',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.123975'
     ),
@@ -5865,7 +5865,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '00993fe0-bd49-4acf-9315-43a373d27984',
-        'http://localhost:3005/uploads/soal-CIFT/9-page/soal-5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/soal-5.png',
         NULL,
         '2026-11-24 02:56:08.149679'
     ),
@@ -5876,7 +5876,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '00993fe0-bd49-4acf-9315-43a373d27984',
-        'http://localhost:3005/uploads/soal-CIFT/10-page/soal-1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/soal-1.png',
         NULL,
         '2026-11-24 02:56:08.162952'
     ),
@@ -5887,7 +5887,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '5e0545db-1335-4c38-8dea-cf948122eb7f',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.448114'
     ),
@@ -5898,7 +5898,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '2011cc64-72a7-48d5-bf09-9809437428ec',
-        'http://localhost:3005/uploads/soal-CIFT/12-page/soal-2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/soal-2.png',
         NULL,
         '2026-11-24 02:56:08.272755'
     ),
@@ -5909,7 +5909,7 @@ VALUES (
         'Pilih 2 opsi',
         'multi-choice',
         'ab837903-9c78-4319-b2cb-02309140abf8',
-        'http://localhost:3005/uploads/soal-CIFT/7-page/soal-1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/soal-1.png',
         NULL,
         '2026-11-24 02:56:08.009024'
     ),
@@ -5920,7 +5920,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.209404'
     ),
@@ -5931,7 +5931,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.414455'
     ),
@@ -5942,7 +5942,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.294054'
     ),
@@ -5953,7 +5953,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '2825c69f-db50-4940-8da9-6326806ed53d',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.474028'
     ),
@@ -5964,7 +5964,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         'a6f7398d-9979-468c-a16a-df276532e84c',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.351394'
     ),
@@ -5975,7 +5975,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.184121'
     ),
@@ -5986,7 +5986,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         'a6f7398d-9979-468c-a16a-df276532e84c',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.371152'
     ),
@@ -5997,7 +5997,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '5e0545db-1335-4c38-8dea-cf948122eb7f',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.464441'
     ),
@@ -6008,7 +6008,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '2011cc64-72a7-48d5-bf09-9809437428ec',
-        'http://localhost:3005/uploads/soal-CIFT/Last-page/soal-4.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/Last-page/soal-4.png',
         NULL,
         '2026-11-24 02:56:08.327303'
     ),
@@ -6019,7 +6019,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.197325'
     ),
@@ -6030,7 +6030,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '5e0545db-1335-4c38-8dea-cf948122eb7f',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.435436'
     ),
@@ -6041,7 +6041,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '5e0545db-1335-4c38-8dea-cf948122eb7f',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.444063'
     ),
@@ -6052,7 +6052,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '2825c69f-db50-4940-8da9-6326806ed53d',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.507978'
     ),
@@ -6063,7 +6063,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '00993fe0-bd49-4acf-9315-43a373d27984',
-        'http://localhost:3005/uploads/soal-CIFT/9-page/soal-3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/soal-3.png',
         NULL,
         '2026-11-24 02:56:08.131219'
     ),
@@ -6074,7 +6074,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.232999'
     ),
@@ -6085,7 +6085,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '00009180-f0fe-497e-ba84-d71aa30fc55d',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.322438'
     ),
@@ -6096,7 +6096,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.137843'
     ),
@@ -6107,7 +6107,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.217370'
     ),
@@ -6118,7 +6118,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
-        'http://localhost:3005/uploads/soal-CIFT/3-page/soal-5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/soal-5.png',
         NULL,
         '2026-11-24 02:56:07.885834'
     ),
@@ -6129,7 +6129,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
-        'http://localhost:3005/uploads/soal-CIFT/3-page/soal-6.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/soal-6.png',
         NULL,
         '2026-11-24 02:56:07.895423'
     ),
@@ -6140,7 +6140,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.286557'
     ),
@@ -6151,7 +6151,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.222740'
     ),
@@ -6162,7 +6162,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.227651'
     ),
@@ -6173,7 +6173,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.297758'
     ),
@@ -6184,7 +6184,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.399566'
     ),
@@ -6195,7 +6195,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '00993fe0-bd49-4acf-9315-43a373d27984',
-        'http://localhost:3005/uploads/soal-CIFT/9-page/soal-2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/9-page/soal-2.png',
         NULL,
         '2026-11-24 02:56:08.122307'
     ),
@@ -6206,7 +6206,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.205166'
     ),
@@ -6217,7 +6217,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
-        'http://localhost:3005/uploads/soal-CIFT/2/soal-2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/2/soal-2.png',
         NULL,
         '2026-11-24 02:56:07.826612'
     ),
@@ -6228,7 +6228,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
-        'http://localhost:3005/uploads/soal-CIFT/3-page/soal-1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/soal-1.png',
         NULL,
         '2026-11-24 02:56:07.846183'
     ),
@@ -6239,7 +6239,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.255998'
     ),
@@ -6250,7 +6250,7 @@ VALUES (
         'Pilih 2 opsi',
         'multi-choice',
         '108c23b5-6641-43f8-92f0-4272019aeb2c',
-        'http://localhost:3005/uploads/soal-CIFT/5-page/soal-1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/5-page/soal-1.png',
         'Pada bagian ini, saudara akan melihat 4 kotak dengan gambar-gambar, tanda atau bangun ruang didalamnya. Tugas Saudara untuk mencari dua kotak dengan gambar yang berbeda jika dibandingkan dengan ketiga kotak lainnya. Jadi pada bagian ini  Sdr diminta untuk memilih 2 jawaban pada setiap soalnya. Untuk soal ini jawaban yang benar adalah B dan D',
         '2026-11-24 02:56:07.942619'
     ),
@@ -6261,7 +6261,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '2011cc64-72a7-48d5-bf09-9809437428ec',
-        'http://localhost:3005/uploads/soal-CIFT/12-page/soal-3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/12-page/soal-3.png',
         NULL,
         '2026-11-24 02:56:08.280568'
     ),
@@ -6272,7 +6272,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '5e0545db-1335-4c38-8dea-cf948122eb7f',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.439215'
     ),
@@ -6283,7 +6283,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.240754'
     ),
@@ -6294,7 +6294,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.410751'
     ),
@@ -6305,7 +6305,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '2825c69f-db50-4940-8da9-6326806ed53d',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.470015'
     ),
@@ -6316,7 +6316,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.282402'
     ),
@@ -6327,7 +6327,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '00009180-f0fe-497e-ba84-d71aa30fc55d',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.326129'
     ),
@@ -6338,7 +6338,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
-        'http://localhost:3005/uploads/soal-CIFT/3-page/soal-3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/3-page/soal-3.png',
         NULL,
         '2026-11-24 02:56:07.865803'
     ),
@@ -6349,7 +6349,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         '00993fe0-bd49-4acf-9315-43a373d27984',
-        'http://localhost:3005/uploads/soal-CIFT/10-page/soal-3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/10-page/soal-3.png',
         NULL,
         '2026-11-24 02:56:08.181663'
     ),
@@ -6360,7 +6360,7 @@ VALUES (
         'Pilih 1 opsi',
         'choice',
         'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
-        'http://localhost:3005/uploads/soal-CIFT/4-page/soal3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/4-page/soal3.png',
         NULL,
         '2026-11-24 02:56:07.923189'
     ),
@@ -6371,7 +6371,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.193217'
     ),
@@ -6382,7 +6382,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '5e0545db-1335-4c38-8dea-cf948122eb7f',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.452596'
     ),
@@ -6393,7 +6393,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         'a6f7398d-9979-468c-a16a-df276532e84c',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.359262'
     ),
@@ -6404,7 +6404,7 @@ VALUES (
         'Pilih 2 opsi',
         'multi-choice',
         'ab837903-9c78-4319-b2cb-02309140abf8',
-        'http://localhost:3005/uploads/soal-CIFT/6-page/soal-1.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/soal-1.png',
         NULL,
         '2026-11-24 02:56:07.959836'
     ),
@@ -6415,7 +6415,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.236949'
     ),
@@ -6426,7 +6426,7 @@ VALUES (
         'Pilih 2 opsi',
         'multi-choice',
         'ab837903-9c78-4319-b2cb-02309140abf8',
-        'http://localhost:3005/uploads/soal-CIFT/7-page/soal-5.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/7-page/soal-5.png',
         NULL,
         '2026-11-24 02:56:08.050455'
     ),
@@ -6437,7 +6437,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '00009180-f0fe-497e-ba84-d71aa30fc55d',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.314611'
     ),
@@ -6448,7 +6448,7 @@ VALUES (
         'Pilih 2 opsi',
         'multi-choice',
         '108c23b5-6641-43f8-92f0-4272019aeb2c',
-        'http://localhost:3005/uploads/soal-CIFT/5-page/soal-2.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/5-page/soal-2.png',
         'Pada bagian ini, saudara akan melihat 4 kotak dengan gambar-gambar, tanda atau bangun ruang didalamnya. Tugas Saudara untuk mencari dua kotak dengan gambar yang berbeda jika dibandingkan dengan ketiga kotak lainnya. Jadi pada bagian ini  Sdr diminta untuk memilih 2 jawaban pada setiap soalnya. Untuk soal ini jawaban yang benar adalah C dan E',
         '2026-11-24 02:56:07.950541'
     ),
@@ -6459,7 +6459,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         '2825c69f-db50-4940-8da9-6326806ed53d',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.497379'
     ),
@@ -6470,7 +6470,7 @@ VALUES (
         'Pilih 2 opsi',
         'multi-choice',
         'ab837903-9c78-4319-b2cb-02309140abf8',
-        'http://localhost:3005/uploads/soal-CIFT/6-page/soal-3.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/6-page/soal-3.png',
         NULL,
         '2026-11-24 02:56:07.977040'
     ),
@@ -6481,7 +6481,7 @@ VALUES (
         'Pilih yang paling menggambarkan anda',
         'choice',
         'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
-        'localhost:3005/uploads/soal-CIFT/1-page/soal-blank.png',
+        '${IMAGE_BASE_URL}/uploads/soal-CIFT/1-page/soal-blank.png',
         NULL,
         '2026-11-24 02:56:15.180320'
     );

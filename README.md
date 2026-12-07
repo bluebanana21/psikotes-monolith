@@ -32,6 +32,8 @@ URL= # URL where app will run. Ex: http://localhost
 
 JWT_SECRET=
 
+IMAGE_BASE_URL=
+
 MARIADB_ROOT_PASSWORD=
 MARIADB_DATABASE=
 MARIADB_USER=

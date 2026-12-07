@@ -4,12 +4,13 @@ services:
     build:
       context: ./mariadb
       dockerfile: Dockerfile
-    image: psikotes-persada-database:latest # tag given to the built image
+    image: psikotes-persada-database:latest
     environment:
       MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
       MARIADB_DATABASE: ${MARIADB_DATABASE}
       MARIADB_USER: ${MARIADB_USER}
       MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+      IMAGE_BASE_URL: ${IMAGE_BASE_URL}
     ports:
       - 3307:3306
     healthcheck:
