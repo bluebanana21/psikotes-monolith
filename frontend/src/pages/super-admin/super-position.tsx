@@ -339,6 +339,8 @@ const superPosition = () => {
     const exportData = positionResponse?.data?.map((position: any) => ({
       id: position.id,
       positionName: position.positionName,
+      role: position.positionRole,
+      desc: position.positionDesc,
       norma_Kecerdasan_Umum: position.KUStandard,
       norma_daya_tangkap: position.DTStandard,
       norma_G: position.GStandard,

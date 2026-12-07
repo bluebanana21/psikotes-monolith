@@ -19,8 +19,9 @@ const validateEmail = (email: string) => {
 };
 
 // password requirements
-const validatePassword = (password: string) =>
-  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9]).{8,}$/.test(password);
+const isWeakPassword = (password: string) => {
+  return !/(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}/.test(password);
+};
 // Password must contain a minimum eight characters, at least one uppercase and lowercase letter and, one number and one special character
 
 var regExp = /[a-zA-Z]/g;
@@ -438,12 +439,12 @@ VALUES (?, ?, ?, ?, ?, ?, ?, ?)`;
       }
 
       const trimmedEmail = email.trim().toLowerCase();
+      if (isWeakPassword(password)) {
+        console.log("invalid password");
 
-      if (!validatePassword(password)) {
         return res.status(400).json({
           success: false,
-          message:
-            "Password must contain a minimum eight characters, at least one uppercase and lowercase letter and, one number and one special character",
+          message: "Password is not valid",
         });
       }
 

@@ -577,8 +577,8 @@ export default function ForgotPassword() {
                       className="input input-bordered w-full"
                       required
                       minLength={8}
-                      pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
-                      title="at least 8 characters with uppercase, lowercase, and number"
+                      pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}"
+                      title="Must be at least 8 characters, including an uppercase letter, a lowercase letter, and a number."
                     />
                   </motion.div>
 
@@ -598,7 +598,7 @@ export default function ForgotPassword() {
                       className=" input input-bordered w-full"
                       required
                       minLength={8}
-                      pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                      pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}"
                       title="Must match the password above"
                     />
                   </motion.div>
