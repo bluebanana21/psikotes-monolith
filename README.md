@@ -1,21 +1,54 @@
-# bun-react-tailwind-template
+# Build Process
 
-To install dependencies:
+## Git Pull
 
-```bash
-bun install
+Pull the github repository
+
+```
+git pull https://github.com/bluebanana21/infokar.git
 ```
 
-To start a development server:
+After pulling the repository you can either run the app using Docker.
 
-```bash
-bun dev
+## Docker Build
+
+```
+# cd into the docker directory
+cd Docker/development
+
+# Copy the .env example file
+cp .env.example .env
 ```
 
-To run for production:
+Edit the .env file
 
-```bash
-bun start
+```
+MAIL_HOST=
+MAIL_PORT=
+SMTP_USER=
+SMTP_PASS=
+
+URL= # URL where app will run. Ex: http://localhost
+
+JWT_SECRET=
+
+MARIADB_ROOT_PASSWORD=
+MARIADB_DATABASE=
+MARIADB_USER=
+MARIADB_PASSWORD=
+
+PSIKOTES_FRONTEND_PORT=
+PSIKOTES_BACKEND_PORT=
+PHPMYADMIN_PORT=
+MARIADB_PORT=
 ```
 
-This project was created using `bun init` in bun v1.2.21. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+Run the scripts below to simplify the docker process.
+
+```
+# On Windows 11
+.\up-psikotes.ps1
+
+# On MacOS/Unix systems
+./up-psikotes.sh
+```
