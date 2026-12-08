@@ -16,7 +16,6 @@ export class tokenSender {
     email: string,
     role: string,
     position?: string,
-    assignedModules?: any,
   ): Promise<void> {
     console.info("sending email to:", email);
 
@@ -29,7 +28,7 @@ export class tokenSender {
       host: process.env.MAIL_HOST,
       port: Number(process.env.MAIL_PORT),
       secure: false,
-      requireTLS: true,
+      // requireTLS: true,
       logger: true,
       debug: true,
       auth: {
@@ -48,6 +47,7 @@ export class tokenSender {
       const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
       await dbUserService.saveTokenHash(user.id, tokenHash);
     } else {
+      const assignedModules = [1, 2];
       token = jwt.sign(
         { email: email, role: role, assignedModules: assignedModules },
         hashedPass,

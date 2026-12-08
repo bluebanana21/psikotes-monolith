@@ -217,7 +217,7 @@ const Modal = () => {
           name: row["Nama"],
           email: row["Alamat Email"],
           role: row["Role"],
-          assignedModules: row["Quiz"].split(","),
+          // assignedModules: row["Quiz"].split(","),
         };
 
         console.log("payload: ", payload);
@@ -415,7 +415,7 @@ const Modal = () => {
         role: role,
         clientId: userClient,
         positionId: userPosition,
-        assignedModules: userQuizzes,
+        // assignedModules: userQuizzes,
       });
 
       console.log("dolphin", data);
@@ -446,7 +446,7 @@ const Modal = () => {
     setRole(initialUser.role);
     setUserPosition(initialUser.userPosition);
     setUserClient(initialUser.userClient);
-    setUserQuizzes([null]);
+    // setUserQuizzes([null]);
   };
 
   const { data: position } = useWebSocketData<responseType>({
@@ -1036,7 +1036,7 @@ const Modal = () => {
                       </option>
                     ))}
                   </select>
-
+                  {/* 
                   <Select
                     required
                     isMulti
@@ -1069,7 +1069,7 @@ const Modal = () => {
                       console.log("new quizzes: ", newQuizzes);
                       setUserQuizzes(newQuizzes);
                     }}
-                  />
+                  /> */}
                 </>
               ) : null}
             </div>

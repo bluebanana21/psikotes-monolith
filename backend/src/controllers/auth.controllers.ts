@@ -29,8 +29,7 @@ var regExp = /[a-zA-Z]/g;
 export class authController {
   static async register(req: any, res: any) {
     try {
-      const { name, email, role, clientId, positionId, assignedModules } =
-        req.body;
+      const { name, email, role, clientId, positionId } = req.body;
 
       // input validation
       if (!role || !name || !email || !clientId) {
@@ -41,7 +40,7 @@ export class authController {
       }
 
       if (role === "user") {
-        if (!positionId || !assignedModules?.length) {
+        if (!positionId) {
           return res.status(400).json({
             success: false,
             message: "PositionId and assigned modules are required.",
@@ -124,7 +123,6 @@ VALUES (?, ?, ?, ?, ?, ?, ?, ?)`;
           trimmedEmail,
           role,
           positionName,
-          assignedModules,
         );
 
         const allUsers = await dbUserService.getAllUsers();

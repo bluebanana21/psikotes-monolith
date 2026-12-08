@@ -138,7 +138,6 @@ const Superuser = () => {
           name: row["Nama"],
           email: row["Alamat Email"],
           role: row["Role"],
-          assignedModules: row["Quiz"].split(","),
         };
 
         console.log("payload: ", payload);

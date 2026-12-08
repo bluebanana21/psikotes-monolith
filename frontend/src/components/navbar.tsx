@@ -151,26 +151,28 @@ const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
               className="dropdown-content z-60 menu p-2 shadow bg-base-100 border border-base-200 rounded-box w-52 mt-4"
             >
               {localStorage.getItem("role")?.replace("_", "") != "user" && (
-                <li>
-                  <NavLink
-                    to={`/super-admin/profile/${userResponse?.data.id}`}
-                    className=""
-                  >
-                    <HiOutlineUserCircle className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
-                    Profile settings
-                  </NavLink>
-                </li>
-              )}
+                <>
+                  <li>
+                    <NavLink
+                      to={`/super-admin/profile/${userResponse?.data.id}`}
+                      className=""
+                    >
+                      <HiOutlineUserCircle className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
+                      Profile settings
+                    </NavLink>
+                  </li>
 
-              <li>
-                <button
-                  onClick={handleLogout}
-                  className="text-error font-medium"
-                >
-                  <CiLogout className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
-                  Logout
-                </button>
-              </li>
+                  <li>
+                    <button
+                      onClick={handleLogout}
+                      className="text-error font-medium"
+                    >
+                      <CiLogout className="w-4 h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6" />
+                      Logout
+                    </button>
+                  </li>
+                </>
+              )}
             </ul>
           </div>
         </div>
