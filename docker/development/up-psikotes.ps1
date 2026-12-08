@@ -64,8 +64,8 @@ Write-Host "   $SCRIPT_DIR/sql/drop-tables.sh"
 
 function Reinstall-App{
 Write-Host "[1/2] Deleting Psikotes images (Node + Express)..."
-docker rm -f psikotes-web-frontend-1 && docker rmi persada-psikotes-frontend:0.1.0
-docker rm -f psikotes-web-backend-1 && docker rmi persada-psikotes-backend:0.1.0
+docker rm -f psikotes-web-frontend-1 && docker rmi persada-psikotes-frontend:latest
+docker rm -f psikotes-web-backend-1 && docker rmi persada-psikotes-backend:latest
 
 Write-Host "[2/2] Building & starting Psikotes (Node + Express)..."
 docker compose `
@@ -82,8 +82,8 @@ docker rm -f psikotes-database-phpmyadmin-1 && docker rmi phpmyadmin:latest
 docker rm -f psikotes-database-db-1 && docker rmi psikotes-persada-database:latest
 
 Write-Host "[2/2] Deleting Psikotes images (Node + Express)..."
-docker rm -f psikotes-web-frontend-1 && docker rmi persada-psikotes-frontend:0.1.0
-docker rm -f psikotes-web-backend-1 && docker rmi persada-psikotes-backend:0.1.0
+docker rm -f psikotes-web-frontend-1 && docker rmi persada-psikotes-frontend:latest
+docker rm -f psikotes-web-backend-1 && docker rmi persada-psikotes-backend:latest
 
 Write-Host ""
 Write-Host "============================================================"
