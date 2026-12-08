@@ -5,7 +5,7 @@ services:
     build:
       context: ../.. # Context is root so compose file can properly get all dependency
       dockerfile: backend/Dockerfile
-    image: persada-psikotes-backend:0.1.0
+    image: persada-psikotes-backend:latest
     environment:
       DATABASE_HOST: db
       DATABASE_NAME: ${MARIADB_DATABASE}
@@ -27,7 +27,7 @@ services:
     build:
       context: ../.. # Context is root so compose file can properly get all dependency
       dockerfile: frontend/Dockerfile
-    image: persada-psikotes-frontend:0.1.0
+    image: persada-psikotes-frontend:latest
     environment:
       BACKEND_URL: http://backend:3005 # might need to change this one too
     ports:
