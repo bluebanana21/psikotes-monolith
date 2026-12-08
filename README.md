@@ -5,16 +5,17 @@
 Pull the github repository
 
 ```
-git pull https://github.com/bluebanana21/infokar.git
+git pull https://github.com/bluebanana21/psikotes-monolith.git
+cd psikotes-monolith
 ```
 
-After pulling the repository you can either run the app using Docker.
+After pulling the repository you can run the app using Docker.
 
 ## Docker Build
 
 ```
 # cd into the docker directory
-cd Docker/development
+cd cocker/development
 
 # Copy the .env example file
 cp .env.example .env
