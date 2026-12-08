@@ -15,7 +15,7 @@ After pulling the repository you can run the app using Docker.
 
 ```
 # cd into the docker directory
-cd cocker/development
+cd docker/development
 
 # Copy the .env example file
 cp .env.example .env
